@@ -3,6 +3,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 describe('rate-limit module', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.stubEnv('KV_REST_API_URL', '');
+    vi.stubEnv('KV_REST_API_TOKEN', '');
   });
 
   afterEach(() => {
@@ -309,5 +311,16 @@ describe('rate-limit module', () => {
     );
     expect(res2).not.toBeNull();
     expect(res2?.status).toBe(429);
+  });
+
+  it('Vercel Marketplace Upstash değişkenlerini (KV_REST_API_URL/TOKEN) yedek olarak tanır', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', '');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '');
+    vi.stubEnv('KV_REST_API_URL', 'https://fake-kv.upstash.io');
+    vi.stubEnv('KV_REST_API_TOKEN', 'fake-kv-token');
+
+    vi.resetModules();
+    const { isRateLimitConfigured } = await import('./rate-limit');
+    expect(isRateLimitConfigured()).toBe(true);
   });
 });

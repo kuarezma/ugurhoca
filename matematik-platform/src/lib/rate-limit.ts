@@ -5,8 +5,9 @@ import { Redis } from '@upstash/redis';
 import { NextResponse } from 'next/server';
 import { logger } from '@/lib/logger';
 
-const url = process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const token =
+  process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const redis = url && token ? new Redis({ url, token }) : null;
 
 let missingConfigWarned = false;
