@@ -61,6 +61,7 @@ if (isProd) {
 
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   compress: true,
   experimental: {
     // Next 15+ varsayilani `dynamic: 0`: cerez okuyan (dinamik) her rota icin
@@ -92,7 +93,7 @@ const nextConfig = {
       {
         source: '/opengraph-image',
         destination: '/opengraph-image.png',
-        permanent: false,
+        permanent: true,
       },
     ];
   },

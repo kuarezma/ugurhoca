@@ -40,7 +40,6 @@ jobs:
         uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        continue-on-error: true
 
       # Secrets doğrudan job if koşulunda kullanılamaz; yalnız varlık bilgisini aktar.
       - name: E2E secret varlığını kontrol et
@@ -61,16 +60,30 @@ jobs:
 
       - run: npm ci
       - name: Kod formatı kontrolü (Prettier - Değişen Dosyalar)
+        shell: bash
         run: |
+          set -euo pipefail
+          RANGE=""
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- '*.{ts,tsx,js,mjs,json,css}' 'src/**/*.{ts,tsx,js,mjs,json,css}' 2>/dev/null || true)
-          else
-            CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD -- '*.{ts,tsx,js,mjs,json,css}' 'src/**/*.{ts,tsx,js,mjs,json,css}' 2>/dev/null || true)
+            RANGE="origin/${{ github.base_ref }}...HEAD"
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            RANGE="${{ github.event.before }}..${{ github.sha }}"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            RANGE="HEAD~1..HEAD"
           fi
-          if [ -n "$CHANGED_FILES" ]; then
+          CHANGED_FILES=()
+          if [ -n "$RANGE" ]; then
+            DIFF_OUT="$(mktemp)"
+            trap 'rm -f "$DIFF_OUT"' EXIT
+            git diff -z --name-only --relative --diff-filter=ACMR "$RANGE" -- \
+              '*.ts' '*.tsx' '*.js' '*.mjs' '*.mts' '*.json' '*.css' \
+              ':!package-lock.json' ':!data/**' ':!docs/**' ':!public/**' ':!supabase/**' > "$DIFF_OUT"
+            mapfile -d '' -t CHANGED_FILES < "$DIFF_OUT"
+          fi
+          if [ "${#CHANGED_FILES[@]}" -gt 0 ]; then
             echo "Format kontrolü yapılan dosyalar:"
-            echo "$CHANGED_FILES"
-            npx prettier --check $CHANGED_FILES
+            printf '%s\n' "${CHANGED_FILES[@]}"
+            npx prettier --check -- "${CHANGED_FILES[@]}"
           else
             echo "Kontrol edilecek değişen dosya bulunamadı veya ilk commit."
           fi

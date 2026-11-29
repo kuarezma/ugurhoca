@@ -1,0 +1,12 @@
+.next/
+coverage/
+bundle-reports/
+playwright-report/
+test-results/
+.playwright-cli/
+node_modules/
+package-lock.json
+public/
+data/
+supabase/
+docs/

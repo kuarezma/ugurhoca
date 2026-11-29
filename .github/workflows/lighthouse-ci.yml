@@ -41,9 +41,17 @@ jobs:
         working-directory: matematik-platform
         run: npm run build
 
-      - name: Run Lighthouse CI
-        run: |
-          npm install -g @lhci/cli@0.14.x
-          lhci autorun --config=./.lighthouserc.json
+      - name: Install Lighthouse CI
+        id: lhci-install
+        run: npm install -g @lhci/cli@0.14.x
+
+      - name: Run Lighthouse CI (Desktop)
+        run: lhci autorun --config=./.lighthouserc.json
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+
+      - name: Run Lighthouse CI (Mobile)
+        if: ${{ !cancelled() && steps.lhci-install.outcome == 'success' }}
+        run: lhci autorun --config=./.lighthouserc.mobile.json
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

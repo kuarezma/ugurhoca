@@ -1,5 +1,8 @@
 import { defineConfig, configDefaults } from 'vitest/config';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   test: {
@@ -33,9 +36,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      'server-only': path.resolve(__dirname, './src/test/empty-module.ts'),
-      'client-only': path.resolve(__dirname, './src/test/empty-module.ts'),
+      '@': path.resolve(rootDir, './src'),
+      'server-only': path.resolve(rootDir, './src/test/empty-module.ts'),
+      'client-only': path.resolve(rootDir, './src/test/empty-module.ts'),
     },
   },
 });
