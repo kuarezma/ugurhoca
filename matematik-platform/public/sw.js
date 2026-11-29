@@ -1,13 +1,13 @@
 /* eslint-disable */
 /**
  * Service Worker Sürüm Artırma Prosedürü:
- * 1. CACHE_NAME değerini artırın (örn: 'ugurhoca-core-v3' -> 'ugurhoca-core-v4').
+ * 1. CACHE_NAME değerini artırın (örn: 'ugurhoca-core-v4' -> 'ugurhoca-core-v5').
  * 2. STATIC_CACHE_NAME otomatik olarak `${CACHE_NAME}-static` olur.
  * 3. 'activate' dinleyicisi CACHE_NAME ve STATIC_CACHE_NAME dışındaki tüm eski önbellekleri siler.
  * 4. CORE_ASSETS içindeki tüm yolların public/ altında fiziksel olarak var olduğunu doğrulayın
  *    (eksik bir dosya install anında cache.addAll işlemini başarısız kılar).
  */
-const CACHE_NAME = 'ugurhoca-core-v4';
+const CACHE_NAME = 'ugurhoca-core-v5';
 const STATIC_CACHE_NAME = `${CACHE_NAME}-static`;
 const OFFLINE_URL = '/offline.html';
 
@@ -32,13 +32,17 @@ function isAuthRoute(pathname) {
   );
 }
 
+function isImmutableNextAsset(pathname) {
+  return pathname.startsWith('/_next/static/');
+}
+
 function isStaticAsset(request, pathname) {
   return (
     request.destination === 'style' ||
     request.destination === 'script' ||
     request.destination === 'font' ||
     request.destination === 'image' ||
-    pathname.startsWith('/_next/static/')
+    isImmutableNextAsset(pathname)
   );
 }
 
@@ -53,37 +57,57 @@ async function cleanOldCaches(
   return Promise.all(deletes);
 }
 
-async function handleStaticAssetRequest(
+async function fetchAndCacheStatic(
   request,
   cacheStorage = caches,
   fetchFn = fetch,
 ) {
-  try {
-    const networkResponse = await fetchFn(request);
-    if (networkResponse && networkResponse.status === 200) {
-      const clone = networkResponse.clone();
-      try {
-        const cache = await cacheStorage.open(STATIC_CACHE_NAME);
-        await cache.put(request, clone);
-      } catch (_) {}
-      return networkResponse;
-    }
-    if (networkResponse && networkResponse.status === 404) {
-      // Eski deploy'dan silinmiş bayat chunk; önbellekten de temizle
-      try {
-        const cache = await cacheStorage.open(STATIC_CACHE_NAME);
-        await cache.delete(request);
-      } catch (_) {}
-      return networkResponse;
-    }
-    const cached = await cacheStorage.match(request);
-    return cached || networkResponse;
-  } catch (netErr) {
-    // Ağ bağlantısı yoksa önbellekten sun
-    const cached = await cacheStorage.match(request);
-    if (cached) return cached;
-    throw netErr;
+  const networkResponse = await fetchFn(request);
+  if (networkResponse && networkResponse.status === 200) {
+    const clone = networkResponse.clone();
+    try {
+      const cache = await cacheStorage.open(STATIC_CACHE_NAME);
+      await cache.put(request, clone);
+    } catch (_) {}
+    return networkResponse;
   }
+  if (networkResponse && networkResponse.status === 404) {
+    // Eski deploy'dan silinmiş bayat chunk; önbellekten de temizle
+    try {
+      const cache = await cacheStorage.open(STATIC_CACHE_NAME);
+      await cache.delete(request);
+    } catch (_) {}
+    return networkResponse;
+  }
+  return networkResponse;
+}
+
+/**
+ * İçerik özetli (content-hashed) `/_next/static/*` varlıkları için Cache-First (0 ms dönüş).
+ * Görseller/ikonlar gibi diğer statik varlıklar için Stale-While-Revalidate (anında önbellek + arka planda tazeleme).
+ */
+async function handleStaticAssetRequest(
+  request,
+  cacheStorage = caches,
+  fetchFn = fetch,
+  pathname = '',
+) {
+  const resolvedPath =
+    pathname ||
+    (request && typeof request.url === 'string'
+      ? new URL(request.url, 'https://local.invalid').pathname
+      : '');
+  const cached = await cacheStorage.match(request);
+
+  if (cached) {
+    if (!isImmutableNextAsset(resolvedPath)) {
+      // Değişebilir görsel/ikon varlıklarını arka planda sessizce tazele
+      fetchAndCacheStatic(request, cacheStorage, fetchFn).catch(() => {});
+    }
+    return cached;
+  }
+
+  return fetchAndCacheStatic(request, cacheStorage, fetchFn);
 }
 
 // Tarayıcı / Service Worker ortamında event dinleyicilerini bağla
@@ -132,9 +156,11 @@ if (typeof self !== 'undefined' && 'addEventListener' in self) {
       return;
     }
 
-    // Statik Varlıklar (CSS, JS, Font, Resim, /_next/static/): Network-First with Cache Fallback & 404 Purge
+    // Statik Varlıklar: /_next/static/* Cache-First (0 ms), görsel/ikon Stale-While-Revalidate
     if (isStaticAsset(request, url.pathname)) {
-      event.respondWith(handleStaticAssetRequest(request));
+      event.respondWith(
+        handleStaticAssetRequest(request, caches, fetch, url.pathname),
+      );
       return;
     }
 
@@ -154,6 +180,7 @@ if (typeof module !== 'undefined' && module.exports) {
     CORE_ASSETS,
     AUTH_ROUTES,
     isAuthRoute,
+    isImmutableNextAsset,
     isStaticAsset,
     cleanOldCaches,
     handleStaticAssetRequest,

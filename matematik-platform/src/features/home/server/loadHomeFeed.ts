@@ -88,6 +88,34 @@ export async function loadInitialHomeFeed(): Promise<HomeInitialFeed> {
   }
 }
 
+const HOME_DOC_DESCRIPTION_PREVIEW_LIMIT = 260;
+
+function trimHomeDocumentDescription(
+  description?: string | null,
+): string | null | undefined {
+  if (
+    !description ||
+    description.length <= HOME_DOC_DESCRIPTION_PREVIEW_LIMIT
+  ) {
+    return description;
+  }
+
+  if (description.startsWith('__WS_META__')) {
+    const lineBreak = description.indexOf('\n');
+    if (lineBreak === -1) {
+      return description;
+    }
+    const metaLine = description.slice(0, lineBreak + 1);
+    const body = description.slice(lineBreak + 1);
+    if (body.length <= HOME_DOC_DESCRIPTION_PREVIEW_LIMIT) {
+      return description;
+    }
+    return `${metaLine}${body.slice(0, HOME_DOC_DESCRIPTION_PREVIEW_LIMIT).trimEnd()}…`;
+  }
+
+  return `${description.slice(0, HOME_DOC_DESCRIPTION_PREVIEW_LIMIT).trimEnd()}…`;
+}
+
 export async function loadRecentHomeDocuments(
   limit = RECENT_DOCUMENTS_DEFAULT_LIMIT,
 ): Promise<ContentDocument[]> {
@@ -115,7 +143,11 @@ export async function loadRecentHomeDocuments(
         const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
         const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
         return timeB - timeA;
-      });
+      })
+      .map((doc) => ({
+        ...doc,
+        description: trimHomeDocumentDescription(doc.description) ?? undefined,
+      }));
   } catch {
     log.warn('Son eklenen içerikler yüklenemedi');
     return [];

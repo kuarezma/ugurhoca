@@ -280,9 +280,8 @@ describe('Service Worker (public/sw.js) Birim ve Entegrasyon Testleri', () => {
       expect(event.respondWith).not.toHaveBeenCalled();
     });
 
-    it('statik varlıklar (/_next/static/...) Network-First ve çevrimdışı Cache-Fallback stratejisi kullanmalıdır', async () => {
+    it('değişmez /_next/static/... varlıkları Cache-First ile ağa çıkmadan anında önbellekten sunmalıdır', async () => {
       const cachedAsset = { status: 200 };
-      mockFetch.mockRejectedValueOnce(new Error('Offline'));
       mockCaches.match.mockResolvedValueOnce(cachedAsset);
 
       let respondWithPromise: Promise<unknown> | null = null;
@@ -301,8 +300,37 @@ describe('Service Worker (public/sw.js) Birim ve Entegrasyon Testleri', () => {
       fetchListener?.(event);
       const response = await respondWithPromise;
 
-      expect(mockFetch).toHaveBeenCalledWith(event.request);
+      expect(mockFetch).not.toHaveBeenCalled();
       expect(response).toBe(cachedAsset);
+    });
+
+    it('önbellekte olmayan /_next/static/... varlığını ağdan çekip STATIC_CACHE_NAME içine yazmalıdır', async () => {
+      const networkAsset = {
+        status: 200,
+        clone: vi.fn().mockReturnValue({ status: 200 }),
+      };
+      mockCaches.match.mockResolvedValueOnce(null);
+      mockFetch.mockResolvedValueOnce(networkAsset);
+
+      let respondWithPromise: Promise<unknown> | null = null;
+      const event: MockFetchEvent = {
+        request: {
+          url: 'https://matematik.local/_next/static/chunks/new-chunk.js',
+          method: 'GET',
+          mode: 'cors',
+          destination: 'script',
+        },
+        respondWith: vi.fn((p: Promise<unknown>) => {
+          respondWithPromise = p;
+        }),
+      };
+
+      fetchListener?.(event);
+      const response = await respondWithPromise;
+
+      expect(mockFetch).toHaveBeenCalledWith(event.request);
+      expect(mockCacheInstance.put).toHaveBeenCalled();
+      expect(response).toBe(networkAsset);
     });
 
     it('halka açık HTML sayfaları önbelleğe yazılmamalı, ağ hatasında offline.html sayfasına düşmelidir', async () => {

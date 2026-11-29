@@ -1,7 +1,7 @@
-import { AnimatePresence } from 'framer-motion';
 import { Plus, Upload } from 'lucide-react';
 
 import { AdminActionDialogHost } from '@/features/admin/components/AdminActionDialog';
+import { AdminDiagnosticsCard } from '@/features/admin/components/AdminDiagnosticsCard';
 import {
   AdminMainModal,
   AdminNotificationDetailModal,
@@ -10,7 +10,6 @@ import {
   AdminSubmissionsModal,
   AdminSpotlightModal,
   AdminBroadcastModal,
-  AdminDiagnosticsCard,
   AdminWeeklyPlanModal,
 } from './lazy';
 import { AdminNavigation } from './AdminNavigation';
@@ -289,57 +288,61 @@ export function AdminView(props: AdminViewProps) {
         />
       )}
 
-      <AnimatePresence>
-        {props.activeStudentProfileId && (
-          <AdminStudentProfileDrawer
-            data={props.activeStudentProfileData}
-            error={props.activeStudentProfileError}
-            formatDate={props.formatDate}
-            isLoading={props.activeStudentProfileLoading}
-            onAddAdminNote={props.handleAddStudentAdminNote}
-            onClose={props.handleCloseStudentProfile}
-            onCreateWeeklyPlan={props.handleCreateWeeklyPlan}
-            onUpdateStatus={props.handleUpdateStudentStatus}
-            student={props.activeStudentProfileUser}
-          />
-        )}
-      </AnimatePresence>
+      {props.activeStudentProfileId && (
+        <AdminStudentProfileDrawer
+          data={props.activeStudentProfileData}
+          error={props.activeStudentProfileError}
+          formatDate={props.formatDate}
+          isLoading={props.activeStudentProfileLoading}
+          onAddAdminNote={props.handleAddStudentAdminNote}
+          onClose={props.handleCloseStudentProfile}
+          onCreateWeeklyPlan={props.handleCreateWeeklyPlan}
+          onUpdateStatus={props.handleUpdateStudentStatus}
+          student={props.activeStudentProfileUser}
+        />
+      )}
 
-      <AdminSpotlightModal
-        isOpen={props.isSpotlightOpen}
-        onClose={() => props.setIsSpotlightOpen(false)}
-        students={props.studentUsers}
-        quizzes={props.quizzes}
-        documents={props.documents}
-        liveLessons={props.liveLessons.lessons}
-        onSelectStudent={(student) =>
-          void props.handleOpenStudentProfile(student)
-        }
-        onSelectTab={(tab) => {
-          props.setActiveTab(tab);
-        }}
-        onOpenModal={(modal) => props.openModal(modal)}
-        onOpenBroadcast={() => props.setIsBroadcastOpen(true)}
-      />
+      {props.isSpotlightOpen && (
+        <AdminSpotlightModal
+          isOpen={props.isSpotlightOpen}
+          onClose={() => props.setIsSpotlightOpen(false)}
+          students={props.studentUsers}
+          quizzes={props.quizzes}
+          documents={props.documents}
+          liveLessons={props.liveLessons.lessons}
+          onSelectStudent={(student) =>
+            void props.handleOpenStudentProfile(student)
+          }
+          onSelectTab={(tab) => {
+            props.setActiveTab(tab);
+          }}
+          onOpenModal={(modal) => props.openModal(modal)}
+          onOpenBroadcast={() => props.setIsBroadcastOpen(true)}
+        />
+      )}
 
-      <AdminBroadcastModal
-        isOpen={props.isBroadcastOpen}
-        onClose={() => props.setIsBroadcastOpen(false)}
-        students={props.studentUsers}
-      />
+      {props.isBroadcastOpen && (
+        <AdminBroadcastModal
+          isOpen={props.isBroadcastOpen}
+          onClose={() => props.setIsBroadcastOpen(false)}
+          students={props.studentUsers}
+        />
+      )}
 
-      <AdminWeeklyPlanModal
-        isOpen={Boolean(
-          props.weeklyPlanTargets && props.weeklyPlanTargets.length > 0,
-        )}
-        onClose={props.handleCloseWeeklyPlanModal}
-        students={props.weeklyPlanTargets ?? []}
-        existingPlan={props.weeklyPlanExisting}
-        quizzes={props.quizzes}
-        assignments={props.assignments}
-        documents={props.documents}
-        onSave={props.handleSaveWeeklyPlan}
-      />
+      {Boolean(
+        props.weeklyPlanTargets && props.weeklyPlanTargets.length > 0,
+      ) && (
+        <AdminWeeklyPlanModal
+          isOpen
+          onClose={props.handleCloseWeeklyPlanModal}
+          students={props.weeklyPlanTargets ?? []}
+          existingPlan={props.weeklyPlanExisting}
+          quizzes={props.quizzes}
+          assignments={props.assignments}
+          documents={props.documents}
+          onSave={props.handleSaveWeeklyPlan}
+        />
+      )}
 
       <AdminActionDialogHost />
     </main>
