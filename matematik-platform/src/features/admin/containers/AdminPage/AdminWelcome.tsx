@@ -16,12 +16,15 @@ import { useAdminListActions } from '@/features/admin/hooks/useAdminListActions'
 import { useAdminModalState } from '@/features/admin/hooks/useAdminModalState';
 
 import type {
+  AdminInitialSummary,
   AdminQuiz as Quiz,
   WorksheetCandidate,
 } from '@/features/admin/types';
 
 type AdminWelcomeProps = {
   user: AppUser;
+  dashboardLoaded?: boolean;
+  initialSummary?: AdminInitialSummary | null;
   studentUsers: ReturnType<typeof useAdminListActions>['studentUsers'];
   documents: ContentDocument[];
   quizzes: Quiz[];
@@ -32,6 +35,8 @@ type AdminWelcomeProps = {
 
 export function AdminWelcome({
   user,
+  dashboardLoaded = true,
+  initialSummary = null,
   studentUsers,
   documents,
   quizzes,
@@ -39,6 +44,19 @@ export function AdminWelcome({
   openModal,
   setIsBroadcastOpen,
 }: AdminWelcomeProps) {
+  const displayStudentCount = dashboardLoaded
+    ? studentUsers.length
+    : (initialSummary?.studentCount ?? studentUsers.length);
+  const displayDocumentCount = dashboardLoaded
+    ? documents.length
+    : (initialSummary?.documentCount ?? documents.length);
+  const displayQuizCount = dashboardLoaded
+    ? quizzes.length
+    : (initialSummary?.quizCount ?? quizzes.length);
+  const displayPendingCandidatesCount = dashboardLoaded
+    ? worksheetCandidates.filter((c) => c.status === 'pending').length
+    : (initialSummary?.pendingCandidatesCount ??
+      worksheetCandidates.filter((c) => c.status === 'pending').length);
   return (
     <div className="bg-surface-1 rounded-3xl p-5 sm:p-7 mb-8 border border-border-default dark:border-border-default shadow-lg dark:shadow-2xl relative overflow-hidden animate-fade-up bg-surface-1/80 dark:bg-surface-0/60">
       <div className="absolute -right-16 -top-16 w-64 h-64 bg-tone-info-bg rounded-full blur-3xl pointer-events-none" />
@@ -76,7 +94,7 @@ export function AdminWelcome({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto">
           <div className="bg-surface-1 rounded-2xl p-3 sm:p-4 text-center border border-border-default dark:border-border-default hover:border-tone-info-border transition-colors bg-surface-1/80 dark:bg-surface-1/5">
             <div className="text-xl sm:text-2xl font-black text-primary dark:text-primary">
-              {studentUsers.length}
+              {displayStudentCount}
             </div>
             <div className="text-xs text-secondary dark:text-tertiary font-medium mt-0.5">
               Öğrenci
@@ -84,7 +102,7 @@ export function AdminWelcome({
           </div>
           <div className="bg-surface-1 rounded-2xl p-3 sm:p-4 text-center border border-border-default dark:border-border-default hover:border-tone-info-border transition-colors bg-surface-1/80 dark:bg-surface-1/5">
             <div className="text-xl sm:text-2xl font-black text-primary dark:text-primary">
-              {documents.length}
+              {displayDocumentCount}
             </div>
             <div className="text-xs text-secondary dark:text-tertiary font-medium mt-0.5">
               İçerik & Belge
@@ -92,7 +110,7 @@ export function AdminWelcome({
           </div>
           <div className="bg-surface-1 rounded-2xl p-3 sm:p-4 text-center border border-border-default dark:border-border-default hover:border-tone-info-border transition-colors bg-surface-1/80 dark:bg-surface-1/5">
             <div className="text-xl sm:text-2xl font-black text-primary dark:text-primary">
-              {quizzes.length}
+              {displayQuizCount}
             </div>
             <div className="text-xs text-secondary dark:text-tertiary font-medium mt-0.5">
               Test / Sınav
@@ -100,7 +118,7 @@ export function AdminWelcome({
           </div>
           <div className="bg-surface-1 rounded-2xl p-3 sm:p-4 text-center border border-border-default dark:border-border-default hover:border-tone-warn-border transition-colors bg-surface-1/80 dark:bg-surface-1/5">
             <div className="text-xl sm:text-2xl font-black text-tone-warn-fg dark:text-tone-warn-fg">
-              {worksheetCandidates.filter((c) => c.status === 'pending').length}
+              {displayPendingCandidatesCount}
             </div>
             <div className="text-xs text-secondary dark:text-tertiary font-medium mt-0.5">
               Aday Test

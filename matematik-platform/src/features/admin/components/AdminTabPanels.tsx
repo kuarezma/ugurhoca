@@ -1,21 +1,66 @@
 'use client';
 
 import { Activity, useEffect, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import AdminStatistics, {
   type AdminSiteStats,
 } from '@/components/AdminStatistics';
-import AdminAnnouncementsTab from '@/features/admin/components/tabs/AdminAnnouncementsTab';
-import AdminAnnualPlanTab from '@/features/admin/components/tabs/AdminAnnualPlanTab';
-import AdminAssignmentsTab from '@/features/admin/components/tabs/AdminAssignmentsTab';
-import AdminClassroomTab from '@/features/admin/components/tabs/AdminClassroomTab';
-import AdminContentCoverageTab from '@/features/admin/components/tabs/AdminContentCoverageTab';
-import AdminDocumentsTab from '@/features/admin/components/tabs/AdminDocumentsTab';
-import AdminGradeUpdateTab from '@/features/admin/components/tabs/AdminGradeUpdateTab';
-import AdminQuizzesTab from '@/features/admin/components/tabs/AdminQuizzesTab';
-import AdminLiveLessonsTab from '@/features/admin/components/tabs/AdminLiveLessonsTab';
-import AdminTrackingTab from '@/features/admin/components/tabs/AdminTrackingTab';
-import AdminUsersTab from '@/features/admin/components/tabs/AdminUsersTab';
-import AdminWorksheetCandidatesTab from '@/features/admin/components/tabs/AdminWorksheetCandidatesTab';
+
+const TabLoadingFallback = () => (
+  <div className="bg-surface-1 rounded-3xl p-8 text-center animate-fade-in">
+    <div className="mx-auto h-8 w-8 rounded-full border-2 border-tone-info-border border-t-transparent animate-spin" />
+    <p className="mt-3 text-sm text-tertiary">Sekme yükleniyor...</p>
+  </div>
+);
+
+const AdminAnnouncementsTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminAnnouncementsTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminAnnualPlanTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminAnnualPlanTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminAssignmentsTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminAssignmentsTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminClassroomTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminClassroomTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminContentCoverageTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminContentCoverageTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminDocumentsTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminDocumentsTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminGradeUpdateTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminGradeUpdateTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminQuizzesTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminQuizzesTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminLiveLessonsTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminLiveLessonsTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminTrackingTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminTrackingTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminUsersTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminUsersTab'),
+  { loading: TabLoadingFallback },
+);
+const AdminWorksheetCandidatesTab = dynamic(
+  () => import('@/features/admin/components/tabs/AdminWorksheetCandidatesTab'),
+  { loading: TabLoadingFallback },
+);
 import type {
   AdminActiveTab,
   AdminAnnouncement,

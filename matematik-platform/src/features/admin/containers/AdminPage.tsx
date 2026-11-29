@@ -18,6 +18,7 @@ import type {
   AdminAnnouncement as Announcement,
   AdminAssignment as Assignment,
   AdminDocument as Document,
+  AdminInitialSummary,
   AdminNotification as Notification,
   AdminQuizResultRow,
   AdminQuiz as Quiz,
@@ -50,11 +51,13 @@ import { AdminView } from './AdminPage/AdminView';
 
 type AdminPageProps = {
   initialStatistics?: AdminSiteStats | null;
+  initialSummary?: AdminInitialSummary | null;
   initialUser?: AdminUser | null;
 };
 
 export default function AdminPage({
   initialStatistics = null,
+  initialSummary = null,
   initialUser = null,
 }: AdminPageProps = {}) {
   const { showToast } = useToast();
@@ -71,7 +74,9 @@ export default function AdminPage({
     WorksheetCandidate[]
   >([]);
   const [googleDriveConnection, setGoogleDriveConnection] =
-    useState<GoogleDriveConnectionStatus | null>(null);
+    useState<GoogleDriveConnectionStatus | null>(
+      initialSummary?.googleDriveConnection ?? null,
+    );
   const [worksheetSourceStatus, setWorksheetSourceStatus] =
     useState<WorksheetCandidateSourceStatus | null>(null);
   const [isGoogleDriveBusy, setIsGoogleDriveBusy] = useState(false);
@@ -331,7 +336,12 @@ export default function AdminPage({
   });
 
   useAdminEffects({
+    initialSummary,
     initialUser,
+    isBroadcastOpen,
+    isSpotlightOpen,
+    showModal,
+    showNotifications,
     router,
     adminUserIdRef,
     setUser,
@@ -507,7 +517,9 @@ export default function AdminPage({
 
   return (
     <AdminView
+      dashboardLoaded={dashboardLoaded}
       initialStatistics={initialStatistics}
+      initialSummary={initialSummary}
       setIsSpotlightOpen={setIsSpotlightOpen}
       setShowNotifications={setShowNotifications}
       unreadNotifications={unreadNotifications}

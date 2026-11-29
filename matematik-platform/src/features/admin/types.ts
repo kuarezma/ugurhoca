@@ -261,6 +261,15 @@ export type StudentActivityEvent = {
   metadata?: Record<string, unknown> | null;
 };
 
+export type AdminInitialSummary = {
+  studentCount: number;
+  documentCount: number;
+  quizCount: number;
+  pendingCandidatesCount: number;
+  unreadMessagesCount: number;
+  googleDriveConnection: GoogleDriveConnectionStatus | null;
+};
+
 export type AdminDashboardData = {
   allUsers: AdminUser[];
   announcements: AdminAnnouncement[];

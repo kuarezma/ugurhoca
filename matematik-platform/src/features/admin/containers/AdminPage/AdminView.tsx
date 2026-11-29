@@ -61,6 +61,8 @@ export function AdminView(props: AdminViewProps) {
           {/* Executive Welcome & KPI Summary Hero */}
           <AdminWelcome
             user={props.user}
+            dashboardLoaded={props.dashboardLoaded}
+            initialSummary={props.initialSummary}
             studentUsers={props.studentUsers}
             documents={props.documents}
             quizzes={props.quizzes}
@@ -73,15 +75,31 @@ export function AdminView(props: AdminViewProps) {
           <AdminDiagnosticsCard
             driveConnected={Boolean(props.googleDriveConnection?.connected)}
             pendingCandidatesCount={
-              props.worksheetCandidates.filter((c) => c.status === 'pending')
-                .length
+              props.dashboardLoaded
+                ? props.worksheetCandidates.filter(
+                    (c) => c.status === 'pending',
+                  ).length
+                : (props.initialSummary?.pendingCandidatesCount ??
+                  props.worksheetCandidates.filter(
+                    (c) => c.status === 'pending',
+                  ).length)
             }
             unreadMessagesCount={
-              props.notifications.filter(
-                (n) => !n.is_read && n.type === 'message',
-              ).length
+              props.dashboardLoaded
+                ? props.notifications.filter(
+                    (n) => !n.is_read && n.type === 'message',
+                  ).length
+                : (props.initialSummary?.unreadMessagesCount ??
+                  props.notifications.filter(
+                    (n) => !n.is_read && n.type === 'message',
+                  ).length)
             }
-            studentCount={props.studentUsers.length}
+            studentCount={
+              props.dashboardLoaded
+                ? props.studentUsers.length
+                : (props.initialSummary?.studentCount ??
+                  props.studentUsers.length)
+            }
             onRefresh={() => {
               void props.loadData();
               void props.refreshUsers();

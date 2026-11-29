@@ -13,6 +13,7 @@ import type {
   AdminActiveTab,
   AdminAnnouncement as Announcement,
   AdminAssignment as Assignment,
+  AdminInitialSummary,
   AdminNotification as Notification,
   AdminQuizResultRow,
   AdminQuiz as Quiz,
@@ -37,7 +38,9 @@ import type { AdminSiteStats } from '@/components/AdminStatistics';
 import type { LiveLessonDashboardData } from '@/features/live-lessons/types';
 
 export type AdminViewProps = {
+  dashboardLoaded?: boolean;
   initialStatistics?: AdminSiteStats | null;
+  initialSummary?: AdminInitialSummary | null;
   setIsSpotlightOpen: Dispatch<SetStateAction<boolean>>;
   setShowNotifications: ReturnType<
     typeof useAdminNotifications

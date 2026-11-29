@@ -1,16 +1,24 @@
 import type { AppUser } from '@/types';
 import type { Dispatch, SetStateAction, RefObject } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/components/Toast';
 import { resolveAdminAuth } from '@/features/admin/queries';
-import type { AdminActiveTab } from '@/features/admin/types';
+import type {
+  AdminActiveTab,
+  AdminInitialSummary,
+} from '@/features/admin/types';
 
 import { GOOGLE_DRIVE_CALLBACK_MESSAGES } from './helpers';
 
 type UseAdminEffectsProps = {
+  initialSummary?: AdminInitialSummary | null;
   initialUser?: AppUser | null;
+  isBroadcastOpen?: boolean;
+  isSpotlightOpen?: boolean;
+  showModal?: boolean;
+  showNotifications?: boolean;
   router: ReturnType<typeof useRouter>;
   adminUserIdRef: RefObject<string | null>;
   setUser: Dispatch<SetStateAction<AppUser | null>>;
@@ -33,7 +41,12 @@ type UseAdminEffectsProps = {
 };
 
 export function useAdminEffects({
+  initialSummary,
   initialUser,
+  isBroadcastOpen = false,
+  isSpotlightOpen = false,
+  showModal = false,
+  showNotifications = false,
   router,
   adminUserIdRef,
   setUser,
@@ -54,16 +67,19 @@ export function useAdminEffects({
   loadStudentProfile,
   setIsSpotlightOpen,
 }: UseAdminEffectsProps) {
+  const deferredDashboardStartedRef = useRef(false);
+  const worksheetSourceLoadedRef = useRef(false);
+
   useEffect(() => {
     const checkAuth = async () => {
       if (initialUser?.id) {
         adminUserIdRef.current = initialUser.id;
         setUser(initialUser);
-        await Promise.all([
-          loadData(initialUser.id),
-          refreshGoogleDriveConnection(),
-          refreshWorksheetSourceStatus(),
-        ]);
+        // Sunucu ön yüklemesi varsa ilk boyama (Site İstatistikleri + KPI)
+        // beklemesin diye ağır 15 tabloyu boştayken arka planda başlat.
+        if (!initialSummary?.googleDriveConnection) {
+          void refreshGoogleDriveConnection();
+        }
         return;
       }
 
@@ -76,6 +92,8 @@ export function useAdminEffects({
 
       adminUserIdRef.current = authResult.user.id;
       setUser(authResult.user);
+      deferredDashboardStartedRef.current = true;
+      worksheetSourceLoadedRef.current = true;
       await Promise.all([
         loadData(authResult.user.id),
         refreshGoogleDriveConnection(),
@@ -85,6 +103,7 @@ export function useAdminEffects({
     void checkAuth();
   }, [
     adminUserIdRef,
+    initialSummary,
     initialUser,
     loadData,
     refreshGoogleDriveConnection,
@@ -92,6 +111,57 @@ export function useAdminEffects({
     router,
     setUser,
   ]);
+
+  // Sunucu ön yüklemeli oturumda 15 tabloluk çekimi ilk boyama bittikten sonra
+  // veya kullanıcı başka sekme/modal/arama açtığı anda hemen başlat.
+  useEffect(() => {
+    if (
+      !initialUser?.id ||
+      dashboardLoaded ||
+      deferredDashboardStartedRef.current
+    ) {
+      return;
+    }
+
+    const needsImmediateLoad =
+      activeTab !== 'statistics' ||
+      isBroadcastOpen ||
+      isSpotlightOpen ||
+      showModal ||
+      showNotifications;
+
+    const triggerLoad = () => {
+      if (deferredDashboardStartedRef.current) return;
+      deferredDashboardStartedRef.current = true;
+      void loadData(initialUser.id);
+    };
+
+    if (needsImmediateLoad) {
+      triggerLoad();
+      return;
+    }
+
+    const timer = setTimeout(triggerLoad, 1500);
+    return () => clearTimeout(timer);
+  }, [
+    activeTab,
+    dashboardLoaded,
+    initialUser?.id,
+    isBroadcastOpen,
+    isSpotlightOpen,
+    loadData,
+    showModal,
+    showNotifications,
+  ]);
+
+  // Test Adayları kaynak ayarını sunucu ön yüklemeli oturumda yalnızca o sekme açılınca çek.
+  useEffect(() => {
+    if (!initialUser?.id || worksheetSourceLoadedRef.current) return;
+    if (activeTab === 'worksheetCandidates') {
+      worksheetSourceLoadedRef.current = true;
+      void refreshWorksheetSourceStatus();
+    }
+  }, [activeTab, initialUser?.id, refreshWorksheetSourceStatus]);
 
   useEffect(() => {
     if (!user || !dashboardLoaded || learningActivityStatus !== 'idle') return;
