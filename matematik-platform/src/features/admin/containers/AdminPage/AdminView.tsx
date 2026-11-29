@@ -153,6 +153,7 @@ export function AdminView(props: AdminViewProps) {
           )}
 
           <AdminPanels
+            initialStatistics={props.initialStatistics}
             activeTab={props.activeTab}
             dashboardVersion={props.dashboardVersion}
             activityEvents={props.activityEvents}

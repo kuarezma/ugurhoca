@@ -1,7 +1,9 @@
 'use client';
 
 import { Activity, useEffect, useState, type ReactNode } from 'react';
-import AdminStatistics from '@/components/AdminStatistics';
+import AdminStatistics, {
+  type AdminSiteStats,
+} from '@/components/AdminStatistics';
 import AdminAnnouncementsTab from '@/features/admin/components/tabs/AdminAnnouncementsTab';
 import AdminAnnualPlanTab from '@/features/admin/components/tabs/AdminAnnualPlanTab';
 import AdminAssignmentsTab from '@/features/admin/components/tabs/AdminAssignmentsTab';
@@ -45,6 +47,7 @@ import type {
 import type { LiveLessonDashboardData } from '@/features/live-lessons/types';
 
 type AdminTabPanelsProps = {
+  initialStatistics?: AdminSiteStats | null;
   activeTab: AdminActiveTab;
   dashboardVersion: number;
   activityEvents: StudentActivityEvent[];
@@ -202,6 +205,7 @@ function ActivityDataBoundary({
 }
 
 export default function AdminTabPanels({
+  initialStatistics,
   activeTab,
   dashboardVersion,
   activityEvents,
@@ -290,7 +294,7 @@ export default function AdminTabPanels({
         tab="statistics"
         visitedTabs={visitedTabs}
       >
-        <AdminStatistics />
+        <AdminStatistics initialStats={initialStatistics} />
       </AdminTabPanel>
 
       <AdminTabPanel

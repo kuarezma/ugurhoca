@@ -38,6 +38,7 @@ import type {
   WorksheetCandidateSourceStatus,
   WorksheetCandidateWeekScanResult,
 } from '@/features/admin/types';
+import type { AdminSiteStats } from '@/components/AdminStatistics';
 import type { LiveLessonDashboardData } from '@/features/live-lessons/types';
 
 import { useAdminData } from './AdminPage/useAdminData';
@@ -47,10 +48,18 @@ import { getAdminWorksheetActions } from './AdminPage/getAdminWorksheetActions';
 import { getAdminTrackingActions } from './AdminPage/getAdminTrackingActions';
 import { AdminView } from './AdminPage/AdminView';
 
-export default function AdminPage() {
+type AdminPageProps = {
+  initialStatistics?: AdminSiteStats | null;
+  initialUser?: AdminUser | null;
+};
+
+export default function AdminPage({
+  initialStatistics = null,
+  initialUser = null,
+}: AdminPageProps = {}) {
   const { showToast } = useToast();
-  const [user, setUser] = useState<AdminUser | null>(null);
-  const adminUserIdRef = useRef<string | null>(null);
+  const [user, setUser] = useState<AdminUser | null>(initialUser);
+  const adminUserIdRef = useRef<string | null>(initialUser?.id ?? null);
   const [activeTab, setActiveTab] = useState<AdminActiveTab>('statistics');
   const [tabCategory, setTabCategory] = useState<
     'all' | 'general' | 'education' | 'curriculum'
@@ -322,6 +331,7 @@ export default function AdminPage() {
   });
 
   useAdminEffects({
+    initialUser,
     router,
     adminUserIdRef,
     setUser,
@@ -497,6 +507,7 @@ export default function AdminPage() {
 
   return (
     <AdminView
+      initialStatistics={initialStatistics}
       setIsSpotlightOpen={setIsSpotlightOpen}
       setShowNotifications={setShowNotifications}
       unreadNotifications={unreadNotifications}

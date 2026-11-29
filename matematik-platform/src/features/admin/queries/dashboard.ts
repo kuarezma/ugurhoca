@@ -44,31 +44,20 @@ export const resolveAdminAuth = async (): Promise<ResolveAdminAuthResult> => {
   };
 };
 
+const ADMIN_NOTIFICATIONS_QUERY_LIMIT = 200;
+
 export const loadAdminDashboardData = async (
   adminUserId?: string | null,
 ): Promise<AdminDashboardData> => {
+  // Supabase bağlantı havuzunu 15 eşzamanlı sorguyla kilitlememek için
+  // sorgular 5'erli 3 küçük grup halinde çalıştırılır.
   const [
-    announcementsRes,
     documentsRes,
     allUsersRes,
-    assignmentsRes,
-    sharedDocsRes,
     quizzesRes,
     notificationsRes,
-    submissionsRes,
-    quizResultsRes,
-    studyGoalsRes,
-    adminStatusesRes,
-    weeklyPlansRes,
-    annualPlanItemsRes,
     worksheetCandidatesRes,
-    liveLessonsRes,
   ] = await Promise.all([
-    supabase
-      .from('announcements')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(ADMIN_QUERY_LIMIT),
     supabase
       .from('documents')
       .select('*')
@@ -80,16 +69,6 @@ export const loadAdminDashboardData = async (
       .order('created_at', { ascending: false })
       .limit(ADMIN_USERS_QUERY_LIMIT),
     supabase
-      .from('assignments')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(ADMIN_QUERY_LIMIT),
-    supabase
-      .from('shared_documents')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(ADMIN_QUERY_LIMIT),
-    supabase
       .from('quizzes')
       .select('*')
       .order('created_at', { ascending: false })
@@ -100,8 +79,57 @@ export const loadAdminDashboardData = async (
           .select('*')
           .eq('user_id', adminUserId)
           .order('created_at', { ascending: false })
-          .limit(ADMIN_QUERY_LIMIT)
+          .limit(ADMIN_NOTIFICATIONS_QUERY_LIMIT)
       : Promise.resolve({ data: [], error: null }),
+    supabase
+      .from('worksheet_candidates')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(ADMIN_QUERY_LIMIT),
+  ]);
+
+  const [
+    announcementsRes,
+    assignmentsRes,
+    sharedDocsRes,
+    annualPlanItemsRes,
+    liveLessonsRes,
+  ] = await Promise.all([
+    supabase
+      .from('announcements')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(ADMIN_QUERY_LIMIT),
+    supabase
+      .from('assignments')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(ADMIN_QUERY_LIMIT),
+    supabase
+      .from('shared_documents')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(ADMIN_QUERY_LIMIT),
+    supabase
+      .from('annual_plan_items')
+      .select('*')
+      .order('grade', { ascending: true })
+      .order('week_start', { ascending: true })
+      .limit(ADMIN_QUERY_LIMIT),
+    supabase
+      .from('live_lessons')
+      .select(LIVE_LESSON_CLIENT_COLUMNS)
+      .order('starts_at', { ascending: false })
+      .limit(100),
+  ]);
+
+  const [
+    submissionsRes,
+    quizResultsRes,
+    studyGoalsRes,
+    adminStatusesRes,
+    weeklyPlansRes,
+  ] = await Promise.all([
     supabase
       .from('assignment_submissions')
       .select('*')
@@ -127,22 +155,6 @@ export const loadAdminDashboardData = async (
       .select('*, student_weekly_plan_items(*)')
       .order('week_start', { ascending: false })
       .limit(ADMIN_QUERY_LIMIT),
-    supabase
-      .from('annual_plan_items')
-      .select('*')
-      .order('grade', { ascending: true })
-      .order('week_start', { ascending: true })
-      .limit(ADMIN_QUERY_LIMIT),
-    supabase
-      .from('worksheet_candidates')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(ADMIN_QUERY_LIMIT),
-    supabase
-      .from('live_lessons')
-      .select(LIVE_LESSON_CLIENT_COLUMNS)
-      .order('starts_at', { ascending: false })
-      .limit(100),
   ]);
 
   return {

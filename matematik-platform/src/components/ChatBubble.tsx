@@ -96,11 +96,11 @@ export default function ChatBubble() {
   const loadAdminMessages = useCallback(async (adminId: string) => {
     const { data } = await supabase
       .from('notifications')
-      .select('*')
+      .select('id, title, message, is_read, created_at')
       .eq('user_id', adminId)
       .eq('type', 'message')
       .order('created_at', { ascending: false })
-      .limit(120);
+      .limit(50);
 
     if (data) {
       const formatted: InboxMessage[] = data.map((n) => ({
@@ -153,7 +153,8 @@ export default function ChatBubble() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'INITIAL_SESSION') return;
       void checkAuth();
     });
 

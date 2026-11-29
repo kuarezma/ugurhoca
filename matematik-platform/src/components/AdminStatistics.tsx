@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { getClientSession } from '@/lib/auth-client';
 
-interface SiteStats {
+export interface AdminSiteStats {
   totalUsers: number;
   totalDocuments: number;
   totalNotes: number;
@@ -27,16 +27,35 @@ interface SiteStats {
   mostActiveDay: string;
 }
 
+type SiteStats = AdminSiteStats;
+
 const statsCache = new Map<string, { data: SiteStats; timestamp: number }>();
 const CACHE_TTL_MS = 60 * 1000;
 
-export default function AdminStatistics() {
-  const [stats, setStats] = useState<SiteStats | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function AdminStatistics({
+  initialStats = null,
+}: {
+  initialStats?: AdminSiteStats | null;
+} = {}) {
+  const [stats, setStats] = useState<SiteStats | null>(initialStats);
+  const [loading, setLoading] = useState(!initialStats);
   const [loadError, setLoadError] = useState(false);
   const [timeRange, setTimeRange] = useState<'week' | 'month' | 'all'>('all');
 
+  useEffect(() => {
+    if (initialStats && !statsCache.has('all')) {
+      statsCache.set('all', { data: initialStats, timestamp: Date.now() });
+    }
+  }, [initialStats]);
+
   const loadStats = useCallback(async () => {
+    if (timeRange === 'all' && initialStats && !statsCache.has('all')) {
+      statsCache.set('all', { data: initialStats, timestamp: Date.now() });
+      setStats(initialStats);
+      setLoading(false);
+      return;
+    }
+
     const cached = statsCache.get(timeRange);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
       setStats(cached.data);
@@ -50,12 +69,15 @@ export default function AdminStatistics() {
 
     try {
       const session = await getClientSession();
-      const response = await fetch(`/api/admin/site-statistics?range=${timeRange}`, {
-        credentials: 'same-origin',
-        headers: session?.access_token
-          ? { Authorization: `Bearer ${session.access_token}` }
-          : undefined,
-      });
+      const response = await fetch(
+        `/api/admin/site-statistics?range=${timeRange}`,
+        {
+          credentials: 'same-origin',
+          headers: session?.access_token
+            ? { Authorization: `Bearer ${session.access_token}` }
+            : undefined,
+        },
+      );
       if (!response.ok) throw new Error('İstatistik isteği başarısız.');
       const payload = (await response.json()) as { data: SiteStats };
       if (!payload.data) throw new Error('İstatistik yanıtı boş.');
@@ -67,7 +89,7 @@ export default function AdminStatistics() {
     } finally {
       setLoading(false);
     }
-  }, [timeRange]);
+  }, [initialStats, timeRange]);
 
   useEffect(() => {
     loadStats();
@@ -83,9 +105,16 @@ export default function AdminStatistics() {
 
   if (loadError) {
     return (
-      <div className="rounded-2xl border border-border-subtle bg-surface-1 p-6 text-center text-secondary" role="alert">
+      <div
+        className="rounded-2xl border border-border-subtle bg-surface-1 p-6 text-center text-secondary"
+        role="alert"
+      >
         <p>İstatistikler yüklenemedi.</p>
-        <button className="btn-secondary mt-3" onClick={() => void loadStats()} type="button">
+        <button
+          className="btn-secondary mt-3"
+          onClick={() => void loadStats()}
+          type="button"
+        >
           Yeniden dene
         </button>
       </div>
@@ -98,8 +127,12 @@ export default function AdminStatistics() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Site İstatistikleri</h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Platformun genel durumu</p>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            Site İstatistikleri
+          </h2>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+            Platformun genel durumu
+          </p>
         </div>
         <div className="flex gap-1.5 p-1 bg-slate-100 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10">
           {(['week', 'month', 'all'] as const).map((range) => (
@@ -202,8 +235,12 @@ export default function AdminStatistics() {
               key={grade}
               className="animate-fade-in bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-transparent rounded-xl p-3 text-center hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
             >
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">{count}</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{grade}</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">
+                {count}
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {grade}
+              </div>
             </div>
           ))}
         </div>
@@ -233,7 +270,7 @@ export default function AdminStatistics() {
             {stats.usersByGrade.map(({ grade }) => (
               <div key={grade} className="flex-1 text-center">
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate block">
-                  {grade.replace('. Sınıf', "")}
+                  {grade.replace('. Sınıf', '')}
                 </span>
               </div>
             ))}
@@ -249,7 +286,9 @@ export default function AdminStatistics() {
           </h3>
           <div className="space-y-3 text-sm">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-white/5">
-              <span className="text-slate-600 dark:text-slate-400">Kullanıcı Başına İçerik</span>
+              <span className="text-slate-600 dark:text-slate-400">
+                Kullanıcı Başına İçerik
+              </span>
               <span className="text-slate-900 dark:text-white font-semibold">
                 {(stats.totalUsers / Math.max(stats.totalDocuments, 1)).toFixed(
                   1,
@@ -257,7 +296,9 @@ export default function AdminStatistics() {
               </span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-white/5">
-              <span className="text-slate-600 dark:text-slate-400">Belge Başına Ort. İndirme</span>
+              <span className="text-slate-600 dark:text-slate-400">
+                Belge Başına Ort. İndirme
+              </span>
               <span className="text-slate-900 dark:text-white font-semibold">
                 {Math.round(
                   stats.totalDownloads / Math.max(stats.totalDocuments, 1),
@@ -265,13 +306,17 @@ export default function AdminStatistics() {
               </span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-white/5">
-              <span className="text-slate-600 dark:text-slate-400">Öğrenci Not Ortalaması</span>
+              <span className="text-slate-600 dark:text-slate-400">
+                Öğrenci Not Ortalaması
+              </span>
               <span className="text-slate-900 dark:text-white font-semibold">
                 {Math.round(stats.totalNotes / Math.max(stats.totalUsers, 1))}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-600 dark:text-slate-400">Etkinlik Oranı</span>
+              <span className="text-slate-600 dark:text-slate-400">
+                Etkinlik Oranı
+              </span>
               <span className="text-accent-success-ink dark:text-emerald-400 font-bold">
                 {(
                   ((stats.totalNotes + stats.totalAssignments) /
@@ -295,7 +340,7 @@ function StatCard({
   color,
   subtext,
   iconColor = 'text-white',
-  suffix = "",
+  suffix = '',
 }: {
   icon: React.ComponentType<{ className?: string }>;
   label: string;
@@ -319,8 +364,14 @@ function StatCard({
           {value.toLocaleString('tr-TR')}
           {suffix}
         </p>
-        <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm mt-1">{label}</p>
-        {subtext && (<p className="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs mt-0.5 truncate">{subtext}</p>)}
+        <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm mt-1">
+          {label}
+        </p>
+        {subtext && (
+          <p className="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs mt-0.5 truncate">
+            {subtext}
+          </p>
+        )}
       </div>
     </div>
   );

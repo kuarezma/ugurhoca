@@ -10,6 +10,7 @@ import type { AdminActiveTab } from '@/features/admin/types';
 import { GOOGLE_DRIVE_CALLBACK_MESSAGES } from './helpers';
 
 type UseAdminEffectsProps = {
+  initialUser?: AppUser | null;
   router: ReturnType<typeof useRouter>;
   adminUserIdRef: RefObject<string | null>;
   setUser: Dispatch<SetStateAction<AppUser | null>>;
@@ -32,6 +33,7 @@ type UseAdminEffectsProps = {
 };
 
 export function useAdminEffects({
+  initialUser,
   router,
   adminUserIdRef,
   setUser,
@@ -54,6 +56,17 @@ export function useAdminEffects({
 }: UseAdminEffectsProps) {
   useEffect(() => {
     const checkAuth = async () => {
+      if (initialUser?.id) {
+        adminUserIdRef.current = initialUser.id;
+        setUser(initialUser);
+        await Promise.all([
+          loadData(initialUser.id),
+          refreshGoogleDriveConnection(),
+          refreshWorksheetSourceStatus(),
+        ]);
+        return;
+      }
+
       const authResult = await resolveAdminAuth();
 
       if (authResult.status !== 'ok') {
@@ -72,6 +85,7 @@ export function useAdminEffects({
     void checkAuth();
   }, [
     adminUserIdRef,
+    initialUser,
     loadData,
     refreshGoogleDriveConnection,
     refreshWorksheetSourceStatus,

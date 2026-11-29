@@ -159,7 +159,7 @@ const requestWorksheetCandidateApproval = async (candidateId: string) => {
   return payload.data;
 };
 
-const requestWorksheetCandidateSourceStatus = async () => {
+const requestWorksheetCandidateSourceStatus = async (live = false) => {
   const session = await getClientSession();
   const headers: Record<string, string> = {};
 
@@ -167,13 +167,14 @@ const requestWorksheetCandidateSourceStatus = async () => {
     headers.Authorization = `Bearer ${session.access_token}`;
   }
 
-  const response = await fetch(
-    '/api/admin-worksheet-candidates/source-status?live=1',
-    {
-      credentials: 'same-origin',
-      headers,
-    },
-  );
+  const endpoint = live
+    ? '/api/admin-worksheet-candidates/source-status?live=1'
+    : '/api/admin-worksheet-candidates/source-status';
+
+  const response = await fetch(endpoint, {
+    credentials: 'same-origin',
+    headers,
+  });
 
   const payload = (await response.json().catch(() => null)) as {
     data?: WorksheetCandidateSourceStatus;
@@ -234,8 +235,8 @@ export const scanCurrentWeekWorksheetCandidates = () =>
 export const approveAdminWorksheetCandidate = (candidateId: string) =>
   requestWorksheetCandidateApproval(candidateId);
 
-export const loadWorksheetCandidateSourceStatus = () =>
-  requestWorksheetCandidateSourceStatus();
+export const loadWorksheetCandidateSourceStatus = (live = false) =>
+  requestWorksheetCandidateSourceStatus(live);
 
 export const loadGoogleDriveConnectionStatus = () =>
   requestGoogleDriveRoute<GoogleDriveConnectionStatus>(

@@ -33,9 +33,11 @@ import type {
   WorksheetCandidateStatus,
   WorksheetCandidateWeekScanResult,
 } from '@/features/admin/types';
+import type { AdminSiteStats } from '@/components/AdminStatistics';
 import type { LiveLessonDashboardData } from '@/features/live-lessons/types';
 
 export type AdminViewProps = {
+  initialStatistics?: AdminSiteStats | null;
   setIsSpotlightOpen: Dispatch<SetStateAction<boolean>>;
   setShowNotifications: ReturnType<
     typeof useAdminNotifications

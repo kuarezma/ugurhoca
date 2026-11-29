@@ -26,11 +26,13 @@ import type {
   WorksheetCandidateStatus,
   WorksheetCandidateWeekScanResult,
 } from '@/features/admin/types';
+import type { AdminSiteStats } from '@/components/AdminStatistics';
 import type { LiveLessonDashboardData } from '@/features/live-lessons/types';
 
 import { AdminTabPanels } from './lazy';
 
 type AdminPanelsProps = {
+  initialStatistics?: AdminSiteStats | null;
   activeTab: AdminActiveTab;
   dashboardVersion: number;
   activityEvents: StudentActivityEvent[];
@@ -183,9 +185,11 @@ export function AdminPanels({
   weeklyPlans,
   worksheetSourceStatus,
   worksheetCandidates,
+  initialStatistics,
 }: AdminPanelsProps) {
   return (
     <AdminTabPanels
+      initialStatistics={initialStatistics}
       activeTab={activeTab}
       dashboardVersion={dashboardVersion}
       activityEvents={activityEvents}

@@ -320,7 +320,7 @@ export function useAdminData({
   const refreshWorksheetSourceStatus = useCallback(
     async (showFeedback = false) => {
       try {
-        const status = await loadWorksheetCandidateSourceStatus();
+        const status = await loadWorksheetCandidateSourceStatus(showFeedback);
         setWorksheetSourceStatus(status);
 
         if (showFeedback) {
