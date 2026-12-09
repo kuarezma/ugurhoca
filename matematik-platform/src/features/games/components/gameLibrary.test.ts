@@ -25,6 +25,13 @@ describe('gameLibrary', () => {
       expect(game.title).toBeTruthy();
       expect(game.description).toBeTruthy();
       expect(game.grade).toBeTruthy();
+      expect(game.grades.length).toBeGreaterThan(0);
+      const sorted = [...game.grades].sort((a, b) => a - b);
+      const expectedRange =
+        sorted.length === 1
+          ? String(sorted[0])
+          : `${sorted[0]}-${sorted[sorted.length - 1]}`;
+      expect(game.grade).toBe(expectedRange);
       expect(game.difficulty).toBeTruthy();
       expect(game.color).toBeTruthy();
       expect(game.icon).toBeDefined();

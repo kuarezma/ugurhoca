@@ -32,9 +32,9 @@ describe('HomeHeroSection', () => {
     expect(screen.getAllByText('8. Sınıf (LGS)')[0]).toBeInTheDocument();
 
     // 3. Popüler Oyunlar
-    expect(screen.getByText('Çarpım Yarışı')).toBeInTheDocument();
-    expect(screen.getByText('Kesir Pizzacısı')).toBeInTheDocument();
-    expect(screen.getByText('Sayı Düellosu')).toBeInTheDocument();
+    expect(screen.getByText('Çarpım Tablosu')).toBeInTheDocument();
+    expect(screen.getByText('Pizza Ustası')).toBeInTheDocument();
+    expect(screen.getByText('Matematik Düellosu')).toBeInTheDocument();
     expect(screen.getByText('Balon Patlatma')).toBeInTheDocument();
 
     // 4. Pratik Araçlar
@@ -46,20 +46,18 @@ describe('HomeHeroSection', () => {
   it('iki tamamlayıcı kartı ve beş ana sayfa görselini gösterir', () => {
     render(<HomeHeroSection {...defaultProps} />);
 
-    expect(screen.getByRole('link', { name: 'Canlı Derslere Git' })).toHaveAttribute(
-      'href',
-      '/canli-ders',
-    );
-    expect(screen.getByRole('link', { name: 'Deneme Salonunu Aç' })).toHaveAttribute(
-      'href',
-      '/deneme-salonu',
-    );
+    expect(
+      screen.getByRole('link', { name: /Canlı Dersler/i }),
+    ).toHaveAttribute('href', '/canli-ders');
+    expect(
+      screen.getByRole('link', { name: /Deneme Salonu/i }),
+    ).toHaveAttribute('href', '/deneme-salonu');
 
     const illustrations = [
       ['hero-math-studio', 'Pergel, cetvel, defter ve saydam geometrik cisimler', '960', '720'],
-      ['feature-weekly-plan', 'Çalışma kâğıtları, işaretli takvim, kalem ve kum saati', '800', '600'],
+      ['feature-weekly-plan', 'Çalışma kâğıtları, mavi kalem ve yeşil onay rozeti', '800', '600'],
       ['feature-math-games', 'Yeşil oyun kumandası, kesir dilimleri ve mor küp', '800', '600'],
-      ['feature-live-lesson', 'Parabol ve üçgen çizimleri bulunan dijital tahta ve kamera simgesi', '800', '600'],
+      ['feature-live-lesson', 'Dik üçgen ve koordinat ekseni bulunan dijital tahta, kamera ve ampul simgesi', '800', '600'],
       ['feature-exam-hall', 'Mor kronometre ve onay işaretli deneme kontrol listesi', '800', '600'],
     ];
 

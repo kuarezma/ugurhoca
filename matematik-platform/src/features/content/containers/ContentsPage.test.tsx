@@ -302,7 +302,7 @@ describe('ContentsPage static feed and client filters', () => {
         await Promise.resolve();
       });
       expect(
-        screen.getByText('Seçili kategorideki içerikler'),
+        screen.getByText('7. sınıf için seçili kategorideki içerikler'),
       ).toBeInTheDocument();
       await waitFor(() => expect(resolveContentUser).toHaveBeenCalledOnce());
       expect(loadContentDocuments).not.toHaveBeenCalled();

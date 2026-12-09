@@ -24,7 +24,7 @@ export type GameDefinition = {
   description: string;
   difficulty: string;
   grade: string;
-  grades?: number[];
+  grades: number[];
   outcomes?: string[];
   icon: LucideIcon;
   id: number;

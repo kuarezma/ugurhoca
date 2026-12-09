@@ -97,12 +97,16 @@ it('combines category, grade and search filters and resets them together', async
 
   fireEvent.click(category);
   expect(category).toHaveAttribute('aria-pressed', 'true');
-  expect(screen.getByText('oyun bulundu')).toHaveTextContent('4 oyun bulundu');
+  expect(screen.getByRole('status')).toHaveTextContent(
+    '4 oyun bulundu · Kesirler & Oran',
+  );
   expect(gameButtons()).toHaveLength(4);
 
-  fireEvent.click(screen.getByRole('button', { name: '8. Sınıf' }));
+  const grade8 = screen.getByRole('button', { name: '8. Sınıf' });
+  fireEvent.click(grade8);
+  expect(grade8).toHaveAttribute('aria-pressed', 'true');
   expect(gameButtons()).toHaveLength(2);
-  fireEvent.change(search, { target: { value: 'laboratuvar' } });
+  fireEvent.change(search, { target: { value: '  LABORATUVAR  ' } });
   expect(gameButtons()).toHaveLength(1);
   expect(gameButtons()[0]).toHaveAccessibleName('İksir Laboratuvarı oyununu oyna');
 

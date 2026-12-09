@@ -123,9 +123,16 @@ export function HomeWeeklyCurriculumSection({
   weekLabel,
   period = 'current',
 }: HomeWeeklyCurriculumSectionProps = {}) {
-  const cards: CurriculumCard[] = (
-    items && items.length === 4 ? items : defaultInputs
-  ).map((input) => ({
+  const incomingByGrade = new Map(
+    (items ?? []).map((input) => [input.grade, input] as const),
+  );
+  const resolvedInputs =
+    incomingByGrade.size > 0
+      ? defaultInputs.map(
+          (fallback) => incomingByGrade.get(fallback.grade) ?? fallback,
+        )
+      : defaultInputs;
+  const cards: CurriculumCard[] = resolvedInputs.map((input) => ({
     ...input,
     ...gradeVisualMeta[input.grade],
   }));
@@ -138,7 +145,7 @@ export function HomeWeeklyCurriculumSection({
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-3 py-1 text-xs font-bold text-accent-fg">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-2 px-3 py-1 text-xs font-bold text-accent-fg">
               <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
               <span>
                 Canlı MEB Müfredat Takvimi · {weekLabel ?? '2026–2027'}
@@ -162,7 +169,7 @@ export function HomeWeeklyCurriculumSection({
 
           <SafeLink
             href="/icerikler"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-fg transition-colors hover:text-primary sm:text-sm"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-xs font-bold text-accent-fg transition-colors hover:text-primary sm:text-sm"
           >
             <span>Tüm Müfredatı İncele</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -181,15 +188,15 @@ export function HomeWeeklyCurriculumSection({
                 className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.prismBar}`}
               />
 
-              <div className="space-y-3.5">
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-900/5 shadow-xs dark:border-white/10">
+              <div className="flex flex-1 flex-col gap-3.5">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-b from-surface-2/75 to-surface-2/25 p-2.5 dark:from-surface-2/85 dark:to-surface-3/40">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
                     width={800}
                     height={600}
                     sizes="(min-width: 1024px) 260px, (min-width: 640px) calc(50vw - 56px), calc(100vw - 72px)"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -199,7 +206,7 @@ export function HomeWeeklyCurriculumSection({
                     <GraduationCap aria-hidden="true" className="h-3.5 w-3.5" />
                     <span>{item.gradeLabel}</span>
                   </span>
-                  <span className="rounded-lg border border-subtle bg-surface-2/80 px-2.5 py-0.5 text-[11px] font-semibold text-secondary backdrop-blur-md">
+                  <span className="rounded-lg border border-border-subtle bg-surface-2/80 px-2.5 py-0.5 text-[11px] font-semibold text-secondary backdrop-blur-md">
                     {item.badge}
                   </span>
                 </div>
@@ -213,7 +220,7 @@ export function HomeWeeklyCurriculumSection({
                   </h3>
                 </div>
 
-                <div className="rounded-2xl border border-subtle bg-surface-2/60 p-3.5 text-xs backdrop-blur-md">
+                <div className="mt-auto rounded-2xl border border-border-subtle bg-surface-2/60 p-3.5 text-xs backdrop-blur-md">
                   <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-accent-fg">
                     <Sparkles aria-hidden="true" className="h-3 w-3 shrink-0" />
                     <span>{item.outcomeCode}</span>
@@ -224,7 +231,7 @@ export function HomeWeeklyCurriculumSection({
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-subtle pt-3.5 text-xs font-bold text-accent-fg">
+              <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-3.5 text-xs font-bold text-accent-fg">
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>Ders Materyallerini Aç</span>

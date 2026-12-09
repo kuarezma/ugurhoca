@@ -69,7 +69,7 @@ export default function CookieBanner() {
               type="button"
               onClick={() => persist('rejected')}
               aria-label="Çerez bildirimini kapat"
-              className="absolute right-3 top-3 rounded-full p-1.5 text-secondary transition hover:bg-surface-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
+              className="absolute right-3 top-3 z-10 rounded-full p-1.5 text-secondary transition hover:bg-surface-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
             >
               <X className="h-4 w-4" />
             </button>
@@ -81,7 +81,7 @@ export default function CookieBanner() {
               >
                 <Cookie className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0 pr-7">
                 <h2 className="font-display text-base font-bold text-primary">
                   Çerezlerle deneyimini iyileştiriyoruz
                 </h2>

@@ -102,10 +102,16 @@ export const getContentPageDescription = (
   if (selectedType === 'all') {
     return selectedGrade === 'all'
       ? 'Tüm sınıflar için içerikler'
-      : `${selectedGrade}. sınıf için tüm içerikler`;
+      : selectedGrade === 'Mezun'
+        ? 'Mezun öğrenciler için tüm içerikler'
+        : `${selectedGrade}. sınıf için tüm içerikler`;
   }
 
-  return selectedGrade === 'all'
-    ? 'Seçili kategoride, tüm sınıflardaki içerikler'
-    : 'Seçili kategorideki içerikler';
+  if (selectedGrade === 'all') {
+    return 'Seçili kategoride, tüm sınıflardaki içerikler';
+  }
+
+  return selectedGrade === 'Mezun'
+    ? 'Mezun öğrenciler için seçili kategorideki içerikler'
+    : `${selectedGrade}. sınıf için seçili kategorideki içerikler`;
 };

@@ -176,25 +176,25 @@ const categories = {
     id: 'speed-race',
     label: 'Hızlı İşlem & Yarış',
     coverImage: '/images/games/cat-speed-race.webp',
-    coverAlt: 'Balonlar ve şimşek simgesiyle birlikte mavi bir yarış arabası',
+    coverAlt: 'Şimşek, hız okları ve işlem taşlarıyla mavi yarış arabası',
   },
   'fractions-ratio': {
     id: 'fractions-ratio',
     label: 'Kesirler & Oran',
     coverImage: '/images/games/cat-fractions-ratio.webp',
-    coverAlt: 'Dilimlenmiş pizza, altın terazi ve yeşil iksir şişesi',
+    coverAlt: 'Eşit dilimli kesir pizzası, ölçüm kabı ve oran madalyonu',
   },
   'geometry-coord': {
     id: 'geometry-coord',
     label: 'Geometri & Koordinat',
     coverImage: '/images/games/cat-geometry-coord.webp',
-    coverAlt: 'Ok saplanmış yeşil hedef, üçgen, kareli zemin ve pergel',
+    coverAlt: 'Ok saplanmış yeşil hedef, koordinat ızgarası ve üçgen prizma',
   },
   'algebra-logic': {
     id: 'algebra-logic',
     label: 'Cebir & Mantık',
     coverImage: '/images/games/cat-algebra-logic.webp',
-    coverAlt: 'Anahtar, büyüteç ve yeşil taşla çevrili mor şifre kasası',
+    coverAlt: 'Anahtar, büyüteç ve x sembollü taşla mor şifre kasası',
   },
   'space-action': {
     id: 'space-action',
@@ -206,7 +206,7 @@ const categories = {
     id: 'memory-puzzle',
     label: 'Hafıza & Örüntü',
     coverImage: '/images/games/cat-memory-puzzle.webp',
-    coverAlt: 'Üst üste dizilmiş renkli bloklar, sembol kartları ve yapboz parçaları',
+    coverAlt: 'Düzenli renkli blok kulesi, sembol kartları ve eş yapboz parçaları',
   },
 } satisfies {
   [Id in GameCategoryId]: Pick<GameDefinition, 'coverImage' | 'coverAlt'> & {
@@ -222,14 +222,27 @@ function getCategoryCover(category: GameCategoryId) {
   return { category, coverImage, coverAlt };
 }
 
+function formatGradeRange(grades: number[]): string {
+  const sorted = [...grades].sort((a, b) => a - b);
+  if (sorted.length === 0) return '5-8';
+  if (sorted.length === 1) return String(sorted[0]);
+  return `${sorted[0]}-${sorted[sorted.length - 1]}`;
+}
+
+function withGrades(grades: number[]) {
+  return {
+    grade: formatGradeRange(grades),
+    grades,
+  };
+}
+
 export const games: GameDefinition[] = [
   {
     id: 1,
     ...getCategoryCover('speed-race'),
     title: 'Çarpım Tablosu',
     description: 'Çarpım tablosunu hızlıca öğren!',
-    grade: '5-8',
-    grades: [5, 6],
+    ...withGrades([5, 6]),
     outcomes: ['Çarpma İşlemi ve Temel Refleksler'],
     rating: 4.9,
     difficulty: 'Kolay',
@@ -256,8 +269,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('memory-puzzle'),
     title: 'Renkli Matematik',
     description: 'Renkleri oku, doğruyu bul!',
-    grade: '5-8',
-    grades: [5, 6, 7],
+    ...withGrades([5, 6, 7]),
     outcomes: ['Dikkat & İşlem Sırası'],
     rating: 4.7,
     difficulty: 'Zor',
@@ -284,8 +296,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('memory-puzzle'),
     title: 'Sayı Bulmaca',
     description: 'Eksik sayıyı bul, puan topla!',
-    grade: '5-8',
-    grades: [5, 6, 7],
+    ...withGrades([5, 6, 7]),
     outcomes: ['Sayı Dizileri & Örüntüler'],
     rating: 4.6,
     difficulty: 'Orta',
@@ -298,8 +309,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('memory-puzzle'),
     title: 'Matematik Memory',
     description: 'Eşleşen sembolleri bul!',
-    grade: '5-8',
-    grades: [5, 6],
+    ...withGrades([5, 6]),
     outcomes: ['Geometrik Şekiller & Hafıza'],
     rating: 4.9,
     difficulty: 'Kolay',
@@ -312,8 +322,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('fractions-ratio'),
     title: 'Kesir Düellosu',
     description: 'İki kesri karşılaştır — hangisi büyük?',
-    grade: '6-8',
-    grades: [5, 6, 7],
+    ...withGrades([5, 6, 7]),
     outcomes: ['Kesir Sıralama & Sadeleştirme'],
     rating: 4.5,
     difficulty: 'Zor',
@@ -326,8 +335,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('algebra-logic'),
     title: 'Denklem Avcısı',
     description: "x'i bul: parantez ve birleşik terimler.",
-    grade: '6-8',
-    grades: [7, 8],
+    ...withGrades([7, 8]),
     outcomes: ['Birinci Dereceden Denklemler'],
     rating: 4.4,
     difficulty: 'Zor',
@@ -340,8 +348,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('fractions-ratio'),
     title: 'Yüzde Fırtınası',
     description: 'Oran, artış ve yüzde hesapları.',
-    grade: '6-8',
-    grades: [7, 8],
+    ...withGrades([7, 8]),
     outcomes: ['Yüzde Hesapları & Oran-Orantı'],
     rating: 4.3,
     difficulty: 'Zor',
@@ -368,8 +375,7 @@ export const games: GameDefinition[] = [
     ...getCategoryCover('speed-race'),
     title: 'Balon Patlatma',
     description: 'Doğru cevabın balonunu patlat!',
-    grade: '5-8',
-    grades: [5, 6],
+    ...withGrades([5, 6]),
     outcomes: ['Doğal Sayılarla Dört İşlem'],
     rating: 4.9,
     difficulty: 'Kolay',
@@ -511,8 +517,7 @@ export const games: GameDefinition[] = [
     title: 'İksir Laboratuvarı',
     description:
       'Büyülü tarifteki kesir ve oranları hesapla, doğru iksiri kazana dök!',
-    grade: '5-8',
-    grades: [6, 7, 8],
+    ...withGrades([6, 7, 8]),
     outcomes: ['Oran & Orantı Problemleri'],
     rating: 4.9,
     difficulty: 'Orta',
@@ -526,8 +531,7 @@ export const games: GameDefinition[] = [
     title: 'Dinozor Macerası',
     description:
       'T-Rex ile engellerin üzerinden zıpla, altın dinozor yumurtalarını topla!',
-    grade: '5-8',
-    grades: [5, 6],
+    ...withGrades([5, 6]),
     outcomes: ['Doğal Sayı Sayma & Geometri'],
     rating: 4.9,
     difficulty: 'Kolay',
@@ -541,8 +545,7 @@ export const games: GameDefinition[] = [
     title: 'Meteor Savunması',
     description:
       'Uzay üssüne yaklaşan alevli meteorları doğru lazer frekansıyla patlat!',
-    grade: '5-8',
-    grades: [6, 7, 8],
+    ...withGrades([6, 7, 8]),
     outcomes: ['Üslü İfadeler & Kuvvetler'],
     rating: 4.9,
     difficulty: 'Orta',
@@ -556,8 +559,7 @@ export const games: GameDefinition[] = [
     title: 'Gizli Ajan: Kasa Şifresi',
     description:
       'İpuçlarını ve işlem zincirlerini takip et, elmas kasasının şifresini kır!',
-    grade: '5-8',
-    grades: [6, 7, 8],
+    ...withGrades([6, 7, 8]),
     outcomes: ['Mantık & Mantıksal Akıl Yürütme'],
     rating: 4.9,
     difficulty: 'Orta',

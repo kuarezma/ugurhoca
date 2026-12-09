@@ -12,7 +12,7 @@ import { Gamepad2, ShieldCheck, X } from 'lucide-react';
 import { GamesLandingView } from '@/features/games/components/GamesLandingView';
 import { SelectedGameView } from '@/features/games/components/SelectedGameView';
 import { useGamesPageData } from '@/features/games/hooks/useGamesPageData';
-import type { GameDefinition } from '@/features/games/types';
+import type { GameCategoryId, GameDefinition } from '@/features/games/types';
 import { useToast } from '@/components/Toast';
 import { games } from '@/features/games/components/gameLibrary';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -111,6 +111,11 @@ function GameAliasModal({
 
 export default function GamesPage() {
   const [selectedGame, setSelectedGame] = useState<GameDefinition | null>(null);
+  const [selectedGrade, setSelectedGrade] = useState<number | 'all'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<
+    GameCategoryId | 'all'
+  >('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [aliasModalDismissed, setAliasModalDismissed] = useState(false);
   const router = useRouter();
   const { warning } = useToast();
@@ -219,6 +224,12 @@ export default function GamesPage() {
         leaderboardPeriod={leaderboardPeriod}
         onLeaderboardPeriodChange={setLeaderboardPeriod}
         onSelectGame={setSelectedGame}
+        selectedGrade={selectedGrade}
+        onSelectedGradeChange={setSelectedGrade}
+        selectedCategory={selectedCategory}
+        onSelectedCategoryChange={setSelectedCategory}
+        searchQuery={searchQuery}
+        onSearchQueryChange={setSearchQuery}
         totalScore={totalScore}
         user={user}
       />

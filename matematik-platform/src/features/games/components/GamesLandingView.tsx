@@ -39,6 +39,12 @@ type GamesLandingViewProps = {
   leaderboardPeriod: LeaderboardPeriod;
   onLeaderboardPeriodChange: (period: LeaderboardPeriod) => void;
   onSelectGame: (game: GameDefinition) => void;
+  selectedGrade?: number | 'all';
+  onSelectedGradeChange?: (grade: number | 'all') => void;
+  selectedCategory?: GameCategoryId | 'all';
+  onSelectedCategoryChange?: (category: GameCategoryId | 'all') => void;
+  searchQuery?: string;
+  onSearchQueryChange?: (query: string) => void;
   totalScore: number;
   user: AppUser;
 };
@@ -48,17 +54,30 @@ export function GamesLandingView({
   leaderboardPeriod,
   onLeaderboardPeriodChange,
   onSelectGame,
+  selectedGrade: controlledGrade,
+  onSelectedGradeChange,
+  selectedCategory: controlledCategory,
+  onSelectedCategoryChange,
+  searchQuery: controlledSearchQuery,
+  onSearchQueryChange,
   totalScore,
   user,
 }: GamesLandingViewProps) {
   const profileHref = user.isAdmin ? '/admin' : '/profil';
   const { isMuted, toggleMute } = useGameSoundMute();
 
-  const [selectedGrade, setSelectedGrade] = useState<number | 'all'>('all');
-  const [selectedCategory, setSelectedCategory] = useState<
+  const [internalGrade, setInternalGrade] = useState<number | 'all'>('all');
+  const [internalCategory, setInternalCategory] = useState<
     GameCategoryId | 'all'
   >('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [internalSearchQuery, setInternalSearchQuery] = useState('');
+
+  const selectedGrade = controlledGrade ?? internalGrade;
+  const setSelectedGrade = onSelectedGradeChange ?? setInternalGrade;
+  const selectedCategory = controlledCategory ?? internalCategory;
+  const setSelectedCategory = onSelectedCategoryChange ?? setInternalCategory;
+  const searchQuery = controlledSearchQuery ?? internalSearchQuery;
+  const setSearchQuery = onSearchQueryChange ?? setInternalSearchQuery;
 
   const clearFilters = () => {
     setSelectedGrade('all');
@@ -67,30 +86,35 @@ export function GamesLandingView({
   };
 
   const filteredGames = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLocaleLowerCase('tr-TR');
     return games.filter((game) => {
       if (selectedCategory !== 'all' && game.category !== selectedCategory) {
         return false;
       }
-      if (selectedGrade !== 'all') {
-        if (game.grades && !game.grades.includes(selectedGrade)) {
-          return false;
-        }
-        if (!game.grades && !game.grade.includes(String(selectedGrade))) {
-          return false;
-        }
+      if (selectedGrade !== 'all' && !game.grades.includes(selectedGrade)) {
+        return false;
       }
-      if (searchQuery.trim().length > 0) {
-        const q = searchQuery.toLowerCase();
-        const matchTitle = game.title.toLowerCase().includes(q);
-        const matchDesc = game.description.toLowerCase().includes(q);
+      if (normalizedQuery.length > 0) {
+        const matchTitle = game.title
+          .toLocaleLowerCase('tr-TR')
+          .includes(normalizedQuery);
+        const matchDesc = game.description
+          .toLocaleLowerCase('tr-TR')
+          .includes(normalizedQuery);
         const matchOutcomes = (game.outcomes || []).some((o) =>
-          o.toLowerCase().includes(q),
+          o.toLocaleLowerCase('tr-TR').includes(normalizedQuery),
         );
         if (!matchTitle && !matchDesc && !matchOutcomes) return false;
       }
       return true;
     });
   }, [selectedCategory, selectedGrade, searchQuery]);
+
+  const selectedCategoryLabel =
+    selectedCategory === 'all'
+      ? null
+      : (gameCategories.find((cat) => cat.id === selectedCategory)?.label ??
+        null);
 
   const hasActiveFilters =
     selectedGrade !== 'all' ||
@@ -171,7 +195,11 @@ export function GamesLandingView({
           <div className="max-w-5xl mx-auto mb-8 space-y-4">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
               {/* Sınıf Seçici */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 w-full sm:w-auto">
+              <div
+                role="group"
+                aria-label="Sınıf filtresi"
+                className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 w-full sm:w-auto"
+              >
                 {[
                   { value: 'all' as const, label: 'Tümü' },
                   { value: 5, label: '5. Sınıf' },
@@ -184,6 +212,7 @@ export function GamesLandingView({
                     <button
                       key={String(item.value)}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedGrade(item.value)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 shadow-xs ${
                         isSelected
@@ -191,7 +220,7 @@ export function GamesLandingView({
                           : 'bg-surface-1 border border-border-default text-secondary hover:bg-surface-2 hover:text-primary'
                       }`}
                     >
-                      <GraduationCap className="w-3.5 h-3.5" />
+                      <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{item.label}</span>
                     </button>
                   );
@@ -200,11 +229,15 @@ export function GamesLandingView({
 
               {/* Arama Alanı */}
               <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search
+                  className="w-4 h-4 text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Oyun veya MEB konusu ara"
                   placeholder="Oyun veya MEB konusu ara..."
                   className="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-1 border border-border-default text-primary placeholder:text-tertiary text-xs focus:outline-none focus:ring-2 focus:ring-accent-fg transition"
                 />
@@ -238,17 +271,23 @@ export function GamesLandingView({
 
             {/* Arama / Filtre Durumu */}
             {hasActiveFilters && (
-              <div className="flex items-center justify-between text-xs text-secondary px-1">
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex flex-wrap items-center justify-between gap-2 text-xs text-secondary px-1"
+              >
                 <span>
                   <strong>{filteredGames.length}</strong> oyun bulundu
+                  {selectedCategoryLabel ? ` · ${selectedCategoryLabel}` : ''}
                   {selectedGrade !== 'all' ? ` (${selectedGrade}. Sınıf)` : ''}
+                  {searchQuery.trim() ? ` · "${searchQuery.trim()}"` : ''}
                 </span>
                 <button
                   type="button"
                   onClick={clearFilters}
                   className="inline-flex items-center gap-1 text-accent-fg font-bold hover:underline"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
                   <span>Filtreleri Temizle</span>
                 </button>
               </div>
@@ -263,6 +302,7 @@ export function GamesLandingView({
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
+                  className="h-full"
                 >
                   <GameCard game={game} onClick={() => onSelectGame(game)} />
                 </motion.div>
