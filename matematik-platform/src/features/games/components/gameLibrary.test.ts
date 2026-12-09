@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { games } from './gameLibrary';
+import type { GameCategoryId } from '../types';
+import { gameCategories, games } from './gameLibrary';
+
+const categoryGameIds: Record<GameCategoryId, number[]> = {
+  'speed-race': [1, 11, 15, 16, 19, 20, 26],
+  'fractions-ratio': [7, 9, 13, 21],
+  'geometry-coord': [17, 22, 25],
+  'algebra-logic': [2, 4, 8, 10, 24],
+  'space-action': [12, 14, 23, 27],
+  'memory-puzzle': [3, 5, 6, 18],
+};
 
 describe('gameLibrary', () => {
   it('contains 27 registered games with unique ids', () => {
@@ -20,6 +30,24 @@ describe('gameLibrary', () => {
       expect(game.icon).toBeDefined();
       expect(game.component).toBeDefined();
     });
+  });
+
+  it('assigns all games to their expected categories and illustrated covers', () => {
+    expect(gameCategories.map(({ id }) => id)).toEqual(
+      Object.keys(categoryGameIds),
+    );
+
+    for (const { id, coverImage, coverAlt } of gameCategories) {
+      const categoryGames = games.filter((game) => game.category === id);
+      expect(categoryGames.map((game) => game.id)).toEqual(categoryGameIds[id]);
+      expect(coverImage).toBe(`/images/games/cat-${id}.webp`);
+      expect(coverAlt.trim()).not.toBe('');
+
+      for (const game of categoryGames) {
+        expect(game.coverImage).toBe(coverImage);
+        expect(game.coverAlt).toBe(coverAlt);
+      }
+    }
   });
 
   it('includes the newly added games with correct identifiers', () => {

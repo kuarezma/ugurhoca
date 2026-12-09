@@ -7,9 +7,20 @@ export type GameComponentProps = {
   scoreMultiplier: number;
 };
 
+export type GameCategoryId =
+  | 'speed-race'
+  | 'fractions-ratio'
+  | 'geometry-coord'
+  | 'algebra-logic'
+  | 'space-action'
+  | 'memory-puzzle';
+
 export type GameDefinition = {
+  category: GameCategoryId;
   color: string;
   component: ComponentType<GameComponentProps>;
+  coverImage: string;
+  coverAlt: string;
   description: string;
   difficulty: string;
   grade: string;

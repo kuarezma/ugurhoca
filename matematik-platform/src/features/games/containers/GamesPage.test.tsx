@@ -78,3 +78,43 @@ it('opens the game named by an adventure deep link', async () => {
     await screen.findByRole('heading', { name: 'Denklem Avcısı' }),
   ).toBeInTheDocument();
 });
+
+it('combines category, grade and search filters and resets them together', async () => {
+  render(
+    <ToastProvider>
+      <GamesPage />
+    </ToastProvider>,
+  );
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Rumuz penceresini kapat' }),
+  );
+
+  const category = screen.getByRole('button', { name: 'Kesirler & Oran' });
+  const allCategories = screen.getByRole('button', { name: 'Tüm Kategoriler' });
+  const search = screen.getByPlaceholderText('Oyun veya MEB konusu ara...');
+  const gameButtons = () =>
+    screen.getAllByRole('button', { name: /oyununu oyna$/ });
+
+  fireEvent.click(category);
+  expect(category).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByText('oyun bulundu')).toHaveTextContent('4 oyun bulundu');
+  expect(gameButtons()).toHaveLength(4);
+
+  fireEvent.click(screen.getByRole('button', { name: '8. Sınıf' }));
+  expect(gameButtons()).toHaveLength(2);
+  fireEvent.change(search, { target: { value: 'laboratuvar' } });
+  expect(gameButtons()).toHaveLength(1);
+  expect(gameButtons()[0]).toHaveAccessibleName('İksir Laboratuvarı oyununu oyna');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Filtreleri Temizle' }));
+  expect(allCategories).toHaveAttribute('aria-pressed', 'true');
+  expect(search).toHaveValue('');
+  expect(gameButtons()).toHaveLength(27);
+
+  fireEvent.click(category);
+  fireEvent.change(search, { target: { value: 'eşleşmeyen arama' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Tüm Oyunları Göster' }));
+  expect(allCategories).toHaveAttribute('aria-pressed', 'true');
+  expect(search).toHaveValue('');
+  expect(gameButtons()).toHaveLength(27);
+});

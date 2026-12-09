@@ -18,11 +18,21 @@ import type { AppUser } from '@/types';
 import {
   FloatingParticles,
   GameCard,
+  gameCategories,
   games,
 } from '@/features/games/components/gameLibrary';
 import { GamesLeaderboard } from '@/features/games/components/GamesLeaderboard';
 import type { LeaderboardPeriod } from '@/features/games/queries';
-import type { GameDefinition, LeaderboardRow } from '@/features/games/types';
+import type {
+  GameCategoryId,
+  GameDefinition,
+  LeaderboardRow,
+} from '@/features/games/types';
+
+const categoryOptions = [
+  { id: 'all' as const, label: 'Tüm Kategoriler' },
+  ...gameCategories,
+];
 
 type GamesLandingViewProps = {
   leaderboard: LeaderboardRow[];
@@ -45,10 +55,22 @@ export function GamesLandingView({
   const { isMuted, toggleMute } = useGameSoundMute();
 
   const [selectedGrade, setSelectedGrade] = useState<number | 'all'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<
+    GameCategoryId | 'all'
+  >('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const clearFilters = () => {
+    setSelectedGrade('all');
+    setSelectedCategory('all');
+    setSearchQuery('');
+  };
 
   const filteredGames = useMemo(() => {
     return games.filter((game) => {
+      if (selectedCategory !== 'all' && game.category !== selectedCategory) {
+        return false;
+      }
       if (selectedGrade !== 'all') {
         if (game.grades && !game.grades.includes(selectedGrade)) {
           return false;
@@ -68,7 +90,12 @@ export function GamesLandingView({
       }
       return true;
     });
-  }, [selectedGrade, searchQuery]);
+  }, [selectedCategory, selectedGrade, searchQuery]);
+
+  const hasActiveFilters =
+    selectedGrade !== 'all' ||
+    selectedCategory !== 'all' ||
+    searchQuery.trim().length > 0;
 
   return (
     <main className="oyunlar-page page-surface min-h-screen pb-24 relative">
@@ -184,8 +211,33 @@ export function GamesLandingView({
               </div>
             </div>
 
+            <div
+              role="group"
+              aria-label="Oyun kategorileri"
+              className="flex flex-wrap justify-center gap-1.5 sm:justify-start"
+            >
+              {categoryOptions.map(({ id, label }) => {
+                const isSelected = selectedCategory === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedCategory(id)}
+                    className={`min-h-9 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fg ${
+                      isSelected
+                        ? 'border-accent-fg/30 bg-accent-bg text-accent-fg'
+                        : 'border-border-default bg-surface-1 text-secondary hover:bg-surface-2 hover:text-primary'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
             {/* Arama / Filtre Durumu */}
-            {(selectedGrade !== 'all' || searchQuery.trim().length > 0) && (
+            {hasActiveFilters && (
               <div className="flex items-center justify-between text-xs text-secondary px-1">
                 <span>
                   <strong>{filteredGames.length}</strong> oyun bulundu
@@ -193,10 +245,7 @@ export function GamesLandingView({
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelectedGrade('all');
-                    setSearchQuery('');
-                  }}
+                  onClick={clearFilters}
                   className="inline-flex items-center gap-1 text-accent-fg font-bold hover:underline"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -207,7 +256,7 @@ export function GamesLandingView({
           </div>
 
           {filteredGames.length > 0 ? (
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {filteredGames.map((game, index) => (
                 <motion.div
                   key={game.id}
@@ -226,10 +275,7 @@ export function GamesLandingView({
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedGrade('all');
-                  setSearchQuery('');
-                }}
+                onClick={clearFilters}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-2 border border-border-default text-xs font-bold text-primary hover:bg-surface-3 transition"
               >
                 <span>Tüm Oyunları Göster</span>

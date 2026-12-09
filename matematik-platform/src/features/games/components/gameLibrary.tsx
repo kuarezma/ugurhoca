@@ -31,7 +31,7 @@ import {
 } from 'lucide-react';
 import { FloatingParticles } from './FloatingParticles';
 import { GameCard } from './GameCard';
-import type { GameDefinition } from '../types';
+import type { GameCategoryId, GameDefinition } from '../types';
 
 const BalloonPop = dynamic(
   () => import('./games/BalloonPop').then((m) => ({ default: m.BalloonPop })),
@@ -171,9 +171,61 @@ export type {
   LeaderboardRow,
 } from '../types';
 
+const categories = {
+  'speed-race': {
+    id: 'speed-race',
+    label: 'Hızlı İşlem & Yarış',
+    coverImage: '/images/games/cat-speed-race.webp',
+    coverAlt: 'Balonlar ve şimşek simgesiyle birlikte mavi bir yarış arabası',
+  },
+  'fractions-ratio': {
+    id: 'fractions-ratio',
+    label: 'Kesirler & Oran',
+    coverImage: '/images/games/cat-fractions-ratio.webp',
+    coverAlt: 'Dilimlenmiş pizza, altın terazi ve yeşil iksir şişesi',
+  },
+  'geometry-coord': {
+    id: 'geometry-coord',
+    label: 'Geometri & Koordinat',
+    coverImage: '/images/games/cat-geometry-coord.webp',
+    coverAlt: 'Ok saplanmış yeşil hedef, üçgen, kareli zemin ve pergel',
+  },
+  'algebra-logic': {
+    id: 'algebra-logic',
+    label: 'Cebir & Mantık',
+    coverImage: '/images/games/cat-algebra-logic.webp',
+    coverAlt: 'Anahtar, büyüteç ve yeşil taşla çevrili mor şifre kasası',
+  },
+  'space-action': {
+    id: 'space-action',
+    label: 'Uzay & Aksiyon',
+    coverImage: '/images/games/cat-space-action.webp',
+    coverAlt: 'Halkalı gezegen, yıldızlar ve yeşil kalkanın arasında yükselen roket',
+  },
+  'memory-puzzle': {
+    id: 'memory-puzzle',
+    label: 'Hafıza & Örüntü',
+    coverImage: '/images/games/cat-memory-puzzle.webp',
+    coverAlt: 'Üst üste dizilmiş renkli bloklar, sembol kartları ve yapboz parçaları',
+  },
+} satisfies {
+  [Id in GameCategoryId]: Pick<GameDefinition, 'coverImage' | 'coverAlt'> & {
+    id: Id;
+    label: string;
+  };
+};
+
+export const gameCategories = Object.values(categories);
+
+function getCategoryCover(category: GameCategoryId) {
+  const { coverImage, coverAlt } = categories[category];
+  return { category, coverImage, coverAlt };
+}
+
 export const games: GameDefinition[] = [
   {
     id: 1,
+    ...getCategoryCover('speed-race'),
     title: 'Çarpım Tablosu',
     description: 'Çarpım tablosunu hızlıca öğren!',
     grade: '5-8',
@@ -187,6 +239,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 2,
+    ...getCategoryCover('algebra-logic'),
     title: 'Matematik Zihin Jimnastiği',
     description: 'Zor problemleri çöz, seviye atla!',
     grade: '5-8',
@@ -200,6 +253,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 3,
+    ...getCategoryCover('memory-puzzle'),
     title: 'Renkli Matematik',
     description: 'Renkleri oku, doğruyu bul!',
     grade: '5-8',
@@ -213,6 +267,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 4,
+    ...getCategoryCover('algebra-logic'),
     title: 'Matematik Adam Asmaca',
     description: 'Matematik terimlerini tahmin et!',
     grade: '5-8',
@@ -226,6 +281,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 5,
+    ...getCategoryCover('memory-puzzle'),
     title: 'Sayı Bulmaca',
     description: 'Eksik sayıyı bul, puan topla!',
     grade: '5-8',
@@ -239,6 +295,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 6,
+    ...getCategoryCover('memory-puzzle'),
     title: 'Matematik Memory',
     description: 'Eşleşen sembolleri bul!',
     grade: '5-8',
@@ -252,6 +309,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 7,
+    ...getCategoryCover('fractions-ratio'),
     title: 'Kesir Düellosu',
     description: 'İki kesri karşılaştır — hangisi büyük?',
     grade: '6-8',
@@ -265,6 +323,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 8,
+    ...getCategoryCover('algebra-logic'),
     title: 'Denklem Avcısı',
     description: "x'i bul: parantez ve birleşik terimler.",
     grade: '6-8',
@@ -278,6 +337,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 9,
+    ...getCategoryCover('fractions-ratio'),
     title: 'Yüzde Fırtınası',
     description: 'Oran, artış ve yüzde hesapları.',
     grade: '6-8',
@@ -291,6 +351,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 10,
+    ...getCategoryCover('algebra-logic'),
     title: 'MatMatik',
     description: 'Çarpımları işaretle, dört hücrelik diziyi tamamla.',
     grade: '5-8',
@@ -304,6 +365,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 11,
+    ...getCategoryCover('speed-race'),
     title: 'Balon Patlatma',
     description: 'Doğru cevabın balonunu patlat!',
     grade: '5-8',
@@ -317,6 +379,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 12,
+    ...getCategoryCover('space-action'),
     title: 'Uzay Roketi',
     description: 'Roketi doğru cevap kapısına uçur!',
     grade: '6-8',
@@ -330,6 +393,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 13,
+    ...getCategoryCover('fractions-ratio'),
     title: 'Pizza Ustası',
     description: 'Pizzanın istenen kesrini hazırla, fırına ver!',
     grade: '5-7',
@@ -343,6 +407,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 14,
+    ...getCategoryCover('space-action'),
     title: 'Matematik Ninja',
     description: 'Kurala uyan meyveleri dilimle, kombo patlat!',
     grade: '5-8',
@@ -356,6 +421,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 15,
+    ...getCategoryCover('speed-race'),
     title: 'Köstebek Avı',
     description: 'Doğru işlemin köstebeğine hızla çekiçle vur!',
     grade: '5-6',
@@ -369,6 +435,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 16,
+    ...getCategoryCover('speed-race'),
     title: 'Hızlı Şoför',
     description: 'İşlemi çöz, doğru şeride girip nitro kazan!',
     grade: '5-8',
@@ -382,6 +449,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 17,
+    ...getCategoryCover('geometry-coord'),
     title: 'Koordinat Korsanı',
     description: 'Pusulayı ayarla, koordinattaki hazineyi kaz!',
     grade: '6-8',
@@ -395,6 +463,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 18,
+    ...getCategoryCover('memory-puzzle'),
     title: 'Sayı Kulesi',
     description: 'Sayı örüntüsünü çöz, kuleyi bulutlara yükselt!',
     grade: '5-8',
@@ -408,6 +477,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 19,
+    ...getCategoryCover('speed-race'),
     title: 'Matematik Düellosu',
     description:
       '1v1 hızlı işlem düellosu: süreyle yarış, kombo yap ve zirveye çık!',
@@ -422,6 +492,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 20,
+    ...getCategoryCover('speed-race'),
     title: 'Penaltı Şampiyonu',
     description:
       'İşlemi çöz, doğru köşeye şut çek ve kaleciyi ters köşeye yatır!',
@@ -436,6 +507,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 21,
+    ...getCategoryCover('fractions-ratio'),
     title: 'İksir Laboratuvarı',
     description:
       'Büyülü tarifteki kesir ve oranları hesapla, doğru iksiri kazana dök!',
@@ -450,6 +522,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 22,
+    ...getCategoryCover('geometry-coord'),
     title: 'Dinozor Macerası',
     description:
       'T-Rex ile engellerin üzerinden zıpla, altın dinozor yumurtalarını topla!',
@@ -464,6 +537,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 23,
+    ...getCategoryCover('space-action'),
     title: 'Meteor Savunması',
     description:
       'Uzay üssüne yaklaşan alevli meteorları doğru lazer frekansıyla patlat!',
@@ -478,6 +552,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 24,
+    ...getCategoryCover('algebra-logic'),
     title: 'Gizli Ajan: Kasa Şifresi',
     description:
       'İpuçlarını ve işlem zincirlerini takip et, elmas kasasının şifresini kır!',
@@ -492,6 +567,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 25,
+    ...getCategoryCover('geometry-coord'),
     title: 'Okçu Şampiyonu',
     description:
       'Açı, çevre ve alan hedeflerini tam 12’den vur, altın oku kazan!',
@@ -506,6 +582,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 26,
+    ...getCategoryCover('speed-race'),
     title: 'TOGG & Süper Garaj Yarışı',
     description:
       'TOGG T10X veya süper aracını garajdan seç, trafiği solla, Trugo nitro ateşle ve rekor puan topla!',
@@ -520,6 +597,7 @@ export const games: GameDefinition[] = [
   },
   {
     id: 27,
+    ...getCategoryCover('space-action'),
     title: 'Pac-Matik: Ok Labirenti',
     description:
       'Ekrandaki ok kombolarını yakala, neon labirentte yemleri ve kirazları toplayıp hayaletleri avla!',

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, Star, Zap } from 'lucide-react';
+import Image from 'next/image';
 import { memo, type KeyboardEvent } from 'react';
 import type { GameDefinition } from '@/features/games/types';
 
@@ -26,30 +27,24 @@ function GameCardInner({ game, onClick }: GameCardProps) {
       onClick={onClick}
       onKeyDown={handleKeyDown}
       aria-label={`${game.title} oyununu oyna`}
-      className="tilt-on-hover group relative flex w-full flex-col overflow-hidden rounded-3xl border border-border-default bg-white/95 dark:bg-slate-900/90 text-left transition-all duration-300 shadow-xl hover:shadow-2xl hover:border-emerald-500/50 backdrop-blur-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-primary/50"
+      className="tilt-on-hover group relative flex w-full flex-col overflow-hidden rounded-3xl border border-border-default bg-surface-1/95 text-left transition-all duration-300 shadow-xl hover:shadow-2xl hover:border-emerald-500/50 backdrop-blur-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-primary/50"
     >
-      <div
-        className={`relative h-44 overflow-hidden bg-gradient-to-br ${game.color}`}
-      >
-        <div className="absolute inset-0 bg-black/20" />
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-30"
-          style={{
-            background: `radial-gradient(circle at 50% 50%, ${
-              game.color.split(' ')[1]
-            }, transparent 70%)`,
-          }}
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 3, repeat: Infinity }}
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-default bg-surface-2">
+        <Image
+          src={game.coverImage}
+          alt={game.coverAlt}
+          width={800}
+          height={600}
+          sizes="(min-width: 1024px) 320px, (min-width: 640px) calc(50vw - 40px), calc(100vw - 32px)"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
         />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <game.icon
-            className="h-20 w-20 text-white/95 drop-shadow-md group-hover:scale-110 transition-transform duration-300"
-            aria-hidden="true"
-          />
+        <div
+          aria-hidden="true"
+          className={`absolute left-3.5 top-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${game.color} text-white dark:text-white shadow-md`}
+        >
+          <game.icon className="h-5 w-5" />
         </div>
-        <div className="absolute right-3.5 top-3.5 rounded-full bg-black/50 px-3 py-1 text-xs font-bold text-white dark:text-white backdrop-blur-md shadow-xs border border-white/20">
+        <div className="absolute right-3.5 top-3.5 rounded-full border border-white/20 bg-slate-900/75 px-3 py-1 text-xs font-bold text-white shadow-xs backdrop-blur-md dark:bg-slate-950/80 dark:text-white">
           {game.grade}. Sınıf
         </div>
       </div>
@@ -62,9 +57,9 @@ function GameCardInner({ game, onClick }: GameCardProps) {
             {game.description}
           </p>
         </div>
-        <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs w-full">
+        <div className="flex items-center justify-between pt-3 border-t border-border-default text-xs w-full">
           <div className="flex items-center gap-3 text-secondary font-medium">
-            <span className="flex items-center gap-1 font-bold text-slate-800 dark:text-slate-200">
+            <span className="flex items-center gap-1 font-bold text-primary">
               <Star
                 className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
                 aria-hidden="true"
