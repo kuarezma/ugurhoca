@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import {
   ArrowRight,
   BookOpen,
@@ -19,6 +20,7 @@ import {
   Target,
   Timer,
   Trophy,
+  Video,
   Wind,
   Zap,
 } from 'lucide-react';
@@ -140,6 +142,8 @@ const portals = [
     href: '/icerikler?type=yaprak-test',
     label: 'Yaprak Testler ve Ders İçerikleri',
     icon: FileSignature,
+    image: '/images/home/feature-weekly-plan.webp',
+    imageAlt: 'Çalışma kâğıtları, işaretli takvim, kalem ve kum saati',
     prismBar: 'from-sky-400 via-cyan-400 to-indigo-500',
     accent:
       'border border-sky-200/80 dark:border-sky-400/20 bg-surface-1/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_36px_-12px_rgba(14,165,233,0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_45px_-15px_rgba(2,6,23,0.65)] hover:border-sky-400/80 hover:-translate-y-1 transition-all duration-300',
@@ -159,6 +163,8 @@ const portals = [
     href: '/oyunlar',
     label: 'Matematik Oyunları Dünyası',
     icon: Gamepad2,
+    image: '/images/home/feature-math-games.webp',
+    imageAlt: 'Yeşil oyun kumandası, kesir dilimleri ve mor küp',
     prismBar: 'from-emerald-400 via-teal-400 to-cyan-500',
     accent:
       'border border-emerald-200/80 dark:border-emerald-400/20 bg-surface-1/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_36px_-12px_rgba(16,185,129,0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_45px_-15px_rgba(2,6,23,0.65)] hover:border-emerald-400/80 hover:-translate-y-1 transition-all duration-300',
@@ -172,6 +178,29 @@ const portals = [
       'Sayılar, kesirler ve zihinden işlemlerle düşünme becerilerini oyun oynayarak geliştir.',
     topics: ['Zihin egzersizleri', 'İşlem becerileri', 'Eğlenerek öğren'],
     action: 'Tüm Oyunları Keşfet',
+  },
+];
+
+const highlights = [
+  {
+    title: 'Canlı Dersler & Soru Masası',
+    href: '/canli-ders',
+    icon: Video,
+    image: '/images/home/feature-live-lesson.webp',
+    imageAlt: 'Parabol ve üçgen çizimleri bulunan dijital tahta ve kamera simgesi',
+    description:
+      'Etkileşimli dijital tahta, anlık soru çözümü ve ders kayıt arşiviyle konuları canlı pekiştir.',
+    action: 'Canlı Derslere Git',
+  },
+  {
+    title: 'Deneme Salonu & Tempo Koçu',
+    href: '/deneme-salonu',
+    icon: Timer,
+    image: '/images/home/feature-exam-hall.webp',
+    imageAlt: 'Mor kronometre ve onay işaretli deneme kontrol listesi',
+    description:
+      'LGS hızında soru çözme pratiği, canlı tempo göstergesi ve detaylı süre analiziyle sınava hazırlan.',
+    action: 'Deneme Salonunu Aç',
   },
 ];
 
@@ -303,21 +332,36 @@ export function HomeHeroSection({
               className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gradient-to-br from-sky-400/15 via-indigo-400/10 to-transparent blur-3xl"
             />
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 bg-emerald-50/80 dark:border-emerald-700/60 dark:bg-emerald-950/50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 shadow-xs">
-              <GraduationCap
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
-              />
-              <span>Ortaokul Matematik Platformu · MEB 2026-2027</span>
+            <div className="relative flex flex-col items-center gap-4 sm:flex-row">
+              <div className="min-w-0 flex-1 space-y-3">
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 bg-emerald-50/80 dark:border-emerald-700/60 dark:bg-emerald-950/50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 shadow-xs">
+                  <GraduationCap
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                  />
+                  <span>Ortaokul Matematik Platformu · MEB 2026-2027</span>
+                </div>
+                <h1 className="font-display break-words text-4xl font-extrabold leading-tight tracking-tight text-primary sm:text-5xl xl:text-6xl">
+                  {greeting}
+                </h1>
+                <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
+                  5, 6, 7 ve 8. sınıf MEB müfredatına uygun yaprak testler,
+                  anlaşılır ders içerikleri ve matematik oyunlarıyla kendi hızında
+                  öğren.
+                </p>
+              </div>
+              <div className="w-40 max-w-full shrink-0 overflow-hidden rounded-2xl border border-slate-900/5 shadow-sm sm:w-44 md:w-48 dark:border-white/10">
+                <Image
+                  src="/images/home/hero-math-studio.webp"
+                  alt="Pergel, cetvel, defter ve saydam geometrik cisimler"
+                  priority
+                  width={960}
+                  height={720}
+                  sizes="(max-width: 640px) 100vw, 200px"
+                  className="h-auto w-full object-cover dark:brightness-90 dark:contrast-[1.02]"
+                />
+              </div>
             </div>
-            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-primary sm:text-5xl lg:text-6xl">
-              {greeting}
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
-              5, 6, 7 ve 8. sınıf MEB müfredatına uygun yaprak testler,
-              anlaşılır ders içerikleri ve matematik oyunlarıyla kendi hızında
-              öğren.
-            </p>
 
             {/* Mini Kristal İstatistik Kapsülleri */}
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
@@ -421,6 +465,8 @@ export function HomeHeroSection({
               href,
               label,
               icon: Icon,
+              image,
+              imageAlt,
               accent,
               prismBar,
               iconStyle,
@@ -434,12 +480,22 @@ export function HomeHeroSection({
                 key={href}
                 href={href}
                 aria-label={label}
-                className={`${cardClassName} ${accent} flex flex-col justify-between gap-5 p-4 sm:p-8 relative overflow-hidden`}
+                className={`${cardClassName} ${accent} group flex flex-col justify-between gap-5 p-4 sm:p-8 relative overflow-hidden`}
               >
                 <div
                   className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${prismBar}`}
                 />
                 <div className="space-y-4">
+                  <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-slate-900/5 shadow-xs dark:border-white/10">
+                    <Image
+                      src={image}
+                      alt={imageAlt}
+                      width={800}
+                      height={600}
+                      sizes="(min-width: 1184px) 500px, (min-width: 768px) calc(50vw - 92px), (min-width: 640px) calc(100vw - 98px), calc(100vw - 66px)"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
+                    />
+                  </div>
                   <span
                     className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl ${iconStyle}`}
                   >
@@ -471,6 +527,47 @@ export function HomeHeroSection({
                   <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
                 </div>
               </SafeLink>
+            ),
+          )}
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-2">
+          {highlights.map(
+            ({ title, href, icon: Icon, image, imageAlt, description, action }) => (
+              <article
+                key={href}
+                className="group flex min-w-0 flex-col items-start gap-4 rounded-3xl border border-border-subtle bg-surface-1/80 p-4 shadow-sm transition-colors hover:border-border-strong sm:flex-row sm:items-center"
+              >
+                <div className="aspect-[16/9] w-full shrink-0 overflow-hidden rounded-2xl border border-slate-900/5 shadow-xs sm:aspect-[4/3] sm:w-44 dark:border-white/10">
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    width={800}
+                    height={600}
+                    sizes="(max-width: 639px) calc(100vw - 66px), 176px"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
+                  />
+                </div>
+                <div className="min-w-0 space-y-2">
+                  <h2 className="flex items-start gap-2 font-display text-xl font-extrabold leading-tight text-primary">
+                    <Icon
+                      aria-hidden="true"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-accent-fg"
+                    />
+                    {title}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-secondary">
+                    {description}
+                  </p>
+                  <SafeLink
+                    href={href}
+                    className="inline-flex items-center gap-2 rounded-md py-1 text-sm font-semibold text-accent-fg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-info"
+                  >
+                    {action}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </SafeLink>
+                </div>
+              </article>
             ),
           )}
         </div>

@@ -43,6 +43,41 @@ describe('HomeHeroSection', () => {
     expect(screen.getByText('Karalama & İşlem Tahtası')).toBeInTheDocument();
   });
 
+  it('iki tamamlayıcı kartı ve beş ana sayfa görselini gösterir', () => {
+    render(<HomeHeroSection {...defaultProps} />);
+
+    expect(screen.getByRole('link', { name: 'Canlı Derslere Git' })).toHaveAttribute(
+      'href',
+      '/canli-ders',
+    );
+    expect(screen.getByRole('link', { name: 'Deneme Salonunu Aç' })).toHaveAttribute(
+      'href',
+      '/deneme-salonu',
+    );
+
+    const illustrations = [
+      ['hero-math-studio', 'Pergel, cetvel, defter ve saydam geometrik cisimler', '960', '720'],
+      ['feature-weekly-plan', 'Çalışma kâğıtları, işaretli takvim, kalem ve kum saati', '800', '600'],
+      ['feature-math-games', 'Yeşil oyun kumandası, kesir dilimleri ve mor küp', '800', '600'],
+      ['feature-live-lesson', 'Parabol ve üçgen çizimleri bulunan dijital tahta ve kamera simgesi', '800', '600'],
+      ['feature-exam-hall', 'Mor kronometre ve onay işaretli deneme kontrol listesi', '800', '600'],
+    ];
+
+    expect(screen.getAllByRole('img')).toHaveLength(illustrations.length);
+    for (const [file, alt, width, height] of illustrations) {
+      const image = screen.getByRole('img', { name: alt });
+      const url = new URL(image.getAttribute('src') ?? '', window.location.href);
+
+      expect(url.searchParams.get('url') ?? url.pathname).toBe(
+        `/images/home/${file}.webp`,
+      );
+      expect(image).toHaveAttribute('width', width);
+      expect(image).toHaveAttribute('height', height);
+      expect(image.getAttribute('sizes')?.trim()).toBeTruthy();
+      expect(image).toHaveClass('dark:brightness-90');
+    }
+  });
+
   it('triggers tool modals when tool buttons are clicked', () => {
     render(<HomeHeroSection {...defaultProps} />);
 
