@@ -149,6 +149,23 @@ describe('ContentsPage static feed and client filters', () => {
     expect(html).toContain('Tüm sınıflar için içerikler');
   });
 
+  it.each([
+    [5, 'grade-5-math.webp'],
+    [6, 'grade-6-math.webp'],
+    [7, 'grade-7-math.webp'],
+    [8, 'grade-8-lgs.webp'],
+    ['all', 'hero-math-studio.webp'],
+    ['Mezun', 'hero-math-studio.webp'],
+  ] as const)(
+    '%s sınıf filtresinin önizleme görselini sunucu HTML çıktısına ekler',
+    (grade, filename) => {
+      navigation.suspend = true;
+      const html = renderToString(<ContentsPage initialGrade={grade} />);
+
+      expect(html).toContain(filename);
+    },
+  );
+
   it('seçili yaprak test sınıfını sunucu HTML çıktısında korur', () => {
     navigation.suspend = true;
     const html = renderToString(
@@ -455,12 +472,18 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('normal görünümde sınıf seçildiğinde URL parametresini senkron tutar', async () => {
-    render(<ContentsPage />);
+    const { container } = render(<ContentsPage />);
 
     fireEvent.click(await screen.findByRole('button', { name: '6. Sınıf' }));
     expect(window.location.search).toContain('grade=6');
+    expect(
+      container.querySelector('img[src*="grade-6-math.webp"]'),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Tüm Sınıflar' }));
     expect(window.location.search).not.toContain('grade=');
+    expect(
+      container.querySelector('img[src*="hero-math-studio.webp"]'),
+    ).toBeInTheDocument();
   });
 });

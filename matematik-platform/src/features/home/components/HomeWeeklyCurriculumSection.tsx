@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Sparkles,
 } from 'lucide-react';
+import Image from 'next/image';
 import { SafeLink } from '@/components/SafeLink';
 
 export type CurriculumCardInput = {
@@ -19,6 +20,8 @@ type CurriculumCard = CurriculumCardInput & {
   gradeLabel: string;
   badge: string;
   href: string;
+  image: string;
+  imageAlt: string;
   cardBorder: string;
   prismBar: string;
   gradeBadgeStyle: string;
@@ -32,6 +35,8 @@ const gradeVisualMeta: Record<
     gradeLabel: '5. Sınıf',
     badge: 'Maarif Modeli',
     href: '/icerikler?grade=5',
+    image: '/images/grades/grade-5-math.webp',
+    imageAlt: 'Açıölçer, pergel ve geometrik cisimlerin üç boyutlu çizimi',
     cardBorder: 'border-sky-200/80 dark:border-sky-400/20',
     prismBar: 'from-sky-400 via-cyan-400 to-blue-500',
     gradeBadgeStyle:
@@ -41,6 +46,8 @@ const gradeVisualMeta: Record<
     gradeLabel: '6. Sınıf',
     badge: 'Maarif Modeli',
     href: '/icerikler?grade=6',
+    image: '/images/grades/grade-6-math.webp',
+    imageAlt: 'Kesir dilimlerinin ve kefeli terazinin üç boyutlu çizimi',
     cardBorder: 'border-amber-200/80 dark:border-amber-400/20',
     prismBar: 'from-amber-400 via-orange-400 to-yellow-500',
     gradeBadgeStyle:
@@ -50,6 +57,8 @@ const gradeVisualMeta: Record<
     gradeLabel: '7. Sınıf',
     badge: 'Maarif Modeli',
     href: '/icerikler?grade=7',
+    image: '/images/grades/grade-7-math.webp',
+    imageAlt: 'Kareli düzlemde bir küp ve saydam çokyüzlü',
     cardBorder: 'border-violet-200/80 dark:border-violet-400/20',
     prismBar: 'from-violet-400 via-purple-400 to-indigo-500',
     gradeBadgeStyle:
@@ -59,6 +68,8 @@ const gradeVisualMeta: Record<
     gradeLabel: '8. Sınıf',
     badge: 'LGS Hazırlık',
     href: '/icerikler?grade=8',
+    image: '/images/grades/grade-8-lgs.webp',
+    imageAlt: 'Gönye, sütun grafiği ve mezuniyet kepinin üç boyutlu çizimi',
     cardBorder: 'border-emerald-300/90 dark:border-emerald-400/30',
     prismBar: 'from-emerald-400 via-teal-400 to-cyan-500',
     gradeBadgeStyle:
@@ -171,6 +182,16 @@ export function HomeWeeklyCurriculumSection({
               />
 
               <div className="space-y-3.5">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-900/5 shadow-xs dark:border-white/10">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={800}
+                    height={600}
+                    sizes="(min-width: 1024px) 260px, (min-width: 640px) calc(50vw - 56px), calc(100vw - 72px)"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
+                  />
+                </div>
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-black shadow-xs ${item.gradeBadgeStyle}`}

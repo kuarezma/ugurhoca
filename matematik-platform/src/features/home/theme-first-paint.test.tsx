@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { HomeAnnouncementsSection } from '@/features/home/components/HomeAnnouncementsSection';
@@ -252,5 +252,24 @@ describe('ana sayfa tema sınıfları ilk boyamada CSS’ten gelir', () => {
 
   it('HomeWeeklyCurriculumSection iki temada aynı işaretlemeyi üretir', () => {
     expectThemeIndependentMarkup(() => <HomeWeeklyCurriculumSection />);
+  });
+
+  it('müfredat kartlarında ilgili sınıfın açıklamalı görselini gösterir', () => {
+    render(<HomeWeeklyCurriculumSection />);
+
+    const grades = [
+      [5, 'grade-5-math.webp', /açıölçer/i],
+      [6, 'grade-6-math.webp', /kefeli terazi/i],
+      [7, 'grade-7-math.webp', /kareli düzlem/i],
+      [8, 'grade-8-lgs.webp', /mezuniyet kepi/i],
+    ] as const;
+
+    for (const [grade, filename, description] of grades) {
+      const card = screen.getByRole('link', {
+        name: new RegExp(`${grade}\\. Sınıf`),
+      });
+      const illustration = within(card).getByRole('img', { name: description });
+      expect(illustration.getAttribute('src')).toContain(filename);
+    }
   });
 });
