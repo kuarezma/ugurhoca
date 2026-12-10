@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useClientPathname } from '@/hooks/useClientPathname';
 import { SafeLink } from '@/components/SafeLink';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { ThemeSelectorDropdown } from '@/components/ThemeSelectorDropdown';
 import { HomeNavbarNotificationBell } from '@/features/home/components/HomeNavbarNotificationBell';
 import type { AppUser } from '@/types';
 
@@ -175,6 +176,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                 ⌘K
               </kbd>
             </button>
+            <ThemeSelectorDropdown compact />
             <ThemeToggle compact />
             {showBell && user?.id ? (
               <HomeNavbarNotificationBell userId={user.id} />
@@ -229,6 +231,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </button>
+            <ThemeSelectorDropdown compact />
             <ThemeToggle compact />
             {showBell && user?.id ? (
               <HomeNavbarNotificationBell userId={user.id} />

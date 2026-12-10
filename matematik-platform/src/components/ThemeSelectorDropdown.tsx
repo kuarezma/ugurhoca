@@ -9,12 +9,14 @@ interface ThemeSelectorDropdownProps {
   className?: string;
   buttonClassName?: string;
   align?: 'left' | 'right';
+  compact?: boolean;
 }
 
 export function ThemeSelectorDropdown({
   className = '',
   buttonClassName = '',
   align = 'right',
+  compact = false,
 }: ThemeSelectorDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -59,39 +61,41 @@ export function ThemeSelectorDropdown({
         aria-haspopup="true"
         aria-label="Tema ve Renk Paleti Seçimi"
         title="Tema ve Renk Paleti Seçimi"
-        className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white ${buttonClassName}`}
+        className={`inline-flex items-center justify-center gap-1.5 border border-strong bg-surface-2/85 ${
+          compact ? 'h-9 rounded-full px-2.5' : 'rounded-xl px-2.5 py-1.5'
+        } text-xs font-semibold text-primary shadow-xs transition-colors hover:bg-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info ${buttonClassName}`}
       >
-        <Palette className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+        <Palette className="h-4 w-4 text-accent-fg shrink-0" />
         <span
-          className="h-2.5 w-2.5 rounded-full ring-1 ring-slate-300 dark:ring-slate-700 shrink-0"
+          className="h-2.5 w-2.5 rounded-full ring-1 ring-border-default shrink-0"
           style={{ backgroundColor: currentPalette.previewColor }}
           aria-hidden="true"
         />
-        <span className="hidden sm:inline">{currentPalette.name}</span>
+        {!compact && <span className="hidden sm:inline">{currentPalette.name}</span>}
       </button>
 
-      {/* Açılır Menü (Solid Opak Panel) */}
+      {/* Açılır Menü (Semantik Yüzey Paneli) */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Tema Seçenekleri"
           className={`absolute ${
             align === 'right' ? 'right-0' : 'left-0'
-          } top-full mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-800 dark:bg-slate-900 z-50`}
+          } top-full mt-2 w-72 rounded-2xl border border-border-subtle bg-surface-1 p-3 shadow-xl z-50`}
         >
           {/* Üst Kısım: Açık / Koyu Mod Geçişi */}
-          <div className="mb-3 flex items-center justify-between border-b border-slate-200 pb-2.5 dark:border-slate-800">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+          <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-secondary">
               Görünüm Modu
             </span>
-            <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-800">
+            <div className="flex items-center gap-1 rounded-xl border border-border-subtle bg-surface-2 p-0.5">
               <button
                 type="button"
                 onClick={() => setTheme('light')}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
                   theme === 'light'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-surface-1 text-primary shadow-xs'
+                    : 'text-secondary hover:text-primary'
                 }`}
                 aria-label="Açık Mod"
               >
@@ -103,23 +107,27 @@ export function ThemeSelectorDropdown({
                 onClick={() => setTheme('dark')}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
                   theme === 'dark'
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-surface-1 text-primary shadow-xs'
+                    : 'text-secondary hover:text-primary'
                 }`}
                 aria-label="Koyu Mod"
               >
-                <Moon className="h-3.5 w-3.5 text-indigo-400" />
+                <Moon className="h-3.5 w-3.5 text-accent-fg" />
                 <span>Koyu</span>
               </button>
             </div>
           </div>
 
-          {/* Alt Kısım: 5 Renk Paleti Listesi */}
+          {/* Renk Paleti Listesi */}
           <div>
-            <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-secondary">
               Renk Paleti
             </span>
-            <div className="space-y-1" role="radiogroup" aria-label="Renk Paleti Listesi">
+            <div
+              className="max-h-[65vh] space-y-1 overflow-y-auto"
+              role="radiogroup"
+              aria-label="Renk Paleti Listesi"
+            >
               {THEME_PALETTES.map((item) => {
                 const isSelected = palette === item.id;
                 return (
@@ -133,32 +141,36 @@ export function ThemeSelectorDropdown({
                     }}
                     className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'border border-brand-primary/50 bg-tone-success-bg text-tone-success-fg dark:border-brand-primary/50 dark:bg-tone-success-bg dark:text-brand-primary-soft'
-                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                        ? 'border border-tone-success-border bg-tone-success-bg text-tone-success-fg'
+                        : 'text-primary hover:bg-surface-2'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="flex items-center">
                         <span
-                          className="h-4 w-4 rounded-full ring-1 ring-slate-300 dark:ring-slate-700 shrink-0"
+                          className="h-4 w-4 rounded-full ring-1 ring-border-default shrink-0"
                           style={{ backgroundColor: item.previewColor }}
                           aria-hidden="true"
                         />
                         <span
-                          className="-ml-1 h-3 w-3 rounded-full opacity-80 ring-1 ring-slate-300 dark:ring-slate-700 shrink-0"
+                          className="-ml-1 h-3 w-3 rounded-full opacity-80 ring-1 ring-border-default shrink-0"
                           style={{ backgroundColor: item.previewSecondary }}
                           aria-hidden="true"
                         />
                       </div>
                       <div>
                         <span className="block font-semibold">{item.name}</span>
-                        <span className="block text-[10px] text-slate-600 dark:text-slate-400">
+                        <span
+                          className={`block text-[10px] ${
+                            isSelected ? 'text-tone-success-fg/90' : 'text-secondary'
+                          }`}
+                        >
                           {item.description}
                         </span>
                       </div>
                     </div>
                     {isSelected && (
-                      <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                      <Check className="h-4 w-4 text-tone-success-fg shrink-0" />
                     )}
                   </button>
                 );

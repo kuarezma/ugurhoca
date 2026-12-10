@@ -48,10 +48,10 @@ const grades = [5, 6, 7, 8] as const;
 
 const gradeStyles = {
   5: {
-    card: 'border-sky-200/80 bg-surface-1/80 dark:border-sky-400/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_-10px_rgba(14,165,233,0.15)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(2,6,23,0.5)] hover:border-sky-400/80',
-    prismBar: 'from-sky-400 via-cyan-400 to-blue-500',
+    card: 'aurora-card-surface hover:border-sky-400/70 dark:hover:border-sky-400/40',
+    prismBar: 'from-[#7EE6FF] via-[#2861FF] to-[#C9A6FF]',
     number:
-      'bg-gradient-to-br from-sky-700 to-blue-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-cyan-300 dark:text-slate-950 shadow-md shadow-sky-500/25',
+      'bg-gradient-to-br from-sky-700 to-blue-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-cyan-300 dark:text-slate-950',
     svgWatermark: (
       <svg
         className="w-16 h-16 text-sky-500/10 dark:text-sky-400/10"
@@ -66,10 +66,10 @@ const gradeStyles = {
     ),
   },
   6: {
-    card: 'border-amber-200/80 bg-surface-1/80 dark:border-amber-400/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_-10px_rgba(245,158,11,0.15)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(2,6,23,0.5)] hover:border-amber-400/80',
-    prismBar: 'from-amber-400 via-orange-400 to-yellow-500',
+    card: 'aurora-card-surface hover:border-amber-400/70 dark:hover:border-amber-400/40',
+    prismBar: 'from-[#FDE68A] via-[#E76A3C] to-[#F43F5E]',
     number:
-      'bg-gradient-to-br from-amber-700 to-orange-700 text-[var(--on-brand)] dark:from-amber-300 dark:to-orange-400 dark:text-slate-950 shadow-md shadow-amber-500/25',
+      'bg-gradient-to-br from-amber-700 to-orange-700 text-[var(--on-brand)] dark:from-amber-300 dark:to-orange-400 dark:text-slate-950',
     svgWatermark: (
       <svg
         className="w-16 h-16 text-amber-500/10 dark:text-amber-400/10"
@@ -83,10 +83,10 @@ const gradeStyles = {
     ),
   },
   7: {
-    card: 'border-violet-200/80 bg-surface-1/80 dark:border-violet-400/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_-10px_rgba(139,92,246,0.15)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(2,6,23,0.5)] hover:border-violet-400/80',
-    prismBar: 'from-violet-400 via-purple-400 to-indigo-500',
+    card: 'aurora-card-surface hover:border-violet-400/70 dark:hover:border-violet-400/40',
+    prismBar: 'from-[#C9A6FF] via-[#6366F1] to-[#7EE6FF]',
     number:
-      'bg-gradient-to-br from-violet-700 to-purple-700 text-[var(--on-brand)] dark:from-violet-400 dark:to-purple-400 dark:text-slate-950 shadow-md shadow-violet-500/25',
+      'bg-gradient-to-br from-violet-700 to-purple-700 text-[var(--on-brand)] dark:from-violet-400 dark:to-purple-400 dark:text-slate-950',
     svgWatermark: (
       <svg
         className="w-16 h-16 text-violet-500/10 dark:text-violet-400/10"
@@ -102,10 +102,10 @@ const gradeStyles = {
     ),
   },
   8: {
-    card: 'border-emerald-300/90 bg-surface-1/85 dark:border-emerald-400/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_14px_32px_-10px_rgba(16,185,129,0.2)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_40px_-12px_rgba(2,6,23,0.6)] hover:border-emerald-500/90 ring-1 ring-emerald-500/20',
-    prismBar: 'from-emerald-400 via-teal-400 to-cyan-500',
+    card: 'aurora-card-surface hover:border-emerald-500/80 dark:hover:border-emerald-400/50 ring-1 ring-emerald-500/20',
+    prismBar: 'from-[#3ED3A4] via-[#0D7F7B] to-[#36D9C6]',
     number:
-      'bg-gradient-to-br from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-400 dark:text-slate-950 shadow-md shadow-emerald-500/30',
+      'bg-gradient-to-br from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-400 dark:text-slate-950',
     svgWatermark: (
       <svg
         className="w-16 h-16 text-emerald-500/15 dark:text-emerald-400/15"
@@ -144,15 +144,14 @@ const portals = [
     icon: FileSignature,
     image: '/images/home/feature-weekly-plan.webp',
     imageAlt: 'Çalışma kâğıtları, mavi kalem ve yeşil onay rozeti',
-    prismBar: 'from-sky-400 via-cyan-400 to-indigo-500',
+    prismBar: 'from-[#36D9C6] via-[#0D7F7B] to-[#2861FF]',
     accent:
-      'border border-sky-200/80 dark:border-sky-400/20 bg-surface-1/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_36px_-12px_rgba(14,165,233,0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_45px_-15px_rgba(2,6,23,0.65)] hover:border-sky-400/80 hover:-translate-y-1 transition-all duration-300',
+      'aurora-card-surface hover:border-sky-400/70 dark:hover:border-sky-400/40 hover:-translate-y-1',
     iconStyle:
-      'bg-gradient-to-br from-sky-700 to-indigo-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-indigo-400 dark:text-slate-950 shadow-lg shadow-sky-500/25',
-    chipStyle:
-      'bg-sky-50/80 text-sky-950 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-400/20 backdrop-blur-md',
+      'bg-gradient-to-br from-sky-700 to-indigo-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-indigo-400 dark:text-slate-950',
+    chipStyle: 'aurora-glass-pill text-tone-info-fg',
     actionStyle:
-      'bg-gradient-to-r from-sky-700 to-indigo-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-cyan-300 dark:text-slate-950 shadow-md shadow-sky-600/20 hover:opacity-95',
+      'bg-gradient-to-r from-sky-700 to-indigo-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-cyan-300 dark:text-slate-950 hover:opacity-95',
     description:
       'Kazanım testleri, yeni nesil soru föyleri ve çalışma kağıtlarıyla öğrendiklerini pekiştir.',
     topics: ['Yaprak testler', 'Çalışma kağıtları', 'Ders içerikleri'],
@@ -165,15 +164,14 @@ const portals = [
     icon: Gamepad2,
     image: '/images/home/feature-math-games.webp',
     imageAlt: 'Yeşil oyun kumandası, kesir dilimleri ve mor küp',
-    prismBar: 'from-emerald-400 via-teal-400 to-cyan-500',
+    prismBar: 'from-[#3ED3A4] via-[#0E8F6E] to-[#36D9C6]',
     accent:
-      'border border-emerald-200/80 dark:border-emerald-400/20 bg-surface-1/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_36px_-12px_rgba(16,185,129,0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_45px_-15px_rgba(2,6,23,0.65)] hover:border-emerald-400/80 hover:-translate-y-1 transition-all duration-300',
+      'aurora-card-surface hover:border-emerald-400/70 dark:hover:border-emerald-400/40 hover:-translate-y-1',
     iconStyle:
-      'bg-gradient-to-br from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-400 dark:text-slate-950 shadow-lg shadow-emerald-600/25',
-    chipStyle:
-      'bg-emerald-50/80 text-emerald-950 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-400/20 backdrop-blur-md',
+      'bg-gradient-to-br from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-400 dark:text-slate-950',
+    chipStyle: 'aurora-glass-pill text-tone-success-fg',
     actionStyle:
-      'bg-gradient-to-r from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-300 dark:text-slate-950 shadow-md shadow-emerald-600/20 hover:opacity-95',
+      'bg-gradient-to-r from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-300 dark:text-slate-950 hover:opacity-95',
     description:
       'Sayılar, kesirler ve zihinden işlemlerle düşünme becerilerini oyun oynayarak geliştir.',
     topics: ['Zihin egzersizleri', 'İşlem becerileri', 'Eğlenerek öğren'],
@@ -245,7 +243,7 @@ const games = [
 ];
 
 const cardClassName =
-  'rounded-3xl border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0';
+  'rounded-3xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0';
 
 export function HomeHeroSection({
   user,
@@ -325,20 +323,17 @@ export function HomeHeroSection({
     >
       <div className="mx-auto max-w-6xl space-y-8 sm:space-y-10">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="relative overflow-hidden rounded-3xl border border-sky-200/75 dark:border-sky-400/20 bg-surface-1/75 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_45px_-15px_rgba(14,165,233,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_-15px_rgba(2,6,23,0.65)] space-y-5 lg:col-span-7">
+          <div className="aurora-card-surface relative overflow-hidden rounded-3xl p-6 sm:p-8 space-y-5 lg:col-span-7">
             {/* Üst Prizmatik Işık Kırılım Çizgisi */}
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400" />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gradient-to-br from-sky-400/15 via-indigo-400/10 to-transparent blur-3xl"
-            />
+            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#7EE6FF] via-[#36D9C6] to-[#3ED3A4]" />
+            <div aria-hidden="true" className="aurora-mesh-ridge" />
 
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
               <div className="min-w-0 flex-1 space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 bg-emerald-50/80 dark:border-emerald-700/60 dark:bg-emerald-950/50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 shadow-xs">
+                <div className="aurora-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-tone-success-fg">
                   <GraduationCap
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                    className="h-4 w-4 shrink-0 text-tone-success-fg"
                   />
                   <span>Ortaokul Matematik Platformu · MEB 2026-2027</span>
                 </div>
@@ -365,24 +360,24 @@ export function HomeHeroSection({
             </div>
 
             {/* Mini Kristal İstatistik Kapsülleri */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
-              <div className="rounded-2xl border border-sky-200/70 dark:border-sky-400/20 bg-surface-2/60 px-2 sm:px-3 py-2 text-center shadow-xs">
+            <div className="relative grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-1/65 backdrop-blur-md px-2 sm:px-3 py-2 text-center shadow-xs">
                 <div className="text-sm sm:text-base font-black text-primary">
                   Ücretsiz
                 </div>
-                <div className="text-[11px] font-semibold text-secondary truncate">
+                <div className="text-[11px] font-semibold text-secondary truncate max-w-full">
                   PDF Föy
                 </div>
               </div>
-              <div className="rounded-2xl border border-emerald-200/70 dark:border-emerald-400/20 bg-surface-2/60 px-2 sm:px-3 py-2 text-center shadow-xs">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-1/65 backdrop-blur-md px-2 sm:px-3 py-2 text-center shadow-xs">
                 <div className="text-sm sm:text-base font-black text-primary">
                   27
                 </div>
-                <div className="text-[11px] font-semibold text-secondary truncate">
+                <div className="text-[11px] font-semibold text-secondary truncate max-w-full">
                   Zihin Oyunu
                 </div>
               </div>
-              <div className="rounded-2xl border border-indigo-200/70 dark:border-indigo-400/20 bg-surface-2/60 px-2 sm:px-3 py-2 text-center shadow-xs">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-1/65 backdrop-blur-md px-2 sm:px-3 py-2 text-center shadow-xs">
                 <div className="text-sm sm:text-base font-black text-primary">
                   12
                 </div>
@@ -392,7 +387,7 @@ export function HomeHeroSection({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="relative flex flex-wrap items-center gap-3 pt-2">
               <p className="inline-flex items-start gap-2 rounded-xl border border-emerald-300/80 bg-emerald-100/70 px-3 py-2 text-sm font-semibold leading-relaxed text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-200">
                 <Lightbulb
                   aria-hidden="true"
@@ -429,6 +424,7 @@ export function HomeHeroSection({
                 <div
                   className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${gradeStyles[grade].prismBar}`}
                 />
+                <div aria-hidden="true" className="aurora-mesh-ridge" />
                 {/* Sağ Alt Köşede Yarı Saydam SVG Geometrik Prizma/Motif */}
                 <div
                   aria-hidden="true"
@@ -439,7 +435,7 @@ export function HomeHeroSection({
 
                 <span
                   aria-hidden="true"
-                  className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl font-display text-2xl sm:text-3xl font-extrabold ${gradeStyles[grade].number}`}
+                  className={`relative z-10 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl font-display text-2xl sm:text-3xl font-extrabold ${gradeStyles[grade].number}`}
                 >
                   {grade}
                 </span>
@@ -486,7 +482,8 @@ export function HomeHeroSection({
                 <div
                   className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${prismBar}`}
                 />
-                <div className="space-y-4">
+                <div aria-hidden="true" className="aurora-mesh-ridge" />
+                <div className="relative space-y-4">
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-b from-surface-2/75 to-surface-2/25 p-3 sm:p-4 dark:from-surface-2/85 dark:to-surface-3/40">
                     <Image
                       src={image}
@@ -524,7 +521,7 @@ export function HomeHeroSection({
                   </div>
                 </div>
                 <div
-                  className={`mt-4 flex items-center justify-between gap-3 rounded-2xl px-5 py-3 text-sm font-bold ${actionStyle}`}
+                  className={`relative mt-4 flex items-center justify-between gap-3 rounded-2xl px-5 py-3 text-sm font-bold ${actionStyle}`}
                 >
                   <span>{action}</span>
                   <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
@@ -540,7 +537,7 @@ export function HomeHeroSection({
               <SafeLink
                 key={href}
                 href={href}
-                className={`${cardClassName} group flex min-w-0 flex-row items-center gap-4 border-border-subtle bg-surface-1/80 p-4 shadow-sm hover:-translate-y-0.5 hover:border-border-strong`}
+                className={`${cardClassName} group flex min-w-0 flex-row items-center gap-4 border border-border-subtle bg-surface-1/80 p-4 shadow-sm hover:-translate-y-0.5 hover:border-border-strong`}
               >
                 <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-b from-surface-2/75 to-surface-2/25 p-2 sm:w-40 sm:p-2.5 dark:from-surface-2/85 dark:to-surface-3/40">
                   <Image

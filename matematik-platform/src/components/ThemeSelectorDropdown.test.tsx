@@ -35,22 +35,23 @@ describe('ThemeSelectorDropdown', () => {
     fireEvent.click(trigger);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    // Check all 5 palettes are listed inside dialog
     const dialog = screen.getByRole('dialog');
     THEME_PALETTES.forEach((palette) => {
       expect(dialog).toHaveTextContent(palette.name);
     });
   });
 
-  it('calls setPalette when a palette option is selected', () => {
+  it.each([
+    { name: /okyanus/i, id: 'ocean' },
+    { name: /sıcak kağıt/i, id: 'paper' },
+  ])('calls setPalette when $id is selected', ({ name, id }) => {
     render(<ThemeSelectorDropdown />);
     const trigger = screen.getByRole('button', { name: /tema ve renk paleti seçimi/i });
     fireEvent.click(trigger);
 
-    const oceanButton = screen.getByRole('radio', { name: /okyanus/i });
-    fireEvent.click(oceanButton);
+    fireEvent.click(screen.getByRole('radio', { name }));
 
-    expect(mockSetPalette).toHaveBeenCalledWith('ocean');
+    expect(mockSetPalette).toHaveBeenCalledWith(id);
   });
 
   it('calls setTheme when mode buttons are clicked', () => {

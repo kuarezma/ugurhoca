@@ -14,6 +14,90 @@
   }
 }
 
+@layer components {
+  .aurora-card-surface {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: rgb(var(--surface-1-rgb) / 0.78);
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      0 10px 28px -14px rgba(15, 23, 42, 0.12);
+  }
+
+  html[data-theme='dark'] .aurora-card-surface {
+    background: rgb(var(--surface-1-rgb) / 0.74);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 14px 32px -16px rgba(2, 6, 23, 0.55);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .aurora-card-surface,
+    html[data-theme='dark'] .aurora-card-surface {
+      background: var(--surface-1);
+    }
+  }
+
+  .aurora-card-surface::after,
+  .paper-grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23grain)'/%3E%3C/svg%3E");
+  }
+
+  .paper-grain-overlay {
+    display: none;
+  }
+
+  .aurora-card-surface::after {
+    content: '';
+    z-index: 0;
+    mix-blend-mode: overlay;
+  }
+
+  html[data-theme='dark'] .aurora-card-surface::after {
+    opacity: 0.03;
+  }
+
+  .aurora-mesh-ridge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(128deg, transparent 36%, rgba(255, 255, 255, 0.34) 49%, transparent 62%);
+  }
+
+  html[data-theme='dark'] .aurora-mesh-ridge {
+    background: linear-gradient(128deg, transparent 36%, rgba(255, 255, 255, 0.06) 49%, transparent 62%);
+  }
+
+  html[data-palette='paper'] .aurora-mesh-ridge {
+    opacity: 0.12;
+  }
+
+  .aurora-glass-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: rgb(var(--surface-1-rgb) / 0.58);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-secondary);
+  }
+
+  html[data-theme='dark'] .aurora-glass-pill {
+    background: rgba(15, 23, 42, 0.38);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
 :root {
   color-scheme: dark;
 
@@ -56,6 +140,9 @@
   --surface-1: rgb(var(--surface-1-rgb));
   --surface-2: rgb(var(--surface-2-rgb));
   --surface-3: rgb(var(--surface-3-rgb));
+  --mesh-1: #12263d;
+  --mesh-2: #211d40;
+  --mesh-3: #132b4e;
   --text-primary: #f4f8ff;
   --text-secondary: #cbd8f0;
   --text-tertiary: #94a9ce;
@@ -64,18 +151,18 @@
   --border-strong: #93abd2;
   --accent-fg: #7dd3fc;
   --accent-bg: rgba(56, 189, 248, 0.14);
-  --tone-success-fg: #bbf7d0;
-  --tone-success-bg: rgba(88, 204, 2, 0.18);
-  --tone-success-border: #46a302;
+  --tone-success-fg: #CADFC6;
+  --tone-success-bg: rgba(110, 138, 106, 0.24);
+  --tone-success-border: #6E8A6A;
   --tone-warn-fg: #fde68a;
   --tone-warn-bg: rgba(255, 200, 0, 0.18);
   --tone-warn-border: #e5b400;
   --tone-danger-fg: #fecaca;
   --tone-danger-bg: rgba(255, 75, 75, 0.18);
   --tone-danger-border: #ea2b2b;
-  --tone-info-fg: #bae6fd;
-  --tone-info-bg: rgba(56, 189, 248, 0.18);
-  --tone-info-border: #0284c7;
+  --tone-info-fg: #B5DDFF;
+  --tone-info-bg: rgba(76, 147, 201, 0.24);
+  --tone-info-border: #4C93C9;
 
   --brand-primary-rgb: 56 189 248;
   /* Metin mürekkebi, marka zemin renginden bağımsızdır. */
@@ -221,6 +308,9 @@ html[data-theme='light'] {
   --surface-1-rgb: 255 255 255;
   --surface-2-rgb: 236 244 254;
   --surface-3-rgb: 230 239 252;
+  --mesh-1: #E6FBFF;
+  --mesh-2: #D8C5FF;
+  --mesh-3: #B9D8FF;
   --text-primary: #091326;
   --text-secondary: #283854;
   --text-tertiary: #465878;
@@ -229,18 +319,18 @@ html[data-theme='light'] {
   --border-strong: #475569;
   --accent-fg: #075985;
   --accent-bg: rgba(14, 165, 233, 0.11);
-  --tone-success-fg: #075985;
-  --tone-success-bg: #e0f2fe;
-  --tone-success-border: #0284c7;
+  --tone-success-fg: #2E402C;
+  --tone-success-bg: #EBFDE8;
+  --tone-success-border: #5B7457;
   --tone-warn-fg: #92400e;
   --tone-warn-bg: #f8efd9;
   --tone-warn-border: #b45309;
   --tone-danger-fg: #b91c1c;
   --tone-danger-bg: #f9e8e6;
   --tone-danger-border: #b91c1c;
-  --tone-info-fg: #075985;
-  --tone-info-bg: #e0f2fe;
-  --tone-info-border: #0284c7;
+  --tone-info-fg: #1E5780;
+  --tone-info-bg: #F0F8FE;
+  --tone-info-border: #3071A1;
 
   --brand-primary-rgb: 56 189 248;
   --green-ink-rgb: 7 89 133;
@@ -316,11 +406,103 @@ html[data-theme='light'] {
 
 /* ==========================================================================
    Tema Paletleri (Theme Palettes)
-   data-palette="classic|ocean|emerald|sunset|midnight"
+   data-palette="classic|paper|ocean|emerald|sunset|midnight"
    ========================================================================== */
+
+/* Sıcak Kağıt */
+html[data-palette='paper'] {
+  --primary-shade-fg: #161513;
+  --surface-0-rgb: 22 21 19;
+  --surface-1-rgb: 31 30 28;
+  --surface-2-rgb: 42 41 38;
+  --surface-3-rgb: 59 58 56;
+  --surface-0: rgb(var(--surface-0-rgb));
+  --surface-1: rgb(var(--surface-1-rgb));
+  --surface-2: rgb(var(--surface-2-rgb));
+  --surface-3: rgb(var(--surface-3-rgb));
+  --surface-4: #3B3A38;
+  --text-primary: #F3F1EC;
+  --text-secondary: #DAD6CD;
+  --text-tertiary: #A8A39A;
+  --text: var(--text-primary);
+  --text-strong: #F3F1EC;
+  --text-muted: var(--text-tertiary);
+  --text-soft: #A8A39A;
+  --border-subtle: rgba(218, 214, 205, 0.16);
+  --border-default: #8E8B85;
+  --border-strong: #A3A19F;
+  --brand-primary-rgb: 142 196 241;
+  --brand-primary-ink-rgb: 142 196 241;
+  --brand-primary-soft-rgb: 181 221 255;
+  --brand-primary-deep-rgb: 76 147 201;
+  --brand-secondary-rgb: 144 170 141;
+  --brand-secondary-soft-rgb: 202 223 198;
+  --brand-indigo-rgb: 76 147 201;
+  --brand-gradient-middle: #4C93C9;
+  --accent-fg: #8EC4F1;
+  --accent-bg: rgba(76, 147, 201, 0.18);
+  --accent-brand: #4C93C9;
+  --accent-brand-ink: #8EC4F1;
+  --accent-brand-tint: rgba(76, 147, 201, 0.18);
+  --bg: var(--surface-0);
+  --bg-elevated: var(--surface-1);
+  --bg-soft: rgba(31, 30, 28, 0.86);
+  --bg-muted: rgba(218, 214, 205, 0.08);
+  --scrollbar-track: #1F1E1C;
+  --scrollbar-thumb-start: #6D6C69;
+  --ring: rgba(142, 196, 241, 0.55);
+}
+
+html[data-theme='light'][data-palette='paper'] {
+  --primary-shade-fg: #FFFFFF;
+  --surface-0-rgb: 243 241 236;
+  --surface-1-rgb: 251 250 247;
+  --surface-2-rgb: 234 231 224;
+  --surface-3-rgb: 218 214 205;
+  --surface-4: #DAD6CD;
+  --text-primary: #1F1E1C;
+  --text-secondary: #3E4147;
+  --text-tertiary: #4E5258;
+  --text: var(--text-primary);
+  --text-strong: #1F1E1C;
+  --text-muted: var(--text-tertiary);
+  --text-soft: #4E5258;
+  --border-subtle: #DAD6CD;
+  --border-default: #767065;
+  --border-strong: #54524E;
+  --brand-primary-rgb: 44 106 153;
+  --brand-primary-ink-rgb: 30 87 128;
+  --brand-primary-soft-rgb: 76 147 201;
+  --brand-primary-deep-rgb: 30 87 128;
+  --brand-secondary-rgb: 91 116 87;
+  --brand-secondary-soft-rgb: 110 138 106;
+  --brand-indigo-rgb: 44 106 153;
+  --brand-gradient-middle: #3071A1;
+  --accent-fg: #1E5780;
+  --accent-bg: rgba(76, 147, 201, 0.13);
+  --accent-brand: #2C6A99;
+  --accent-brand-ink: #1E5780;
+  --accent-brand-tint: rgba(76, 147, 201, 0.13);
+  --bg: var(--surface-0);
+  --bg-elevated: #FBFAF7;
+  --bg-soft: rgba(251, 250, 247, 0.92);
+  --bg-muted: #EAE7E0;
+  --hairline: rgba(138, 132, 120, 0.35);
+  --hairline-strong: rgba(84, 82, 78, 0.55);
+  --scrollbar-track: #EAE7E0;
+  --scrollbar-thumb-start: #8A8478;
+  --ring: #3071A1;
+  --theme-indigo-50-rgb: 240 248 254;
+  --theme-indigo-500-rgb: 48 113 161;
+  --theme-indigo-600-rgb: 30 87 128;
+  --theme-indigo-700-rgb: 10 62 96;
+}
 
 /* 1. Okyanus (Ocean - Derin Mavi & Turkuaz) */
 html[data-palette='ocean'] {
+  --mesh-1: #112f38;
+  --mesh-2: #10434a;
+  --mesh-3: #062a4a;
   --primary-shade-fg: #ffffff;
   --brand-primary-ink-rgb: var(--brand-primary-soft-rgb);
   --brand-primary-rgb: 37 99 235;
@@ -379,6 +561,9 @@ html[data-palette='ocean'] {
   --theme-violet-950-rgb: 8 47 73;
 }
 html[data-theme='light'][data-palette='ocean'] {
+  --mesh-1: #D7F9EE;
+  --mesh-2: #36D9C6;
+  --mesh-3: #0D7F7B;
   --brand-primary-rgb: 29 78 216;
   --brand-primary-soft-rgb: 37 99 235;
   --brand-primary-deep-rgb: 30 64 175;
@@ -389,6 +574,9 @@ html[data-theme='light'][data-palette='ocean'] {
 
 /* 2. Zümrüt (Emerald - Doğa Yeşili & Nane) */
 html[data-palette='emerald'] {
+  --mesh-1: #142d2a;
+  --mesh-2: #174338;
+  --mesh-3: #0b332d;
   --brand-primary-ink-rgb: var(--brand-primary-soft-rgb);
   --brand-primary-rgb: 16 185 129;
   --brand-primary-soft-rgb: 52 211 153;
@@ -446,6 +634,9 @@ html[data-palette='emerald'] {
   --theme-violet-950-rgb: 2 44 34;
 }
 html[data-theme='light'][data-palette='emerald'] {
+  --mesh-1: #E8FFF1;
+  --mesh-2: #B8F2D6;
+  --mesh-3: #3ED3A4;
   --primary-shade-fg: #ffffff;
   --brand-primary-ink-rgb: 6 95 70;
   --brand-primary-rgb: 5 150 105;
@@ -458,6 +649,9 @@ html[data-theme='light'][data-palette='emerald'] {
 
 /* 3. Gün Batımı (Sunset - Kehribar & Sıcak Turuncu) */
 html[data-palette='sunset'] {
+  --mesh-1: #3b2828;
+  --mesh-2: #4c2d29;
+  --mesh-3: #4b2145;
   --brand-primary-ink-rgb: var(--brand-primary-soft-rgb);
   --brand-primary-rgb: 245 158 11;
   --brand-primary-soft-rgb: 251 191 36;
@@ -515,6 +709,9 @@ html[data-palette='sunset'] {
   --theme-violet-950-rgb: 67 20 7;
 }
 html[data-theme='light'][data-palette='sunset'] {
+  --mesh-1: #FFD8B4;
+  --mesh-2: #E76A3C;
+  --mesh-3: #C0809B;
   --primary-shade-fg: #ffffff;
   --brand-primary-rgb: 217 119 6;
   --brand-primary-soft-rgb: 245 158 11;
@@ -1854,17 +2051,39 @@ a[data-pending='true'] {
 }
 
 .light-gradient-mesh {
-  background: linear-gradient(
-    -45deg,
-    #eef6ff 0%,
-    #ecfeff 20%,
-    #f0fdf4 40%,
-    #eef2ff 60%,
-    #f5f3ff 80%,
-    #e0f2fe 100%
-  );
+  background-color: var(--surface-0);
+  background-image:
+    radial-gradient(ellipse at 15% 20%, var(--mesh-1), transparent 55%),
+    radial-gradient(
+      ellipse at 85% 20%,
+      color-mix(in srgb, var(--mesh-2) 35%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 75% 85%,
+      color-mix(in srgb, var(--mesh-3) 24%, transparent),
+      transparent 60%
+    );
   background-size: 260% 260%;
   animation: lightGradientFlow 22s ease-in-out infinite;
+}
+
+html[data-theme='light'][data-palette='paper'] .light-gradient-mesh {
+  background: #F3F1EC;
+  animation: none;
+}
+
+html[data-palette='paper'] .paper-grain-overlay {
+  display: block;
+}
+
+html[data-palette='paper'] .grid-shimmer-beam,
+html[data-palette='paper'] .aurora-orb {
+  display: none;
+}
+
+html[data-theme='light'][data-palette='paper'] .text-indigo-600 {
+  color: #1E5780;
 }
 
 .grid-shimmer-beam {

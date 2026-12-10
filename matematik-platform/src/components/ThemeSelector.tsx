@@ -99,7 +99,7 @@ export function ThemeSelector({ className = '', showModeToggle = true }: ThemeSe
                   </div>
 
                   {isSelected && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-primary px-2.5 py-0.5 text-[11px] font-bold shadow-xs text-slate-950 dark:text-slate-950">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-primary px-2.5 py-0.5 text-[11px] font-bold shadow-xs text-[var(--primary-shade-fg)]">
                       <Check className="h-3 w-3 stroke-[3]" />
                       Seçili
                     </span>
@@ -116,7 +116,7 @@ export function ThemeSelector({ className = '', showModeToggle = true }: ThemeSe
 
               <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  {item.id === 'midnight' ? 'AMOLED' : 'Palet'}
+                  {item.id === 'paper' ? 'Editöryal' : item.id === 'midnight' ? 'AMOLED' : 'Palet'}
                 </span>
                 <span
                   className="h-2 w-12 rounded-full"

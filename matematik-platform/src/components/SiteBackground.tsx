@@ -29,6 +29,7 @@ const GLYPHS = ['π', '∑', '∞', '√x', '∫', 'Δ', 'φ', 'f(x)', 'e', 'θ'
 export function SiteBackground() {
   const { theme, palette } = useTheme();
   const isLight = theme === 'light';
+  const isPaper = (palette as string) === 'paper';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const glowRef = useRef<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -200,18 +201,22 @@ export function SiteBackground() {
         // Partikül çizimi
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        if (palette === 'ocean') {
+        if (isPaper) {
           ctx.fillStyle = isLight
-            ? `rgba(2, 132, 199, ${p.baseAlpha * 0.75})`
-            : `rgba(56, 189, 248, ${p.baseAlpha})`;
+            ? `rgba(91, 116, 87, ${p.baseAlpha * 0.7})`
+            : `rgba(142, 196, 241, ${p.baseAlpha * 0.8})`;
+        } else if (palette === 'ocean') {
+          ctx.fillStyle = isLight
+            ? `rgba(13, 127, 123, ${p.baseAlpha * 0.75})`
+            : `rgba(54, 217, 198, ${p.baseAlpha})`;
         } else if (palette === 'emerald') {
           ctx.fillStyle = isLight
-            ? `rgba(13, 148, 136, ${p.baseAlpha * 0.75})`
-            : `rgba(45, 212, 191, ${p.baseAlpha})`;
+            ? `rgba(14, 143, 110, ${p.baseAlpha * 0.75})`
+            : `rgba(62, 211, 164, ${p.baseAlpha})`;
         } else if (palette === 'sunset') {
           ctx.fillStyle = isLight
-            ? `rgba(217, 119, 6, ${p.baseAlpha * 0.75})`
-            : `rgba(251, 191, 36, ${p.baseAlpha})`;
+            ? `rgba(200, 90, 73, ${p.baseAlpha * 0.75})`
+            : `rgba(231, 106, 60, ${p.baseAlpha})`;
         } else {
           // Varsayılan Kristal Prizma: Buzul Cyan & İris-Gök Mavisi
           ctx.fillStyle = isLight
@@ -233,18 +238,22 @@ export function SiteBackground() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            if (palette === 'ocean') {
+            if (isPaper) {
               ctx.strokeStyle = isLight
-                ? `rgba(2, 132, 199, ${alpha})`
-                : `rgba(56, 189, 248, ${alpha})`;
+                ? `rgba(138, 132, 120, ${alpha * 0.9})`
+                : `rgba(218, 214, 205, ${alpha * 0.6})`;
+            } else if (palette === 'ocean') {
+              ctx.strokeStyle = isLight
+                ? `rgba(13, 127, 123, ${alpha})`
+                : `rgba(54, 217, 198, ${alpha})`;
             } else if (palette === 'emerald') {
               ctx.strokeStyle = isLight
-                ? `rgba(13, 148, 136, ${alpha})`
-                : `rgba(45, 212, 191, ${alpha})`;
+                ? `rgba(14, 143, 110, ${alpha})`
+                : `rgba(62, 211, 164, ${alpha})`;
             } else if (palette === 'sunset') {
               ctx.strokeStyle = isLight
-                ? `rgba(217, 119, 6, ${alpha})`
-                : `rgba(245, 158, 11, ${alpha})`;
+                ? `rgba(200, 90, 73, ${alpha})`
+                : `rgba(231, 106, 60, ${alpha})`;
             } else {
               // Varsayılan Kristal Prizma: İris-İndigo & Camgöbeği
               ctx.strokeStyle = isLight
@@ -283,7 +292,11 @@ export function SiteBackground() {
         // atama sessizce yok sayılır ve glifler varsayılan 10px ile çizilir.
         ctx.font = `600 ${g.size}px "Baloo 2", system-ui, sans-serif`;
 
-        if (isLight) {
+        if (isPaper) {
+          ctx.fillStyle = isLight
+            ? `rgba(31, 30, 28, ${g.alpha * 1.2})`
+            : `rgba(243, 241, 236, ${g.alpha * 0.9})`;
+        } else if (isLight) {
           ctx.fillStyle = `rgba(67, 56, 202, ${g.alpha * 1.5})`;
         } else {
           ctx.fillStyle = `rgba(226, 232, 240, ${g.alpha * 1.2})`;
@@ -320,7 +333,7 @@ export function SiteBackground() {
 
     if (prefersReducedMotion) {
       drawFrame(0);
-    } else {
+    } else if (!document.hidden) {
       animId = requestAnimationFrame(loop);
     }
 
@@ -328,7 +341,9 @@ export function SiteBackground() {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         cancelAnimationFrame(animId);
+        animId = 0;
       } else if (!prefersReducedMotion) {
+        cancelAnimationFrame(animId);
         lastTime = performance.now();
         animId = requestAnimationFrame(loop);
       }
@@ -346,7 +361,7 @@ export function SiteBackground() {
       document.removeEventListener('mouseleave', handlePointerLeave);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [mounted, isLight, palette]);
+  }, [mounted, isLight, isPaper, palette]);
 
   return (
     <div
@@ -359,12 +374,15 @@ export function SiteBackground() {
         <div className="absolute inset-0 light-gradient-mesh" />
       ) : palette === 'midnight' ? (
         <div className="absolute inset-0 bg-black" />
+      ) : isPaper ? (
+        <div className="absolute inset-0 bg-[#161513]" />
       ) : (
         <div className="absolute inset-0 bg-[#060B19]" />
       )}
 
-      {/* KATMAN 1: Donanım Hızlandırmalı Akıcı Aurora Küreleri (GPU CSS) */}
+      {/* KATMAN 1: Donanım Hızlandırmalı Akıcı Aurora Küreleri ve Kâğıt Dokusu (CSS kontrollü) */}
       <div className="absolute inset-0 overflow-hidden">
+        <div className="paper-grain-overlay absolute inset-0" />
         {/* Küre 1: Sol Üst / Kristal Gök Mavisi & Cyan Kırılımı */}
         <div
           className={`aurora-orb aurora-orb-1 -top-24 -left-24 h-[36rem] w-[36rem] sm:h-[52rem] sm:w-[52rem] ${
@@ -399,19 +417,20 @@ export function SiteBackground() {
           className="pointer-events-none absolute hidden md:block left-0 top-0 h-[26rem] w-[26rem] rounded-full opacity-0 blur-3xl transition-opacity duration-300"
           style={{
             willChange: 'transform, opacity',
-            background:
-              palette === 'ocean'
+            background: isPaper
+              ? 'radial-gradient(circle, rgba(76, 147, 201, 0.14) 0%, rgba(110, 138, 106, 0.10) 45%, transparent 70%)'
+              : palette === 'ocean'
                 ? isLight
-                  ? 'radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(6, 182, 212, 0.12) 45%, transparent 70%)'
-                  : 'radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(6, 182, 212, 0.12) 45%, transparent 70%)'
+                  ? 'radial-gradient(circle, rgba(13, 127, 123, 0.22) 0%, rgba(54, 217, 198, 0.12) 45%, transparent 70%)'
+                  : 'radial-gradient(circle, rgba(54, 217, 198, 0.25) 0%, rgba(13, 127, 123, 0.12) 45%, transparent 70%)'
                 : palette === 'emerald'
                   ? isLight
-                    ? 'radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(20, 184, 166, 0.12) 45%, transparent 70%)'
-                    : 'radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(52, 211, 153, 0.12) 45%, transparent 70%)'
+                    ? 'radial-gradient(circle, rgba(14, 143, 110, 0.22) 0%, rgba(62, 211, 164, 0.12) 45%, transparent 70%)'
+                    : 'radial-gradient(circle, rgba(62, 211, 164, 0.25) 0%, rgba(14, 143, 110, 0.12) 45%, transparent 70%)'
                   : palette === 'sunset'
                     ? isLight
-                      ? 'radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(244, 63, 94, 0.12) 45%, transparent 70%)'
-                      : 'radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(244, 63, 94, 0.12) 45%, transparent 70%)'
+                      ? 'radial-gradient(circle, rgba(200, 90, 73, 0.22) 0%, rgba(231, 106, 60, 0.12) 45%, transparent 70%)'
+                      : 'radial-gradient(circle, rgba(231, 106, 60, 0.25) 0%, rgba(200, 90, 73, 0.12) 45%, transparent 70%)'
                     : isLight
                       ? 'radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(236, 72, 153, 0.12) 45%, transparent 70%)'
                       : 'radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(6, 182, 212, 0.12) 45%, transparent 70%)',
@@ -423,21 +442,26 @@ export function SiteBackground() {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: isLight
-            ? `radial-gradient(ellipse 85% 70% at 50% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 80%),
-               linear-gradient(to right, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
-               linear-gradient(to bottom, rgba(99, 102, 241, 0.045) 1px, transparent 1px)`
-            : `radial-gradient(ellipse 85% 70% at 50% 30%, rgba(139, 92, 246, 0.06) 0%, transparent 80%),
-               linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-               linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px)`,
-          backgroundSize: '100% 100%, 48px 48px, 48px 48px',
+          backgroundImage: isPaper
+            ? `linear-gradient(to right, rgba(138, 132, 120, 0.055) 1px, transparent 1px),
+               linear-gradient(to bottom, rgba(138, 132, 120, 0.055) 1px, transparent 1px)`
+            : isLight
+              ? `radial-gradient(ellipse 85% 70% at 50% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 80%),
+                 linear-gradient(to right, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+                 linear-gradient(to bottom, rgba(99, 102, 241, 0.045) 1px, transparent 1px)`
+              : `radial-gradient(ellipse 85% 70% at 50% 30%, rgba(139, 92, 246, 0.06) 0%, transparent 80%),
+                 linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                 linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px)`,
+          backgroundSize: isPaper
+            ? '48px 48px, 48px 48px'
+            : '100% 100%, 48px 48px, 48px 48px',
           maskImage:
             'radial-gradient(ellipse 90% 85% at 50% 35%, black 30%, transparent 95%)',
           WebkitMaskImage:
             'radial-gradient(ellipse 90% 85% at 50% 35%, black 30%, transparent 95%)',
         }}
       >
-        {/* Izgara Üzerinde Kayan Işık Dalgası / Tarama Nabzı */}
+        {/* Izgara Üzerinde Kayan Işık Dalgası / Tarama Nabzı (paper modunda CSS ile gizlenir) */}
         <div className="grid-shimmer-beam" />
       </div>
 
@@ -450,9 +474,13 @@ export function SiteBackground() {
       {/* KATMAN 4: Kenar Karartma ve Derinlik Vignette'i */}
       <div
         className={`absolute inset-0 pointer-events-none ${
-          isLight
-            ? 'bg-gradient-to-t from-indigo-100/20 via-transparent to-transparent'
-            : 'bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/40'
+          isPaper
+            ? isLight
+              ? 'bg-gradient-to-t from-[#DAD6CD]/20 via-transparent to-transparent'
+              : 'bg-gradient-to-t from-[#161513]/50 via-transparent to-transparent'
+            : isLight
+              ? 'bg-gradient-to-t from-indigo-100/20 via-transparent to-transparent'
+              : 'bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/40'
         }`}
       />
     </div>
