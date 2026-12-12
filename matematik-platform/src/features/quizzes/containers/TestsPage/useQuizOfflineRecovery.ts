@@ -2,7 +2,11 @@ import type { Dispatch, SetStateAction, RefObject } from 'react';
 import { useEffect, useCallback } from 'react';
 
 import { useToast } from '@/components/Toast';
-import { saveQuizDraft } from '@/features/quizzes/lib/quizDraftStorage';
+import {
+  clearQuizDraft,
+  hasQuizDraftProgress,
+  saveQuizDraft,
+} from '@/features/quizzes/lib/quizDraftStorage';
 import { userScopedStorage } from '@/lib/userScopedStorage';
 import { supabase } from '@/lib/supabase/client';
 import { Quiz } from '@/types/quiz';
@@ -18,6 +22,8 @@ type UseQuizOfflineRecoveryProps = {
   timeLeft: number | null;
   selectedQuiz: Quiz | null;
   answers: { [key: number]: number };
+  textAnswers?: Record<number, string>;
+  rubricEvaluations?: Record<number, number[]>;
   currentQuestion: number;
   flaggedQuestions: Set<number>;
   questionTimes: Record<number, number>;
@@ -34,6 +40,8 @@ export function useQuizOfflineRecovery({
   timeLeft,
   selectedQuiz,
   answers,
+  textAnswers = {},
+  rubricEvaluations = {},
   currentQuestion,
   flaggedQuestions,
   questionTimes,
@@ -108,14 +116,17 @@ export function useQuizOfflineRecovery({
     };
   }, [showToast, flushPendingQuizResults, setIsOnline]);
 
-  // Aktif test durumunu (cevaplar, kalan süre, bayraklar, soru süreleri) anlık güvenceye al
+  // Aktif test durumunu (cevaplar, yazılı yanıtlar, rubrikler, kalan süre, bayraklar, soru süreleri) anlık güvenceye al
   useEffect(() => {
+    if (!quizStarted || showResult || timeLeft === 0 || !selectedQuiz) return;
+
     if (
-      quizStarted &&
-      !showResult &&
-      timeLeft !== 0 &&
-      selectedQuiz &&
-      (Object.keys(answers).length > 0 || currentQuestion > 0)
+      hasQuizDraftProgress({
+        currentQuestion,
+        answers,
+        textAnswers,
+        rubricEvaluations,
+      })
     ) {
       saveQuizDraft(
         {
@@ -123,6 +134,8 @@ export function useQuizOfflineRecovery({
           quizTitle: selectedQuiz.title,
           currentQuestion,
           answers,
+          textAnswers,
+          rubricEvaluations,
           flaggedQuestions: Array.from(flaggedQuestions),
           questionTimes,
           startTime: startTime || Date.now(),
@@ -130,6 +143,8 @@ export function useQuizOfflineRecovery({
         },
         user?.id ?? null,
       );
+    } else {
+      clearQuizDraft(selectedQuiz.id, user?.id ?? null);
     }
   }, [
     quizStarted,
@@ -137,6 +152,8 @@ export function useQuizOfflineRecovery({
     user?.id,
     selectedQuiz,
     answers,
+    textAnswers,
+    rubricEvaluations,
     currentQuestion,
     startTime,
     timeLeft,

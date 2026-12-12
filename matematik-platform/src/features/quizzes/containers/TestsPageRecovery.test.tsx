@@ -106,4 +106,50 @@ describe('TestsPage State Recovery (Kesinti Koruması)', () => {
       screen.queryByText('Yarım Kalan Sınavınız Bulundu'),
     ).not.toBeInTheDocument();
   });
+
+  it('shows accurate answered count in recovery banner for drafts with textAnswers and rubricEvaluations', () => {
+    const writtenDraft: draftStorage.QuizDraft = {
+      quizId: 'quiz-102',
+      quizTitle: 'Yazılı Deneme 2',
+      currentQuestion: 1,
+      answers: { 0: 0 },
+      textAnswers: { 0: '24', 1: 'Çözüm adımları' },
+      rubricEvaluations: { 1: [0] },
+      flaggedQuestions: [],
+      questionTimes: {},
+      startTime: Date.now() - 30000,
+      timeLeft: 900,
+      savedAt: Date.now() - 2000,
+    };
+
+    vi.spyOn(draftStorage, 'getActiveQuizDraft').mockReturnValue(writtenDraft);
+
+    render(
+      <TestsPage
+        initialQuizzes={[
+          {
+            id: 'quiz-102',
+            title: 'Yazılı Deneme 2',
+            description: 'Açıklama',
+            difficulty: 'Orta',
+            grade: 8,
+            time_limit: 20,
+            is_active: true,
+            created_at: '2026-09-01',
+            updated_at: '2026-09-01',
+          },
+        ]}
+        initialUser={{
+          id: 'test_user',
+          name: 'Ali',
+          email: 'ali@example.com',
+          grade: 8,
+          isAdmin: false,
+        }}
+        isHydrated={true}
+      />,
+    );
+
+    expect(screen.getByText(/2 cevap işaretli/i)).toBeInTheDocument();
+  });
 });

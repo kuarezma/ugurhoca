@@ -1,17 +1,22 @@
 import { WORKSHEET_OUTCOME_CATALOG } from '@/features/content/worksheet-catalog';
 import type { ContentDocument, GradeValue } from '@/types';
 
+export const PRIMARY_CONTENT_GRADES = [5, 6, 7, 8] as const;
+
+export const SECONDARY_CONTENT_GRADES = [9, 10, 11, 12, 'Mezun'] as const;
+
 export const WORKSHEET_GRADE_OPTIONS = [
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  'Mezun',
+  ...PRIMARY_CONTENT_GRADES,
+  ...SECONDARY_CONTENT_GRADES,
 ] as const;
+
+export const isSecondaryContentGrade = (
+  grade: number | string | null | undefined,
+): boolean => {
+  if (grade === 'Mezun') return true;
+  const numeric = Number(grade);
+  return Number.isFinite(numeric) && numeric >= 9 && numeric <= 12;
+};
 
 export const DEFAULT_WORKSHEET_OUTCOME = 'Genel Kazanım';
 

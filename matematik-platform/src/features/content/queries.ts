@@ -33,6 +33,7 @@ import {
 import { buildContentDocumentPersistPayload } from '@/features/content/persistence';
 import {
   getContentDatabaseGrade,
+  normalizeContentSearchText,
   sortContentDocumentsByNewest,
 } from '@/features/content/utils';
 
@@ -64,7 +65,7 @@ const getContentDocumentCacheKey = (
   typeFilter: string,
   options?: ContentQueryOptions,
 ) => {
-  const search = options?.searchTerm?.trim().toLowerCase() || '';
+  const search = normalizeContentSearchText(options?.searchTerm);
   const sort = options?.sortBy || 'newest';
   const solution = options?.onlySolution ? '1' : '0';
   const video = options?.onlyVideo ? '1' : '0';

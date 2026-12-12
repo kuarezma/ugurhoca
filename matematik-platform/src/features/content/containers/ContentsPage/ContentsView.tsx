@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Filter, Layers3 } from 'lucide-react';
+import { ChevronDown, Filter, Layers3 } from 'lucide-react';
 import ContentCard from '@/features/content/components/ContentCard';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -62,10 +62,10 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
             searchTerm={props.searchTerm}
             worksheetSortBy={props.worksheetSortBy}
             activeTotalResults={props.activeTotalResults}
+            resultLabel={props.resultLabel}
+            hasSecondaryGradeContent={props.hasSecondaryGradeContent}
             viewMode={props.viewMode}
-            resetWorksheetHierarchy={props.resetWorksheetHierarchy}
-            updateWorksheetBrowserUrl={props.updateWorksheetBrowserUrl}
-            setSelectedGrade={props.setSelectedGrade}
+            handleGradeChange={props.handleGradeChange}
             handleTypeChange={props.handleTypeChange}
           />
 
@@ -101,28 +101,110 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
 
           {props.isWorksheetBrowser ? (
             !props.selectedWorksheetGrade ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
-                {props.filteredWorksheetGrades.map((grade) => (
-                  <button
-                    key={String(grade)}
-                    type="button"
-                    onClick={() => {
-                      props.updateWorksheetBrowserUrl(grade);
-                      void props.loadWorksheetGradeDocuments(grade);
-                    }}
-                    className={`rounded-3xl border p-5 text-center transition-transform duration-200 hover:-translate-y-1 sm:p-6 backdrop-blur-xl ${WORKSHEET_GRADE_CARD_STYLES[grade].border} ${WORKSHEET_GRADE_CARD_STYLES[grade].surface}`}
-                  >
-                    <div
-                      className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${WORKSHEET_GRADE_CARD_STYLES[grade].folder}`}
-                    >
-                      <Layers3 className="h-7 w-7 text-primary dark:text-primary" />
+              props.visibleWorksheetGrades.length === 0 ? (
+                <EmptyState
+                  icon={<Filter className="h-6 w-6" aria-hidden="true" />}
+                  title="Aradığın kriterde sınıf düzeyi yok"
+                  description="Farklı bir sınıf düzeyi arayın veya aramayı temizleyin."
+                  action={
+                    props.searchTerm ? (
+                      <Button
+                        variant="secondary"
+                        onClick={() => props.setSearchTerm('')}
+                      >
+                        Aramayı temizle
+                      </Button>
+                    ) : undefined
+                  }
+                />
+              ) : (
+                <div className="space-y-6">
+                  {props.primaryWorksheetGrades.length > 0 && (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+                      {props.primaryWorksheetGrades.map((grade) => (
+                        <button
+                          key={String(grade)}
+                          type="button"
+                          onClick={() => {
+                            props.updateWorksheetBrowserUrl(grade);
+                            void props.loadWorksheetGradeDocuments(grade);
+                          }}
+                          className={`rounded-3xl border p-5 text-center transition-transform duration-200 hover:-translate-y-1 sm:p-6 backdrop-blur-xl ${WORKSHEET_GRADE_CARD_STYLES[grade].border} ${WORKSHEET_GRADE_CARD_STYLES[grade].surface}`}
+                        >
+                          <div
+                            className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${WORKSHEET_GRADE_CARD_STYLES[grade].folder}`}
+                          >
+                            <Layers3 className="h-7 w-7 text-primary dark:text-primary" />
+                          </div>
+                          <h3 className="text-lg font-bold text-primary">
+                            {grade === 'Mezun' ? grade : `${grade}. Sınıf`}
+                          </h3>
+                        </button>
+                      ))}
                     </div>
-                    <h3 className="text-lg font-bold text-primary">
-                      {grade === 'Mezun' ? grade : `${grade}. Sınıf`}
-                    </h3>
-                  </button>
-                ))}
-              </div>
+                  )}
+
+                  {props.secondaryWorksheetGrades.length > 0 && (
+                    <div className="space-y-4">
+                      {!props.searchTerm.trim() && (
+                        <div className="flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              props.setShowSecondaryWorksheetGrades(
+                                (prev) => !prev,
+                              )
+                            }
+                            aria-expanded={
+                              props.areSecondaryWorksheetGradesVisible
+                            }
+                            className="inline-flex items-center gap-2 rounded-full border border-border-default bg-surface-1 px-4 py-2 text-xs sm:text-sm font-semibold text-secondary transition-colors hover:bg-surface-2 hover:text-primary"
+                          >
+                            <span>
+                              {props.showSecondaryWorksheetGrades
+                                ? 'Lise & YKS sınıflarını gizle'
+                                : 'Lise & YKS sınıflarını göster (9–12, Mezun)'}
+                            </span>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className={`h-4 w-4 transition-transform ${
+                                props.areSecondaryWorksheetGradesVisible
+                                  ? 'rotate-180'
+                                  : ''
+                              }`}
+                            />
+                          </button>
+                        </div>
+                      )}
+
+                      {props.areSecondaryWorksheetGradesVisible && (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
+                          {props.secondaryWorksheetGrades.map((grade) => (
+                            <button
+                              key={String(grade)}
+                              type="button"
+                              onClick={() => {
+                                props.updateWorksheetBrowserUrl(grade);
+                                void props.loadWorksheetGradeDocuments(grade);
+                              }}
+                              className={`rounded-3xl border p-5 text-center transition-transform duration-200 hover:-translate-y-1 sm:p-6 backdrop-blur-xl ${WORKSHEET_GRADE_CARD_STYLES[grade].border} ${WORKSHEET_GRADE_CARD_STYLES[grade].surface}`}
+                            >
+                              <div
+                                className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${WORKSHEET_GRADE_CARD_STYLES[grade].folder}`}
+                              >
+                                <Layers3 className="h-7 w-7 text-primary dark:text-primary" />
+                              </div>
+                              <h3 className="text-lg font-bold text-primary">
+                                {grade === 'Mezun' ? grade : `${grade}. Sınıf`}
+                              </h3>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )
             ) : props.worksheetLoading ? (
               <div
                 className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"
@@ -209,7 +291,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                     variant="secondary"
                     onClick={() => {
                       props.setQuickFilter('all');
-                      props.setSelectedGrade('all');
+                      props.handleGradeChange('all');
                     }}
                   >
                     Tüm sınıflardaki içerikleri göster
@@ -292,9 +374,13 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
 
           {!props.isWorksheetBrowser &&
             !props.hasMore &&
-            props.documents.length > 0 && (
+            props.documents.length > 0 &&
+            props.filteredContents.length > 0 && (
               <p className="text-center text-tertiary py-8">
-                Tüm içerikler yüklendi ({props.totalCount} içerik)
+                {props.quickFilter === 'favorites' ||
+                props.quickFilter === 'completed'
+                  ? `Tüm içerikler tarandı (${props.filteredContents.length} / ${props.totalCount} içerik)`
+                  : `Tüm içerikler yüklendi (${props.totalCount} içerik)`}
               </p>
             )}
 

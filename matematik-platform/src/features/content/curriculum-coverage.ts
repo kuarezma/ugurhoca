@@ -4,6 +4,7 @@ import {
   matchesTopicText,
 } from '@/features/progress/constants';
 import { CONTENT_TYPE_MAPPING } from './constants';
+import { normalizeContentSearchText } from './utils';
 import { getWorksheetOutcomeLabel } from './worksheet-display';
 import type { ContentDocument } from '@/types';
 
@@ -19,8 +20,15 @@ export const CURRICULUM_DOCUMENT_TYPES = Object.keys(
   ['yaprak-test', 'ders-notlari'].includes(CONTENT_TYPE_MAPPING[type]),
 );
 
-export const isCurriculumTopic = (grade: number, topic: string) =>
-  GRADE_TOPIC_OPTIONS[String(grade)]?.includes(topic) ?? false;
+export const isCurriculumTopic = (grade: number, topic: string) => {
+  const normalizedTopic = normalizeContentSearchText(topic);
+  if (!normalizedTopic) return false;
+  return (
+    GRADE_TOPIC_OPTIONS[String(grade)]?.some(
+      (candidate) => normalizeContentSearchText(candidate) === normalizedTopic,
+    ) ?? false
+  );
+};
 
 /** Konu adını tam sözcüklerle arar; benzer adları veya kazanım kodlarını tahmin etmez. */
 export function matchesCurriculumDocument(

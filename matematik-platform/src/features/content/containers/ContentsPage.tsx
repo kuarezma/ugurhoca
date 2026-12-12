@@ -2,7 +2,14 @@
 
 import type { ContentDocument } from '@/types';
 
-import { useState, useEffect, useCallback, Suspense, useRef } from 'react';
+import {
+  useState,
+  useEffect,
+  useCallback,
+  Suspense,
+  useRef,
+  startTransition,
+} from 'react';
 
 import { useToast } from '@/components/Toast';
 import RouteLoadingShell from '@/components/RouteLoadingShell';
@@ -20,7 +27,10 @@ import type {
   ContentSortOrder,
 } from '@/features/content/types';
 
-import { isWorksheetType } from '@/features/content/worksheet-display';
+import {
+  isSecondaryContentGrade,
+  isWorksheetType,
+} from '@/features/content/worksheet-display';
 import {
   WORKSHEET_OUTCOME_CATALOG,
   type WorksheetCatalogItem,
@@ -147,6 +157,8 @@ function ContentsPageInner({
   const [selectedWorksheetOutcome, setSelectedWorksheetOutcome] = useState<
     string | null
   >(new URLSearchParams(initialSearchParams).get('outcome'));
+  const [showSecondaryWorksheetGrades, setShowSecondaryWorksheetGrades] =
+    useState(false);
   const [loadedFeedKey, setLoadedFeedKey] = useState<string>(() =>
     initialLoadSucceeded && !isWorksheetType(initialType)
       ? buildContentFeedFilterKey({
@@ -340,9 +352,57 @@ function ContentsPageInner({
     removeDocumentFromState,
   });
 
+  const handleGradeChange = useCallback(
+    (nextGrade: string) => {
+      if (isWorksheetBrowser) {
+        if (nextGrade === 'all') {
+          resetWorksheetHierarchy();
+          updateWorksheetBrowserUrl(null);
+        } else {
+          const parsedGrade =
+            nextGrade === 'Mezun'
+              ? 'Mezun'
+              : (Number(nextGrade) as WorksheetGradeSelection);
+          updateWorksheetBrowserUrl(parsedGrade);
+          void loadWorksheetGradeDocuments(parsedGrade);
+        }
+        return;
+      }
+
+      startTransition(() => {
+        if (nextGrade === 'all') setSelectedGrade('all');
+        else if (nextGrade === 'Mezun') setSelectedGrade('Mezun');
+        else setSelectedGrade(Number(nextGrade));
+      });
+
+      const url = new URL(window.location.href);
+      if (nextGrade === 'all') {
+        url.searchParams.delete('grade');
+      } else {
+        url.searchParams.set('grade', nextGrade);
+      }
+      window.history.pushState({}, '', url.toString());
+    },
+    [
+      isWorksheetBrowser,
+      loadWorksheetGradeDocuments,
+      resetWorksheetHierarchy,
+      updateWorksheetBrowserUrl,
+    ],
+  );
+
+  const hasSecondaryGradeContent = documents.some(
+    (doc) =>
+      Array.isArray(doc.grade) &&
+      doc.grade.some((grade) => isSecondaryContentGrade(grade)),
+  );
+
   const {
     filteredContents,
-    filteredWorksheetGrades,
+    primaryWorksheetGrades,
+    secondaryWorksheetGrades,
+    visibleWorksheetGrades,
+    areSecondaryWorksheetGradesVisible,
     matchingWorksheetDocuments,
     worksheetOutcomeEntries,
     filteredWorksheetTests,
@@ -353,6 +413,8 @@ function ContentsPageInner({
     profileHref,
   } = getContentResults({
     documents,
+    totalCount,
+    debouncedSearch,
     quickFilter,
     isFavorite,
     isCompleted,
@@ -366,6 +428,7 @@ function ContentsPageInner({
     worksheetSortBy,
     selectedWorksheetOutcome,
     isWorksheetBrowser,
+    showSecondaryWorksheetGrades,
     user,
   });
 
@@ -407,10 +470,11 @@ function ContentsPageInner({
       searchTerm={searchTerm}
       worksheetSortBy={worksheetSortBy}
       activeTotalResults={activeTotalResults}
+      hasSecondaryGradeContent={hasSecondaryGradeContent}
       viewMode={viewMode}
       resetWorksheetHierarchy={resetWorksheetHierarchy}
       updateWorksheetBrowserUrl={updateWorksheetBrowserUrl}
-      setSelectedGrade={setSelectedGrade}
+      handleGradeChange={handleGradeChange}
       handleTypeChange={handleTypeChange}
       worksheetGradeLabel={worksheetGradeLabel}
       setSelectedWorksheetOutcome={setSelectedWorksheetOutcome}
@@ -419,7 +483,12 @@ function ContentsPageInner({
       worksheetLoading={worksheetLoading}
       worksheetCatalogLoading={worksheetCatalogLoading}
       resultLabel={resultLabel}
-      filteredWorksheetGrades={filteredWorksheetGrades}
+      primaryWorksheetGrades={primaryWorksheetGrades}
+      secondaryWorksheetGrades={secondaryWorksheetGrades}
+      visibleWorksheetGrades={visibleWorksheetGrades}
+      areSecondaryWorksheetGradesVisible={areSecondaryWorksheetGradesVisible}
+      showSecondaryWorksheetGrades={showSecondaryWorksheetGrades}
+      setShowSecondaryWorksheetGrades={setShowSecondaryWorksheetGrades}
       worksheetOutcomeEntries={worksheetOutcomeEntries}
       matchingWorksheetDocuments={matchingWorksheetDocuments}
       filteredWorksheetTests={filteredWorksheetTests}

@@ -10,6 +10,27 @@ export const normalizeContentGrade = (
   return Number.isFinite(nextValue) && nextValue > 0 ? nextValue : 'all';
 };
 
+/**
+ * Türkçe İ/i ve I/ı dönüşümleri ile birleşik nokta (`i\u0307`) farklarını
+ * gideren istemci arama normalizasyonu.
+ */
+export const normalizeContentSearchText = (value?: string | null): string =>
+  (value || '')
+    .normalize('NFC')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/i\u0307/g, 'i')
+    .trim()
+    .replace(/\s+/g, ' ');
+
+export const matchesContentSearchText = (
+  haystack?: string | null,
+  query?: string | null,
+): boolean => {
+  const normalizedQuery = normalizeContentSearchText(query);
+  if (!normalizedQuery) return true;
+  return normalizeContentSearchText(haystack).includes(normalizedQuery);
+};
+
 /** Mezun öğrenciler YKS/12. sınıf materyallerini kullanır; documents.grade bir integer[] sütunudur. */
 export const getContentDatabaseGrade = (grade: ContentGradeFilter) =>
   grade === 'Mezun' ? 12 : grade;

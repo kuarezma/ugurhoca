@@ -48,13 +48,14 @@ export type ContentsViewProps = {
   searchTerm: string;
   worksheetSortBy: ContentSortOrder;
   activeTotalResults: number;
+  hasSecondaryGradeContent: boolean;
   viewMode: ContentViewMode;
   resetWorksheetHierarchy: () => void;
   updateWorksheetBrowserUrl: (
     grade: WorksheetGradeSelection | null,
     outcome?: string | null,
   ) => void;
-  setSelectedGrade: Dispatch<SetStateAction<ContentGradeFilter>>;
+  handleGradeChange: (grade: string) => void;
   handleTypeChange: (type: string) => void;
   worksheetGradeLabel: string | null;
   setSelectedWorksheetOutcome: Dispatch<SetStateAction<string | null>>;
@@ -63,7 +64,12 @@ export type ContentsViewProps = {
   worksheetLoading: boolean;
   worksheetCatalogLoading: boolean;
   resultLabel: string;
-  filteredWorksheetGrades: ('Mezun' | 12 | 5 | 6 | 7 | 8 | 9 | 10 | 11)[];
+  primaryWorksheetGrades: ('Mezun' | 12 | 5 | 6 | 7 | 8 | 9 | 10 | 11)[];
+  secondaryWorksheetGrades: ('Mezun' | 12 | 5 | 6 | 7 | 8 | 9 | 10 | 11)[];
+  visibleWorksheetGrades: ('Mezun' | 12 | 5 | 6 | 7 | 8 | 9 | 10 | 11)[];
+  areSecondaryWorksheetGradesVisible: boolean;
+  showSecondaryWorksheetGrades: boolean;
+  setShowSecondaryWorksheetGrades: Dispatch<SetStateAction<boolean>>;
   worksheetOutcomeEntries: {
     catalogItem: {
       index: number;

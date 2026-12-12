@@ -37,4 +37,15 @@ describe('MathText', () => {
     const heading = screen.getByText('Başlık Metni');
     expect(heading.tagName.toLowerCase()).toBe('h3');
   });
+
+  it('renders bare LaTeX option text without requiring dollar delimiters', () => {
+    const { container } = render(
+      <MathText>{'4{,}8 \\times 10^{-9}'}</MathText>,
+    );
+    expect(container.querySelector('.katex')).not.toBeNull();
+    expect(container.querySelector('.katex-html')?.textContent).toMatch(/10/);
+    expect(container.querySelector('.katex-html')?.textContent).not.toContain(
+      '\\times',
+    );
+  });
 });

@@ -192,13 +192,13 @@ const highlights = [
     action: 'Canlı Derslere Git',
   },
   {
-    title: 'Deneme Salonu & Tempo Koçu',
+    title: 'Misafir Deneme Salonu',
     href: '/deneme-salonu',
     icon: Timer,
     image: '/images/home/feature-exam-hall.webp',
     imageAlt: 'Mor kronometre ve onay işaretli deneme kontrol listesi',
     description:
-      'LGS hızında soru çözme pratiği, canlı tempo göstergesi ve detaylı süre analiziyle sınava hazırlan.',
+      'Örnek soruları çöz, adım adım çözümleri incele ve 60 saniyelik zihin oyunu oyna.',
     action: 'Deneme Salonunu Aç',
   },
 ];
@@ -319,41 +319,40 @@ export function HomeHeroSection({
   return (
     <section
       aria-label="Matematik öğrenme merkezi"
-      className="px-4 pb-10 pt-6 sm:pb-16 sm:pt-10"
+      className="px-4 pb-10 pt-3 sm:pb-16 sm:pt-10"
     >
-      <div className="mx-auto max-w-6xl space-y-8 sm:space-y-10">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="aurora-card-surface relative overflow-hidden rounded-3xl p-6 sm:p-8 space-y-5 lg:col-span-7">
+      <div className="mx-auto max-w-6xl space-y-6 sm:space-y-10">
+        <div className="grid gap-3 sm:gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="aurora-card-surface relative space-y-3 overflow-hidden rounded-3xl p-4 sm:space-y-5 sm:p-8 lg:col-span-7">
             {/* Üst Prizmatik Işık Kırılım Çizgisi */}
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#7EE6FF] via-[#36D9C6] to-[#3ED3A4]" />
             <div aria-hidden="true" className="aurora-mesh-ridge" />
 
-            <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-              <div className="min-w-0 flex-1 space-y-3">
-                <div className="aurora-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-tone-success-fg">
+            <div className="relative flex items-center gap-2.5 sm:gap-5">
+              <div className="min-w-0 flex-1 space-y-2 sm:space-y-3">
+                <div className="aurora-glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-tone-success-fg sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs">
                   <GraduationCap
                     aria-hidden="true"
                     className="h-4 w-4 shrink-0 text-tone-success-fg"
                   />
-                  <span>Ortaokul Matematik Platformu · MEB 2026-2027</span>
+                  <span>Ortaokul Matematik · MEB 2026–2027</span>
                 </div>
-                <h1 className="font-display break-words text-3xl font-extrabold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-[2.65rem] xl:text-5xl">
+                <h1 className="font-display break-words text-2xl font-extrabold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-[2.65rem] xl:text-5xl">
                   {greeting}
                 </h1>
-                <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
-                  5, 6, 7 ve 8. sınıf MEB müfredatına uygun yaprak testler,
-                  anlaşılır ders içerikleri ve matematik oyunlarıyla kendi hızında
-                  öğren.
+                <p className="max-w-xl text-sm leading-relaxed text-secondary sm:text-lg">
+                  5–8. sınıflar için MEB uyumlu yaprak testler, ders içerikleri
+                  ve matematik oyunları.
                 </p>
               </div>
-              <div className="mx-auto w-36 max-w-full shrink-0 sm:mx-0 sm:w-44 md:w-48 lg:w-44 xl:w-52">
+              <div className="w-20 max-w-full shrink-0 sm:w-44 md:w-48 lg:w-44 xl:w-52">
                 <Image
                   src="/images/home/hero-math-studio.webp"
                   alt="Pergel, cetvel, defter ve saydam geometrik cisimler"
                   priority
                   width={960}
                   height={720}
-                  sizes="(max-width: 639px) 144px, (min-width: 1280px) 208px, 192px"
+                  sizes="(max-width: 639px) 80px, (min-width: 1280px) 208px, (min-width: 1024px) 176px, (min-width: 768px) 192px, 176px"
                   className="h-auto w-full object-contain drop-shadow-[0_12px_20px_rgba(15,23,42,0.12)] dark:brightness-90 dark:contrast-[1.02] dark:drop-shadow-[0_14px_24px_rgba(2,6,23,0.45)]"
                 />
               </div>
@@ -387,38 +386,38 @@ export function HomeHeroSection({
               </div>
             </div>
 
-            <div className="relative flex flex-wrap items-center gap-3 pt-2">
-              <p className="inline-flex items-start gap-2 rounded-xl border border-emerald-300/80 bg-emerald-100/70 px-3 py-2 text-sm font-semibold leading-relaxed text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-200">
+            <div className="relative flex flex-wrap items-center gap-2 sm:gap-3 sm:pt-2">
+              <p className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/80 bg-emerald-100/70 px-3 py-1.5 text-xs font-semibold leading-relaxed text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-200 sm:py-2 sm:text-sm">
                 <Lightbulb
                   aria-hidden="true"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                  className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
                 />
-                <span>%100 Ücretsiz & Reklamsız · Yaprak Test & Föy</span>
+                <span>%100 Ücretsiz ve Reklamsız</span>
               </p>
               {!user ? (
                 <SafeLink
                   href="/deneme-salonu"
-                  className="inline-flex items-center gap-2 rounded-xl border border-default bg-surface-1 px-3.5 py-2 text-sm font-semibold text-primary shadow-xs transition-colors hover:border-strong hover:bg-surface-2"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-default bg-surface-1 px-3.5 py-2 text-sm font-semibold text-primary shadow-xs transition-colors hover:border-strong hover:bg-surface-2"
                 >
                   <Trophy
                     aria-hidden="true"
                     className="h-4 w-4 shrink-0 text-accent-fg"
                   />
-                  <span>Üye Olmadan Örnek Test & Oyun Dene</span>
+                  <span>Üye Olmadan Soru ve Oyun Dene</span>
                 </SafeLink>
               ) : null}
             </div>
           </div>
 
-          <div
+          <section
             aria-label="Sınıfını seç"
-            className="grid grid-cols-2 gap-3.5 lg:col-span-5"
+            className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:col-span-5"
           >
             {grades.map((grade) => (
               <SafeLink
                 key={grade}
-                href={`/icerikler?grade=${grade}`}
-                className={`${cardClassName} relative overflow-hidden flex min-h-36 flex-col justify-between p-4 sm:p-5 ${gradeStyles[grade].card}`}
+                href={`/icerikler?type=yaprak-test&grade=${grade}`}
+                className={`${cardClassName} group relative flex min-h-24 flex-col justify-between gap-2 overflow-hidden p-3 sm:min-h-36 sm:p-5 ${gradeStyles[grade].card}`}
               >
                 {/* Üst Parlayan Prizmatik Renk Kırılım Şeridi */}
                 <div
@@ -435,7 +434,7 @@ export function HomeHeroSection({
 
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl font-display text-2xl sm:text-3xl font-extrabold ${gradeStyles[grade].number}`}
+                  className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-xl font-display text-xl font-extrabold sm:h-12 sm:w-12 sm:rounded-2xl sm:text-3xl ${gradeStyles[grade].number}`}
                 >
                   {grade}
                 </span>
@@ -452,7 +451,7 @@ export function HomeHeroSection({
                 </span>
               </SafeLink>
             ))}
-          </div>
+          </section>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -557,7 +556,7 @@ export function HomeHeroSection({
                     />
                     <span>{title}</span>
                   </h2>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-secondary sm:line-clamp-none sm:text-sm">
+                  <p className="text-xs leading-relaxed text-secondary sm:text-sm">
                     {description}
                   </p>
                   <span className="inline-flex items-center gap-1.5 pt-0.5 text-xs font-semibold text-accent-fg group-hover:underline sm:text-sm">

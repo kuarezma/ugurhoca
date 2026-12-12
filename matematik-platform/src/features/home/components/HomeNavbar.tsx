@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { LogOut, Menu, Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useClientPathname } from '@/hooks/useClientPathname';
 import { SafeLink } from '@/components/SafeLink';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -17,10 +17,36 @@ type HomeNavbarProps = {
 
 export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobilePanelRef = useRef<HTMLDivElement>(null);
+  const mobilePanelId = useId();
   const pathname = useClientPathname();
   const isHomePage = pathname === '/';
   const profileHref = user?.isAdmin ? '/admin' : '/profil';
   const showBell = Boolean(user?.id);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleMenuEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+
+      const target = event.target;
+      if (
+        target !== menuButtonRef.current &&
+        !(target instanceof Node && mobilePanelRef.current?.contains(target))
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    }
+
+    document.addEventListener('keydown', handleMenuEscape);
+    return () => document.removeEventListener('keydown', handleMenuEscape);
+  }, [isOpen]);
 
   const handleOpenCommandPalette = () => {
     if (typeof window !== 'undefined') {
@@ -29,7 +55,10 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
   };
 
   return (
-    <nav className="fixed left-0 right-0 top-0 z-50 px-3 sm:px-5 pt-[max(0.6rem,env(safe-area-inset-top))] pointer-events-none font-sans">
+    <nav
+      aria-label="Ana menü"
+      className="fixed left-0 right-0 top-0 z-50 px-3 sm:px-5 pt-[max(0.6rem,env(safe-area-inset-top))] pointer-events-none font-sans"
+    >
       <div className="pointer-events-auto mx-auto max-w-7xl rounded-2xl lg:rounded-full border border-sky-200/70 dark:border-sky-400/20 bg-surface-1/80 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_12px_32px_-8px_rgba(14,165,233,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_16px_38px_-10px_rgba(2,6,23,0.65)] px-3.5 sm:px-4 xl:px-5 transition-all duration-300">
         <div className="flex h-14 sm:h-16 w-full items-center justify-between gap-2">
           <SafeLink
@@ -237,11 +266,12 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               <HomeNavbarNotificationBell userId={user.id} />
             ) : null}
             <button
+              ref={menuButtonRef}
               type="button"
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary text-secondary hover:bg-surface-2 hover:text-primary"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((open) => !open)}
               aria-expanded={isOpen}
-              aria-controls="mobile-navigation"
+              aria-controls={isOpen ? mobilePanelId : undefined}
               aria-label={isOpen ? 'Menüyü kapat' : 'Menüyü aç'}
             >
               {isOpen ? (
@@ -256,7 +286,8 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
 
       {isOpen && (
         <div
-          id="mobile-navigation"
+          id={mobilePanelId}
+          ref={mobilePanelRef}
           className="pointer-events-auto mt-2 mx-auto max-w-6xl rounded-3xl border border-sky-200/70 dark:border-sky-400/20 bg-surface-1/95 backdrop-blur-2xl shadow-2xl animate-fade-in max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden"
         >
           <div className="space-y-1.5 px-4 py-4">

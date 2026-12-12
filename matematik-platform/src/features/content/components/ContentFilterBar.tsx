@@ -30,6 +30,7 @@ type ContentFilterBarProps = {
   onSortChange: (sort: ContentSortOrder) => void;
   onViewModeChange: (mode: ContentViewMode) => void;
   quickFilter: ContentQuickFilter;
+  resultSummaryLabel?: string;
   searchPlaceholder?: string;
   searchTerm: string;
   sortBy: ContentSortOrder;
@@ -45,6 +46,7 @@ export default function ContentFilterBar({
   onSortChange,
   onViewModeChange,
   quickFilter,
+  resultSummaryLabel,
   searchPlaceholder = 'İçerik ara...',
   searchTerm,
   sortBy,
@@ -230,7 +232,7 @@ export default function ContentFilterBar({
 
             <div className="flex items-center gap-1.5 rounded-full border border-default dark:border-white/[0.06] bg-surface-2/50 px-3 py-1 text-xs font-medium text-secondary">
               <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
-              <span>{totalResults} içerik bulundu</span>
+              <span>{resultSummaryLabel ?? `${totalResults} içerik bulundu`}</span>
             </div>
           </div>
         )}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calculateCurriculumCoverage,
   getCurriculumContentHref,
+  isCurriculumTopic,
   matchesCurriculumDocument,
   type CurriculumDocument,
 } from './curriculum-coverage';
@@ -145,6 +146,9 @@ describe('curriculum document matching', () => {
       type: 'yaprak-test',
       q: 'Kareköklü İfadeler',
     });
+    expect(isCurriculumTopic(8, 'Kareköklü İfadeler')).toBe(true);
+    expect(isCurriculumTopic(8, 'kareköklü ifadeler')).toBe(true);
+    expect(isCurriculumTopic(8, 'KAREKÖKLÜ İFADELER')).toBe(true);
   });
 });
 

@@ -5,7 +5,12 @@
  * - Çoklu geçerli yanıt alternatifleri (örn. "1/2|0,5|0.5")
  * - Değişken öneki temizleme (örn. "x=5" === "5")
  * - Negatif sayılar ve işaret normalizasyonu (+3 === 3, -1/2 === -0.5)
+ * - Kök ifadeleri (40√3 === 40\sqrt{3}); kısmi sayısal önekleri reddeder
+ * - Farklı ölçü birimlerini eşitlemez (36 cm !== 36 m)
  */
+
+const UNIT_PATTERN =
+  /^(mm|cm|m|km|mg|gr|g|kg|ml|l|lt|derece|adet|tane|katı)$/i;
 
 function gcd(a: number, b: number): number {
   let x = Math.abs(a);
@@ -16,6 +21,24 @@ function gcd(a: number, b: number): number {
     x = t;
   }
   return x;
+}
+
+function normalizeUnitToken(unit: string): string {
+  const lower = unit.toLocaleLowerCase('tr-TR');
+  if (lower === 'gr') return 'g';
+  if (lower === 'lt') return 'l';
+  return lower;
+}
+
+/**
+ * Kök yazımlarını tek biçime indirger: 40√3, 40\sqrt{3}, 40sqrt(3), 40 kök 3 → 40sqrt3
+ */
+function normalizeRadicalForms(input: string): string {
+  return input
+    .replace(/\\sqrt\s*\{([^{}]+)\}/gi, 'sqrt$1')
+    .replace(/√\s*/g, 'sqrt')
+    .replace(/sqrt\s*\(\s*([^)]+)\s*\)/gi, 'sqrt$1')
+    .replace(/(kök|kok)\s*/gi, 'sqrt');
 }
 
 export function parseFraction(
@@ -40,21 +63,30 @@ export function parseFraction(
   };
 }
 
+/**
+ * Yalnızca ifadenin tamamı sayı / kesir / yüzde ise sayıya çevirir.
+ * `parseFloat("40√3") === 40` türü yanlış pozitifleri engeller.
+ */
 export function parseNumericValue(str: string): number | null {
   const normalized = str.trim().replace(/,/g, '.');
+  if (!normalized) return null;
+
   const fraction = parseFraction(normalized);
   if (fraction !== null) {
     return fraction.value;
   }
 
-  // Yüzde işareti kontrolü: %25 veya 25%
-  if (normalized.startsWith('%')) {
+  if (/^%([+-]?\d+(?:\.\d+)?)$/.test(normalized)) {
     const val = parseFloat(normalized.slice(1));
     return isNaN(val) ? null : val / 100;
   }
-  if (normalized.endsWith('%')) {
+  if (/^([+-]?\d+(?:\.\d+)?)%$/.test(normalized)) {
     const val = parseFloat(normalized.slice(0, -1));
     return isNaN(val) ? null : val / 100;
+  }
+
+  if (!/^[+-]?\d+(?:\.\d+)?$/.test(normalized)) {
+    return null;
   }
 
   const num = parseFloat(normalized);
@@ -69,12 +101,16 @@ export function normalizeMathShortAnswer(input: string): string {
 
   let cleaned = input.trim();
 
-  // "x = 5", "x=5", "çevresi = 24 cm" gibi durumlarda ön ekleri ve birimleri sadeleştir
+  // "x = 5", "x=5", "çevresi = 24 cm" gibi durumlarda ön ekleri ayıkla
   cleaned = cleaned.replace(/^[a-zA-ZçğıöşüÇĞİÖŞÜ]\s*=\s*/, '');
+
+  // Birimleri silmek yerine koru: 36 cm → 36cm, 36 m → 36m
   cleaned = cleaned.replace(
-    /\s*(cm|m|km|kg|gr|g|derece|adet|tane|katı)\b/gi,
-    '',
+    /\s*(mm|cm|m|km|mg|gr|g|kg|ml|l|lt|derece|adet|tane|katı)\b/gi,
+    (_, unit: string) => normalizeUnitToken(unit),
   );
+
+  cleaned = normalizeRadicalForms(cleaned);
   cleaned = cleaned.replace(/\s+/g, '');
 
   // Türkçe virgülü noktaya çevir
@@ -83,6 +119,15 @@ export function normalizeMathShortAnswer(input: string): string {
   // Başındaki artı işaretini temizle (+5 -> 5)
   if (cleaned.startsWith('+')) {
     cleaned = cleaned.slice(1);
+  }
+
+  // Birimli ifadeyi sayı + birim olarak ayır
+  const unitMatch = cleaned.match(
+    /^([+-]?(?:\d+(?:\.\d+)?(?:\/\d+)?))([a-zçğıöşü]+)$/i,
+  );
+  if (unitMatch && UNIT_PATTERN.test(unitMatch[2])) {
+    const numericPart = normalizeMathShortAnswer(unitMatch[1]);
+    return `${numericPart}${normalizeUnitToken(unitMatch[2])}`;
   }
 
   // Kesir kontrolü ve sadeleştirme
@@ -98,15 +143,11 @@ export function normalizeMathShortAnswer(input: string): string {
   }
 
   // Ondalık sayı ise gereksiz sıfırları temizle (örn: 2.50 -> 2.5, 3.0 -> 3)
-  const numVal = parseFloat(cleaned);
-  if (!isNaN(numVal) && !cleaned.includes('/')) {
-    // String ifadenin tamamen sayısal olduğunu kontrol et
-    if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) {
-      return Number(cleaned).toString();
-    }
+  if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) {
+    return Number(cleaned).toString();
   }
 
-  return cleaned.toLowerCase();
+  return cleaned.toLocaleLowerCase('tr-TR');
 }
 
 /**
@@ -122,7 +163,7 @@ export function evaluateShortAnswer(
   const normalizedUser = normalizeMathShortAnswer(userAnswer);
   if (!normalizedUser) return false;
 
-  const userNum = parseNumericValue(userAnswer);
+  const userNum = parseNumericValue(normalizedUser);
 
   const alternatives = expectedAnswer
     .split(/[|;]/)
@@ -131,6 +172,7 @@ export function evaluateShortAnswer(
 
   for (const alt of alternatives) {
     const normalizedAlt = normalizeMathShortAnswer(alt);
+    if (!normalizedAlt) continue;
 
     // 1. Doğrudan normalize string eşitliği
     if (normalizedUser === normalizedAlt) {
@@ -138,8 +180,9 @@ export function evaluateShortAnswer(
     }
 
     // 2. Sayısal değer eşitliği (kesir-ondalık eşdeğerliği: 1/2 === 0.5)
+    // Yalnızca her iki taraf da saf sayı/kesir ise uygulanır.
     if (userNum !== null) {
-      const altNum = parseNumericValue(alt);
+      const altNum = parseNumericValue(normalizedAlt);
       if (altNum !== null && Math.abs(userNum - altNum) < 1e-7) {
         return true;
       }

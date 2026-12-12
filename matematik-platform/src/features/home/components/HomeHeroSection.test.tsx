@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { HomeHeroSection } from './HomeHeroSection';
 
 describe('HomeHeroSection', () => {
@@ -11,6 +11,36 @@ describe('HomeHeroSection', () => {
     onOpenPomodoro: vi.fn(),
     onOpenCheatSheet: vi.fn(),
   };
+
+  it('sınıf seçimini kompakt bir grupta ve içerik kartlarından önce sunar', () => {
+    render(<HomeHeroSection {...defaultProps} />);
+
+    const grades = screen.getByRole('region', { name: 'Sınıfını seç' });
+    const gradeLinks = within(grades).getAllByRole('link');
+    expect(gradeLinks.map((link) => link.getAttribute('href'))).toEqual(
+      [5, 6, 7, 8].map(
+        (grade) => `/icerikler?type=yaprak-test&grade=${grade}`,
+      ),
+    );
+    expect(gradeLinks[0]).toHaveClass('min-h-24', 'sm:min-h-36');
+    const firstPortal = screen.getByRole('link', {
+      name: 'Yaprak Testler ve Ders İçerikleri',
+    });
+    expect(
+      grades.compareDocumentPosition(firstPortal),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('misafir denemesi için örnek soruları, çözümleri ve 60 saniyelik oyunu tanıtır', () => {
+    render(<HomeHeroSection {...defaultProps} />);
+
+    const link = screen.getByRole('link', { name: /Misafir Deneme Salonu/i });
+    expect(link).toHaveAttribute('href', '/deneme-salonu');
+    expect(link).toHaveTextContent(
+      /örnek soruları.*adım adım çözümleri.*60 saniyelik zihin oyunu/i,
+    );
+    expect(link).not.toHaveTextContent(/tempo|süre analizi/i);
+  });
 
   it('renders Yaprak Testler, Oyunlar Dünyası, Sınıf Kartları ve Pratik Araçlar', () => {
     render(<HomeHeroSection {...defaultProps} />);

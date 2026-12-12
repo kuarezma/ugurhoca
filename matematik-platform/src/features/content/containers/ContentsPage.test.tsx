@@ -486,4 +486,138 @@ describe('ContentsPage static feed and client filters', () => {
       container.querySelector('img[src*="hero-math-studio.webp"]'),
     ).toBeInTheDocument();
   });
+
+  it('boş sonuçta "Tüm sınıflardaki içerikleri göster" URLdeki grade parametresini temizler', async () => {
+    navigation.params = new URLSearchParams('type=kitaplar&grade=9');
+    window.history.replaceState({}, '', '/icerikler?type=kitaplar&grade=9');
+    vi.mocked(loadContentDocuments).mockResolvedValue({
+      count: 0,
+      documents: [],
+    });
+
+    render(
+      <ContentsPage
+        initialGrade={9}
+        initialType="kitaplar"
+        initialSearchParams="type=kitaplar&grade=9"
+        initialDocuments={[]}
+        initialTotalCount={0}
+      />,
+    );
+
+    const resetBtn = await screen.findByRole('button', {
+      name: 'Tüm sınıflardaki içerikleri göster',
+    });
+    fireEvent.click(resetBtn);
+
+    expect(window.location.search).not.toContain('grade=');
+    expect(window.location.search).toContain('type=kitaplar');
+    await waitFor(() =>
+      expect(loadContentDocuments).toHaveBeenCalledWith(
+        1,
+        5,
+        'all',
+        'kitaplar',
+        expect.any(Object),
+      ),
+    );
+  });
+
+  it('sınıf seçilmeden yaprak testte üstte sınıf sayısı içerik diye anılmaz ve lise sınıfları isteğe bağlı açılır', async () => {
+    navigation.params = new URLSearchParams('type=yaprak-test');
+    window.history.replaceState({}, '', '/icerikler?type=yaprak-test');
+    render(
+      <ContentsPage
+        initialType="yaprak-test"
+        initialSearchParams="type=yaprak-test"
+      />,
+    );
+
+    const labels = await screen.findAllByText('4 sınıf düzeyi bulundu');
+    expect(labels.length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByText(/içerik bulundu/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: '12. Sınıf' }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Lise & YKS sınıflarını göster/i }),
+    );
+
+    expect(
+      await screen.findByRole('heading', { name: '12. Sınıf' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText('9 sınıf düzeyi bulundu').length,
+    ).toBeGreaterThanOrEqual(2);
+  });
+
+  it('genel listede sayfalanmış gerçek toplamı ve gösterileni gösterir', async () => {
+    const firstPageDocs = Array.from({ length: 5 }, (_, idx) => ({
+      id: `doc-${idx + 1}`,
+      title: `Genel İçerik ${idx + 1}`,
+      type: 'kitaplar',
+      grade: [8],
+    }));
+
+    render(
+      <ContentsPage
+        initialDocuments={firstPageDocs}
+        initialTotalCount={23}
+      />,
+    );
+
+    const summaryLabels = await screen.findAllByText(
+      '23 içerik bulundu (5 gösteriliyor)',
+    );
+    expect(summaryLabels.length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByText('5 içerik bulundu')).not.toBeInTheDocument();
+  });
+
+  it('8. sınıf yaprak testte "İfadeler" ve "ifadeler" aramalarında aynı sonucu verir', async () => {
+    navigation.params = new URLSearchParams('type=yaprak-test&grade=8');
+    window.history.replaceState({}, '', '/icerikler?type=yaprak-test&grade=8');
+    const docs = [
+      {
+        id: 'ws-a',
+        title: '8. Sınıf Matematik - Kareköklü İfadeler - Yaprak Test 01',
+        type: 'yaprak-test',
+        grade: [8],
+        description:
+          '__WS_META__{"outcome":"M.8.1.3.1. Kareköklü İfadeler","order":1}\nÖrnekler',
+      },
+      {
+        id: 'ws-b',
+        title: '8. Sınıf Matematik - Üslü ifadeler - Yaprak Test 01',
+        type: 'yaprak-test',
+        grade: [8],
+        description:
+          '__WS_META__{"outcome":"M.8.1.2.1. Üslü ifadeler","order":1}\nÖrnekler',
+      },
+    ];
+
+    render(
+      <ContentsPage
+        initialType="yaprak-test"
+        initialGrade={8}
+        initialSearchParams="type=yaprak-test&grade=8"
+        initialWorksheetDocuments={docs}
+        initialWorksheetLoadSucceeded
+      />,
+    );
+
+    const searchInput = await screen.findByPlaceholderText(
+      'Test veya içerik ara...',
+    );
+
+    fireEvent.change(searchInput, { target: { value: 'İfadeler' } });
+    expect(
+      (await screen.findAllByText('2 içerik bulundu')).length,
+    ).toBeGreaterThanOrEqual(2);
+
+    fireEvent.change(searchInput, { target: { value: 'ifadeler' } });
+    expect(
+      (await screen.findAllByText('2 içerik bulundu')).length,
+    ).toBeGreaterThanOrEqual(2);
+  });
 });

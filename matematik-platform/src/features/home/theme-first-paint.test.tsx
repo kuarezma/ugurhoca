@@ -272,4 +272,25 @@ describe('ana sayfa tema sınıfları ilk boyamada CSS’ten gelir', () => {
       expect(illustration.getAttribute('src')).toContain(filename);
     }
   });
+
+  it('müfredat kartlarını ilgili sınıfın yaprak test aramasına bağlar', () => {
+    render(
+      <HomeWeeklyCurriculumSection
+        items={[
+          {
+            grade: 8,
+            unit: 'Veri İşleme',
+            topic: 'Veri Analizi',
+            outcomeCode: 'M.8.4.1.2',
+            outcomeSummary: 'Grafik dönüşümleri',
+          },
+        ]}
+      />,
+    );
+
+    const card = screen.getByRole('link', { name: /8\. Sınıf/ });
+    expect(card.getAttribute('href')).toBe(
+      '/icerikler?type=yaprak-test&grade=8&q=Veri+Analizi',
+    );
+  });
 });

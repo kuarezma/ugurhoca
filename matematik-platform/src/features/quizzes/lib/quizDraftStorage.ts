@@ -5,6 +5,8 @@ export interface QuizDraft {
   quizTitle: string;
   currentQuestion: number;
   answers: Record<number, number>;
+  textAnswers?: Record<number, string>;
+  rubricEvaluations?: Record<number, number[]>;
   flaggedQuestions: number[];
   questionTimes: Record<number, number>;
   startTime: number;
@@ -15,6 +17,92 @@ export interface QuizDraft {
 const DRAFT_PREFIX = 'ugurhoca_quiz_draft_';
 const ACTIVE_DRAFT_KEY = 'ugurhoca_active_draft_quiz_id';
 const MAX_DRAFT_AGE_MS = 24 * 60 * 60 * 1000; // 24 saat sonra zaman aşımı
+const INDEX_KEY_PATTERN = /^\d+$/;
+
+const sanitizeAnswers = (input: unknown): Record<number, number> => {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
+  const result: Record<number, number> = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (
+      INDEX_KEY_PATTERN.test(key) &&
+      typeof value === 'number' &&
+      Number.isFinite(value)
+    ) {
+      result[Number(key)] = value;
+    }
+  }
+  return result;
+};
+
+export const sanitizeQuizDraftTextAnswers = (
+  input: unknown,
+): Record<number, string> => {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
+  const result: Record<number, string> = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (
+      INDEX_KEY_PATTERN.test(key) &&
+      typeof value === 'string' &&
+      value.trim().length > 0
+    ) {
+      result[Number(key)] = value;
+    }
+  }
+  return result;
+};
+
+export const sanitizeQuizDraftRubricEvaluations = (
+  input: unknown,
+): Record<number, number[]> => {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
+  const result: Record<number, number[]> = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (!INDEX_KEY_PATTERN.test(key) || !Array.isArray(value)) continue;
+    const uniqueIndices = Array.from(
+      new Set(
+        value.filter(
+          (item): item is number =>
+            typeof item === 'number' && Number.isInteger(item) && item >= 0,
+        ),
+      ),
+    );
+    if (uniqueIndices.length > 0) {
+      result[Number(key)] = uniqueIndices;
+    }
+  }
+  return result;
+};
+
+export const countQuizDraftAnsweredQuestions = (
+  draft: Pick<QuizDraft, 'answers' | 'textAnswers' | 'rubricEvaluations'>,
+): number => {
+  const answered = new Set<number>();
+
+  for (const key of Object.keys(sanitizeAnswers(draft.answers))) {
+    answered.add(Number(key));
+  }
+  for (const key of Object.keys(
+    sanitizeQuizDraftTextAnswers(draft.textAnswers),
+  )) {
+    answered.add(Number(key));
+  }
+  for (const key of Object.keys(
+    sanitizeQuizDraftRubricEvaluations(draft.rubricEvaluations),
+  )) {
+    answered.add(Number(key));
+  }
+
+  return answered.size;
+};
+
+export const hasQuizDraftProgress = (
+  draft: Pick<
+    QuizDraft,
+    'answers' | 'textAnswers' | 'rubricEvaluations' | 'currentQuestion'
+  >,
+): boolean =>
+  (typeof draft.currentQuestion === 'number' && draft.currentQuestion > 0) ||
+  countQuizDraftAnsweredQuestions(draft) > 0;
 
 /**
  * Anlık test çözme durumunu yerel depolamaya kaydeder.
@@ -28,6 +116,11 @@ export const saveQuizDraft = (draft: Omit<QuizDraft, 'savedAt'>, userId: string 
   try {
     const payload: QuizDraft = {
       ...draft,
+      answers: sanitizeAnswers(draft.answers),
+      textAnswers: sanitizeQuizDraftTextAnswers(draft.textAnswers),
+      rubricEvaluations: sanitizeQuizDraftRubricEvaluations(
+        draft.rubricEvaluations,
+      ),
       savedAt: Date.now(),
     };
     const storage = userScopedStorage(userId);
@@ -70,6 +163,11 @@ export const getQuizDraft = (quizId: string, userId: string | null = getStorageU
 
     return {
       ...draft,
+      answers: sanitizeAnswers(draft.answers),
+      textAnswers: sanitizeQuizDraftTextAnswers(draft.textAnswers),
+      rubricEvaluations: sanitizeQuizDraftRubricEvaluations(
+        draft.rubricEvaluations,
+      ),
       timeLeft: adjustedTimeLeft,
     };
   } catch {

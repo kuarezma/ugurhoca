@@ -70,7 +70,8 @@ export function QuizQuestionContent({
   const hasAnswered =
     selectedAnswer !== null ||
     (textAnswers?.[currentQuestion] !== undefined &&
-      textAnswers[currentQuestion].trim().length > 0);
+      textAnswers[currentQuestion].trim().length > 0) ||
+    (rubricEvaluations?.[currentQuestion]?.length ?? 0) > 0;
   return (
     <div
       key={currentQuestion}
@@ -231,9 +232,6 @@ export function QuizQuestionContent({
               value={textAnswers?.[currentQuestion] || ''}
               onChange={(e) => {
                 onTextAnswerChange?.(e.target.value, currentQuestion);
-                if (e.target.value.trim().length > 0) {
-                  selectAnswer(0, currentQuestion);
-                }
               }}
               placeholder="Örn: 24, 3/4, 2,5 veya 40√3"
               className="w-full px-4 py-3 rounded-2xl bg-surface-0 border border-border-default text-primary placeholder:text-tertiary text-base font-semibold focus:outline-none focus:ring-2 focus:ring-accent-fg"
@@ -273,9 +271,6 @@ export function QuizQuestionContent({
               value={textAnswers?.[currentQuestion] || ''}
               onChange={(e) => {
                 onTextAnswerChange?.(e.target.value, currentQuestion);
-                if (e.target.value.trim().length > 0) {
-                  selectAnswer(0, currentQuestion);
-                }
               }}
               placeholder="Çözüm basamaklarını ve ulaştığın sonucu buraya yazabilirsin..."
               className="w-full px-4 py-3 rounded-2xl bg-surface-0 border border-border-default text-primary placeholder:text-tertiary text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-accent-fg resize-y"
@@ -320,7 +315,6 @@ export function QuizQuestionContent({
                           checked={isChecked}
                           onChange={() => {
                             onToggleRubric?.(rIdx, currentQuestion);
-                            selectAnswer(0, currentQuestion);
                           }}
                           className="mt-0.5 rounded border-border-default text-accent-fg focus:ring-accent-fg"
                         />

@@ -109,9 +109,23 @@ function renderMath(expr: string, display: boolean): string {
   return html;
 }
 
+/** Şık veya kısa LaTeX ifadelerinde `$` olmadan gelen ham TeX'i yakala. */
+function looksLikeBareLatex(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed.includes('$')) return false;
+  // Düz metindeki `_` / `^` karakterlerini tetiklemesin; TeX komutu zorunlu.
+  return /\\[a-zA-Z]+/.test(trimmed);
+}
+
 function MathTextInner({ children, className, as: Tag = 'span' }: MathTextProps) {
   const text = typeof children === 'string' ? children : '';
-  const segments = useMemo(() => (text ? tokenize(text) : []), [text]);
+  const segments = useMemo(() => {
+    if (!text) return [];
+    if (looksLikeBareLatex(text)) {
+      return [{ type: 'math' as const, value: text.trim(), display: false }];
+    }
+    return tokenize(text);
+  }, [text]);
 
   const hasMath = segments.some((s) => s.type === 'math');
 

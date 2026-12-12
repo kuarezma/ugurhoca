@@ -167,9 +167,9 @@ export const GUEST_QUESTIONS: Record<number, GuestQuestion[]> = {
       question:
         'Bir laboratuvar incelemesinde mikroorganizmanın kütlesi $0,0000048\\text{ gram}$ olarak ölçülmüştür. Bu kütlenin kilogram cinsinden bilimsel gösterimi aşağıdakilerden hangisidir? ($1\\text{ kg} = 1000\\text{ g}$)',
       options: [
-        '4,8 \\times 10^{-6}',
-        '4,8 \\times 10^{-8}',
-        '4,8 \\times 10^{-9}',
+        '4{,}8 \\times 10^{-6}',
+        '4{,}8 \\times 10^{-8}',
+        '4{,}8 \\times 10^{-9}',
         '48 \\times 10^{-10}',
       ],
       correct_index: 2,

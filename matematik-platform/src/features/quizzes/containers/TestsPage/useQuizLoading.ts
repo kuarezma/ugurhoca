@@ -8,6 +8,9 @@ import { useToast } from '@/components/Toast';
 import {
   getQuizDraft,
   clearQuizDraft,
+  hasQuizDraftProgress,
+  sanitizeQuizDraftRubricEvaluations,
+  sanitizeQuizDraftTextAnswers,
   type QuizDraft,
 } from '@/features/quizzes/lib/quizDraftStorage';
 import { getCurrentUserProfile } from '@/lib/auth-client';
@@ -36,6 +39,8 @@ type UseQuizLoadingProps = {
   setQuizStarted: Dispatch<SetStateAction<boolean>>;
   setCurrentQuestion: Dispatch<SetStateAction<number>>;
   setAnswers: Dispatch<SetStateAction<{ [key: number]: number }>>;
+  setTextAnswers: Dispatch<SetStateAction<Record<number, string>>>;
+  setRubricEvaluations: Dispatch<SetStateAction<Record<number, number[]>>>;
   setSelectedAnswer: Dispatch<SetStateAction<number | null>>;
   setShowResult: Dispatch<SetStateAction<boolean>>;
   setStartTime: Dispatch<SetStateAction<number | null>>;
@@ -65,6 +70,8 @@ export function useQuizLoading({
   setQuizStarted,
   setCurrentQuestion,
   setAnswers,
+  setTextAnswers,
+  setRubricEvaluations,
   setSelectedAnswer,
   setShowResult,
   setStartTime,
@@ -174,11 +181,35 @@ export function useQuizLoading({
       const success = await loadQuizQuestions(targetQuiz.id);
       if (!success) return;
 
+      const restoredTextAnswers = sanitizeQuizDraftTextAnswers(
+        draft.textAnswers,
+      );
+      const restoredRubricEvaluations = sanitizeQuizDraftRubricEvaluations(
+        draft.rubricEvaluations,
+      );
+      const restoredAnswers: { [key: number]: number } = {
+        ...(draft.answers || {}),
+      };
+      for (const key of Object.keys(restoredTextAnswers)) {
+        const idx = Number(key);
+        if (restoredAnswers[idx] === undefined) {
+          restoredAnswers[idx] = 0;
+        }
+      }
+      for (const key of Object.keys(restoredRubricEvaluations)) {
+        const idx = Number(key);
+        if (restoredAnswers[idx] === undefined) {
+          restoredAnswers[idx] = 0;
+        }
+      }
+
       setSelectedQuiz(targetQuiz);
       startTransition(() => setQuizStarted(true));
       setCurrentQuestion(draft.currentQuestion);
-      setAnswers(draft.answers || {});
-      setSelectedAnswer(draft.answers[draft.currentQuestion] ?? null);
+      setAnswers(restoredAnswers);
+      setTextAnswers(restoredTextAnswers);
+      setRubricEvaluations(restoredRubricEvaluations);
+      setSelectedAnswer(restoredAnswers[draft.currentQuestion] ?? null);
       setShowResult(false);
       setStartTime(draft.startTime || Date.now());
       setTimeLeft(draft.timeLeft);
@@ -201,10 +232,12 @@ export function useQuizLoading({
       setFlaggedQuestions,
       setQuestionTimes,
       setQuizStarted,
+      setRubricEvaluations,
       setSelectedAnswer,
       setSelectedQuiz,
       setShowResult,
       setStartTime,
+      setTextAnswers,
       setTimeLeft,
       showToast,
       user?.id,
@@ -222,11 +255,7 @@ export function useQuizLoading({
   const startQuiz = useCallback(
     async (quiz: Quiz) => {
       const existingDraft = getQuizDraft(quiz.id, user?.id ?? null);
-      if (
-        existingDraft &&
-        (Object.keys(existingDraft.answers).length > 0 ||
-          existingDraft.currentQuestion > 0)
-      ) {
+      if (existingDraft && hasQuizDraftProgress(existingDraft)) {
         await handleResumeDraft(existingDraft);
         return;
       }
@@ -238,6 +267,8 @@ export function useQuizLoading({
       startTransition(() => setQuizStarted(true));
       setCurrentQuestion(0);
       setAnswers({});
+      setTextAnswers({});
+      setRubricEvaluations({});
       setSelectedAnswer(null);
       setShowResult(false);
       setStartTime(Date.now());
@@ -255,10 +286,12 @@ export function useQuizLoading({
       setFlaggedQuestions,
       setQuestionTimes,
       setQuizStarted,
+      setRubricEvaluations,
       setSelectedAnswer,
       setSelectedQuiz,
       setShowResult,
       setStartTime,
+      setTextAnswers,
       setTimeLeft,
       user?.id,
     ],

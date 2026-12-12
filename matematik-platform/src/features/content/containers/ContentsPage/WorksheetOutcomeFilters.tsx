@@ -1,5 +1,6 @@
 import type { ContentDocument } from '@/types';
 import type { Dispatch, SetStateAction } from 'react';
+import { matchesContentSearchText } from '@/features/content/utils';
 
 import {
   WorksheetGradeSelection,
@@ -64,10 +65,8 @@ export function WorksheetOutcomeFilters({
         .filter(
           (entry) =>
             entry.count > 0 ||
-            (searchTerm.trim() &&
-              entry.outcome
-                .toLowerCase()
-                .includes(searchTerm.trim().toLowerCase())),
+            (Boolean(searchTerm.trim()) &&
+              matchesContentSearchText(entry.outcome, searchTerm)),
         )
         .map((entry) => {
           const isSelected = selectedWorksheetOutcome === entry.outcome;

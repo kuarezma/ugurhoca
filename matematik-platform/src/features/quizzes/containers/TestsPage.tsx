@@ -178,6 +178,8 @@ export default function TestsPage({
     timeLeft,
     selectedQuiz,
     answers,
+    textAnswers,
+    rubricEvaluations,
     currentQuestion,
     flaggedQuestions,
     questionTimes,
@@ -231,6 +233,8 @@ export default function TestsPage({
     setQuizStarted,
     setCurrentQuestion,
     setAnswers,
+    setTextAnswers,
+    setRubricEvaluations,
     setSelectedAnswer,
     setShowResult,
     setStartTime,
@@ -277,6 +281,8 @@ export default function TestsPage({
 
   const {
     selectAnswer,
+    updateTextAnswer,
+    toggleRubricEvaluation,
     clearAnswer,
     maxOptionsCount,
     toggleFlagQuestion,
@@ -288,6 +294,10 @@ export default function TestsPage({
     currentQuestion,
     setSelectedAnswer,
     setAnswers,
+    textAnswers,
+    setTextAnswers,
+    rubricEvaluations,
+    setRubricEvaluations,
     quizQuestions,
     setFlaggedQuestions,
     setCurrentQuestion,
@@ -465,9 +475,9 @@ export default function TestsPage({
         isOpticalSheetOpen={isOpticalSheetOpen}
         isGlossaryOpen={isGlossaryOpen}
         textAnswers={textAnswers}
-        setTextAnswers={setTextAnswers}
+        onTextAnswerChange={updateTextAnswer}
         rubricEvaluations={rubricEvaluations}
-        setRubricEvaluations={setRubricEvaluations}
+        onToggleRubric={toggleRubricEvaluation}
       />
     );
   }

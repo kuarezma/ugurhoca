@@ -1,5 +1,4 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { startTransition } from 'react';
 
 import { ContentCategoryChips } from '@/features/content/components/ContentCategoryChips';
 
@@ -49,13 +48,10 @@ type ContentFiltersProps = {
   searchTerm: string;
   worksheetSortBy: ContentSortOrder;
   activeTotalResults: number;
+  resultLabel: string;
+  hasSecondaryGradeContent?: boolean;
   viewMode: ContentViewMode;
-  resetWorksheetHierarchy: () => void;
-  updateWorksheetBrowserUrl: (
-    grade: WorksheetGradeSelection | null,
-    outcome?: string | null,
-  ) => void;
-  setSelectedGrade: Dispatch<SetStateAction<ContentGradeFilter>>;
+  handleGradeChange: (grade: string) => void;
   handleTypeChange: (type: string) => void;
 };
 
@@ -80,10 +76,10 @@ export function ContentFilters({
   searchTerm,
   worksheetSortBy,
   activeTotalResults,
+  resultLabel,
+  hasSecondaryGradeContent = false,
   viewMode,
-  resetWorksheetHierarchy,
-  updateWorksheetBrowserUrl,
-  setSelectedGrade,
+  handleGradeChange,
   handleTypeChange,
 }: ContentFiltersProps) {
   return (
@@ -128,6 +124,7 @@ export function ContentFilters({
         onSortChange={isWorksheetBrowser ? setWorksheetSortBy : setSortBy}
         onViewModeChange={setViewMode}
         quickFilter={quickFilter}
+        resultSummaryLabel={resultLabel}
         searchPlaceholder={searchPlaceholder}
         searchTerm={searchTerm}
         sortBy={isWorksheetBrowser ? worksheetSortBy : sortBy}
@@ -137,40 +134,14 @@ export function ContentFilters({
         <div className="mt-5 border-t border-border-default dark:border-border-default pt-4">
           <ContentCategoryChips
             showGrades={!isWorksheetBrowser}
+            hasSecondaryGradeContent={hasSecondaryGradeContent}
             selectedGrade={
               isWorksheetBrowser
                 ? String(selectedWorksheetGrade ?? 'all')
                 : String(selectedGrade)
             }
             selectedType={selectedType}
-            onSelectGrade={(g) => {
-              if (isWorksheetBrowser) {
-                if (g === 'all') {
-                  resetWorksheetHierarchy();
-                  updateWorksheetBrowserUrl(null);
-                } else {
-                  const nextGrade =
-                    g === 'Mezun'
-                      ? 'Mezun'
-                      : (Number(g) as WorksheetGradeSelection);
-                  updateWorksheetBrowserUrl(nextGrade);
-                  void loadWorksheetGradeDocuments(nextGrade);
-                }
-                return;
-              }
-              startTransition(() => {
-                if (g === 'all') setSelectedGrade('all');
-                else if (g === 'Mezun') setSelectedGrade('Mezun');
-                else setSelectedGrade(Number(g));
-              });
-              const url = new URL(window.location.href);
-              if (g === 'all') {
-                url.searchParams.delete('grade');
-              } else {
-                url.searchParams.set('grade', g);
-              }
-              window.history.pushState({}, '', url.toString());
-            }}
+            onSelectGrade={handleGradeChange}
             onSelectType={(t) => handleTypeChange(t)}
           />
         </div>

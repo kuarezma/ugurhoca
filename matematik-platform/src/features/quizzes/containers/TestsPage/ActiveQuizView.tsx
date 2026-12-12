@@ -73,9 +73,9 @@ type ActiveQuizViewProps = {
   isOpticalSheetOpen: boolean;
   isGlossaryOpen: boolean;
   textAnswers?: Record<number, string>;
-  setTextAnswers?: Dispatch<SetStateAction<Record<number, string>>>;
+  onTextAnswerChange?: (text: string, targetQuestionIndex?: number) => void;
   rubricEvaluations?: Record<number, number[]>;
-  setRubricEvaluations?: Dispatch<SetStateAction<Record<number, number[]>>>;
+  onToggleRubric?: (rubricIndex: number, targetQuestionIndex?: number) => void;
 };
 
 export function ActiveQuizView({
@@ -133,14 +133,15 @@ export function ActiveQuizView({
   isOpticalSheetOpen,
   isGlossaryOpen,
   textAnswers = {},
-  setTextAnswers,
+  onTextAnswerChange,
   rubricEvaluations = {},
-  setRubricEvaluations,
+  onToggleRubric,
 }: ActiveQuizViewProps) {
   const isCurrentAnswered =
     selectedAnswer !== null ||
     (textAnswers[currentQuestion] !== undefined &&
-      textAnswers[currentQuestion].trim().length > 0);
+      textAnswers[currentQuestion].trim().length > 0) ||
+    (rubricEvaluations[currentQuestion]?.length ?? 0) > 0;
   return (
     <main
       className={`page-surface testler-page min-h-screen gradient-bg flex flex-col items-center justify-center p-3 sm:p-6 transition-all ${
@@ -263,21 +264,9 @@ export function ActiveQuizView({
               setShowSmartboardSolution={setShowSmartboardSolution}
               showSmartboardSolution={showSmartboardSolution}
               textAnswers={textAnswers}
-              onTextAnswerChange={(text, qIdx) => {
-                const targetIdx = qIdx !== undefined ? qIdx : currentQuestion;
-                setTextAnswers?.((prev) => ({ ...prev, [targetIdx]: text }));
-              }}
+              onTextAnswerChange={onTextAnswerChange}
               rubricEvaluations={rubricEvaluations}
-              onToggleRubric={(rIdx, qIdx) => {
-                const targetIdx = qIdx !== undefined ? qIdx : currentQuestion;
-                setRubricEvaluations?.((prev) => {
-                  const current = prev[targetIdx] || [];
-                  const next = current.includes(rIdx)
-                    ? current.filter((x) => x !== rIdx)
-                    : [...current, rIdx];
-                  return { ...prev, [targetIdx]: next };
-                });
-              }}
+              onToggleRubric={onToggleRubric}
               onOpenScratchpad={() => setIsScratchpadOpen(true)}
             />
 
@@ -297,7 +286,7 @@ export function ActiveQuizView({
                 onClick={nextQuestion}
                 disabled={!isCurrentAnswered}
                 className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
-                  selectedAnswer !== null
+                  isCurrentAnswered
                     ? 'hover:-translate-y-0.5 bg-accent-bg hover:bg-accent-bg text-primary dark:text-primary shadow-btn-3d-green active:translate-y-1 active:shadow-none'
                     : 'bg-surface-2 dark:bg-surface-3/60 text-tertiary dark:text-secondary border border-border-default dark:border-transparent cursor-not-allowed'
                 }`}

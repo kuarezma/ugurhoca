@@ -112,7 +112,8 @@ export function useQuizResult({
     const mistakes = quizQuestions.filter((q, i) => {
       const answered =
         answers[i] !== undefined ||
-        (textAnswers[i] !== undefined && textAnswers[i].trim().length > 0);
+        (textAnswers[i] !== undefined && textAnswers[i].trim().length > 0) ||
+        (rubricEvaluations[i]?.length ?? 0) > 0;
       return answered && !isQuestionCorrect(q, i);
     });
 
@@ -121,7 +122,10 @@ export function useQuizResult({
       quizQuestions.forEach((q, i) => {
         if (answers[i] !== undefined) {
           userAnswersMap[q.id] = answers[i];
-        } else if (textAnswers[i] !== undefined) {
+        } else if (
+          (textAnswers[i] !== undefined && textAnswers[i].trim().length > 0) ||
+          (rubricEvaluations[i]?.length ?? 0) > 0
+        ) {
           userAnswersMap[q.id] = isQuestionCorrect(q, i) ? 1 : 0;
         }
       });
@@ -213,6 +217,7 @@ export function useQuizResult({
     isQuestionCorrect,
     quizQuestions,
     resultSavedRef,
+    rubricEvaluations,
     selectedQuiz,
     setActiveDraft,
     showToast,

@@ -27,14 +27,15 @@ type CurriculumCard = CurriculumCardInput & {
   gradeBadgeStyle: string;
 };
 
-const gradeVisualMeta: Record<
-  5 | 6 | 7 | 8,
-  Omit<CurriculumCard, keyof CurriculumCardInput>
-> = {
+type GradeVisualMeta = Omit<
+  CurriculumCard,
+  keyof CurriculumCardInput | 'href'
+>;
+
+const gradeVisualMeta: Record<5 | 6 | 7 | 8, GradeVisualMeta> = {
   5: {
     gradeLabel: '5. Sınıf',
     badge: 'Maarif Modeli',
-    href: '/icerikler?grade=5',
     image: '/images/grades/grade-5-math.webp',
     imageAlt: 'Açıölçer, pergel ve geometrik cisimlerin üç boyutlu çizimi',
     cardBorder: 'border-sky-200/80 dark:border-sky-400/20',
@@ -45,7 +46,6 @@ const gradeVisualMeta: Record<
   6: {
     gradeLabel: '6. Sınıf',
     badge: 'Maarif Modeli',
-    href: '/icerikler?grade=6',
     image: '/images/grades/grade-6-math.webp',
     imageAlt: 'Kesir dilimlerinin ve kefeli terazinin üç boyutlu çizimi',
     cardBorder: 'border-amber-200/80 dark:border-amber-400/20',
@@ -56,7 +56,6 @@ const gradeVisualMeta: Record<
   7: {
     gradeLabel: '7. Sınıf',
     badge: 'Maarif Modeli',
-    href: '/icerikler?grade=7',
     image: '/images/grades/grade-7-math.webp',
     imageAlt: 'Kareli düzlemde bir küp ve saydam çokyüzlü',
     cardBorder: 'border-violet-200/80 dark:border-violet-400/20',
@@ -67,7 +66,6 @@ const gradeVisualMeta: Record<
   8: {
     gradeLabel: '8. Sınıf',
     badge: 'LGS Hazırlık',
-    href: '/icerikler?grade=8',
     image: '/images/grades/grade-8-lgs.webp',
     imageAlt: 'Gönye, sütun grafiği ve mezuniyet kepinin üç boyutlu çizimi',
     cardBorder: 'border-emerald-300/90 dark:border-emerald-400/30',
@@ -75,6 +73,15 @@ const gradeVisualMeta: Record<
     gradeBadgeStyle:
       'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200 border-emerald-300/80 dark:border-emerald-700/60 backdrop-blur-md',
   },
+};
+
+const buildWeeklyCurriculumHref = (input: CurriculumCardInput): string => {
+  const params = new URLSearchParams({
+    type: 'yaprak-test',
+    grade: String(input.grade),
+    q: input.topic,
+  });
+  return `/icerikler?${params.toString()}`;
 };
 
 const defaultInputs: readonly CurriculumCardInput[] = [
@@ -135,6 +142,7 @@ export function HomeWeeklyCurriculumSection({
   const cards: CurriculumCard[] = resolvedInputs.map((input) => ({
     ...input,
     ...gradeVisualMeta[input.grade],
+    href: buildWeeklyCurriculumHref(input),
   }));
 
   return (

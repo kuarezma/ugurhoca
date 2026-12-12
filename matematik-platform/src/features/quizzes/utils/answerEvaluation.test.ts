@@ -75,5 +75,45 @@ describe('answerEvaluation', () => {
       expect(evaluateShortAnswer('', '5')).toBe(false);
       expect(evaluateShortAnswer('abc', '5')).toBe(false);
     });
+
+    it('kök ifadesinin yalnızca katsayısını doğru kabul etmez', () => {
+      const expected = '40√3|40\\sqrt{3}|40 kök 3|40 kok 3';
+      expect(evaluateShortAnswer('40√3', expected)).toBe(true);
+      expect(evaluateShortAnswer('40sqrt(3)', expected)).toBe(true);
+      expect(evaluateShortAnswer('40 kök 3', expected)).toBe(true);
+      expect(evaluateShortAnswer('40', expected)).toBe(false);
+      expect(evaluateShortAnswer('40√2', expected)).toBe(false);
+      expect(evaluateShortAnswer('41√3', expected)).toBe(false);
+    });
+
+    it('kesilmemiş sayısal önekleri ve sıfır paydalı kesirleri reddeder', () => {
+      expect(evaluateShortAnswer('224', '224')).toBe(true);
+      expect(evaluateShortAnswer('224+5', '224')).toBe(false);
+      expect(evaluateShortAnswer('224/0', '224')).toBe(false);
+      expect(evaluateShortAnswer('30/0', '30')).toBe(false);
+      expect(evaluateShortAnswer('12abc', '12')).toBe(false);
+    });
+
+    it('farklı ölçü birimlerini eşitlemez', () => {
+      const expected = '36|36 cm';
+      expect(evaluateShortAnswer('36', expected)).toBe(true);
+      expect(evaluateShortAnswer('36 cm', expected)).toBe(true);
+      expect(evaluateShortAnswer('36cm', expected)).toBe(true);
+      expect(evaluateShortAnswer('36 m', expected)).toBe(false);
+      expect(evaluateShortAnswer('36 km', expected)).toBe(false);
+    });
+  });
+
+  describe('parseNumericValue güvenlik', () => {
+    it('yalnızca tam sayısal/kesir/yüzde metinlerini sayıya çevirir', () => {
+      expect(parseNumericValue('40')).toBe(40);
+      expect(parseNumericValue('2,5')).toBe(2.5);
+      expect(parseNumericValue('1/2')).toBe(0.5);
+      expect(parseNumericValue('40√3')).toBeNull();
+      expect(parseNumericValue('224+5')).toBeNull();
+      expect(parseNumericValue('224/0')).toBeNull();
+      expect(parseNumericValue('36 m')).toBeNull();
+      expect(parseNumericValue('12abc')).toBeNull();
+    });
   });
 });

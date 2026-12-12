@@ -11,6 +11,10 @@ type UseQuizAnswersProps = {
   currentQuestion: number;
   setSelectedAnswer: Dispatch<SetStateAction<number | null>>;
   setAnswers: Dispatch<SetStateAction<{ [key: number]: number }>>;
+  textAnswers: Record<number, string>;
+  setTextAnswers: Dispatch<SetStateAction<Record<number, string>>>;
+  rubricEvaluations: Record<number, number[]>;
+  setRubricEvaluations: Dispatch<SetStateAction<Record<number, number[]>>>;
   quizQuestions: QuizQuestion[];
   setFlaggedQuestions: Dispatch<SetStateAction<Set<number>>>;
   setCurrentQuestion: Dispatch<SetStateAction<number>>;
@@ -31,6 +35,10 @@ export function useQuizAnswers({
   currentQuestion,
   setSelectedAnswer,
   setAnswers,
+  textAnswers,
+  setTextAnswers,
+  rubricEvaluations,
+  setRubricEvaluations,
   quizQuestions,
   setFlaggedQuestions,
   setCurrentQuestion,
@@ -62,10 +70,84 @@ export function useQuizAnswers({
     }
   };
 
+  const syncWrittenQuestionMarker = (qIdx: number, isAnswered: boolean) => {
+    if (isAnswered) {
+      setAnswers((prev) => (prev[qIdx] !== undefined ? prev : { ...prev, [qIdx]: 0 }));
+      if (qIdx === currentQuestion) {
+        setSelectedAnswer((prev) => (prev !== null ? prev : 0));
+      }
+    } else {
+      setAnswers((prev) => {
+        if (!(qIdx in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[qIdx];
+        return copy;
+      });
+      if (qIdx === currentQuestion) {
+        setSelectedAnswer(null);
+      }
+    }
+  };
+
+  const updateTextAnswer = (text: string, targetQuestionIndex?: number) => {
+    const qIdx =
+      targetQuestionIndex !== undefined ? targetQuestionIndex : currentQuestion;
+    setTextAnswers((prev) => {
+      if (text.length === 0) {
+        if (!(qIdx in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[qIdx];
+        return copy;
+      }
+      return { ...prev, [qIdx]: text };
+    });
+    const hasText = text.trim().length > 0;
+    const hasRubric = (rubricEvaluations[qIdx]?.length ?? 0) > 0;
+    syncWrittenQuestionMarker(qIdx, hasText || hasRubric);
+  };
+
+  const toggleRubricEvaluation = (
+    rubricIndex: number,
+    targetQuestionIndex?: number,
+  ) => {
+    const qIdx =
+      targetQuestionIndex !== undefined ? targetQuestionIndex : currentQuestion;
+    const currentItems = rubricEvaluations[qIdx] || [];
+    const nextItems = currentItems.includes(rubricIndex)
+      ? currentItems.filter((item) => item !== rubricIndex)
+      : [...currentItems, rubricIndex];
+
+    setRubricEvaluations((prev) => {
+      if (nextItems.length === 0) {
+        if (!(qIdx in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[qIdx];
+        return copy;
+      }
+      return { ...prev, [qIdx]: nextItems };
+    });
+
+    const hasText = (textAnswers[qIdx] ?? '').trim().length > 0;
+    syncWrittenQuestionMarker(qIdx, nextItems.length > 0 || hasText);
+  };
+
   const clearAnswer = (targetQuestionIndex?: number) => {
     const qIdx =
       targetQuestionIndex !== undefined ? targetQuestionIndex : currentQuestion;
     setAnswers((prev) => {
+      if (!(qIdx in prev)) return prev;
+      const copy = { ...prev };
+      delete copy[qIdx];
+      return copy;
+    });
+    setTextAnswers((prev) => {
+      if (!(qIdx in prev)) return prev;
+      const copy = { ...prev };
+      delete copy[qIdx];
+      return copy;
+    });
+    setRubricEvaluations((prev) => {
+      if (!(qIdx in prev)) return prev;
       const copy = { ...prev };
       delete copy[qIdx];
       return copy;
@@ -113,6 +195,8 @@ export function useQuizAnswers({
     setQuizQuestions(mistakeQuestions);
     setCurrentQuestion(0);
     setAnswers({});
+    setTextAnswers({});
+    setRubricEvaluations({});
     setSelectedAnswer(null);
     setShowResult(false);
     startTransition(() => setQuizStarted(true));
@@ -142,6 +226,8 @@ export function useQuizAnswers({
     setQuizQuestions(pkg.questions);
     setCurrentQuestion(0);
     setAnswers({});
+    setTextAnswers({});
+    setRubricEvaluations({});
     setSelectedAnswer(null);
     setShowResult(false);
     startTransition(() => setQuizStarted(true));
@@ -174,6 +260,8 @@ export function useQuizAnswers({
   };
   return {
     selectAnswer,
+    updateTextAnswer,
+    toggleRubricEvaluation,
     clearAnswer,
     maxOptionsCount,
     toggleFlagQuestion,

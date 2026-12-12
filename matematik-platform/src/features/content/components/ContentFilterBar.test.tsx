@@ -66,4 +66,26 @@ describe('ContentFilterBar', () => {
     // Total results label
     expect(screen.getByText('42 içerik bulundu')).toBeInTheDocument();
   });
+
+  it('uses resultSummaryLabel when provided so grade picker never labels grades as içerik', () => {
+    render(
+      <ContentFilterBar
+        isWorksheetBrowser
+        onClearSearch={vi.fn()}
+        onQuickFilterChange={vi.fn()}
+        onSearchChange={vi.fn()}
+        onSortChange={vi.fn()}
+        onViewModeChange={vi.fn()}
+        quickFilter="all"
+        resultSummaryLabel="4 sınıf düzeyi bulundu"
+        searchTerm=""
+        sortBy="curriculum"
+        totalResults={4}
+        viewMode="grid"
+      />,
+    );
+
+    expect(screen.getByText('4 sınıf düzeyi bulundu')).toBeInTheDocument();
+    expect(screen.queryByText(/içerik bulundu/i)).not.toBeInTheDocument();
+  });
 });

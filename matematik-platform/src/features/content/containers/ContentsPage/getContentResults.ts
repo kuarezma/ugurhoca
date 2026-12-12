@@ -1,5 +1,6 @@
 import type { AppUser, ContentDocument } from '@/types';
 
+import { CONTENT_TYPE_MAPPING } from '@/features/content/constants';
 import { useContentCompletion } from '@/features/content/hooks/useContentCompletion';
 import { useCloudFavorites } from '@/features/content/hooks/useCloudFavorites';
 
@@ -10,6 +11,13 @@ import type {
 } from '@/features/content/types';
 
 import {
+  matchesContentSearchText,
+  normalizeContentSearchText,
+} from '@/features/content/utils';
+import {
+  getWorksheetVisibleDescription,
+  isSecondaryContentGrade,
+  isWorksheetType,
   resolveWorksheetOutcome,
   sortWorksheetDocuments,
   WORKSHEET_GRADE_OPTIONS,
@@ -24,6 +32,8 @@ import { WorksheetGradeSelection } from './helpers';
 
 type GetContentResultsProps = {
   documents: ContentDocument[];
+  totalCount?: number;
+  debouncedSearch?: string;
   quickFilter: ContentQuickFilter;
   isFavorite: ReturnType<typeof useCloudFavorites>['isFavorite'];
   isCompleted: ReturnType<typeof useContentCompletion>['isCompleted'];
@@ -37,11 +47,64 @@ type GetContentResultsProps = {
   worksheetSortBy: ContentSortOrder;
   selectedWorksheetOutcome: string | null;
   isWorksheetBrowser: boolean;
+  showSecondaryWorksheetGrades?: boolean;
   user: AppUser | null;
+};
+
+const matchesQuickFilter = (
+  document: ContentDocument,
+  quickFilter: ContentQuickFilter,
+  isFavorite: GetContentResultsProps['isFavorite'],
+  isCompleted: GetContentResultsProps['isCompleted'],
+): boolean => {
+  if (quickFilter === 'favorites' && !isFavorite(document.id)) {
+    return false;
+  }
+  if (quickFilter === 'completed' && !isCompleted(document.id)) {
+    return false;
+  }
+  if (
+    quickFilter === 'with_solution' &&
+    !document.solution_url &&
+    !document.answer_key_text
+  ) {
+    return false;
+  }
+  if (
+    quickFilter === 'with_video' &&
+    !document.video_url &&
+    document.type !== 'ders-videolari'
+  ) {
+    return false;
+  }
+  return true;
+};
+
+const matchesDocumentSearch = (
+  document: ContentDocument,
+  searchTerm: string,
+  resolvedOutcome?: string | null,
+): boolean => {
+  const normalizedQuery = normalizeContentSearchText(searchTerm);
+  if (!normalizedQuery) return true;
+
+  const visibleDescription = getWorksheetVisibleDescription(document);
+  const fields = [
+    document.title,
+    visibleDescription,
+    document.learning_outcome,
+    resolvedOutcome,
+  ];
+
+  return fields.some(
+    (field) => Boolean(field) && matchesContentSearchText(field, normalizedQuery),
+  );
 };
 
 export function getContentResults({
   documents,
+  totalCount = 0,
+  debouncedSearch = '',
   quickFilter,
   isFavorite,
   isCompleted,
@@ -55,49 +118,39 @@ export function getContentResults({
   worksheetSortBy,
   selectedWorksheetOutcome,
   isWorksheetBrowser,
+  showSecondaryWorksheetGrades = false,
   user,
 }: GetContentResultsProps) {
+  const trimmedSearch = searchTerm.trim();
+
   const rawFilteredContents = documents.filter((content) => {
-    if (quickFilter === 'favorites' && !isFavorite(content.id)) {
+    if (!matchesQuickFilter(content, quickFilter, isFavorite, isCompleted)) {
       return false;
     }
-    if (quickFilter === 'completed' && !isCompleted(content.id)) {
-      return false;
-    }
-    if (
-      quickFilter === 'with_solution' &&
-      !content.solution_url &&
-      !content.answer_key_text
-    ) {
-      return false;
-    }
-    if (
-      quickFilter === 'with_video' &&
-      !content.video_url &&
-      content.type !== 'ders-videolari'
-    ) {
-      return false;
-    }
-    if (!searchTerm.trim()) return true;
+    if (!trimmedSearch) return true;
+
+    const normalizedSelectedType =
+      CONTENT_TYPE_MAPPING[selectedType] || selectedType;
     if (
       typeof selectedGrade === 'number' &&
-      isCurriculumTopic(selectedGrade, searchTerm.trim()) &&
-      (selectedType === 'ders-notlari' || selectedType === 'yaprak-test')
+      isCurriculumTopic(selectedGrade, trimmedSearch) &&
+      (normalizedSelectedType === 'ders-notlari' ||
+        normalizedSelectedType === 'yaprak-test')
     ) {
       return matchesCurriculumDocument(
         content,
         selectedGrade,
-        searchTerm.trim(),
-        selectedType,
+        trimmedSearch,
+        normalizedSelectedType,
       );
     }
-    const term = searchTerm.toLowerCase();
-    return (
-      Boolean(content.title && content.title.toLowerCase().includes(term)) ||
-      Boolean(
-        content.description && content.description.toLowerCase().includes(term),
-      )
-    );
+
+    const mappedDocType = CONTENT_TYPE_MAPPING[content.type] || content.type;
+    const resolvedOutcome = isWorksheetType(mappedDocType)
+      ? resolveWorksheetOutcome(content)
+      : null;
+
+    return matchesDocumentSearch(content, trimmedSearch, resolvedOutcome);
   });
 
   const filteredContents =
@@ -106,34 +159,34 @@ export function getContentResults({
       : rawFilteredContents;
 
   const filteredWorksheetGrades = WORKSHEET_GRADE_OPTIONS.filter((grade) => {
-    if (!searchTerm.trim()) {
+    if (!trimmedSearch) {
       return true;
     }
 
-    const label = grade === 'Mezun' ? 'mezun' : `${grade}. sınıf`;
-    return label.toLowerCase().includes(searchTerm.trim().toLowerCase());
+    const label = grade === 'Mezun' ? 'Mezun' : `${grade}. Sınıf`;
+    return matchesContentSearchText(label, trimmedSearch);
   });
+
+  const primaryWorksheetGrades = filteredWorksheetGrades.filter(
+    (grade) => !isSecondaryContentGrade(grade),
+  );
+  const secondaryWorksheetGrades = filteredWorksheetGrades.filter((grade) =>
+    isSecondaryContentGrade(grade),
+  );
+  const areSecondaryWorksheetGradesVisible =
+    showSecondaryWorksheetGrades || Boolean(trimmedSearch);
+  const visibleWorksheetGrades = areSecondaryWorksheetGradesVisible
+    ? filteredWorksheetGrades
+    : primaryWorksheetGrades;
 
   const curriculumWorksheetTopic =
     typeof selectedWorksheetGrade === 'number' &&
-    isCurriculumTopic(selectedWorksheetGrade, searchTerm.trim())
-      ? searchTerm.trim()
+    isCurriculumTopic(selectedWorksheetGrade, trimmedSearch)
+      ? trimmedSearch
       : null;
-  const matchingWorksheetDocuments =
-    curriculumWorksheetTopic && typeof selectedWorksheetGrade === 'number'
-      ? worksheetDocuments.filter((document) =>
-          matchesCurriculumDocument(
-            document,
-            selectedWorksheetGrade,
-            curriculumWorksheetTopic,
-            'yaprak-test',
-          ),
-        )
-      : worksheetDocuments;
-  const worksheetDocumentGroups = matchingWorksheetDocuments.reduce<
-    Record<string, ContentDocument[]>
-  >((groups, document) => {
-    const outcome = resolveWorksheetOutcome({
+
+  const resolveOutcomeForGrade = (document: ContentDocument) =>
+    resolveWorksheetOutcome({
       ...document,
       grade:
         document.grade ||
@@ -141,6 +194,36 @@ export function getContentResults({
           ? [selectedWorksheetGrade]
           : null),
     });
+
+  const matchingWorksheetDocuments = worksheetDocuments.filter((document) => {
+    if (!matchesQuickFilter(document, quickFilter, isFavorite, isCompleted)) {
+      return false;
+    }
+
+    if (
+      curriculumWorksheetTopic &&
+      typeof selectedWorksheetGrade === 'number'
+    ) {
+      return matchesCurriculumDocument(
+        document,
+        selectedWorksheetGrade,
+        curriculumWorksheetTopic,
+        'yaprak-test',
+      );
+    }
+
+    if (!trimmedSearch) {
+      return true;
+    }
+
+    const resolvedOutcome = resolveOutcomeForGrade(document);
+    return matchesDocumentSearch(document, trimmedSearch, resolvedOutcome);
+  });
+
+  const worksheetDocumentGroups = matchingWorksheetDocuments.reduce<
+    Record<string, ContentDocument[]>
+  >((groups, document) => {
+    const outcome = resolveOutcomeForGrade(document);
     groups[outcome] = [...(groups[outcome] || []), document];
     return groups;
   }, {});
@@ -174,8 +257,8 @@ export function getContentResults({
     .filter(({ outcome, count }) =>
       curriculumWorksheetTopic
         ? count > 0
-        : searchTerm.trim()
-          ? outcome.toLowerCase().includes(searchTerm.trim().toLowerCase())
+        : trimmedSearch
+          ? count > 0 || matchesContentSearchText(outcome, trimmedSearch)
           : true,
     )
     .sort((left, right) => {
@@ -192,54 +275,13 @@ export function getContentResults({
 
   const filteredWorksheetTests = sortWorksheetDocuments(
     matchingWorksheetDocuments.filter((document) => {
-      if (quickFilter === 'favorites' && !isFavorite(document.id)) {
-        return false;
-      }
-      if (quickFilter === 'completed' && !isCompleted(document.id)) {
-        return false;
-      }
-      if (
-        quickFilter === 'with_solution' &&
-        !document.solution_url &&
-        !document.answer_key_text
-      ) {
-        return false;
-      }
-      if (
-        quickFilter === 'with_video' &&
-        !document.video_url &&
-        document.type !== 'ders-videolari'
-      ) {
-        return false;
-      }
-
       if (selectedWorksheetOutcome) {
-        const docOutcome = resolveWorksheetOutcome({
-          ...document,
-          grade:
-            document.grade ||
-            (typeof selectedWorksheetGrade === 'number'
-              ? [selectedWorksheetGrade]
-              : null),
-        });
-
+        const docOutcome = resolveOutcomeForGrade(document);
         if (docOutcome !== selectedWorksheetOutcome) {
           return false;
         }
       }
-
-      if (!searchTerm.trim() || curriculumWorksheetTopic) {
-        return true;
-      }
-
-      const term = searchTerm.trim().toLowerCase();
-      return (
-        document.title.toLowerCase().includes(term) ||
-        Boolean(
-          document.description &&
-          document.description.toLowerCase().includes(term),
-        )
-      );
+      return true;
     }),
     worksheetSortBy,
   );
@@ -250,17 +292,37 @@ export function getContentResults({
       : 'Sınıf düzeyi ara...'
     : 'İçerik ara...';
 
-  const resultLabel = isWorksheetBrowser
-    ? selectedWorksheetGrade
-      ? `${filteredWorksheetTests.length} içerik bulundu`
-      : `${filteredWorksheetGrades.length} sınıf düzeyi bulundu`
-    : `${filteredContents.length} içerik bulundu`;
+  const isLocalQuickFilter =
+    quickFilter === 'favorites' || quickFilter === 'completed';
+  const isSearchSyncPending =
+    normalizeContentSearchText(searchTerm) !==
+    normalizeContentSearchText(debouncedSearch);
+  const serverTotalCount = Math.max(totalCount, documents.length);
+  const hasUnloadedDocuments = documents.length < serverTotalCount;
 
-  const activeTotalResults = isWorksheetBrowser
-    ? selectedWorksheetGrade
-      ? filteredWorksheetTests.length
-      : filteredWorksheetGrades.length
-    : filteredContents.length;
+  let resultLabel: string;
+  let activeTotalResults: number;
+
+  if (isWorksheetBrowser) {
+    if (selectedWorksheetGrade) {
+      activeTotalResults = filteredWorksheetTests.length;
+      resultLabel = `${filteredWorksheetTests.length} içerik bulundu`;
+    } else {
+      activeTotalResults = visibleWorksheetGrades.length;
+      resultLabel = `${visibleWorksheetGrades.length} sınıf düzeyi bulundu`;
+    }
+  } else if (isLocalQuickFilter || isSearchSyncPending) {
+    activeTotalResults = filteredContents.length;
+    resultLabel = hasUnloadedDocuments
+      ? `${filteredContents.length} içerik (yüklenen ${documents.length}/${serverTotalCount} içinde)`
+      : `${filteredContents.length} içerik bulundu`;
+  } else {
+    activeTotalResults = serverTotalCount;
+    resultLabel =
+      serverTotalCount > filteredContents.length
+        ? `${serverTotalCount} içerik bulundu (${filteredContents.length} gösteriliyor)`
+        : `${serverTotalCount} içerik bulundu`;
+  }
 
   const worksheetGradeLabel =
     selectedWorksheetGrade === 'Mezun'
@@ -273,6 +335,10 @@ export function getContentResults({
   return {
     filteredContents,
     filteredWorksheetGrades,
+    primaryWorksheetGrades,
+    secondaryWorksheetGrades,
+    visibleWorksheetGrades,
+    areSecondaryWorksheetGradesVisible,
     matchingWorksheetDocuments,
     worksheetOutcomeEntries,
     filteredWorksheetTests,

@@ -12,7 +12,10 @@ import {
   HardDrive,
   Sparkles,
 } from 'lucide-react';
-import { type QuizDraft } from '@/features/quizzes/lib/quizDraftStorage';
+import {
+  countQuizDraftAnsweredQuestions,
+  type QuizDraft,
+} from '@/features/quizzes/lib/quizDraftStorage';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Quiz } from '@/types/quiz';
@@ -131,8 +134,8 @@ export function QuizCatalog({
                   <p className="text-xs sm:text-sm text-primary dark:text-tertiary mt-1 max-w-xl">
                     <strong>{activeDraft.quizTitle}</strong> sınavında{' '}
                     {activeDraft.currentQuestion + 1}. soruda kalmıştınız (
-                    {Object.keys(activeDraft.answers).length} cevap işaretli).
-                    Kalan süreniz ve işaretleriniz korundu.
+                    {countQuizDraftAnsweredQuestions(activeDraft)} cevap
+                    işaretli). Kalan süreniz ve işaretleriniz korundu.
                   </p>
                 </div>
               </div>
