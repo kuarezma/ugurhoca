@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 const mocks = vi.hoisted(() => ({
   push: vi.fn(),
   getSession: vi.fn(),
-  rpc: vi.fn(),
+  fetch: vi.fn(),
   signIn: vi.fn(),
   writeToken: vi.fn(),
 }));
@@ -15,12 +15,13 @@ vi.mock('@/lib/auth-client', () => ({
   syncCurrentUserSnapshotCookie: vi.fn(),
 }));
 vi.mock('@/lib/supabase/client', () => ({
-  supabase: { rpc: mocks.rpc, auth: { signInWithPassword: mocks.signIn } },
+  supabase: { auth: { signInWithPassword: mocks.signIn } },
 }));
 import LoginPage from './LoginPage';
 describe('login redirect and errors', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubGlobal('fetch', mocks.fetch);
     mocks.getSession.mockResolvedValue(null);
     mocks.writeToken.mockResolvedValue(true);
     window.history.replaceState({}, '', '/giris');
@@ -56,9 +57,10 @@ describe('login redirect and errors', () => {
       '',
       '/giris?redirect=%2Ficerikler%3Fgrade%3D8',
     );
-    mocks.rpc.mockResolvedValue({
-      data: [{ email: 'ada@ugurhoca.local' }],
-      error: null,
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({ data: { matches: [{ email: 'ada@ugurhoca.local' }] } }),
     });
     mocks.signIn.mockResolvedValue({
       data: { session: { access_token: 'token' } },
@@ -83,9 +85,10 @@ describe('login redirect and errors', () => {
         finishSync = resolve;
       }),
     );
-    mocks.rpc.mockResolvedValue({
-      data: [{ email: 'ada@ugurhoca.local' }],
-      error: null,
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({ data: { matches: [{ email: 'ada@ugurhoca.local' }] } }),
     });
     mocks.signIn.mockResolvedValue({
       data: { session: { access_token: 'token' } },
@@ -106,9 +109,10 @@ describe('login redirect and errors', () => {
   });
   it('stays on the login page with a Turkish message when the session cookie cannot be written', async () => {
     mocks.writeToken.mockResolvedValue(false);
-    mocks.rpc.mockResolvedValue({
-      data: [{ email: 'ada@ugurhoca.local' }],
-      error: null,
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({ data: { matches: [{ email: 'ada@ugurhoca.local' }] } }),
     });
     mocks.signIn.mockResolvedValue({
       data: { session: { access_token: 'token' } },
@@ -137,8 +141,12 @@ describe('login redirect and errors', () => {
     expect(mocks.push).not.toHaveBeenCalled();
   });
   it('hides unknown Supabase errors in Turkish', async () => {
-    mocks.rpc.mockResolvedValue({
-      error: { message: 'internal server detail' },
+    mocks.fetch.mockResolvedValue({
+      ok: false,
+      json: () =>
+        Promise.resolve({
+          error: { message: 'İşlem tamamlanamadı. Lütfen tekrar deneyin.' },
+        }),
     });
     render(<LoginPage />);
     fireEvent.change(screen.getByLabelText('Ad ve soyad'), {

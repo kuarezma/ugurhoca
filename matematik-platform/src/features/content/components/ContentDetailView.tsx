@@ -25,6 +25,7 @@ import {
   getContentPrimaryGradeLabel,
   getDriveId,
   getYouTubeId,
+  isEmbeddablePdfUrl,
 } from '@/features/content/utils';
 import {
   getWorksheetGradeValue,
@@ -54,10 +55,7 @@ export function ContentDetailView({
   const canonicalUrl = `${SITE_URL}/icerikler/${buildDocumentSlug(doc)}`;
   const driveId = doc.file_url ? getDriveId(doc.file_url) : null;
   const youtubeId = doc.video_url ? getYouTubeId(doc.video_url) : null;
-  const isPdf =
-    typeof doc.file_url === 'string' &&
-    (doc.file_url.toLowerCase().includes('.pdf') ||
-      doc.file_url.includes('application/pdf'));
+  const isPdf = isEmbeddablePdfUrl(doc.file_url);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -294,7 +292,6 @@ export function ContentDetailView({
                     src={doc.file_url!}
                     className="h-full min-h-[420px] sm:min-h-[540px] w-full border-0"
                     title={doc.title}
-                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
                   />
                 ) : driveId ? (
                   <iframe

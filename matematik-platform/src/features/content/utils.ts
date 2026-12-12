@@ -37,6 +37,38 @@ export const getDriveId = (url: string) => {
   return null;
 };
 
+/**
+ * Yalnızca CSP `frame-src` tarafından izin verilen güvenilir kaynaklardaki
+ * (yerel `/...`, `ugurhoca.com`, `*.supabase.co`) PDF'ler `<iframe>` içinde
+ * gömülebilir. Üçüncü taraf harici PDF linkleri iframe yerine yeni sekmede açılır.
+ */
+export const isEmbeddablePdfUrl = (url?: string | null): boolean => {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  const looksLikePdf =
+    lower.includes('.pdf') || lower.includes('application/pdf');
+  if (!looksLikePdf) return false;
+
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return true;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === 'ugurhoca.com' ||
+      host === 'www.ugurhoca.com' ||
+      host.endsWith('.supabase.co')
+    );
+  } catch {
+    return false;
+  }
+};
+
 export const formatContentDate = (value?: string | null) => {
   if (!value) return '-';
 

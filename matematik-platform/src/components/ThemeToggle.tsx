@@ -50,6 +50,12 @@ export function FloatingThemeToggle() {
     pathname === '/' ||
     pathname.startsWith('/icerikler') ||
     pathname.startsWith('/araclar') ||
+    pathname.startsWith('/programlar') ||
+    pathname.startsWith('/testler') ||
+    pathname.startsWith('/oyunlar') ||
+    pathname.startsWith('/odevler') ||
+    pathname.startsWith('/ilerleme') ||
+    pathname.startsWith('/profil') ||
     pathname === '/deneme-salonu'
   )
     return null;

@@ -117,4 +117,45 @@ describe('ContentPreviewModal', () => {
       screen.queryByTitle(`${mockDoc.title} — PDF önizleme`),
     ).not.toBeInTheDocument();
   });
+
+  it('embeds trusted local or Supabase PDFs without sandbox and falls back cleanly for external PDFs', () => {
+    const { rerender } = renderModal(
+      <ContentPreviewModal
+        isCompleted={false}
+        onClose={vi.fn()}
+        onDownload={vi.fn()}
+        onToggleAnswerKey={vi.fn()}
+        onToggleCompleted={vi.fn()}
+        previewDoc={{
+          ...mockDoc,
+          file_url: 'https://eqyaltiyuxfnvbpkyhuz.supabase.co/storage/v1/object/public/documents/test.pdf',
+        }}
+        showAnswerKey={false}
+      />,
+    );
+
+    const frame = screen.getByTitle(mockDoc.title);
+    expect(frame.tagName).toBe('IFRAME');
+    expect(frame).not.toHaveAttribute('sandbox');
+
+    rerender(
+      <ContentPreviewModal
+        isCompleted={false}
+        onClose={vi.fn()}
+        onDownload={vi.fn()}
+        onToggleAnswerKey={vi.fn()}
+        onToggleCompleted={vi.fn()}
+        previewDoc={{
+          ...mockDoc,
+          file_url: 'https://dersmatematik.net/harici-yazili.pdf',
+        }}
+        showAnswerKey={false}
+      />,
+    );
+
+    expect(screen.queryByTitle(mockDoc.title)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Yeni Sekmede Görüntüle/i }),
+    ).toHaveAttribute('href', 'https://dersmatematik.net/harici-yazili.pdf');
+  });
 });

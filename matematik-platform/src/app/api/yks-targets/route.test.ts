@@ -34,7 +34,9 @@ describe('Public program catalog caching', () => {
       ]);
       for (const response of [yks, lgs]) {
         expect(response.headers.get('Cache-Control')).toBe(
-          error ? 'no-store' : 'public, max-age=300, s-maxage=3600',
+          error
+            ? 'no-store'
+            : 'public, max-age=300, s-maxage=86400, stale-while-revalidate=86400',
         );
       }
       expect(loadYksProgramPageData).toHaveBeenCalledWith(2026);

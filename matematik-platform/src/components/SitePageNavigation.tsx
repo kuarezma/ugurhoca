@@ -6,6 +6,7 @@ import { Menu, MessageCircle, Search, X } from 'lucide-react';
 import { SafeLink } from './SafeLink';
 import { ThemeToggle } from './ThemeToggle';
 import { useClientPathname } from '@/hooks/useClientPathname';
+import { getClientSession } from '@/lib/auth-client';
 
 const sections = [
   { href: '/icerikler', label: 'İçerikler' },
@@ -17,8 +18,8 @@ const sections = [
 ];
 
 export function SitePageNavigation({
-  accountHref = '/profil',
-  accountLabel = 'Hesabım',
+  accountHref,
+  accountLabel,
   hideAccountLink = false,
   rightSlot,
   subtitle,
@@ -30,8 +31,32 @@ export function SitePageNavigation({
   subtitle?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [isSignedIn, setIsSignedIn] = useState(false);
   const pathname = useClientPathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const hasCustomAccount =
+    accountHref !== undefined || accountLabel !== undefined;
+  const resolvedAccountHref =
+    accountHref ?? (isSignedIn ? '/profil' : '/giris');
+  const resolvedAccountLabel =
+    accountLabel ?? (isSignedIn ? 'Hesabım' : 'Giriş Yap');
+
+  useEffect(() => {
+    if (hideAccountLink || hasCustomAccount) return;
+    if (typeof getClientSession !== 'function') return;
+    let active = true;
+    void Promise.resolve(getClientSession())
+      .then((session) => {
+        if (active) setIsSignedIn(Boolean(session));
+      })
+      .catch(() => {
+        if (active) setIsSignedIn(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [hideAccountLink, hasCustomAccount]);
 
   useEffect(() => {
     if (!open) return;
@@ -101,10 +126,10 @@ export function SitePageNavigation({
           <ThemeToggle compact />
           {!hideAccountLink ? (
             <SafeLink
-              href={accountHref}
+              href={resolvedAccountHref}
               className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-surface-2 lg:inline-flex"
             >
-              {accountLabel}
+              {resolvedAccountLabel}
             </SafeLink>
           ) : null}
           <button
@@ -156,11 +181,11 @@ export function SitePageNavigation({
           </button>
           {!hideAccountLink ? (
             <SafeLink
-              href={accountHref}
+              href={resolvedAccountHref}
               onClick={() => setOpen(false)}
               className="block rounded-xl bg-accent-bg px-3 py-3 text-sm font-semibold text-accent-fg"
             >
-              {accountLabel}
+              {resolvedAccountLabel}
             </SafeLink>
           ) : null}
         </div>

@@ -56,7 +56,7 @@ describe('GET /api/lgs-targets', () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe(
-      'public, max-age=300, s-maxage=3600',
+      'public, max-age=300, s-maxage=86400, stale-while-revalidate=86400',
     );
     const body = await response.json();
     expect(body).toEqual({ data: mockData });

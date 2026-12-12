@@ -18,7 +18,11 @@ import {
 const ScratchpadModal = dynamic(() => import('@/components/ScratchpadModal'), {
   ssr: false,
 });
-import { getDriveId, getYouTubeId } from '@/features/content/utils';
+import {
+  getDriveId,
+  getYouTubeId,
+  isEmbeddablePdfUrl,
+} from '@/features/content/utils';
 import { getWorksheetVisibleDescription } from '@/features/content/worksheet-display';
 import { useAccessibleModal } from '@/hooks/useAccessibleModal';
 import { useToast } from '@/components/Toast';
@@ -63,6 +67,7 @@ export default function ContentPreviewModal({
     ? getYouTubeId(previewDoc.video_url)
     : null;
   const driveId = previewDoc.file_url ? getDriveId(previewDoc.file_url) : null;
+  const canEmbedPdf = isEmbeddablePdfUrl(previewDoc.file_url);
 
   const handleCopyLink = async () => {
     const url = `${window.location.origin}/icerikler/${buildDocumentSlug(previewDoc)}`;
@@ -143,14 +148,11 @@ export default function ContentPreviewModal({
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
-            ) : typeof previewDoc.file_url === 'string' &&
-              (previewDoc.file_url.toLowerCase().includes('.pdf') ||
-                previewDoc.file_url.includes('application/pdf')) ? (
+            ) : canEmbedPdf && previewDoc.file_url ? (
               <iframe
                 src={previewDoc.file_url}
                 className="h-full min-h-[34dvh] w-full sm:min-h-[54vh] border-0"
                 title={previewDoc.title}
-                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               />
             ) : driveId ? (
               <iframe
@@ -173,16 +175,27 @@ export default function ContentPreviewModal({
                 <p className="mb-2 text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
                   Dosya Önizlemesi
                 </p>
-                <p className="mb-5 text-sm text-slate-400 sm:text-base">
-                  Bu dosya türü önizlenemiyor
+                <p className="mb-5 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
+                  Bu dosya harici kaynakta barındırıldığı için tarayıcı güvenliği gereği yeni sekmede açılır.
                 </p>
-                <button
-                  onClick={() => onDownload(previewDoc)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all sm:w-auto sm:px-6 sm:text-base bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
-                >
-                  <Download className="h-4 w-4 sm:h-5 sm:w-5" />
-                  İndir ve Görüntüle
-                </button>
+                <div className="flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
+                  <a
+                    href={previewDoc.file_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/10 px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white transition-colors hover:bg-slate-100 dark:hover:bg-white/20 sm:w-auto sm:px-6 sm:text-base"
+                  >
+                    <ExternalLink className="h-4 w-4 sm:h-5 sm:w-5" />
+                    Yeni Sekmede Görüntüle
+                  </a>
+                  <button
+                    onClick={() => onDownload(previewDoc)}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all sm:w-auto sm:px-6 sm:text-base bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                  >
+                    <Download className="h-4 w-4 sm:h-5 sm:w-5" />
+                    İndir
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="flex h-full min-h-[34dvh] flex-col items-center justify-center p-6 text-center sm:min-h-[54vh] sm:p-8">

@@ -98,17 +98,32 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const { data: rpcMatches, error: rpcError } = await supabase.rpc(
-        'find_login_email',
-        {
-          p_name_normalized: nameNormalized,
-          p_display_name: displayName,
-        },
-      );
+      const lookupRes = await fetch('/api/auth/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'login',
+          nameNormalized,
+          displayName,
+        }),
+      });
+      const lookupJson = (await lookupRes.json().catch(() => ({}))) as {
+        data?: { matches?: Array<{ email: string }> };
+        error?: { message?: string } | string;
+      };
+      if (!lookupRes.ok) {
+        const errMsg =
+          typeof lookupJson.error === 'string'
+            ? lookupJson.error
+            : lookupJson.error?.message;
+        setError(
+          errMsg ||
+            'Hesap doğrulanırken bir hata oluştu. Lütfen tekrar deneyin.',
+        );
+        return;
+      }
 
-      if (rpcError) throw rpcError;
-
-      const profileMatches = (rpcMatches ?? []) as Array<{ email: string }>;
+      const profileMatches = lookupJson.data?.matches ?? [];
 
       if (!profileMatches || profileMatches.length === 0) {
         setError('Bu ad soyad ile kayıtlı hesap bulunamadı.');

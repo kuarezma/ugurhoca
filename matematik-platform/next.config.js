@@ -16,7 +16,7 @@ const buildCsp = (frameAncestors) =>
     "font-src 'self' data:",
     "form-action 'self'",
     `frame-ancestors ${frameAncestors}`,
-    "frame-src 'self' https://www.youtube.com https://drive.google.com",
+    "frame-src 'self' https://www.youtube.com https://drive.google.com https://*.supabase.co",
     "img-src 'self' data: blob: https:",
     "media-src 'self' data: blob: https:",
     "object-src 'none'",
@@ -41,10 +41,9 @@ const globalSecurityHeaders = [
     key: 'Cross-Origin-Opener-Policy',
     value: 'same-origin',
   },
-  {
-    key: 'Cross-Origin-Embedder-Policy',
-    value: 'credentialless',
-  },
+  // Not: SharedArrayBuffer kullanılmadığından COEP gönderilmez;
+  // COEP (credentialless) Google Drive / YouTube iframe önizlemelerini
+  // CORP politikası nedeniyle tarayıcıda engelliyordu.
   {
     key: 'Permissions-Policy',
     value:

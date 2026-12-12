@@ -11,46 +11,32 @@ import type {
   LgsSchoolWithHistory,
   YksProgramTarget,
 } from '@/features/programs/types';
-import {
-  createServiceRoleClient,
-  createServerSupabaseClient,
-} from '@/lib/supabase/server';
+import { createServiceRoleClient } from '@/lib/supabase/server';
 
 const PROGRAM_QUERY_PAGE_SIZE = 1000;
-
-type QueryError = {
-  message: string;
-};
-
-async function fetchAllProgramRows<T>(
-  queryFactory: (
-    from: number,
-    to: number,
-  ) => PromiseLike<{ data: T[] | null; error: QueryError | null }>,
-): Promise<{ data: T[]; error: QueryError | null }> {
-  const rows: T[] = [];
-  let from = 0;
-
-  while (true) {
-    const to = from + PROGRAM_QUERY_PAGE_SIZE - 1;
-    const { data, error } = await queryFactory(from, to);
-
-    if (error) {
-      return { data: rows, error };
-    }
-
-    const page = data ?? [];
-    rows.push(...page);
-
-    if (page.length < PROGRAM_QUERY_PAGE_SIZE) {
-      return { data: rows, error: null };
-    }
-
-    from += PROGRAM_QUERY_PAGE_SIZE;
-  }
-}
-
 const LGS_PAGE_BATCH_SIZE = 4;
+const YKS_PAGE_BATCH_SIZE = 6;
+
+const YKS_PROGRAM_SELECT_COLUMNS = [
+  'id',
+  'year',
+  'program_code',
+  'university_name',
+  'university_type',
+  'faculty_or_school',
+  'program_name',
+  'level',
+  'city',
+  'score_type',
+  'teaching_type',
+  'scholarship_rate',
+  'instruction_language',
+  'quota_total',
+  'base_rank',
+  'base_score',
+  'source_url_osym',
+  'source_url_yokatlas',
+].join(',');
 
 async function fetchLgsPage(
   offset: number,
@@ -213,90 +199,148 @@ export async function loadLgsSchoolPageData(
   return fetchLgsSchoolPageDataInternal(preferredYear);
 }
 
+async function fetchYksLatestAvailableYear(): Promise<number | null> {
+  const supabase = createServiceRoleClient();
+  const { data, error } = await supabase
+    .from('yks_program_targets')
+    .select('year')
+    .order('year', { ascending: false })
+    .limit(1);
+
+  if (error) {
+    throw new Error('YKS latest year could not be loaded');
+  }
+  const latest = (data?.[0] as { year?: number } | undefined)?.year;
+  return typeof latest === 'number' && Number.isFinite(latest) ? latest : null;
+}
+
+const getCachedYksLatestYear = unstable_cache(
+  fetchYksLatestAvailableYear,
+  ['yks-latest-year-v1'],
+  {
+    revalidate: 3600,
+    tags: ['yks-program-targets'],
+  },
+);
+
+async function fetchYksPage(
+  year: number,
+  offset: number,
+): Promise<{ rows: YksProgramTarget[]; count: number | null }> {
+  const supabase = createServiceRoleClient();
+  const { data, error, count } = await supabase
+    .from('yks_program_targets')
+    .select(YKS_PROGRAM_SELECT_COLUMNS, { count: 'exact' })
+    .eq('year', year)
+    .order('base_rank', { ascending: true })
+    .order('id', { ascending: true })
+    .range(offset, offset + PROGRAM_QUERY_PAGE_SIZE - 1);
+
+  if (error || count === null) {
+    throw new Error('YKS program page could not be loaded');
+  }
+  return { rows: (data ?? []) as unknown as YksProgramTarget[], count };
+}
+
+// Her 1000 satırlık sayfa ~550 KB olup Next.js Data Cache 2 MB sınırının altındadır.
+// Hatalar throw edilerek önbelleğe alınması engellenir.
+const getCachedYksPage = unstable_cache(
+  fetchYksPage,
+  ['yks-program-page-v1'],
+  {
+    revalidate: 3600,
+    tags: ['yks-program-targets'],
+  },
+);
+
 async function fetchYksProgramPageDataInternal(
   preferredYear = 2026,
 ): Promise<{ dataYear: number; error: string; rows: YksProgramTarget[] }> {
-  const supabase = createServerSupabaseClient();
-  const yearListQuery = await fetchAllProgramRows<{ year: number }>(
-    (from, to) =>
-      supabase.from('yks_program_targets').select('year').range(from, to),
-  );
+  const loadPage =
+    process.env.NODE_ENV === 'test' ? fetchYksPage : getCachedYksPage;
+  const loadLatestYear =
+    process.env.NODE_ENV === 'test'
+      ? fetchYksLatestAvailableYear
+      : getCachedYksLatestYear;
 
-  if (yearListQuery.error) {
-    return {
-      dataYear: preferredYear,
-      error:
-        'YKS program verileri okunamadı. Lütfen veritabanı tablosunu kontrol et.',
-      rows: [],
-    };
-  }
+  try {
+    let selectedYear = preferredYear;
+    let first = await loadPage(selectedYear, 0);
 
-  const counts = new Map<number, number>();
+    if ((first.count ?? 0) < MINIMUM_FULL_YKS_ROW_COUNT) {
+      const latestYear = await loadLatestYear();
+      if (latestYear !== null && latestYear !== selectedYear) {
+        const latestFirst = await loadPage(latestYear, 0);
+        if ((latestFirst.count ?? 0) >= (first.count ?? 0)) {
+          selectedYear = latestYear;
+          first = latestFirst;
+        }
+      }
+      // En yeni yıl da kısmi ise bir önceki yıla geri dön (örn. taslak yıl yüklüyse)
+      if ((first.count ?? 0) < MINIMUM_FULL_YKS_ROW_COUNT) {
+        const fallbackYear = selectedYear - 1;
+        const prevFirst = await loadPage(fallbackYear, 0);
+        if ((prevFirst.count ?? 0) > (first.count ?? 0)) {
+          selectedYear = fallbackYear;
+          first = prevFirst;
+        }
+      }
+    }
 
-  for (const row of yearListQuery.data ?? []) {
-    counts.set(row.year, (counts.get(row.year) ?? 0) + 1);
-  }
+    const totalCount = first.count ?? 0;
+    if (totalCount === 0) {
+      return {
+        dataYear: selectedYear,
+        error:
+          'YKS hedef program verisi bulunamadı. Supabase tablosuna resmi veriler yüklenmeli.',
+        rows: [],
+      };
+    }
 
-  const availableYears = [...counts.keys()].sort((a, b) => b - a);
+    const offsets = Array.from(
+      {
+        length: Math.max(
+          0,
+          Math.ceil(totalCount / PROGRAM_QUERY_PAGE_SIZE) - 1,
+        ),
+      },
+      (_, index) => (index + 1) * PROGRAM_QUERY_PAGE_SIZE,
+    );
 
-  if (!availableYears.length) {
-    return {
-      dataYear: preferredYear,
-      error:
-        'YKS hedef program verisi bulunamadı. Supabase tablosuna resmi veriler yüklenmeli.',
-      rows: [],
-    };
-  }
+    const rows: YksProgramTarget[] = [...first.rows];
+    for (let i = 0; i < offsets.length; i += YKS_PAGE_BATCH_SIZE) {
+      const pages = await Promise.all(
+        offsets
+          .slice(i, i + YKS_PAGE_BATCH_SIZE)
+          .map((offset) => loadPage(selectedYear, offset)),
+      );
+      for (const page of pages) {
+        if (page.count !== totalCount) {
+          throw new Error('YKS catalog changed during loading');
+        }
+        rows.push(...page.rows);
+      }
+    }
 
-  const preferredCount = counts.get(preferredYear) ?? 0;
-  const selectedYear =
-    preferredCount >= MINIMUM_FULL_YKS_ROW_COUNT
-      ? preferredYear
-      : (availableYears.find(
-          (year) => (counts.get(year) ?? 0) >= MINIMUM_FULL_YKS_ROW_COUNT,
-        ) ?? availableYears[0]);
-
-  const selectedRowsQuery = await fetchAllProgramRows<YksProgramTarget>(
-    (from, to) =>
-      supabase
-        .from('yks_program_targets')
-        .select('*')
-        .eq('year', selectedYear)
-        .order('base_rank', { ascending: true })
-        .range(from, to),
-  );
-
-  if (selectedRowsQuery.error) {
     return {
       dataYear: selectedYear,
+      error: rows.length
+        ? ''
+        : 'YKS hedef program verisi bulunamadı. Supabase tablosuna resmi veriler yüklenmeli.',
+      rows,
+    };
+  } catch {
+    return {
+      dataYear: preferredYear,
       error:
         'YKS program verileri okunamadı. Lütfen veritabanı tablosunu kontrol et.',
       rows: [],
     };
   }
-
-  const rows = (selectedRowsQuery.data || []) as YksProgramTarget[];
-
-  return {
-    dataYear: selectedYear,
-    error: rows.length
-      ? ''
-      : 'YKS hedef program verisi bulunamadı. Supabase tablosuna resmi veriler yüklenmeli.',
-    rows,
-  };
 }
-
-const getCachedYksData = unstable_cache(
-  async (year: number) => fetchYksProgramPageDataInternal(year),
-  ['yks-program-page-data'],
-  { revalidate: 3600, tags: ['yks-program-targets'] },
-);
 
 export async function loadYksProgramPageData(
   preferredYear = 2026,
 ): Promise<{ dataYear: number; error: string; rows: YksProgramTarget[] }> {
-  if (process.env.NODE_ENV === 'test') {
-    return fetchYksProgramPageDataInternal(preferredYear);
-  }
-  return getCachedYksData(preferredYear);
+  return fetchYksProgramPageDataInternal(preferredYear);
 }

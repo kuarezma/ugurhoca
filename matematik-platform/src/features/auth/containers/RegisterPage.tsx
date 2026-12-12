@@ -112,15 +112,32 @@ export default function RegisterPage() {
 
       const gradeValue = toStoredGrade(formData.grade);
 
-      const { data: existsReason, error: existsErr } = await supabase.rpc(
-        'profile_exists_for_register',
-        {
-          p_email: fakeEmail,
-          p_name_normalized: nameNormalized,
-        },
-      );
+      const lookupRes = await fetch('/api/auth/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'register',
+          email: fakeEmail,
+          nameNormalized,
+        }),
+      });
+      const lookupJson = (await lookupRes.json().catch(() => ({}))) as {
+        data?: { existsReason?: string | null };
+        error?: { message?: string } | string;
+      };
+      if (!lookupRes.ok) {
+        const errMsg =
+          typeof lookupJson.error === 'string'
+            ? lookupJson.error
+            : lookupJson.error?.message;
+        setError(
+          errMsg ||
+            'Kayıt kontrolü yapılamadı. Lütfen tekrar deneyin.',
+        );
+        return;
+      }
 
-      if (existsErr) throw existsErr;
+      const existsReason = lookupJson.data?.existsReason ?? null;
 
       if (existsReason) {
         setError(

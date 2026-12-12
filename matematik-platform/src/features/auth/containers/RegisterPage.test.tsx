@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 const mocks = vi.hoisted(() => ({
-  rpc: vi.fn(),
+  fetch: vi.fn(),
   signUp: vi.fn(),
   upsert: vi.fn(),
   from: vi.fn(),
@@ -15,7 +15,6 @@ vi.mock('@/lib/auth-client', () => ({
 vi.mock('@/components/ConfettiBurst', () => ({ fireConfetti: vi.fn() }));
 vi.mock('@/lib/supabase/client', () => ({
   supabase: {
-    rpc: mocks.rpc,
     from: mocks.from,
     auth: { signUp: mocks.signUp },
   },
@@ -39,7 +38,11 @@ const submitRegister = (grade = '8') => {
 describe('register user errors', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.rpc.mockResolvedValue({ data: null, error: null });
+    vi.stubGlobal('fetch', mocks.fetch);
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ data: { existsReason: null } }),
+    });
     mocks.from.mockReturnValue({ upsert: mocks.upsert });
     mocks.upsert.mockResolvedValue({ error: null });
   });

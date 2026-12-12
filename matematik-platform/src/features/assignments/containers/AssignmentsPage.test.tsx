@@ -26,6 +26,9 @@ vi.mock('@/components/ThemeProvider', () => ({
   useTheme: () => ({ theme: 'light', toggleTheme: vi.fn() }),
 }));
 vi.mock('@/lib/auth-client', () => ({
+  getClientSession: vi.fn().mockResolvedValue({
+    user: { id: 'student', email: 'student@example.com' },
+  }),
   requireClientSession: vi.fn().mockResolvedValue({
     user: { id: 'student', email: 'student@example.com' },
   }),
