@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 106" width="100%" height="100%">
+  <!-- Güvenlik Teli Çerçevesi (Kapı boşluğu: x=148..192 hariç 4 sıra tel simgesi) -->
+  <path d="M 148 83 L 60 83 L 60 20 L 280 20 L 280 83 L 192 83"
+        fill="none" stroke="#3730A3" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+  <!-- Hobi Bahçesi Dikdörtgeni -->
+  <rect x="65" y="25" width="210" height="53" fill="#ECFDF5" stroke="#15803D" stroke-width="1.8"/>
+
+  <!-- Kapı Boşluğu (Alt kenarda x=148..192 kesilir) -->
+  <rect x="148" y="75" width="44" height="11" fill="#FFFFFF" stroke="none"/>
+  <!-- Kapı Direkleri -->
+  <circle cx="148" cy="78" r="2.8" fill="#B45309"/>
+  <circle cx="192" cy="78" r="2.8" fill="#B45309"/>
+  <!-- İçe açılan kapı çizimi -->
+  <line x1="148" y1="78" x2="178" y2="67" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 192 78 A 44 44 0 0 0 178 67" fill="none" stroke="#D97706" stroke-width="0.9" stroke-dasharray="2 2"/>
+
+  <!-- Bahçe İç Metni -->
+  <text x="170" y="48" font-family="Baloo 2, sans-serif" font-weight="800" font-size="10.5" fill="#166534" text-anchor="middle">
+    Hobi Bahçesi
+  </text>
+  <text x="170" y="61" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#3730A3" text-anchor="middle">
+    Çevreye 4 sıra tel
+  </text>
+
+  <!-- Üst Kenar Etiketi: 2.400 cm -->
+  <rect x="136" y="2" width="68" height="15" rx="3.5" fill="#EEF2FF" stroke="#3730A3" stroke-width="0.9"/>
+  <text x="170" y="12.5" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9.5" fill="#3730A3" text-anchor="middle">
+    2.400 cm
+  </text>
+
+  <!-- Sağ Kenar Etiketi: 0,18 hm -->
+  <rect x="285" y="44" width="51" height="15" rx="3.5" fill="#EEF2FF" stroke="#3730A3" stroke-width="0.9"/>
+  <text x="310.5" y="54.5" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9.2" fill="#3730A3" text-anchor="middle">
+    0,18 hm
+  </text>
+
+  <!-- Kapı Etiketi: 25 dm -->
+  <line x1="148" y1="89" x2="192" y2="89" stroke="#DC2626" stroke-width="1.2"/>
+  <line x1="148" y1="86" x2="148" y2="92" stroke="#DC2626" stroke-width="1.2"/>
+  <line x1="192" y1="86" x2="192" y2="92" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="170" y="102" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9" fill="#B91C1C" text-anchor="middle">
+    Giriş Kapısı: 25 dm
+  </text>
+</svg>

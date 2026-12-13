@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 106" width="360" height="106">
+  <rect x="2" y="2" width="356" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Başlık -->
+  <rect x="12" y="9" width="336" height="22" rx="5" fill="#1E1B4B"/>
+  <text x="180" y="24" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">BİLİM KURGU ROMANI OKUMA PLANI (TOPLAM: 540 SAYFA)</text>
+
+  <!-- 1. Dönem Kartı -->
+  <rect x="12" y="38" width="104" height="58" rx="6" fill="#E0E7FF" stroke="#3730A3" stroke-width="1.4"/>
+  <text x="64" y="53" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#3730A3">1. DÖNEM</text>
+  <text x="64" y="69" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#1E1B4B">İlk 5 gün</text>
+  <text x="64" y="85" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#1E1B4B">Günde 36 syf</text>
+
+  <!-- 2. Dönem Kartı -->
+  <rect x="128" y="38" width="104" height="58" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="180" y="53" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#B45309">2. DÖNEM</text>
+  <text x="180" y="69" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#78350F">Sonraki 4 gün</text>
+  <text x="180" y="85" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#92400E">Günde 12 syf fazla</text>
+
+  <!-- 3. Dönem Kartı -->
+  <rect x="244" y="38" width="104" height="58" rx="6" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.4"/>
+  <text x="296" y="53" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#BE123C">3. DÖNEM</text>
+  <text x="296" y="69" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#881337">Son 3 gün (eşit)</text>
+  <text x="296" y="85" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#BE123C">Günde ? syf</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" width="360" height="112">
+  <rect x="2" y="2" width="356" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Üst Bilgi Şeridi -->
+  <rect x="12" y="10" width="336" height="24" rx="5" fill="#3730A3"/>
+  <text x="180" y="26" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">YHT SEFERİ • TOPLAM KAPASİTE: 412 KOLTUK</text>
+
+  <!-- Güzergah Çizgisi -->
+  <line x1="36" y1="50" x2="324" y2="50" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+  <!-- Ankara -->
+  <circle cx="42" cy="50" r="6" fill="#3730A3"/>
+  <text x="42" y="68" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#1E1B4B">Ankara</text>
+  <rect x="12" y="74" width="60" height="26" rx="4" fill="#E0E7FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="42" y="86" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="#1E1B4B">Başlangıç</text>
+  <text x="42" y="96" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#3730A3">285 yolcu</text>
+
+  <!-- Eskişehir -->
+  <circle cx="136" cy="50" r="6" fill="#0F766E"/>
+  <text x="136" y="68" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#115E59">Eskişehir</text>
+  <rect x="94" y="74" width="84" height="26" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+  <text x="136" y="85" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.8" font-weight="700" fill="#B91C1C">İnen: 68</text>
+  <text x="136" y="96" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.8" font-weight="700" fill="#15803D">Binen: 94</text>
+
+  <!-- Bilecik -->
+  <circle cx="232" cy="50" r="6" fill="#D97706"/>
+  <text x="232" y="68" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#92400E">Bilecik</text>
+  <rect x="190" y="74" width="84" height="26" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+  <text x="232" y="85" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.8" font-weight="700" fill="#B91C1C">İnen: 47</text>
+  <text x="232" y="96" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.8" font-weight="700" fill="#15803D">Binen: 56</text>
+
+  <!-- İstanbul -->
+  <circle cx="318" cy="50" r="6" fill="#BE123C"/>
+  <text x="318" y="68" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#9F1239">İstanbul</text>
+  <rect x="284" y="74" width="64" height="26" rx="4" fill="#FFE4E6" stroke="#BE123C" stroke-width="1"/>
+  <text x="316" y="85" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="#881337">Boş Koltuk</text>
+  <text x="316" y="96" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#BE123C">?</text>
+</svg>

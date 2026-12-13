@@ -39,10 +39,10 @@ function loadEnv(envPath) {
 
 function ensureDriveAppRunning() {
   try {
-    execFileSync("pgrep", ["-f", "Google Drive"], { stdio: "ignore" });
+    execFileSync("pgrep", ["-x", "Google Drive"], { stdio: "ignore" });
   } catch {
     try {
-      execFileSync("open", ["-a", "Google Drive"], { stdio: "ignore" });
+      execFileSync("open", ["-g", "-a", "/Applications/Google Drive.app"], { stdio: "ignore" });
     } catch {
       // ignore if app launch fails
     }

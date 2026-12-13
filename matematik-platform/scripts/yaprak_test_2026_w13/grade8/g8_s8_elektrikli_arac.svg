@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 116" width="280" height="116">
+<rect x="0" y="0" width="280" height="116" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="145" y="13" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9.8" fill="#1E1B4B">Bataryada Kalan Enerji (kWh)</text>
+<text x="33.0" y="97.0" text-anchor="end" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569">0</text>
+<line x1="38.0" y1="76.5" x2="240.0" y2="76.5" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+<text x="33.0" y="79.5" text-anchor="end" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569">20</text>
+<line x1="38.0" y1="59.0" x2="240.0" y2="59.0" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+<text x="33.0" y="62.0" text-anchor="end" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569">40</text>
+<line x1="38.0" y1="41.5" x2="240.0" y2="41.5" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+<text x="33.0" y="44.5" text-anchor="end" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569">60</text>
+<line x1="38.0" y1="24.0" x2="240.0" y2="24.0" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+<text x="33.0" y="27.0" text-anchor="end" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569">80</text>
+<line x1="50.0" y1="24.0" x2="50.0" y2="94.0" stroke="#F1F5F9" stroke-width="0.9"/>
+<text x="50.0" y="104.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.5" fill="#1E1B4B">0</text>
+<line x1="94.0" y1="24.0" x2="94.0" y2="94.0" stroke="#F1F5F9" stroke-width="0.9"/>
+<text x="94.0" y="104.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.5" fill="#1E1B4B">1</text>
+<line x1="138.0" y1="24.0" x2="138.0" y2="94.0" stroke="#F1F5F9" stroke-width="0.9"/>
+<text x="138.0" y="104.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.5" fill="#1E1B4B">2</text>
+<line x1="182.0" y1="24.0" x2="182.0" y2="94.0" stroke="#F1F5F9" stroke-width="0.9"/>
+<text x="182.0" y="104.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.5" fill="#1E1B4B">3</text>
+<line x1="226.0" y1="24.0" x2="226.0" y2="94.0" stroke="#F1F5F9" stroke-width="0.9"/>
+<text x="226.0" y="104.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.5" fill="#1E1B4B">4</text>
+<text x="272" y="104.5" text-anchor="end" font-family="Quicksand, sans-serif" font-weight="700" font-size="7.8" fill="#475569">(saat)</text>
+<line x1="38.0" y1="21.0" x2="38.0" y2="94.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="38.0" y1="94.0" x2="240.0" y2="94.0" stroke="#334155" stroke-width="1.2"/>
+<polyline points="50.0,24.0 94.0,39.8 138.0,60.8 182.0,76.5 226.0,87.0" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.0" cy="24.0" r="3.2" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="58.0" y="20.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.6" fill="#1E1B4B">80</text>
+<circle cx="94.0" cy="39.8" r="3.2" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="101.5" y="34.8" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.6" fill="#1E1B4B">62</text>
+<circle cx="138.0" cy="60.8" r="3.2" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="145.5" y="55.8" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.6" fill="#1E1B4B">38</text>
+<circle cx="182.0" cy="76.5" r="3.2" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="189.5" y="71.5" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.6" fill="#1E1B4B">20</text>
+<circle cx="226.0" cy="87.0" r="3.2" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="226.0" y="80.0" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.6" fill="#1E1B4B">8</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" width="360" height="112">
+  <rect x="2" y="2" width="356" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- 1. Tartı -->
+  <rect x="12" y="10" width="162" height="92" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="93" y="24" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#3730A3">1. DİJİTAL TARTI</text>
+  <!-- 3 Lacivert Koli -->
+  <rect x="22" y="34" width="24" height="22" rx="3" fill="#1E3A8A" stroke="#172554" stroke-width="1.2"/>
+  <rect x="50" y="34" width="24" height="22" rx="3" fill="#1E3A8A" stroke="#172554" stroke-width="1.2"/>
+  <rect x="78" y="34" width="24" height="22" rx="3" fill="#1E3A8A" stroke="#172554" stroke-width="1.2"/>
+  <!-- 2 Turuncu Kutu -->
+  <rect x="112" y="40" width="20" height="16" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+  <rect x="136" y="40" width="20" height="16" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+  <!-- Platform & Ekran -->
+  <rect x="18" y="58" width="150" height="6" rx="2" fill="#475569"/>
+  <rect x="48" y="69" width="90" height="24" rx="4" fill="#0F172A"/>
+  <text x="93" y="86" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="13.5" font-weight="800" fill="#4ADE80">56 kg</text>
+
+  <!-- 2. Tartı -->
+  <rect x="186" y="10" width="162" height="92" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="267" y="24" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10" font-weight="800" fill="#3730A3">2. DİJİTAL TARTI</text>
+  <!-- 1 Lacivert Koli -->
+  <rect x="218" y="34" width="24" height="22" rx="3" fill="#1E3A8A" stroke="#172554" stroke-width="1.2"/>
+  <!-- 2 Turuncu Kutu -->
+  <rect x="254" y="40" width="20" height="16" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+  <rect x="278" y="40" width="20" height="16" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+  <!-- Platform & Ekran -->
+  <rect x="192" y="58" width="150" height="6" rx="2" fill="#475569"/>
+  <rect x="222" y="69" width="90" height="24" rx="4" fill="#0F172A"/>
+  <text x="267" y="86" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="13.5" font-weight="800" fill="#4ADE80">24 kg</text>
+</svg>

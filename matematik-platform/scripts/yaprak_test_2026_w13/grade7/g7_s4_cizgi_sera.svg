@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 106" width="340" height="106">
+  <defs>
+    <style>
+      .title { font-family: "Baloo 2", sans-serif; font-weight: 800; fill: #1E1B4B; }
+      .num   { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+      .lbl   { font-family: "Quicksand", sans-serif; font-weight: 700; fill: #334155; }
+      .ax    { font-family: "Quicksand", sans-serif; font-weight: 700; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="338" height="104" rx="8" fill="#FAFCFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="12" y="14" class="title" font-size="10">Sıcaklık (°C)</text>
+  <text x="330" y="95" text-anchor="end" class="ax" font-size="9">Saat</text>
+  <line x1="40" y1="82.00" x2="330" y2="82.00" stroke="#64748B" stroke-width="1.2"/>
+  <text x="34" y="85.20" text-anchor="end" class="ax" font-size="9.5">10</text>
+  <line x1="40" y1="67.00" x2="330" y2="67.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="34" y="70.20" text-anchor="end" class="ax" font-size="9.5">15</text>
+  <line x1="40" y1="52.00" x2="330" y2="52.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="34" y="55.20" text-anchor="end" class="ax" font-size="9.5">20</text>
+  <line x1="40" y1="37.00" x2="330" y2="37.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="34" y="40.20" text-anchor="end" class="ax" font-size="9.5">25</text>
+  <line x1="40" y1="22.00" x2="330" y2="22.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="34" y="25.20" text-anchor="end" class="ax" font-size="9.5">30</text>
+  <line x1="40" y1="18" x2="40" y2="82" stroke="#64748B" stroke-width="1.2"/>
+  <polyline points="54.0,70.00 100.0,58.00 146.0,37.00 192.0,31.00 238.0,46.00 284.0,70.00" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="54" y1="82" x2="54" y2="85" stroke="#64748B" stroke-width="1"/>
+  <text x="54" y="95" text-anchor="middle" class="ax" font-size="9.5">08.00</text>
+  <circle cx="54" cy="70.00" r="3.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="54" y="62.00" text-anchor="middle" class="num" font-size="10" fill="#1E1B4B">14</text>
+  <line x1="100" y1="82" x2="100" y2="85" stroke="#64748B" stroke-width="1"/>
+  <text x="100" y="95" text-anchor="middle" class="ax" font-size="9.5">10.00</text>
+  <circle cx="100" cy="58.00" r="3.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="96" y="50.00" text-anchor="middle" class="num" font-size="10" fill="#1E1B4B">18</text>
+  <line x1="146" y1="82" x2="146" y2="85" stroke="#64748B" stroke-width="1"/>
+  <text x="146" y="95" text-anchor="middle" class="ax" font-size="9.5">12.00</text>
+  <circle cx="146" cy="37.00" r="3.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="142" y="29.00" text-anchor="middle" class="num" font-size="10" fill="#1E1B4B">25</text>
+  <line x1="192" y1="82" x2="192" y2="85" stroke="#64748B" stroke-width="1"/>
+  <text x="192" y="95" text-anchor="middle" class="ax" font-size="9.5">14.00</text>
+  <circle cx="192" cy="31.00" r="3.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="192" y="23.00" text-anchor="middle" class="num" font-size="10" fill="#1E1B4B">27</text>
+  <line x1="238" y1="82" x2="238" y2="85" stroke="#64748B" stroke-width="1"/>
+  <text x="238" y="95" text-anchor="middle" class="ax" font-size="9.5">16.00</text>
+  <circle cx="238" cy="46.00" r="3.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="246" y="39.00" text-anchor="middle" class="num" font-size="10" fill="#1E1B4B">22</text>
+  <line x1="284" y1="82" x2="284" y2="85" stroke="#64748B" stroke-width="1"/>
+  <text x="284" y="95" text-anchor="middle" class="ax" font-size="9.5">18.00</text>
+  <circle cx="284" cy="70.00" r="3.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="284" y="62.00" text-anchor="middle" class="num" font-size="10" fill="#1E1B4B">14</text>
+</svg>

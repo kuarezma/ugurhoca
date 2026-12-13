@@ -1,0 +1,42 @@
+[
+  {
+    "grade": 5,
+    "order": 2,
+    "title": "5. Sınıf Matematik - Doğal Sayılarla Dört İşlem Problemleri - Yaprak Test 02",
+    "outcome": "MAT.5.1.2. Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+    "studentFile": "5_Sinif_Dogal_Sayilarla_Dort_Islem_Problemleri_Test2_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_Dogal_Sayilarla_Dort_Islem_Problemleri_Test2_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme (MAT.5.1.2) — Çok basamaklı doğal sayılarla dört işlem, kalanlı bölme, yuvarlayarak tahmin, zihinden işlem stratejileri ve yeni nesil gerçek yaşam problemleri 14–18 Aralık haftası yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-B, 3-D, 4-A, 5-B, 6-D, 7-C, 8-A, 9-D, 10-B, 11-A, 12-C"
+  },
+  {
+    "grade": 6,
+    "order": 1,
+    "title": "6. Sınıf Matematik - Uzunluk Ölçme ve Kesikli Veri Dağılımları - Yaprak Test 01",
+    "outcome": "MAT.6.1.8. Karşılaştığı günlük hayat ya da matematiksel durumlarda standart uzunluk ölçme birimlerini değerlendirebilme",
+    "studentFile": "6_Sinif_Uzunluk_Olcme_ve_Veri_Dagilimlari_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_Uzunluk_Olcme_ve_Veri_Dagilimlari_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Uzunluk Ölçme ve Kategorik / Nicel (Kesikli) Veri Dağılımları (MAT.6.1.8 & MAT.6.5.1) — Standart uzunluk ölçme birimleri dönüşümleri, cetvel ve çevre problemleri, nokta ve ikili sütun grafiğiyle veriye dayalı karar verme 14–18 Aralık haftası yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-B, 3-A, 4-D, 5-B, 6-D, 7-A, 8-C, 9-B, 10-C, 11-A, 12-D"
+  },
+  {
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Kategorik ve Nicel (Sürekli) Veri Dağılımları - Yaprak Test 01",
+    "outcome": "MAT.7.6.1. Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+    "studentFile": "7_Sinif_Kategorik_ve_Nicel_Surekli_Veri_Dagilimlari_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_Kategorik_ve_Nicel_Surekli_Veri_Dagilimlari_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Kategorik ve Nicel (Sürekli) Veri Dağılımları (MAT.7.6.1) — Sürekli ve kategorik veri analizi, ortanca (medyan), aritmetik ortalama, açıklık, daire, çizgi ve gruplandırılmış sütun grafikleriyle veriye dayalı karar verme 14–18 Aralık haftası yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-B, 3-D, 4-A, 5-C, 6-B, 7-D, 8-A, 9-B, 10-C, 11-D, 12-A"
+  },
+  {
+    "grade": 8,
+    "order": 1,
+    "title": "8. Sınıf Matematik - Grafik Dönüşümleri ve Olası Durumlar - Yaprak Test 01",
+    "outcome": "M.8.4.1.2. Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",
+    "studentFile": "8_Sinif_Grafik_Donusumleri_ve_Olasi_Durumlar_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "8_Sinif_Grafik_Donusumleri_ve_Olasi_Durumlar_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Veri Analizi ve Basit Olayların Olma Olasılığı (M.8.4.1.2, M.8.5.1.1 & M.8.5.1.2) — Daire, sütun ve çizgi grafikleri arasında dönüşümler, bir olaya ait olası durumlar ve daha fazla / eşit / daha az olasılıklı olaylar LGS beceri temelli 14–18 Aralık haftası yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-B, 3-A, 4-D, 5-B, 6-C, 7-A, 8-D, 9-B, 10-A, 11-D, 12-C"
+  }
+]

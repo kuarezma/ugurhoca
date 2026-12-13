@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 108" width="360" height="108">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3730A3"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Arka plan çerçeve -->
+  <rect x="2" y="2" width="356" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Ana Tank -->
+  <rect x="14" y="14" width="96" height="80" rx="8" fill="#E0E7FF" stroke="#3730A3" stroke-width="1.8"/>
+  <rect x="16" y="34" width="92" height="58" rx="6" fill="#C7D2FE"/>
+  <text x="62" y="30" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#1E1B4B">ANA TANK</text>
+  <text x="62" y="59" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="16" font-weight="800" fill="#3730A3">2.400 L</text>
+  <text x="62" y="77" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9.5" font-weight="700" fill="#334155">Kaynak Suyu</text>
+
+  <!-- Üst ok: Restoran Siparişi -->
+  <path d="M 114 34 L 154 34" stroke="#3730A3" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="160" y="14" width="184" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="252" y="29" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#92400E">1. Restoran Siparişi</text>
+  <text x="252" y="43" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="700" fill="#78350F">650 L ayrılıyor</text>
+
+  <!-- Alt ok: Kalan Su ve Koliler -->
+  <path d="M 114 74 L 154 74" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#arrowTeal)"/>
+  <rect x="160" y="56" width="184" height="38" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="252" y="71" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#115E59">2. Özdeş Kolilere Dolum</text>
+  <text x="252" y="86" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="700" fill="#134E4A">Her koli: 25 L  |  ? Koli</text>
+</svg>

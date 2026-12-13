@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 98" width="100%" height="100%">
+  <defs>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="rulerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Kırık Cetvel Gövdesi (1,5 cm kırık sol uç -> 13,5 cm sağ uç; 1 cm = 28 px, 2 cm = x42) -->
+  <path d="M 28 52 L 364 52 L 364 90 L 24 90 L 31 80 L 23 71 L 32 61 Z"
+        fill="url(#rulerGrad)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Milimetrik Bölmeler: 1,6 cm (x=30.8) .. 13,0 cm (x=350) -->
+  <g stroke="#78350F" stroke-linecap="butt">
+    <!-- 1,6 .. 1,9 cm -->
+    <line x1="30.8" y1="52" x2="30.8" y2="57" stroke-width="0.7"/>
+    <line x1="33.6" y1="52" x2="33.6" y2="57" stroke-width="0.7"/>
+    <line x1="36.4" y1="52" x2="36.4" y2="57" stroke-width="0.7"/>
+    <line x1="39.2" y1="52" x2="39.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 2 cm -> 13 cm ana ve ara çizgiler -->
+    <!-- 2 cm (x=42) -->
+    <line x1="42.0" y1="52" x2="42.0" y2="66" stroke-width="1.35"/>
+    <line x1="44.8" y1="52" x2="44.8" y2="57" stroke-width="0.7"/>
+    <line x1="47.6" y1="52" x2="47.6" y2="57" stroke-width="0.7"/>
+    <line x1="50.4" y1="52" x2="50.4" y2="57" stroke-width="0.7"/>
+    <line x1="53.2" y1="52" x2="53.2" y2="59" stroke-width="0.9"/>
+    <line x1="56.0" y1="52" x2="56.0" y2="62" stroke-width="1.05"/>
+    <line x1="58.8" y1="52" x2="58.8" y2="57" stroke-width="0.7"/>
+    <line x1="61.6" y1="52" x2="61.6" y2="57" stroke-width="0.7"/>
+    <line x1="64.4" y1="52" x2="64.4" y2="57" stroke-width="0.7"/>
+    <line x1="67.2" y1="52" x2="67.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 3 cm (x=70) -->
+    <line x1="70.0" y1="52" x2="70.0" y2="66" stroke-width="1.35"/>
+    <line x1="72.8" y1="52" x2="72.8" y2="57" stroke-width="0.7"/>
+    <line x1="75.6" y1="52" x2="75.6" y2="57" stroke-width="0.7"/>
+    <line x1="78.4" y1="52" x2="78.4" y2="57" stroke-width="0.7"/>
+    <line x1="81.2" y1="52" x2="81.2" y2="57" stroke-width="0.7"/>
+    <line x1="84.0" y1="52" x2="84.0" y2="62" stroke-width="1.05"/>
+    <line x1="86.8" y1="52" x2="86.8" y2="57" stroke-width="0.7"/>
+    <line x1="89.6" y1="52" x2="89.6" y2="57" stroke-width="0.7"/>
+    <line x1="92.4" y1="52" x2="92.4" y2="57" stroke-width="0.7"/>
+    <line x1="95.2" y1="52" x2="95.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 4 cm (x=98) -->
+    <line x1="98.0" y1="52" x2="98.0" y2="66" stroke-width="1.35"/>
+    <line x1="100.8" y1="52" x2="100.8" y2="57" stroke-width="0.7"/>
+    <line x1="103.6" y1="52" x2="103.6" y2="57" stroke-width="0.7"/>
+    <line x1="106.4" y1="52" x2="106.4" y2="57" stroke-width="0.7"/>
+    <line x1="109.2" y1="52" x2="109.2" y2="57" stroke-width="0.7"/>
+    <line x1="112.0" y1="52" x2="112.0" y2="62" stroke-width="1.05"/>
+    <line x1="114.8" y1="52" x2="114.8" y2="57" stroke-width="0.7"/>
+    <line x1="117.6" y1="52" x2="117.6" y2="57" stroke-width="0.7"/>
+    <line x1="120.4" y1="52" x2="120.4" y2="57" stroke-width="0.7"/>
+    <line x1="123.2" y1="52" x2="123.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 5 cm (x=126) -->
+    <line x1="126.0" y1="52" x2="126.0" y2="66" stroke-width="1.35"/>
+    <line x1="128.8" y1="52" x2="128.8" y2="57" stroke-width="0.7"/>
+    <line x1="131.6" y1="52" x2="131.6" y2="57" stroke-width="0.7"/>
+    <line x1="134.4" y1="52" x2="134.4" y2="57" stroke-width="0.7"/>
+    <line x1="137.2" y1="52" x2="137.2" y2="57" stroke-width="0.7"/>
+    <line x1="140.0" y1="52" x2="140.0" y2="62" stroke-width="1.05"/>
+    <line x1="142.8" y1="52" x2="142.8" y2="57" stroke-width="0.7"/>
+    <line x1="145.6" y1="52" x2="145.6" y2="57" stroke-width="0.7"/>
+    <line x1="148.4" y1="52" x2="148.4" y2="57" stroke-width="0.7"/>
+    <line x1="151.2" y1="52" x2="151.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 6 cm (x=154) -->
+    <line x1="154.0" y1="52" x2="154.0" y2="66" stroke-width="1.35"/>
+    <line x1="156.8" y1="52" x2="156.8" y2="57" stroke-width="0.7"/>
+    <line x1="159.6" y1="52" x2="159.6" y2="57" stroke-width="0.7"/>
+    <line x1="162.4" y1="52" x2="162.4" y2="57" stroke-width="0.7"/>
+    <line x1="165.2" y1="52" x2="165.2" y2="57" stroke-width="0.7"/>
+    <line x1="168.0" y1="52" x2="168.0" y2="62" stroke-width="1.05"/>
+    <line x1="170.8" y1="52" x2="170.8" y2="57" stroke-width="0.7"/>
+    <line x1="173.6" y1="52" x2="173.6" y2="57" stroke-width="0.7"/>
+    <line x1="176.4" y1="52" x2="176.4" y2="57" stroke-width="0.7"/>
+    <line x1="179.2" y1="52" x2="179.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 7 cm (x=182) -->
+    <line x1="182.0" y1="52" x2="182.0" y2="66" stroke-width="1.35"/>
+    <line x1="184.8" y1="52" x2="184.8" y2="57" stroke-width="0.7"/>
+    <line x1="187.6" y1="52" x2="187.6" y2="57" stroke-width="0.7"/>
+    <line x1="190.4" y1="52" x2="190.4" y2="57" stroke-width="0.7"/>
+    <line x1="193.2" y1="52" x2="193.2" y2="57" stroke-width="0.7"/>
+    <line x1="196.0" y1="52" x2="196.0" y2="62" stroke-width="1.05"/>
+    <line x1="198.8" y1="52" x2="198.8" y2="57" stroke-width="0.7"/>
+    <line x1="201.6" y1="52" x2="201.6" y2="57" stroke-width="0.7"/>
+    <line x1="204.4" y1="52" x2="204.4" y2="57" stroke-width="0.7"/>
+    <line x1="207.2" y1="52" x2="207.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 8 cm (x=210) -->
+    <line x1="210.0" y1="52" x2="210.0" y2="66" stroke-width="1.35"/>
+    <line x1="212.8" y1="52" x2="212.8" y2="57" stroke-width="0.7"/>
+    <line x1="215.6" y1="52" x2="215.6" y2="57" stroke-width="0.7"/>
+    <line x1="218.4" y1="52" x2="218.4" y2="57" stroke-width="0.7"/>
+    <line x1="221.2" y1="52" x2="221.2" y2="57" stroke-width="0.7"/>
+    <line x1="224.0" y1="52" x2="224.0" y2="62" stroke-width="1.05"/>
+    <line x1="226.8" y1="52" x2="226.8" y2="57" stroke-width="0.7"/>
+    <line x1="229.6" y1="52" x2="229.6" y2="57" stroke-width="0.7"/>
+    <line x1="232.4" y1="52" x2="232.4" y2="57" stroke-width="0.7"/>
+    <line x1="235.2" y1="52" x2="235.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 9 cm (x=238) -->
+    <line x1="238.0" y1="52" x2="238.0" y2="66" stroke-width="1.35"/>
+    <line x1="240.8" y1="52" x2="240.8" y2="57" stroke-width="0.7"/>
+    <line x1="243.6" y1="52" x2="243.6" y2="57" stroke-width="0.7"/>
+    <line x1="246.4" y1="52" x2="246.4" y2="57" stroke-width="0.7"/>
+    <line x1="249.2" y1="52" x2="249.2" y2="57" stroke-width="0.7"/>
+    <line x1="252.0" y1="52" x2="252.0" y2="62" stroke-width="1.05"/>
+    <line x1="254.8" y1="52" x2="254.8" y2="57" stroke-width="0.7"/>
+    <line x1="257.6" y1="52" x2="257.6" y2="57" stroke-width="0.7"/>
+    <line x1="260.4" y1="52" x2="260.4" y2="57" stroke-width="0.7"/>
+    <line x1="263.2" y1="52" x2="263.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 10 cm (x=266) -->
+    <line x1="266.0" y1="52" x2="266.0" y2="66" stroke-width="1.35"/>
+    <line x1="268.8" y1="52" x2="268.8" y2="57" stroke-width="0.7"/>
+    <line x1="271.6" y1="52" x2="271.6" y2="57" stroke-width="0.7"/>
+    <line x1="274.4" y1="52" x2="274.4" y2="57" stroke-width="0.7"/>
+    <line x1="277.2" y1="52" x2="277.2" y2="57" stroke-width="0.7"/>
+    <line x1="280.0" y1="52" x2="280.0" y2="62" stroke-width="1.05"/>
+    <line x1="282.8" y1="52" x2="282.8" y2="57" stroke-width="0.7"/>
+    <line x1="285.6" y1="52" x2="285.6" y2="57" stroke-width="0.7"/>
+    <line x1="288.4" y1="52" x2="288.4" y2="57" stroke-width="0.7"/>
+    <line x1="291.2" y1="52" x2="291.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 11 cm (x=294) -->
+    <line x1="294.0" y1="52" x2="294.0" y2="66" stroke-width="1.35"/>
+    <line x1="296.8" y1="52" x2="296.8" y2="57" stroke-width="0.7"/>
+    <line x1="299.6" y1="52" x2="299.6" y2="57" stroke-width="0.7"/>
+    <line x1="302.4" y1="52" x2="302.4" y2="57" stroke-width="0.7"/>
+    <line x1="305.2" y1="52" x2="305.2" y2="57" stroke-width="0.7"/>
+    <line x1="308.0" y1="52" x2="308.0" y2="62" stroke-width="1.05"/>
+    <line x1="310.8" y1="52" x2="310.8" y2="57" stroke-width="0.7"/>
+    <line x1="313.6" y1="52" x2="313.6" y2="59" stroke-width="0.9"/>
+    <line x1="316.4" y1="52" x2="316.4" y2="57" stroke-width="0.7"/>
+    <line x1="319.2" y1="52" x2="319.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 12 cm (x=322) -->
+    <line x1="322.0" y1="52" x2="322.0" y2="66" stroke-width="1.35"/>
+    <line x1="324.8" y1="52" x2="324.8" y2="57" stroke-width="0.7"/>
+    <line x1="327.6" y1="52" x2="327.6" y2="57" stroke-width="0.7"/>
+    <line x1="330.4" y1="52" x2="330.4" y2="57" stroke-width="0.7"/>
+    <line x1="333.2" y1="52" x2="333.2" y2="57" stroke-width="0.7"/>
+    <line x1="336.0" y1="52" x2="336.0" y2="62" stroke-width="1.05"/>
+    <line x1="338.8" y1="52" x2="338.8" y2="57" stroke-width="0.7"/>
+    <line x1="341.6" y1="52" x2="341.6" y2="57" stroke-width="0.7"/>
+    <line x1="344.4" y1="52" x2="344.4" y2="57" stroke-width="0.7"/>
+    <line x1="347.2" y1="52" x2="347.2" y2="57" stroke-width="0.7"/>
+
+    <!-- 13 cm (x=350) -->
+    <line x1="350.0" y1="52" x2="350.0" y2="66" stroke-width="1.35"/>
+  </g>
+
+  <!-- Cetvel Rakamları -->
+  <g font-family="Baloo 2, sans-serif" font-weight="800" font-size="10.5" fill="#78350F" text-anchor="middle">
+    <text x="42" y="81">2</text>
+    <text x="70" y="81">3</text>
+    <text x="98" y="81">4</text>
+    <text x="126" y="81">5</text>
+    <text x="154" y="81">6</text>
+    <text x="182" y="81">7</text>
+    <text x="210" y="81">8</text>
+    <text x="238" y="81">9</text>
+    <text x="266" y="81">10</text>
+    <text x="294" y="81">11</text>
+    <text x="322" y="81">12</text>
+    <text x="350" y="81">13</text>
+  </g>
+  <text x="359" y="88" font-family="Quicksand, sans-serif" font-weight="700" font-size="7" fill="#92400E" text-anchor="end">cm</text>
+
+  <!-- Metal Anahtar: Tam 2,4 cm (x=53.2) -> 11,7 cm (x=313.6) -->
+  <g stroke="#334155" stroke-width="1.2" stroke-linejoin="round">
+    <!-- Anahtar Baş + Gövde + Dişler -->
+    <path d="M 69 21
+             C 59 21, 53.2 26, 53.2 33
+             C 53.2 40, 59 45, 69 45
+             C 78 45, 83 41.5, 86 36.5
+             L 272 36.5
+             L 272 44.5
+             L 280 44.5
+             L 280 39.5
+             L 288 39.5
+             L 288 45.5
+             L 297 45.5
+             L 297 40.5
+             L 304 40.5
+             L 304 45.5
+             L 313.6 45.5
+             L 313.6 29.5
+             L 86 29.5
+             C 83 24.5, 78 21, 69 21 Z"
+          fill="url(#metalGrad)"/>
+    <!-- Anahtar Deliği -->
+    <circle cx="66" cy="33" r="4.8" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
+  </g>
+
+  <!-- Hizalama Kesikli Çizgileri ve Ölçü Etiketleri -->
+  <line x1="53.2" y1="13" x2="53.2" y2="52" stroke="#DC2626" stroke-width="1.15" stroke-dasharray="2.5 2"/>
+  <line x1="313.6" y1="13" x2="313.6" y2="52" stroke="#DC2626" stroke-width="1.15" stroke-dasharray="2.5 2"/>
+
+  <rect x="33" y="2" width="40" height="12" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="53.2" y="10.8" font-family="Baloo 2, sans-serif" font-weight="800" font-size="8.5" fill="#B91C1C" text-anchor="middle">2,4 cm</text>
+
+  <rect x="292" y="2" width="43" height="12" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="313.6" y="10.8" font-family="Baloo 2, sans-serif" font-weight="800" font-size="8.5" fill="#B91C1C" text-anchor="middle">11,7 cm</text>
+</svg>

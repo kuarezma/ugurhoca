@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 98" width="100%" height="100%">
+  <!-- Başlık -->
+  <text x="150" y="12" font-family="Baloo 2, sans-serif" font-weight="800" font-size="10.5" fill="#3730A3" text-anchor="middle">
+    Satranç Turnuvası — Kazanılan Maç Sayıları
+  </text>
+
+  <!-- Dikey Silik Hiza Çizgileri -->
+  <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2.5 2">
+    <line x1="50" y1="22" x2="50" y2="74"/>
+    <line x1="90" y1="22" x2="90" y2="74"/>
+    <line x1="130" y1="22" x2="130" y2="74"/>
+    <line x1="170" y1="22" x2="170" y2="74"/>
+    <line x1="210" y1="22" x2="210" y2="74"/>
+    <line x1="250" y1="22" x2="250" y2="74"/>
+  </g>
+
+  <!-- Yatay Sayı Doğrusu Ekseni -->
+  <line x1="24" y1="74" x2="276" y2="74" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="276,70.5 283,74 276,77.5" fill="#334155"/>
+
+  <!-- Eksen Çentikleri -->
+  <g stroke="#334155" stroke-width="1.4">
+    <line x1="50" y1="71" x2="50" y2="77"/>
+    <line x1="90" y1="71" x2="90" y2="77"/>
+    <line x1="130" y1="71" x2="130" y2="77"/>
+    <line x1="170" y1="71" x2="170" y2="77"/>
+    <line x1="210" y1="71" x2="210" y2="77"/>
+    <line x1="250" y1="71" x2="250" y2="77"/>
+  </g>
+
+  <!-- Eksen Rakamları -->
+  <g font-family="Baloo 2, sans-serif" font-weight="800" font-size="10.5" fill="#0F172A" text-anchor="middle">
+    <text x="50" y="87">1</text>
+    <text x="90" y="87">2</text>
+    <text x="130" y="87">3</text>
+    <text x="170" y="87">4</text>
+    <text x="210" y="87">5</text>
+    <text x="250" y="87">6</text>
+  </g>
+
+  <!-- Alt Başlık -->
+  <text x="150" y="96" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569" text-anchor="middle">
+    Kazanılan Maç Sayısı (Her nokta 1 oyuncuyu gösterir)
+  </text>
+
+  <!-- Noktalar: 1:1, 2:1, 3:1, 4:3, 5:2, 6:2 (Toplam 10 oyuncu) -->
+  <g fill="#4F46E5" stroke="#312E81" stroke-width="1.4">
+    <!-- 1 maç: 1 oyuncu -->
+    <circle cx="50" cy="63" r="5.5"/>
+    <!-- 2 maç: 1 oyuncu -->
+    <circle cx="90" cy="63" r="5.5"/>
+    <!-- 3 maç: 1 oyuncu -->
+    <circle cx="130" cy="63" r="5.5"/>
+    <!-- 4 maç: 3 oyuncu -->
+    <circle cx="170" cy="63" r="5.5"/>
+    <circle cx="170" cy="49" r="5.5"/>
+    <circle cx="170" cy="35" r="5.5"/>
+    <!-- 5 maç: 2 oyuncu -->
+    <circle cx="210" cy="63" r="5.5"/>
+    <circle cx="210" cy="49" r="5.5"/>
+    <!-- 6 maç: 2 oyuncu -->
+    <circle cx="250" cy="63" r="5.5"/>
+    <circle cx="250" cy="49" r="5.5"/>
+  </g>
+</svg>
