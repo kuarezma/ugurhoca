@@ -1,8 +1,11 @@
 import 'server-only';
 
-import { getServerAccessToken, getServerAuthSkeleton } from '@/lib/auth-snapshot.server';
+import { applyAssignmentScope } from '@/features/assignments/scope';
+import {
+  getServerAccessToken,
+  getServerAuthSkeleton,
+} from '@/lib/auth-snapshot.server';
 import { getVerifiedServerUser } from '@/lib/auth-verify.server';
-import { toStoredGrade } from '@/lib/grade';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import type { AppUser, Assignment, Submission } from '@/types';
 
@@ -37,23 +40,23 @@ export const loadInitialAssignmentsPageData =
     };
 
     const supabase = createServerSupabaseClient(accessToken);
-    const gradeOrStudentClause = `grade.eq.${toStoredGrade(verifiedUser.grade)},student_id.eq.${verifiedUser.id}`;
+    const scopedAssignmentsQuery = applyAssignmentScope(
+      supabase.from('assignments').select('*'),
+      verifiedUser.id,
+      verifiedUser.accessGrade,
+    ).order('created_at', { ascending: false });
 
     const [assignmentsRes, submissionsRes] = await Promise.all([
-      supabase
-        .from('assignments')
-        .select('*')
-        .or(gradeOrStudentClause)
-        .order('created_at', { ascending: false }),
+      scopedAssignmentsQuery,
       supabase
         .from('assignment_submissions')
         .select('*')
         .eq('student_id', verifiedUser.id),
     ]);
 
-    const initialSubmissions = ((submissionsRes.data || []) as Submission[]).reduce<
-      Record<string, Submission>
-    >((acc, submission) => {
+    const initialSubmissions = (
+      (submissionsRes.data || []) as Submission[]
+    ).reduce<Record<string, Submission>>((acc, submission) => {
       acc[submission.assignment_id] = submission;
       return acc;
     }, {});

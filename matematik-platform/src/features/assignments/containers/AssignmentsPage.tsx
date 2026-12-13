@@ -1,6 +1,7 @@
 'use client';
 
-import { isGraduateGrade, toDisplayGrade, toStoredGrade } from '@/lib/grade';
+import { isGraduateGrade, toDisplayGrade } from '@/lib/grade';
+import { applyAssignmentScope } from '@/features/assignments/scope';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -49,6 +50,7 @@ const MathText = dynamic(() => import('@/components/MathText'));
 
 type AssignmentsPageProps = {
   initialAssignments?: Assignment[];
+  initialSelectedAssignmentId?: string | null;
   initialSubmissions?: Record<string, Submission>;
   initialUser?: AppUser | null;
   isHydrated?: boolean;
@@ -56,6 +58,7 @@ type AssignmentsPageProps = {
 
 export default function OdevlerPage({
   initialAssignments = [],
+  initialSelectedAssignmentId = null,
   initialSubmissions = {},
   initialUser = null,
   isHydrated = false,
@@ -71,6 +74,7 @@ export default function OdevlerPage({
   const [submissions, setSubmissions] =
     useState<Record<string, Submission>>(initialSubmissions);
   const uploadInFlight = useRef(false);
+  const handledDeepLinkRef = useRef<string | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
   const [selectedAssignment, setSelectedAssignment] =
     useState<Assignment | null>(null);
@@ -86,101 +90,129 @@ export default function OdevlerPage({
 
   useEffect(() => {
     const fetchUserAndAssignments = async () => {
-      const session = await requireClientSession({ router });
-      if (!session) {
-        return;
-      }
-
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', session.user.id)
-        .single();
-
-      if (profile) {
-        const resolvedUser = {
-          ...profile,
-          grade: toDisplayGrade(profile.grade),
-          email: session.user.email,
-        };
-        setUser(resolvedUser);
-
-        if (
-          isHydrated &&
-          `${resolvedUser.id}:${String(resolvedUser.grade)}` === initialUserKey
-        ) {
-          setLoading(false);
+      try {
+        const session = await requireClientSession({ router });
+        if (!session) {
           return;
         }
 
-        const [assignmentsRes, submissionsRes] = await Promise.all([
-          supabase
-            .from('assignments')
-            .select('*')
-            .or(
-              `grade.eq.${toStoredGrade(profile.grade)},student_id.eq.${profile.id}`,
-            )
-            .order('created_at', { ascending: false }),
-          supabase
-            .from('assignment_submissions')
-            .select('*')
-            .eq('student_id', profile.id),
-        ]);
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', session.user.id)
+          .single();
 
-        if (assignmentsRes.data) setAssignments(assignmentsRes.data);
-        if (submissionsRes.data) {
-          const subsMap: Record<string, Submission> = {};
-          submissionsRes.data.forEach((sub) => {
-            subsMap[sub.assignment_id] = sub;
-          });
-          setSubmissions(subsMap);
+        if (profile) {
+          const resolvedUser = {
+            ...profile,
+            grade: toDisplayGrade(profile.grade),
+            email: session.user.email,
+          };
+          setUser(resolvedUser);
+
+          if (
+            isHydrated &&
+            `${resolvedUser.id}:${String(resolvedUser.grade)}` ===
+              initialUserKey
+          ) {
+            return;
+          }
+
+          const [assignmentsRes, submissionsRes] = await Promise.all([
+            applyAssignmentScope(
+              supabase.from('assignments').select('*'),
+              profile.id,
+              profile.grade,
+            ).order('created_at', { ascending: false }),
+            supabase
+              .from('assignment_submissions')
+              .select('*')
+              .eq('student_id', profile.id),
+          ]);
+
+          if (assignmentsRes.data) setAssignments(assignmentsRes.data);
+          if (submissionsRes.data) {
+            const subsMap: Record<string, Submission> = {};
+            submissionsRes.data.forEach((sub) => {
+              subsMap[sub.assignment_id] = sub;
+            });
+            setSubmissions(subsMap);
+          }
+        } else {
+          const fallbackUser = {
+            id: session.user.id,
+            name: session.user.user_metadata?.name || 'Öğrenci',
+            email: session.user.email ?? '',
+            grade: toDisplayGrade(session.user.user_metadata?.grade),
+          };
+
+          setUser(fallbackUser);
+
+          if (
+            isHydrated &&
+            `${fallbackUser.id}:${String(fallbackUser.grade)}` ===
+              initialUserKey
+          ) {
+            return;
+          }
+
+          const [assignmentsRes, submissionsRes] = await Promise.all([
+            applyAssignmentScope(
+              supabase.from('assignments').select('*'),
+              fallbackUser.id,
+              session.user.user_metadata?.grade,
+            ).order('created_at', { ascending: false }),
+            supabase
+              .from('assignment_submissions')
+              .select('*')
+              .eq('student_id', fallbackUser.id),
+          ]);
+
+          if (assignmentsRes.data) setAssignments(assignmentsRes.data);
+          if (submissionsRes.data) {
+            const subsMap: Record<string, Submission> = {};
+            submissionsRes.data.forEach((sub) => {
+              subsMap[sub.assignment_id] = sub;
+            });
+            setSubmissions(subsMap);
+          }
         }
-      } else {
-        const fallbackUser = {
-          id: session.user.id,
-          name: session.user.user_metadata?.name || 'Öğrenci',
-          email: session.user.email ?? '',
-          grade: toDisplayGrade(session.user.user_metadata?.grade),
-        };
-
-        setUser(fallbackUser);
-
-        if (
-          isHydrated &&
-          `${fallbackUser.id}:${String(fallbackUser.grade)}` === initialUserKey
-        ) {
-          setLoading(false);
-          return;
-        }
-
-        const [assignmentsRes, submissionsRes] = await Promise.all([
-          supabase
-            .from('assignments')
-            .select('*')
-            .or(
-              `grade.eq.${toStoredGrade(fallbackUser.grade)},student_id.eq.${fallbackUser.id}`,
-            )
-            .order('created_at', { ascending: false }),
-          supabase
-            .from('assignment_submissions')
-            .select('*')
-            .eq('student_id', fallbackUser.id),
-        ]);
-
-        if (assignmentsRes.data) setAssignments(assignmentsRes.data);
-        if (submissionsRes.data) {
-          const subsMap: Record<string, Submission> = {};
-          submissionsRes.data.forEach((sub) => {
-            subsMap[sub.assignment_id] = sub;
-          });
-          setSubmissions(subsMap);
-        }
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
 
-    fetchUserAndAssignments();
+    void fetchUserAndAssignments();
   }, [initialUserKey, isHydrated, router]);
+
+  useEffect(() => {
+    if (loading) {
+      return;
+    }
+
+    const queryAssignmentId =
+      initialSelectedAssignmentId ??
+      (typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('assignmentId')
+        : null);
+
+    if (
+      !queryAssignmentId ||
+      handledDeepLinkRef.current === queryAssignmentId
+    ) {
+      return;
+    }
+
+    // Yalnızca öğrencinin yetkili ödev listesinde bulunan kayıt otomatik açılır.
+    const matchedAssignment = assignments.find(
+      (assignment) => assignment.id === queryAssignmentId,
+    );
+    handledDeepLinkRef.current = queryAssignmentId;
+
+    if (matchedAssignment) {
+      setSelectedAssignment(matchedAssignment);
+    }
+  }, [assignments, initialSelectedAssignmentId, loading]);
 
   const handleFileUpload = async (assignmentId: string, file: File) => {
     if (!user || uploadInFlight.current) return;
@@ -367,7 +399,11 @@ export default function OdevlerPage({
   const computeDueStatus = (
     dueDate: string | null | undefined,
     submitted: boolean,
+    returned: boolean,
   ) => {
+    if (returned) {
+      return { label: 'Geri bildirim var', tone: 'warning' as const };
+    }
     if (!dueDate)
       return { label: null as string | null, tone: 'neutral' as const };
     const due = new Date(dueDate).getTime();
@@ -442,25 +478,31 @@ export default function OdevlerPage({
                 new Date(assignment.due_date) < new Date();
               const isSubmitted = !!submission;
               const isReviewed = submission?.status === 'reviewed';
+              const isReturned = submission?.status === 'returned';
               const dueStatus = computeDueStatus(
                 assignment.due_date,
                 isSubmitted,
+                isReturned,
               );
               const statusTone: 'success' | 'info' | 'danger' | 'warning' =
                 isReviewed
                   ? 'success'
-                  : isSubmitted
-                    ? 'info'
-                    : isPastDue
-                      ? 'danger'
-                      : 'warning';
+                  : isReturned
+                    ? 'warning'
+                    : isSubmitted
+                      ? 'info'
+                      : isPastDue
+                        ? 'danger'
+                        : 'warning';
               const statusLabel = isReviewed
                 ? 'İncelendi'
-                : isSubmitted
-                  ? 'Teslim edildi'
-                  : isPastDue
-                    ? 'Süresi geçti'
-                    : 'Bekliyor';
+                : isReturned
+                  ? 'Öğretmen inceledi · Geri bildirim var'
+                  : isSubmitted
+                    ? 'Teslim edildi'
+                    : isPastDue
+                      ? 'Süresi geçti'
+                      : 'Bekliyor';
 
               return (
                 <motion.div
@@ -540,9 +582,11 @@ export default function OdevlerPage({
                       type="button"
                       onClick={() => setSelectedAssignment(assignment)}
                       aria-label={
-                        isSubmitted
-                          ? 'Teslim detaylarını gör'
-                          : 'Ödev teslim et'
+                        isReturned
+                          ? 'Teslimi incele'
+                          : isSubmitted
+                            ? 'Teslim detaylarını gör'
+                            : 'Ödev teslim et'
                       }
                       className={`inline-flex items-center gap-2 px-5 h-11 rounded-xl text-sm font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 ${
                         isSubmitted
@@ -550,7 +594,11 @@ export default function OdevlerPage({
                           : 'btn-primary'
                       }`}
                     >
-                      {isSubmitted ? 'Detayları gör' : 'Ödev teslim et'}
+                      {isReturned
+                        ? 'Teslimi incele'
+                        : isSubmitted
+                          ? 'Detayları gör'
+                          : 'Ödev teslim et'}
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>

@@ -14,6 +14,12 @@ export type CurriculumCardInput = {
   topic: string;
   outcomeCode: string;
   outcomeSummary: string;
+  weekStart?: string;
+  weekEnd?: string;
+  period?: 'current' | 'upcoming' | 'past';
+  weekLabel?: string;
+  shortDateLabel?: string;
+  periodBadgeLabel?: string;
 };
 
 type CurriculumCard = CurriculumCardInput & {
@@ -27,10 +33,7 @@ type CurriculumCard = CurriculumCardInput & {
   gradeBadgeStyle: string;
 };
 
-type GradeVisualMeta = Omit<
-  CurriculumCard,
-  keyof CurriculumCardInput | 'href'
->;
+type GradeVisualMeta = Omit<CurriculumCard, keyof CurriculumCardInput | 'href'>;
 
 const gradeVisualMeta: Record<5 | 6 | 7 | 8, GradeVisualMeta> = {
   5: {
@@ -75,14 +78,14 @@ const gradeVisualMeta: Record<5 | 6 | 7 | 8, GradeVisualMeta> = {
   },
 };
 
-const buildWeeklyCurriculumHref = (input: CurriculumCardInput): string => {
+export function buildWeeklyCurriculumHref(input: CurriculumCardInput): string {
   const params = new URLSearchParams({
     type: 'yaprak-test',
     grade: String(input.grade),
     q: input.topic,
   });
   return `/icerikler?${params.toString()}`;
-};
+}
 
 const defaultInputs: readonly CurriculumCardInput[] = [
   {

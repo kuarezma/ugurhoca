@@ -35,21 +35,35 @@ describe('MobileBottomNav', () => {
       await act(async () => root?.unmount());
     }
   });
-  it('renders all 5 navigation items including İçerikler and Testler', () => {
-    currentPath = '/';
+  it('ana bağlantıları aynı sırayla sunar ve ek bağlantıları açar', () => {
+    currentPath = '/araclar/lgs-puan-hesaplama';
     render(<MobileBottomNav />);
 
-    expect(screen.getByText('Ana Sayfa')).toBeInTheDocument();
-    expect(screen.getByText('İçerikler')).toBeInTheDocument();
-    expect(screen.getByText('Testler')).toBeInTheDocument();
-    expect(screen.getByText('Oyunlar')).toBeInTheDocument();
-    expect(screen.getByText('Profil')).toBeInTheDocument();
+    const moreButton = screen.getByRole('button', { name: 'Daha fazla' });
+    expect(moreButton).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(moreButton);
 
-    const iceriklerLink = screen.getByRole('link', { name: /İçerikler/i });
-    expect(iceriklerLink).toHaveAttribute('href', '/icerikler');
+    const links = screen.getAllByRole('link');
+    expect(
+      links.map((link) => [link.textContent, link.getAttribute('href')]),
+    ).toEqual([
+      ['Ana Sayfa', '/'],
+      ['İçerikler', '/icerikler'],
+      ['Testler', '/testler'],
+      ['Oyunlar', '/oyunlar'],
+      ['Araçlar', '/araclar'],
+      ['Rehberlik', '/programlar'],
+      ['Profil', '/profil'],
+    ]);
+    const tools = screen.getByRole('link', { name: 'Araçlar' });
+    expect(tools).toHaveAttribute('aria-current', 'page');
 
-    const testlerLink = screen.getByRole('link', { name: /Testler/i });
-    expect(testlerLink).toHaveAttribute('href', '/testler');
+    tools.focus();
+    fireEvent.keyDown(tools, { key: 'Escape' });
+    expect(
+      screen.queryByRole('link', { name: 'Araçlar' }),
+    ).not.toBeInTheDocument();
+    expect(moreButton).toHaveFocus();
   });
 
   it('sets active state on /icerikler', () => {

@@ -1,3 +1,4 @@
+import { applyAssignmentScope } from '@/features/assignments/scope';
 import { normalizeProgressTopics } from '@/features/progress/constants';
 import { isGraduateGrade, toDisplayGrade, toStoredGrade } from '@/lib/grade';
 import { supabase } from '@/lib/supabase/client';
@@ -50,13 +51,6 @@ export const loadAdminStudentProfile = async (
     name: profile.name || 'Öğrenci',
   };
 
-  const gradeValue =
-    typeof student.grade === 'number' || typeof student.grade === 'string'
-      ? student.grade
-      : 5;
-
-  const gradeClause = `grade.eq.${toStoredGrade(gradeValue)},student_id.eq.${student.id}`;
-
   const [
     studySessionsRes,
     progressRes,
@@ -91,11 +85,11 @@ export const loadAdminStudentProfile = async (
       )
       .eq('user_id', student.id)
       .order('completed_at', { ascending: false }),
-    supabase
-      .from('assignments')
-      .select('*')
-      .or(gradeClause)
-      .order('created_at', { ascending: false }),
+    applyAssignmentScope(
+      supabase.from('assignments').select('*'),
+      student.id,
+      profile.grade,
+    ).order('created_at', { ascending: false }),
     supabase
       .from('assignment_submissions')
       .select('*')

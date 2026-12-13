@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Cookie, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import styles from './CookieBanner.module.css';
 
 const STORAGE_KEY = 'ugurhoca:cookie-consent';
@@ -60,57 +60,44 @@ export default function CookieBanner() {
           }}
           className={`${exiting ? styles.exit : styles.enter} fixed inset-x-3 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[1000] md:inset-x-auto md:right-4 md:bottom-4 md:max-w-md`}
         >
-          <div className="relative overflow-hidden rounded-3xl border border-default bg-surface-1/95 p-5 shadow-2xl backdrop-blur">
-            <div
-              className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-amber-400/30 to-purple-500/30 blur-3xl"
-              aria-hidden="true"
-            />
-            <button
-              type="button"
-              onClick={() => persist('rejected')}
-              aria-label="Çerez bildirimini kapat"
-              className="absolute right-3 top-3 z-10 rounded-full p-1.5 text-secondary transition hover:bg-surface-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="relative flex items-start gap-3">
-              <div
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-slate-900 shadow-lg bg-brand-accent"
-                aria-hidden="true"
-              >
-                <Cookie className="h-5 w-5" />
-              </div>
-              <div className="min-w-0 pr-7">
-                <h2 className="font-display text-base font-bold text-primary">
-                  Çerezlerle deneyimini iyileştiriyoruz
-                </h2>
-                <p className="mt-1 text-sm leading-relaxed text-secondary">
-                  Platformun sorunsuz çalışması için zorunlu çerezleri
-                  kullanıyoruz. Tercihlerini{' '}
-                  <Link
-                    href="/gizlilik"
-                    className="text-accent-fg underline decoration-dotted underline-offset-2 hover:text-primary"
-                  >
-                    Gizlilik Politikası
-                  </Link>
-                  'nda bulabilirsin.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative mt-4 flex flex-col gap-2 sm:flex-row">
+          <div className="relative max-h-[60dvh] overflow-y-auto rounded-2xl border border-border-default bg-surface-1 p-3 shadow-2xl">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-base font-bold leading-none text-primary">
+                Çerez tercihleri
+              </h2>
               <button
                 type="button"
                 onClick={() => persist('rejected')}
-                className="flex-1 rounded-2xl border border-default dark:border-slate-400 bg-surface-2 px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-surface-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
+                aria-label="Çerez bildirimini kapat"
+                className="-my-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-secondary transition hover:bg-surface-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="mt-1 text-sm leading-[1.25] text-secondary">
+              Zorunlu çerezlerle oturum ve tercihlerini koruyoruz. Ayrıntılar
+              için{' '}
+              <Link
+                href="/cerez"
+                className="text-accent-fg underline underline-offset-2 hover:text-primary"
+              >
+                Çerez Politikası
+              </Link>
+              ’nı inceleyebilirsin.
+            </p>
+
+            <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5em),1fr))] gap-2 text-sm">
+              <button
+                type="button"
+                onClick={() => persist('rejected')}
+                className="min-h-[44px] rounded-xl border border-border-default bg-surface-2 px-2 py-1.5 font-semibold text-primary transition hover:bg-surface-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
               >
                 Sadece zorunlu
               </button>
               <button
                 type="button"
                 onClick={() => persist('accepted')}
-                className="flex-1 rounded-2xl border border-default px-4 py-2.5 text-sm font-bold transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg bg-brand-primary hover:bg-brand-primary-soft text-[var(--primary-shade-fg)] shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                className="min-h-[44px] rounded-xl border border-action-primary-bg bg-action-primary-bg px-2 py-1.5 font-semibold text-action-primary-fg transition hover:bg-action-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
               >
                 Tümünü kabul et
               </button>

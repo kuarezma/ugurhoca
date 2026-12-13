@@ -352,6 +352,25 @@ function ContentsPageInner({
     removeDocumentFromState,
   });
 
+  const handleClearTopicFilter = useCallback(() => {
+    setSearchTerm('');
+    setDebouncedSearch('');
+    setSelectedWorksheetOutcome(null);
+
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('q');
+      url.searchParams.delete('outcome');
+      if (isWorksheetBrowser && selectedWorksheetGrade) {
+        url.searchParams.set('type', 'yaprak-test');
+        url.searchParams.set('grade', String(selectedWorksheetGrade));
+        appliedWorksheetLinkRef.current = `${String(selectedWorksheetGrade)}:`;
+      }
+      window.history.pushState({}, '', url.toString());
+      handleUrlFiltersChange(new URLSearchParams(url.searchParams.toString()));
+    }
+  }, [handleUrlFiltersChange, isWorksheetBrowser, selectedWorksheetGrade]);
+
   const handleGradeChange = useCallback(
     (nextGrade: string) => {
       if (isWorksheetBrowser) {
@@ -475,6 +494,7 @@ function ContentsPageInner({
       resetWorksheetHierarchy={resetWorksheetHierarchy}
       updateWorksheetBrowserUrl={updateWorksheetBrowserUrl}
       handleGradeChange={handleGradeChange}
+      handleClearTopicFilter={handleClearTopicFilter}
       handleTypeChange={handleTypeChange}
       worksheetGradeLabel={worksheetGradeLabel}
       setSelectedWorksheetOutcome={setSelectedWorksheetOutcome}

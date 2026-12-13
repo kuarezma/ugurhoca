@@ -67,6 +67,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
             viewMode={props.viewMode}
             handleGradeChange={props.handleGradeChange}
             handleTypeChange={props.handleTypeChange}
+            onClearSearch={props.handleClearTopicFilter}
           />
 
           {props.isWorksheetBrowser && (
@@ -110,7 +111,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                     props.searchTerm ? (
                       <Button
                         variant="secondary"
-                        onClick={() => props.setSearchTerm('')}
+                        onClick={props.handleClearTopicFilter}
                       >
                         Aramayı temizle
                       </Button>
@@ -247,6 +248,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                 worksheetSortBy={props.worksheetSortBy}
                 user={props.user}
                 worksheetGradeLabel={props.worksheetGradeLabel}
+                handleClearTopicFilter={props.handleClearTopicFilter}
               />
             )
           ) : props.isFeedSwitching ||
@@ -279,12 +281,16 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
               title="Aradığın kriterlerde içerik yok"
               description="Farklı bir sınıf seviyesi, tür ya da anahtar kelime dene."
               action={
-                props.searchTerm ? (
+                props.searchTerm.trim() ? (
                   <Button
                     variant="secondary"
-                    onClick={() => props.setSearchTerm('')}
+                    onClick={props.handleClearTopicFilter}
                   >
-                    Aramayı temizle
+                    {props.selectedGrade === 'all'
+                      ? 'Aramayı temizle'
+                      : props.selectedGrade === 'Mezun'
+                        ? 'Konu filtresini kaldır (Mezun içeriklerini gör)'
+                        : `Konu filtresini kaldır (${props.selectedGrade}. sınıf içeriklerini gör)`}
                   </Button>
                 ) : props.selectedGrade !== 'all' ? (
                   <Button

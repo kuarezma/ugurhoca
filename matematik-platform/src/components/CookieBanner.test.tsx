@@ -40,6 +40,23 @@ describe('CookieBanner', () => {
     },
   );
 
+  it('çerez politikasına bağlanır ve iki karara da 44 px dokunma hedefi verir', () => {
+    render(<CookieBanner />);
+    act(() => {
+      vi.advanceTimersByTime(1200);
+    });
+
+    expect(
+      screen.getByRole('dialog', { name: 'Çerez tercihleri' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Çerez Politikası' }),
+    ).toHaveAttribute('href', '/cerez');
+    for (const name of ['Sadece zorunlu', 'Tümünü kabul et']) {
+      expect(screen.getByRole('button', { name })).toHaveClass('min-h-[44px]');
+    }
+  });
+
   it.each(['accepted', 'rejected'])(
     'does not show for stored %s consent',
     (consent) => {

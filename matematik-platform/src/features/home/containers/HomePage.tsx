@@ -1,7 +1,14 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import {
+  useDeferredValue,
+  useEffect,
+  useId,
+  useState,
+  type ReactNode,
+} from 'react';
 import dynamic from 'next/dynamic';
+import { ChevronDown } from 'lucide-react';
 import { useTheme } from '@/components/ThemeProvider';
 import { HomeDailyQuote } from '@/features/home/components/HomeDailyQuote';
 import { HomeExamCountdownSection } from '@/features/home/components/HomeExamCountdownSection';
@@ -9,7 +16,10 @@ import { HomeFooter } from '@/features/home/components/HomeFooter';
 import { HomeHowItWorksSection } from '@/features/home/components/HomeHowItWorksSection';
 import { HomeHeroSection } from '@/features/home/components/HomeHeroSection';
 import { HomeNavbar } from '@/features/home/components/HomeNavbar';
-import { HomeWeeklyCurriculumSection } from '@/features/home/components/HomeWeeklyCurriculumSection';
+import {
+  HomeWeeklyCurriculumSection,
+  type CurriculumCardInput,
+} from '@/features/home/components/HomeWeeklyCurriculumSection';
 import { HomeUserContext } from '@/features/home/components/HomeRecentDocumentsSection';
 import { HomeSupportSection } from '@/features/home/components/HomeSupportSection';
 import { useHomePageData } from '@/features/home/hooks/useHomePageData';
@@ -117,15 +127,19 @@ type HomePageProps = {
   recentDocumentsSlot?: ReactNode;
   /** Resmi 2026-2027 yıllık planından sunucuda çözümlenen haftalık müfredat kartları. */
   weeklyCurriculumSlot?: ReactNode;
+  weeklyItems?: readonly CurriculumCardInput[];
 };
 
 export default function HomePage({
   announcementsSlot,
   recentDocumentsSlot,
   weeklyCurriculumSlot,
+  weeklyItems,
 }: HomePageProps) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const guideId = useId();
   const [isFlashcardsOpen, setIsFlashcardsOpen] = useState(false);
   const [flashcardSubject, setFlashcardSubject] = useState<
     string | undefined
@@ -147,14 +161,9 @@ export default function HomePage({
   const [isWeeklyPlannerOpen, setIsWeeklyPlannerOpen] = useState(false);
 
   useEffect(() => {
-    const handleToolEvent = (e: Event) => {
-      const customEvent = e as CustomEvent<{
-        tool: string;
-        tab?: 'lgs' | 'yks';
-      }>;
-      const tool = customEvent.detail?.tool;
+    const openTool = (tool: string | null | undefined, tab?: string | null) => {
       if (tool === 'calculator') {
-        const nextTab = customEvent.detail?.tab === 'yks' ? 'yks' : 'lgs';
+        const nextTab = tab === 'yks' ? 'yks' : 'lgs';
         setCalculatorState({
           isOpen: true,
           hasOpened: true,
@@ -185,42 +194,47 @@ export default function HomePage({
       }
     };
 
+    const handleToolEvent = (event: Event) => {
+      const { detail } = event as CustomEvent<{
+        tool: string;
+        tab?: 'lgs' | 'yks';
+      }>;
+      openTool(detail?.tool, detail?.tab);
+    };
+
     window.addEventListener('ugurhoca:open-tool', handleToolEvent);
 
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const toolParam = params.get('tool');
-      if (toolParam === 'calculator') {
-        const nextTab = params.get('tab') === 'yks' ? 'yks' : 'lgs';
-        setCalculatorState({ isOpen: true, hasOpened: true, tab: nextTab });
-      } else if (toolParam === 'pomodoro') {
-        setIsPomodoroOpen(true);
-      } else if (toolParam === 'checklist') {
-        setIsChecklistOpen(true);
-      } else if (toolParam === 'flashcards') {
-        setIsFlashcardsOpen(true);
-      } else if (toolParam === 'cheat-sheet' || toolParam === 'formulas') {
-        setIsCheatSheetOpen(true);
-      } else if (toolParam === 'speed-drill' || toolParam === 'drill') {
-        setIsSpeedDrillOpen(true);
-      }
-    }
+    const params = new URLSearchParams(window.location.search);
+    openTool(params.get('tool'), params.get('tab'));
 
     return () =>
       window.removeEventListener('ugurhoca:open-tool', handleToolEvent);
   }, []);
 
-  const { handleLogout, user } = useHomePageData();
+  const {
+    handleLogout,
+    user,
+    hasAuthHint = false,
+    summary = null,
+    summaryStatus = 'idle',
+    reloadSummary,
+  } = useHomePageData();
+  // Profil erken gelirse, akıştaki belge bölümü önce sunucu HTML'iyle eşleşsin.
+  const documentsUser = useDeferredValue(user);
 
   return (
-    <HomeUserContext.Provider value={user}>
+    <HomeUserContext.Provider value={documentsUser}>
       <main className="home-page relative min-h-screen overflow-x-clip bg-transparent light-atmosphere">
         <HomeNavbar user={user} onLogout={handleLogout} />
         <ActiveLiveLessonBadge userId={user?.id} />
         <div className="pt-[calc(5.25rem+env(safe-area-inset-top))] md:pt-24">
-          {/* 1. Sade Açık Tema Karşılama, Yaprak Test & Oyunlar Hub'ı */}
           <HomeHeroSection
             user={user}
+            weeklyItems={weeklyItems}
+            summary={summary}
+            summaryStatus={summaryStatus}
+            hasAuthHint={hasAuthHint}
+            onReloadSummary={reloadSummary}
             recentDocumentsSlot={recentDocumentsSlot}
             onOpenFlashcards={() => setIsFlashcardsOpen(true)}
             onOpenScratchpad={() => setIsScratchpadOpen(true)}
@@ -242,15 +256,33 @@ export default function HomePage({
             onOpenSpeedDrill={() => setIsSpeedDrillOpen(true)}
           />
 
-          {weeklyCurriculumSlot ?? <HomeWeeklyCurriculumSection />}
+          {weeklyCurriculumSlot ?? (
+            <HomeWeeklyCurriculumSection items={weeklyItems} />
+          )}
 
-          <details className="mx-auto my-6 max-w-6xl rounded-2xl border border-border-subtle bg-surface-1 px-4 py-3 sm:px-6">
-            <summary className="cursor-pointer py-2 font-display text-lg font-bold text-primary">
+          <section className="mx-auto my-6 max-w-6xl rounded-2xl border border-border-subtle bg-surface-1 px-4 py-3 sm:px-6">
+            <button
+              type="button"
+              aria-expanded={isGuideOpen}
+              aria-controls={guideId}
+              onClick={() => setIsGuideOpen((open) => !open)}
+              className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg text-left font-display text-lg font-bold text-primary"
+            >
               Duyurular ve kullanım rehberi
-            </summary>
-            <HomeHowItWorksSection />
-            {announcementsSlot}
-          </details>
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-5 shrink-0 transition-transform ${isGuideOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+            <div id={guideId} hidden={!isGuideOpen}>
+              {isGuideOpen && (
+                <>
+                  <HomeHowItWorksSection />
+                  {announcementsSlot}
+                </>
+              )}
+            </div>
+          </section>
 
           {/* 3. LGS ve YKS Sayacı */}
           <HomeExamCountdownSection

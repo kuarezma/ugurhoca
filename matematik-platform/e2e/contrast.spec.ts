@@ -14,6 +14,7 @@ type MeasurementStatus = 'measured' | 'skipped' | 'failed';
 type RouteDefinition = {
   path: string;
   authRedirectAllowed?: boolean;
+  dynamicContentDetail?: boolean;
 };
 
 type ContrastMeasurement = {
@@ -70,6 +71,7 @@ const ROUTES: RouteDefinition[] = [
   { path: '/giris' },
   { path: '/gizlilik' },
   { path: '/icerikler' },
+  { path: '/icerikler/[slug]', dynamicContentDetail: true },
   { path: '/ilerleme', authRedirectAllowed: true },
   { path: '/iletisim' },
   { path: '/kayit' },
@@ -78,6 +80,7 @@ const ROUTES: RouteDefinition[] = [
   { path: '/odak-pomodoro', authRedirectAllowed: true },
   { path: '/odevler', authRedirectAllowed: true },
   { path: '/oyunlar', authRedirectAllowed: true },
+  { path: '/oyunlar/pizza-ustasi', authRedirectAllowed: true },
   { path: '/profil', authRedirectAllowed: true },
   { path: '/programlar' },
   { path: '/programlar/lgs' },
@@ -119,13 +122,70 @@ async function waitForVisualStability(page: Page) {
   });
 }
 
+async function resolveContentDetailPath(
+  page: Page,
+  baseURL: string,
+): Promise<string | null> {
+  await page.goto(new URL('/icerikler', baseURL).toString(), {
+    waitUntil: 'domcontentloaded',
+    timeout: 30_000,
+  });
+  await page
+    .locator('a[href^="/icerikler/"]')
+    .first()
+    .waitFor({ state: 'attached', timeout: 4_000 })
+    .catch(() => null);
+  await waitForVisualStability(page);
+  const href = await page.evaluate(() => {
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="/icerikler/"]'),
+    );
+    const match = links.find((link) => {
+      const value = link.getAttribute('href') ?? '';
+      return value.length > '/icerikler/'.length && value !== '/icerikler/';
+    });
+    return match?.getAttribute('href') ?? null;
+  });
+  if (!href) return null;
+  return new URL(href, baseURL).pathname;
+}
+
 async function measureRoute(
   page: Page,
   route: RouteDefinition,
   theme: Theme,
   baseURL: string,
 ): Promise<ContrastEntry> {
-  const requestedUrl = new URL(route.path, baseURL).toString();
+  let targetPath = route.path;
+  if (route.dynamicContentDetail) {
+    try {
+      const resolvedPath = await resolveContentDetailPath(page, baseURL);
+      if (!resolvedPath) {
+        return {
+          route: route.path,
+          theme,
+          status: 'skipped',
+          reason:
+            'İçerik listesinde ölçülecek herkese açık /icerikler/[slug] bağlantısı bulunamadı.',
+          skipAllowed: true,
+          requestedUrl: new URL('/icerikler', baseURL).toString(),
+          finalUrl: page.url(),
+        };
+      }
+      targetPath = resolvedPath;
+    } catch (error) {
+      return {
+        route: route.path,
+        theme,
+        status: 'failed',
+        reason: `Dinamik içerik rotası çözümlenemedi: ${errorMessage(error)}`,
+        requestedUrl: new URL('/icerikler', baseURL).toString(),
+        finalUrl: page.url(),
+      };
+    }
+  }
+
+  const requestedUrl = new URL(targetPath, baseURL).toString();
   const pageErrors: string[] = [];
   const capturePageError = (error: Error) => {
     pageErrors.push(error.message || 'Bilinmeyen tarayıcı hatası');
@@ -142,7 +202,7 @@ async function measureRoute(
 
     if (!response) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'failed',
         reason: 'Gezinme yanıtı alınamadı.',
@@ -153,7 +213,7 @@ async function measureRoute(
 
     if (navigationStatus && navigationStatus >= 400) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'failed',
         reason: `HTTP ${navigationStatus} yanıtı alındı.`,
@@ -177,7 +237,7 @@ async function measureRoute(
 
     if (pageErrors.length > 0) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'failed',
         reason: `Tarayıcı çalışma hatası: ${pageErrors.join(' | ')}`,
@@ -189,7 +249,7 @@ async function measureRoute(
 
     if (pageState.appliedTheme !== theme) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'failed',
         reason: `Tema uygulanmadı: ${pageState.appliedTheme ?? 'tanımsız'}.`,
@@ -201,7 +261,7 @@ async function measureRoute(
 
     if (!pageState.hasVisibleContent) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'failed',
         reason: 'Görünür sayfa içeriği bulunamadı.',
@@ -213,7 +273,7 @@ async function measureRoute(
 
     if (isAllowedAuthenticationRedirect(route, finalUrl)) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'skipped',
         reason: 'Kimlik doğrulama gerekli; rota /giris sayfasına yönlendirdi.',
@@ -224,9 +284,9 @@ async function measureRoute(
       };
     }
 
-    if (new URL(finalUrl).pathname !== route.path) {
+    if (new URL(finalUrl).pathname !== targetPath) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'failed',
         reason: `Beklenmeyen yönlendirme: ${new URL(finalUrl).pathname}`,
@@ -247,7 +307,7 @@ async function measureRoute(
       return collector();
     })) as ContrastMeasurement;
     return {
-      route: route.path,
+      route: targetPath,
       theme,
       status: 'measured',
       requestedUrl,
@@ -260,7 +320,7 @@ async function measureRoute(
     // Yönlendirme, goto tamamlanmadan giriş sayfasına geçince goto hata verir.
     if (isAllowedAuthenticationRedirect(route, finalUrl)) {
       return {
-        route: route.path,
+        route: targetPath,
         theme,
         status: 'skipped',
         reason: 'Kimlik doğrulama gerekli; rota /giris sayfasına yönlendirdi.',
@@ -270,7 +330,7 @@ async function measureRoute(
       };
     }
     return {
-      route: route.path,
+      route: targetPath,
       theme,
       status: 'failed',
       reason: `Gezinme veya ölçüm hatası: ${errorMessage(error)}`,
@@ -352,7 +412,7 @@ async function measureTheme(browser: Browser, theme: Theme, baseURL: string) {
 }
 
 test.describe('Açık/koyu tema kontrast kapısı', () => {
-  test('30 rota × iki tema için WCAG kontrast raporu üretir', async ({
+  test(`${ROUTES.length} rota × iki tema için WCAG kontrast raporu üretir`, async ({
     browser,
     baseURL,
   }) => {

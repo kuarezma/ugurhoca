@@ -151,6 +151,7 @@ const createViewModel = (overrides?: {
   notifications?: DashboardNotification[];
   progressRows?: ProfileProgressRow[];
   quizResults?: DashboardQuizResult[];
+  referenceDate?: Date;
   sharedDocs?: DashboardDocument[];
   studySessions?: ProfileStudySessionRow[];
   submissions?: DashboardSubmission[];
@@ -166,7 +167,7 @@ const createViewModel = (overrides?: {
     notifications: overrides?.notifications ?? baseNotifications,
     progressRows: overrides?.progressRows ?? baseProgressRows,
     quizResults: overrides?.quizResults ?? baseQuizResults,
-    referenceDate,
+    referenceDate: overrides?.referenceDate ?? referenceDate,
     sharedDocs: overrides?.sharedDocs ?? baseDocuments,
     studySessions: overrides?.studySessions ?? baseStudySessions,
     submissions: overrides?.submissions ?? baseSubmissions,
@@ -198,6 +199,124 @@ describe('dashboard view model', () => {
       'quiz:quiz-1',
     ]);
     expect(viewModel.primaryTask?.title).toBe('Yaklaşan ödevini tamamla');
+  });
+
+  it('places returned assignments behind pending ones with Teslimi İncele deep link', () => {
+    const viewModel = createViewModel({
+      submissions: [
+        {
+          assignment_id: 'assignment-2',
+          feedback: '2. sorudaki işlem adımını tekrar gözden geçir.',
+          id: 'submission-returned',
+          status: 'returned',
+          student_id: 'student-1',
+          submitted_at: '2026-04-14T12:00:00Z',
+        },
+      ],
+    });
+
+    expect(viewModel.pendingAssignments.map((item) => item.id)).toEqual([
+      'assignment-1',
+    ]);
+    expect(viewModel.tasks.map((task) => task.id)).toEqual([
+      'assignment:assignment-1',
+      'returned-assignment:assignment-2',
+      'topic:Üslü İfadeler',
+    ]);
+    expect(viewModel.tasks[1]).toMatchObject({
+      action: {
+        type: 'open-document',
+        url: '/odevler?assignmentId=assignment-2',
+      },
+      actionLabel: 'Teslimi İncele',
+      badge: 'Geri Bildirim',
+    });
+
+    const onlyReturnedViewModel = createViewModel({
+      assignments: [baseAssignments[1]!],
+      submissions: [
+        {
+          assignment_id: 'assignment-2',
+          feedback: 'İnceleme notu',
+          id: 'submission-returned',
+          status: 'returned',
+          student_id: 'student-1',
+          submitted_at: '2026-04-14T12:00:00Z',
+        },
+      ],
+    });
+
+    expect(onlyReturnedViewModel.pendingAssignments).toEqual([]);
+    expect(onlyReturnedViewModel.primaryTask).toMatchObject({
+      action: {
+        type: 'open-document',
+        url: '/odevler?assignmentId=assignment-2',
+      },
+      actionLabel: 'Teslimi İncele',
+      id: 'returned-assignment:assignment-2',
+    });
+  });
+
+  it('14 günden eski (20 gün gecikmiş) ödevi nearestAssignment olarak seçmez ve İstanbul gün sınırını korur', () => {
+    const viewModel = createViewModel({
+      assignments: [
+        {
+          created_at: '2026-03-20T08:00:00Z',
+          description: 'Çok eski ödev',
+          due_date: '2026-03-26T12:00:00+03:00',
+          id: 'stale-20d',
+          title: '20 Gün Gecikmiş Ödev',
+        },
+        {
+          created_at: '2026-04-14T08:00:00Z',
+          description: 'Yakın ödev',
+          due_date: '2026-04-16T18:00:00+03:00',
+          id: 'upcoming-same-tr-day',
+          title: 'Bugünkü Ödev',
+        },
+      ],
+      // UTC 2026-04-15T22:00:00Z = İstanbul 2026-04-16T01:00:00+03:00
+      referenceDate: new Date('2026-04-15T22:00:00Z'),
+      submissions: [],
+    });
+
+    expect(viewModel.tasks[0]).toMatchObject({
+      id: 'assignment:upcoming-same-tr-day',
+      meta: 'Bugün teslim',
+    });
+    expect(
+      viewModel.tasks.some((task) => task.id === 'assignment:stale-20d'),
+    ).toBe(false);
+  });
+
+  it('en güncel teslimi reviewed olan ödevi eski returned kaydına bakarak geri gönderildi göstermez', () => {
+    const viewModel = createViewModel({
+      assignments: [baseAssignments[1]!],
+      submissions: [
+        {
+          assignment_id: 'assignment-2',
+          feedback: 'İlk iade',
+          id: 'sub-old-returned',
+          status: 'returned',
+          student_id: 'student-1',
+          submitted_at: '2026-04-12T12:00:00Z',
+        },
+        {
+          assignment_id: 'assignment-2',
+          feedback: 'Sonra incelendi',
+          id: 'sub-new-reviewed',
+          status: 'reviewed',
+          student_id: 'student-1',
+          submitted_at: '2026-04-14T12:00:00Z',
+        },
+      ],
+    });
+
+    expect(
+      viewModel.tasks.some((task) =>
+        task.id.startsWith('returned-assignment:'),
+      ),
+    ).toBe(false);
   });
 
   it('adds the current weekly worksheet after assignment and focus tasks', () => {
@@ -332,12 +451,21 @@ describe('dashboard view model', () => {
       const viewModel = createViewModel({
         goal: { target_duration: 300, week_start: '2026-04-13' },
         progressRows: [{ id: 'p1', mastery_level: 90, topic: 'Geometri' }],
-        quizResults: [{ completed_at: '2026-04-14T10:00:00Z', id: 'q1', score: 85, total_questions: 100 }],
+        quizResults: [
+          {
+            completed_at: '2026-04-14T10:00:00Z',
+            id: 'q1',
+            score: 85,
+            total_questions: 100,
+          },
+        ],
         studySessions: [],
         user: { ...baseUser, current_streak: 2 },
       });
 
-      expect(viewModel.motivationMessage).toContain('Son test sonucunda güçlü görünüyorsun');
+      expect(viewModel.motivationMessage).toContain(
+        'Son test sonucunda güçlü görünüyorsun',
+      );
     });
 
     it('shows remaining minutes message when no focus topic exists', () => {
@@ -349,7 +477,9 @@ describe('dashboard view model', () => {
         user: { ...baseUser, current_streak: 2 },
       });
 
-      expect(viewModel.motivationMessage).toContain('Haftalık hedef için 60 dakika daha ayırman yeterli');
+      expect(viewModel.motivationMessage).toContain(
+        'Haftalık hedef için 60 dakika daha ayırman yeterli',
+      );
     });
 
     it('shows baseline message when all goals met and no focus topic', () => {
@@ -361,7 +491,9 @@ describe('dashboard view model', () => {
         user: { ...baseUser, current_streak: 2 },
       });
 
-      expect(viewModel.motivationMessage).toContain('Bugün için temel çizgiyi korudun');
+      expect(viewModel.motivationMessage).toContain(
+        'Bugün için temel çizgiyi korudun',
+      );
     });
   });
 });

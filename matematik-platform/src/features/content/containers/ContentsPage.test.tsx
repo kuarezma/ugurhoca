@@ -561,10 +561,7 @@ describe('ContentsPage static feed and client filters', () => {
     }));
 
     render(
-      <ContentsPage
-        initialDocuments={firstPageDocs}
-        initialTotalCount={23}
-      />,
+      <ContentsPage initialDocuments={firstPageDocs} initialTotalCount={23} />,
     );
 
     const summaryLabels = await screen.findAllByText(
@@ -619,5 +616,69 @@ describe('ContentsPage static feed and client filters', () => {
     expect(
       (await screen.findAllByText('2 içerik bulundu')).length,
     ).toBeGreaterThanOrEqual(2);
+  });
+
+  it('yaprak test sıfır sonuçta sınıfı koruyarak 1 tıkla konu ve q filtresini temizler', async () => {
+    navigation.params = new URLSearchParams(
+      'type=yaprak-test&grade=6&q=OlmayanKonu&outcome=EskiKazanim',
+    );
+    window.history.replaceState({}, '', `/icerikler?${navigation.params}`);
+    const docs = [
+      {
+        id: 'ws-6-1',
+        title: '6. Sınıf Kesirler Yaprak Test 1',
+        type: 'yaprak-test',
+        grade: [6],
+        description:
+          '__WS_META__{"outcome":"M.6.1.5.1. Kesirlerle İşlemler","order":1}\nAlıştırmalar',
+      },
+    ];
+    vi.mocked(loadWorksheetDocumentsByGrade).mockResolvedValue(docs);
+
+    render(<ContentsPage />);
+
+    const clearBtn = await screen.findByRole('button', {
+      name: 'Konu filtresini kaldır (6. sınıf içeriklerini gör)',
+    });
+    fireEvent.click(clearBtn);
+
+    expect(
+      await screen.findByText('6. Sınıf Kesirler Yaprak Test 1'),
+    ).toBeInTheDocument();
+    expect(window.location.search).toContain('type=yaprak-test');
+    expect(window.location.search).toContain('grade=6');
+    expect(window.location.search).not.toContain('q=');
+    expect(window.location.search).not.toContain('outcome=');
+  });
+
+  it('normal içerik sıfır sonuçta sınıfı koruyarak 1 tıkla konu filtresini temizler', async () => {
+    navigation.params = new URLSearchParams(
+      'type=ders-notlari&grade=6&q=OlmayanKonu',
+    );
+    window.history.replaceState({}, '', `/icerikler?${navigation.params}`);
+    vi.mocked(loadContentDocuments).mockResolvedValue({
+      count: 0,
+      documents: [],
+    });
+
+    render(<ContentsPage />);
+
+    const clearBtn = await screen.findByRole('button', {
+      name: 'Konu filtresini kaldır (6. sınıf içeriklerini gör)',
+    });
+    fireEvent.click(clearBtn);
+
+    expect(window.location.search).toContain('type=ders-notlari');
+    expect(window.location.search).toContain('grade=6');
+    expect(window.location.search).not.toContain('q=');
+    await waitFor(() =>
+      expect(loadContentDocuments).toHaveBeenLastCalledWith(
+        1,
+        5,
+        6,
+        'ders-notlari',
+        expect.objectContaining({ searchTerm: '' }),
+      ),
+    );
   });
 });

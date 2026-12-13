@@ -7,11 +7,14 @@ INSERT INTO auth.users (id, email) VALUES
   ('60000000-0000-4000-8000-00000000000a', 'rls-ogrenci-a@example.com'),
   ('60000000-0000-4000-8000-00000000000b', 'rls-ogrenci-b@example.com');
 
-INSERT INTO auth.users (id, email) VALUES ('60000000-0000-4000-8000-00000000000c', 'rls-ogrenci-c@example.com');
+INSERT INTO auth.users (id, email) VALUES
+  ('60000000-0000-4000-8000-00000000000c', 'rls-ogrenci-c@example.com'),
+  ('60000000-0000-4000-8000-00000000000d', 'rls-ogrenci-d@example.com');
 
 INSERT INTO public.profiles (id, name, email, grade) VALUES
   ('60000000-0000-4000-8000-00000000000a', 'Öğrenci A', 'rls-ogrenci-a@example.com', '7'),
-  ('60000000-0000-4000-8000-00000000000b', 'Öğrenci B', 'rls-ogrenci-b@example.com', '8')
+  ('60000000-0000-4000-8000-00000000000b', 'Öğrenci B', 'rls-ogrenci-b@example.com', '8'),
+  ('60000000-0000-4000-8000-00000000000d', 'Öğrenci D', 'rls-ogrenci-d@example.com', '7')
 ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name, email = EXCLUDED.email, grade = EXCLUDED.grade;
 
@@ -29,7 +32,10 @@ INSERT INTO public.comments (id, user_id, content) VALUES
 
 INSERT INTO public.assignments (id, grade, student_id) VALUES
   ('60000000-0000-4000-8000-00000000004a', 7, NULL),
-  ('60000000-0000-4000-8000-00000000004b', 8, '60000000-0000-4000-8000-00000000000b');
+  ('60000000-0000-4000-8000-00000000004b', 8, '60000000-0000-4000-8000-00000000000b'),
+  ('60000000-0000-4000-8000-00000000004d', 7, '60000000-0000-4000-8000-00000000000d'),
+  ('60000000-0000-4000-8000-00000000004e', 8, NULL),
+  ('60000000-0000-4000-8000-00000000004f', 7, '60000000-0000-4000-8000-00000000000a');
 
 INSERT INTO public.live_lesson_chat_messages (lesson_id, user_id, user_name, role, message) VALUES
   ('60000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-00000000000a', 'Öğrenci A', 'student', 'A'),
@@ -110,6 +116,34 @@ SELECT pg_temp.expect_count('A yalnız kendi yorumunu görür',
 SELECT pg_temp.expect_count('A yalnız kendi sınıfının ödevini görür',
   (SELECT count(*) FROM public.assignments WHERE id IN (
     '60000000-0000-4000-8000-00000000004a', '60000000-0000-4000-8000-00000000004b')), 1);
+SELECT pg_temp.expect_count('A aynı sınıfta başka öğrenciye bireysel atanmış ödevi göremez',
+  (SELECT count(*) FROM public.assignments WHERE id = '60000000-0000-4000-8000-00000000004d'), 0);
+SELECT pg_temp.expect_count('A genel sınıf ödevi ve kendi bireysel ödevini görür',
+  (SELECT count(*) FROM public.assignments WHERE id IN (
+    '60000000-0000-4000-8000-00000000004a', '60000000-0000-4000-8000-00000000004f')), 2);
+SELECT pg_temp.expect_denied('A aynı sınıftaki başka öğrenciye ait bireysel ödeve teslim ekleyemez',
+  'INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url) VALUES (''60000000-0000-4000-8000-00000000004d'', auth.uid(), ''Öğrenci A'', ''/url'')');
+SELECT pg_temp.expect_denied('A başka sınıf ödevine teslim ekleyemez',
+  'INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url) VALUES (''60000000-0000-4000-8000-00000000004e'', auth.uid(), ''Öğrenci A'', ''/url'')');
+INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url) VALUES
+  ('60000000-0000-4000-8000-00000000004a', auth.uid(), 'Öğrenci A', '/url-a');
+INSERT INTO public.assignment_submissions (
+  assignment_id, student_id, student_name, file_url,
+  status, grade, feedback, annotated_feedback_url
+) VALUES (
+  '60000000-0000-4000-8000-00000000004f', auth.uid(), 'Öğrenci A', '/url-f',
+  'reviewed', 100, 'Sahte', 'https://kotu.site/fake.png'
+);
+SELECT pg_temp.expect_count('A kendi sınıf genel ödevine ve bireysel ödevine teslim ekleyebilir',
+  (SELECT count(*) FROM public.assignment_submissions WHERE student_id = auth.uid()), 2);
+SELECT pg_temp.expect_count('A teslim sırasında kendi notunu ve inceleme durumunu yazamaz',
+  (SELECT count(*) FROM public.assignment_submissions
+    WHERE assignment_id = '60000000-0000-4000-8000-00000000004f'
+      AND student_id = auth.uid()
+      AND status = 'pending'
+      AND grade IS NULL
+      AND feedback IS NULL
+      AND annotated_feedback_url IS NULL), 1);
 SELECT pg_temp.expect_denied('A B adına doküman ekleyemez',
   'INSERT INTO public.shared_documents (student_id) VALUES (''60000000-0000-4000-8000-00000000000b'')');
 

@@ -3,6 +3,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import { FolderOpen } from 'lucide-react';
 import ContentCard from '@/features/content/components/ContentCard';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Button } from '@/components/ui/Button';
 
 import { type ContentViewMode } from '@/features/content/components/ContentFilterBar';
 import ContentTopicPacks from '@/features/content/components/ContentTopicPacks';
@@ -50,6 +51,7 @@ type WorksheetResultsProps = {
   worksheetSortBy: ContentSortOrder;
   user: AppUser | null;
   worksheetGradeLabel: string | null;
+  handleClearTopicFilter: () => void;
 };
 
 export function WorksheetResults({
@@ -76,7 +78,15 @@ export function WorksheetResults({
   worksheetSortBy,
   user,
   worksheetGradeLabel,
+  handleClearTopicFilter,
 }: WorksheetResultsProps) {
+  const hasTopicOrSearchFilter = Boolean(
+    searchTerm.trim() || selectedWorksheetOutcome,
+  );
+  const clearTopicLabel =
+    selectedWorksheetGrade === 'Mezun'
+      ? 'Konu filtresini kaldır (Mezun içeriklerini gör)'
+      : `Konu filtresini kaldır (${selectedWorksheetGrade}. sınıf içeriklerini gör)`;
   return (
     <div className="space-y-6">
       {/* Kazanım Hızlı Filtre Çipleri */}
@@ -165,12 +175,21 @@ export function WorksheetResults({
           title={
             selectedWorksheetOutcome
               ? 'Bu kazanımda test bulunamadı'
-              : `${worksheetGradeLabel} için içerik bulunamadı`
+              : searchTerm.trim()
+                ? 'Aradığın konuda yaprak test bulunamadı'
+                : `${worksheetGradeLabel} için içerik bulunamadı`
           }
           description={
-            selectedWorksheetOutcome
-              ? 'Tüm içerikleri görmek için "Tüm İçerikler" filtresine tıklayabilirsiniz.'
+            hasTopicOrSearchFilter
+              ? 'Konu veya arama filtresini kaldırarak bu sınıf düzeyindeki tüm içerikleri görebilirsin.'
               : 'Bu sınıf düzeyine henüz yaprak test yüklenmemiş.'
+          }
+          action={
+            hasTopicOrSearchFilter ? (
+              <Button variant="secondary" onClick={handleClearTopicFilter}>
+                {clearTopicLabel}
+              </Button>
+            ) : undefined
           }
         />
       )}

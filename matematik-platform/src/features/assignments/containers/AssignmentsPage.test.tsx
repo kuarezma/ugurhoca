@@ -48,6 +48,8 @@ let payloads: Record<string, unknown>[];
 let migrated: boolean;
 let insertError: { code: string; message: string } | null;
 let lookupError: { message: string } | null;
+let profileData: Record<string, unknown>;
+let assignmentScopeCalls: Array<{ method: string; args: unknown[] }>;
 const storage = {
   upload: vi.fn(),
   remove: vi.fn(),
@@ -71,6 +73,8 @@ beforeEach(() => {
   migrated = false;
   insertError = null;
   lookupError = null;
+  profileData = user as unknown as Record<string, unknown>;
+  assignmentScopeCalls = [];
   storage.upload.mockResolvedValue({ error: null });
   storage.remove.mockResolvedValue({ error: null });
   storage.getPublicUrl.mockReturnValue({
@@ -81,7 +85,9 @@ beforeEach(() => {
     if (table === 'profiles')
       return {
         select: () => ({
-          eq: () => ({ single: async () => ({ data: user, error: null }) }),
+          eq: () => ({
+            single: async () => ({ data: profileData, error: null }),
+          }),
         }),
       } as never;
     const write = (values: Record<string, unknown>[]) => {
@@ -109,8 +115,18 @@ beforeEach(() => {
     const reader = {
       eq: vi.fn((column: string, value: string) => {
         filters[column] = value;
+        if (table === 'assignments') {
+          assignmentScopeCalls.push({ method: 'eq', args: [column, value] });
+        }
         return reader;
       }),
+      or: vi.fn((clause: string) => {
+        if (table === 'assignments') {
+          assignmentScopeCalls.push({ method: 'or', args: [clause] });
+        }
+        return reader;
+      }),
+      order: vi.fn(() => Promise.resolve({ data: [], error: null })),
       limit: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn(async () => ({
         data:
@@ -121,6 +137,8 @@ beforeEach(() => {
           ) ?? null,
         error: lookupError,
       })),
+      then: (resolve: (value: { data: unknown[]; error: null }) => void) =>
+        resolve({ data: [], error: null }),
     };
     return {
       insert: write,
@@ -131,7 +149,10 @@ beforeEach(() => {
     } as never;
   });
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.clearAllTimers();
+  vi.useRealTimers();
+});
 
 async function openUpload(dueDate: string | null) {
   const view = render(
@@ -160,6 +181,27 @@ async function openUpload(dueDate: string | null) {
   };
   return { upload };
 }
+
+it('profile.grade null olduğunda sonsuz yüklemede kalmaz ve yalnızca student_id ile sorgular', async () => {
+  profileData = {
+    id: 'student',
+    name: 'Sınıfsız Öğrenci',
+    email: 'student@example.com',
+    grade: null,
+  };
+
+  render(<AssignmentsPage isHydrated={false} />, { wrapper: ToastProvider });
+
+  await act(async () => {});
+
+  expect(document.querySelector('[aria-busy="true"]')).not.toBeInTheDocument();
+  expect(screen.getByText('Henüz ödev yok')).toBeInTheDocument();
+  expect(assignmentScopeCalls).toContainEqual({
+    method: 'eq',
+    args: ['student_id', 'student'],
+  });
+  expect(assignmentScopeCalls.some((call) => call.method === 'or')).toBe(false);
+});
 
 it.each([false, true])(
   'inserts without client late before/after migration (migrated=%s)',

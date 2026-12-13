@@ -7,8 +7,17 @@ import { useClientPathname } from '@/hooks/useClientPathname';
 import { SafeLink } from '@/components/SafeLink';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ThemeSelectorDropdown } from '@/components/ThemeSelectorDropdown';
+import { HomeNavbarMessagesButton } from '@/features/home/components/HomeNavbarMessagesButton';
 import { HomeNavbarNotificationBell } from '@/features/home/components/HomeNavbarNotificationBell';
 import type { AppUser } from '@/types';
+
+const PRIMARY_LINKS = [
+  { href: '/icerikler', label: 'İçerikler', icon: '📚' },
+  { href: '/testler', label: 'Testler', icon: '📝' },
+  { href: '/oyunlar', label: 'Oyunlar', icon: '🎮' },
+  { href: '/araclar', label: 'Araçlar', icon: '🧮' },
+  { href: '/programlar', label: 'Rehberlik', icon: '🧭' },
+];
 
 type HomeNavbarProps = {
   onLogout: () => void;
@@ -69,7 +78,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                 event.preventDefault();
               }
             }}
-            className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
+            className="group flex min-w-0 items-center lg:shrink-0 gap-2.5 sm:gap-3"
           >
             <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-2xl bg-surface-2 border border-sky-300/60 dark:border-sky-400/30 text-xl sm:text-2xl transition-transform duration-200 group-hover:scale-105 select-none overflow-hidden p-0.5 shadow-xs">
               <Image
@@ -93,92 +102,24 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
 
           {/* Orta Menü Bağlantıları (Masaüstü - Kristal Kapsül Pilleri) */}
           <div className="hidden lg:flex items-center gap-0.5 shrink-0">
+            {PRIMARY_LINKS.map(({ href, label, icon }) => (
+              <SafeLink
+                key={href}
+                href={href}
+                aria-current={pathname?.startsWith(href) ? 'page' : undefined}
+                className="inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-xs font-bold text-secondary transition-colors hover:bg-surface-2 hover:text-primary aria-[current=page]:bg-accent-bg aria-[current=page]:text-accent-fg xl:px-2.5 xl:text-[13px]"
+              >
+                <span className="hidden 2xl:inline" aria-hidden="true">
+                  {icon}
+                </span>
+                {label}
+              </SafeLink>
+            ))}
             <SafeLink
               href="/icerikler?type=yaprak-test"
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-bold text-secondary transition-colors duration-150 hover:bg-surface-2/80 hover:text-primary"
+              className="hidden min-h-9 shrink-0 items-center whitespace-nowrap rounded-full px-2 text-[13px] font-bold text-secondary transition-colors hover:bg-surface-2 hover:text-primary xl:inline-flex"
             >
-              <span className="hidden 2xl:inline" aria-hidden="true">
-                📄
-              </span>
-              <span>Yaprak Test</span>
-            </SafeLink>
-            <SafeLink
-              href="/oyunlar"
-              aria-current={
-                pathname?.startsWith('/oyunlar') ? 'page' : undefined
-              }
-              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-bold transition-colors duration-150 ${
-                pathname?.startsWith('/oyunlar')
-                  ? 'bg-accent-bg text-accent-fg border border-sky-300/40 dark:border-sky-400/20 shadow-xs'
-                  : 'text-secondary hover:bg-surface-2/80 hover:text-primary'
-              }`}
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">
-                🎮
-              </span>
-              <span>Oyunlar</span>
-            </SafeLink>
-            <SafeLink
-              href="/testler"
-              aria-current={
-                pathname?.startsWith('/testler') ? 'page' : undefined
-              }
-              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-bold transition-colors duration-150 ${
-                pathname?.startsWith('/testler')
-                  ? 'bg-accent-bg text-accent-fg border border-sky-300/40 dark:border-sky-400/20 shadow-xs'
-                  : 'text-secondary hover:bg-surface-2/80 hover:text-primary'
-              }`}
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">
-                📝
-              </span>
-              <span>Testler</span>
-            </SafeLink>
-            <SafeLink
-              href="/programlar"
-              aria-current={
-                pathname?.startsWith('/programlar') ? 'page' : undefined
-              }
-              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-bold transition-colors duration-150 ${
-                pathname?.startsWith('/programlar')
-                  ? 'bg-accent-bg text-accent-fg border border-sky-300/40 dark:border-sky-400/20 shadow-xs'
-                  : 'text-secondary hover:bg-surface-2/80 hover:text-primary'
-              }`}
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">
-                🧭
-              </span>
-              <span>Rehberlik</span>
-            </SafeLink>
-            <SafeLink
-              href="/araclar"
-              aria-current={
-                pathname?.startsWith('/araclar') ? 'page' : undefined
-              }
-              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-bold transition-colors duration-150 ${
-                pathname?.startsWith('/araclar')
-                  ? 'bg-accent-bg text-accent-fg border border-sky-300/40 dark:border-sky-400/20 shadow-xs'
-                  : 'text-secondary hover:bg-surface-2/80 hover:text-primary'
-              }`}
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">
-                🧮
-              </span>
-              <span>Araçlar</span>
-            </SafeLink>
-            <SafeLink
-              href="/icerikler"
-              aria-current={pathname === '/icerikler' ? 'page' : undefined}
-              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-bold transition-colors duration-150 ${
-                pathname === '/icerikler'
-                  ? 'bg-accent-bg text-accent-fg border border-sky-300/40 dark:border-sky-400/20 shadow-xs'
-                  : 'text-secondary hover:bg-surface-2/80 hover:text-primary'
-              }`}
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">
-                📚
-              </span>
-              <span>Konular</span>
+              Yaprak Test
             </SafeLink>
             <SafeLink
               href="/canli-ders"
@@ -192,11 +133,11 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
             </SafeLink>
           </div>
 
-          <div className="hidden shrink-0 items-center gap-1.5 xl:gap-2 lg:flex">
+          <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2.5">
             <button
               type="button"
               onClick={handleOpenCommandPalette}
-              aria-label="Hızlı arama aç"
+              aria-label="Konu veya test ara"
               className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-strong bg-surface-2/80 px-2.5 py-1.5 text-xs font-semibold text-secondary transition-colors duration-150 hover:border-strong hover:bg-surface-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info"
             >
               <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -205,22 +146,32 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                 ⌘K
               </kbd>
             </button>
-            <ThemeSelectorDropdown compact />
+            <div className="hidden min-[430px]:block">
+              <ThemeSelectorDropdown compact />
+            </div>
             <ThemeToggle compact />
             {showBell && user?.id ? (
-              <HomeNavbarNotificationBell userId={user.id} />
+              <>
+                <HomeNavbarNotificationBell userId={user.id} />
+                <HomeNavbarMessagesButton
+                  userId={user.id}
+                  userName={user.name}
+                  userEmail={user.email}
+                />
+              </>
             ) : null}
             {user ? (
               <>
                 <SafeLink
                   href={profileHref}
-                  className="flex items-center gap-2.5 rounded-full border border-subtle bg-surface-2/90 px-3.5 py-1.5 transition-all hover:bg-surface-3 active:translate-y-0.5 active:shadow-none text-primary"
+                  aria-label={user.isAdmin ? 'Yönetim paneli' : 'Profilim'}
+                  className="flex shrink-0 items-center gap-2 rounded-full border border-subtle bg-surface-2/90 px-2.5 py-1.5 xl:px-3.5 transition-all hover:bg-surface-3 active:translate-y-0.5 active:shadow-none text-primary"
                 >
                   <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-brand)] text-xs font-bold text-[var(--on-brand)] shadow-xs">
                     {user.name?.[0] || '?'}
                   </div>
-                  <span className="font-bold text-xs xl:inline">
-                    {user.name?.split(' ')[0]}
+                  <span className="whitespace-nowrap text-xs font-bold">
+                    {user.isAdmin ? 'Yönetim' : 'Profilim'}
                   </span>
                 </SafeLink>
                 <button
@@ -239,7 +190,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                   href="/giris"
                   className="inline-flex shrink-0 whitespace-nowrap min-h-9 items-center justify-center rounded-full border border-subtle bg-surface-1/90 px-3 text-xs xl:text-[13px] font-bold text-primary hover:bg-surface-2"
                 >
-                  Giriş
+                  Giriş yap
                 </SafeLink>
                 <SafeLink
                   href="/kayit"
@@ -255,12 +206,14 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
             <button
               type="button"
               onClick={handleOpenCommandPalette}
-              aria-label="Hızlı arama aç"
+              aria-label="Konu veya test ara"
               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-strong bg-surface-2 transition-colors hover:bg-surface-3 text-secondary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-info"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </button>
-            <ThemeSelectorDropdown compact />
+            <div className="hidden min-[430px]:block">
+              <ThemeSelectorDropdown compact />
+            </div>
             <ThemeToggle compact />
             {showBell && user?.id ? (
               <HomeNavbarNotificationBell userId={user.id} />
@@ -317,47 +270,29 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
             >
               Uğur Hoca'ya yaz
             </button>
+            {PRIMARY_LINKS.map(({ href, label, icon }) => (
+              <SafeLink
+                key={href}
+                href={href}
+                aria-current={pathname?.startsWith(href) ? 'page' : undefined}
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2 aria-[current=page]:bg-accent-bg aria-[current=page]:text-accent-fg"
+              >
+                <span className="text-lg" aria-hidden="true">
+                  {icon}
+                </span>
+                {label}
+              </SafeLink>
+            ))}
             <SafeLink
               href="/icerikler?type=yaprak-test"
               onClick={() => setIsOpen(false)}
               className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2"
             >
-              <span className="text-lg">📄</span> Yaprak Testler & İçerikler
-            </SafeLink>
-            <SafeLink
-              href="/oyunlar"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2"
-            >
-              <span className="text-lg">🎮</span> Matematik Oyunları
-            </SafeLink>
-            <SafeLink
-              href="/testler"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2"
-            >
-              <span className="text-lg">📝</span> İnteraktif Testler
-            </SafeLink>
-            <SafeLink
-              href="/programlar"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2"
-            >
-              <span className="text-lg">🧭</span> LGS & YKS Rehberliği
-            </SafeLink>
-            <SafeLink
-              href="/araclar"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2"
-            >
-              <span className="text-lg">🧮</span> Matematik & Sınav Araçları
-            </SafeLink>
-            <SafeLink
-              href="/icerikler"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-primary hover:bg-surface-2"
-            >
-              <span className="text-lg">📚</span> Konular ve Sınıflar
+              <span className="text-lg" aria-hidden="true">
+                📄
+              </span>{' '}
+              Yaprak Test
             </SafeLink>
             <SafeLink
               href="/canli-ders"
@@ -367,11 +302,14 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               <span className="text-lg">🔴</span> Canlı Ders Odası
             </SafeLink>
             <div className="mt-3 border-t pt-3 border-subtle">
-              <div className="mb-3 flex items-center justify-between px-2">
+              <div className="mb-3 flex items-center justify-between gap-2 px-2">
                 <span className="text-xs font-bold text-secondary">
                   Görünüm
                 </span>
-                <ThemeToggle />
+                <div className="flex items-center gap-2">
+                  <ThemeSelectorDropdown compact />
+                  <ThemeToggle />
+                </div>
               </div>
               {user ? (
                 <>
@@ -380,7 +318,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                     onClick={() => setIsOpen(false)}
                     className="block rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-secondary hover:bg-surface-2 hover:text-primary"
                   >
-                    {user.isAdmin ? 'Admin Paneli' : 'Öğrenci Profili'}
+                    {user.isAdmin ? 'Admin Paneli' : 'Profilim'}
                   </SafeLink>
                   {user.isAdmin && (
                     <SafeLink
@@ -409,7 +347,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                     onClick={() => setIsOpen(false)}
                     className="inline-flex min-h-10 items-center justify-center rounded-2xl border border-subtle bg-surface-1 px-4 text-sm font-bold text-primary hover:bg-surface-2"
                   >
-                    Giriş
+                    Giriş yap
                   </SafeLink>
                   <SafeLink
                     href="/kayit"

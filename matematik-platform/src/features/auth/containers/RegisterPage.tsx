@@ -90,6 +90,7 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
     const errs = validate();
     if (Object.keys(errs).length > 0) {
@@ -130,10 +131,7 @@ export default function RegisterPage() {
           typeof lookupJson.error === 'string'
             ? lookupJson.error
             : lookupJson.error?.message;
-        setError(
-          errMsg ||
-            'Kayıt kontrolü yapılamadı. Lütfen tekrar deneyin.',
-        );
+        setError(errMsg || 'Kayıt kontrolü yapılamadı. Lütfen tekrar deneyin.');
         return;
       }
 
@@ -160,14 +158,17 @@ export default function RegisterPage() {
       if (signUpError) throw signUpError;
 
       if (data.user) {
-        const { error: profileErr } = await supabase.from('profiles').upsert({
-          id: data.user.id,
-          name: displayName,
-          name_normalized: nameNormalized,
-          email: fakeEmail,
-          grade: gradeValue,
-          created_at: new Date().toISOString(),
-        }, { onConflict: 'id', ignoreDuplicates: true });
+        const { error: profileErr } = await supabase.from('profiles').upsert(
+          {
+            id: data.user.id,
+            name: displayName,
+            name_normalized: nameNormalized,
+            email: fakeEmail,
+            grade: gradeValue,
+            created_at: new Date().toISOString(),
+          },
+          { onConflict: 'id', ignoreDuplicates: true },
+        );
         if (profileErr) throw profileErr;
       }
 
@@ -178,12 +179,18 @@ export default function RegisterPage() {
       }
 
       setSuccess(true);
-      void fireConfetti({ particleCount: 180, spread: 120, origin: { y: 0.5 } });
+      void fireConfetti({
+        particleCount: 180,
+        spread: 120,
+        origin: { y: 0.5 },
+      });
       setTimeout(() => {
         router.push('/profil');
       }, 1800);
     } catch (err: unknown) {
-      log.warn('Register failure', { message: err instanceof Error ? err.message : String(err) });
+      log.warn('Register failure', {
+        message: err instanceof Error ? err.message : String(err),
+      });
       setError(toUserMessage(err));
     } finally {
       setLoading(false);
@@ -196,9 +203,14 @@ export default function RegisterPage() {
         <div className="glass animate-fade-up relative z-10 w-full max-w-md rounded-3xl p-10 text-center">
           <Mascot pose="celebrate" size={160} className="mx-auto" />
           <div className="mx-auto mt-4 inline-flex h-16 w-16 animate-pop items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500">
-            <CheckCircle2 className="h-8 w-8 text-slate-950 dark:text-slate-950" aria-hidden="true" />
+            <CheckCircle2
+              className="h-8 w-8 text-slate-950 dark:text-slate-950"
+              aria-hidden="true"
+            />
           </div>
-          <h2 className="mt-4 font-display text-3xl font-bold text-primary">Harika!</h2>
+          <h2 className="mt-4 font-display text-3xl font-bold text-primary">
+            Harika!
+          </h2>
           <p className="mt-2 text-secondary">
             Hesabın oluşturuldu. Profilin hazırlanıyor, bir saniye...
           </p>
@@ -215,19 +227,37 @@ export default function RegisterPage() {
       />
 
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-10 px-4 sm:px-6 py-8 sm:py-10 pt-[max(2rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1.5rem))] lg:flex-row lg:items-center">
-        <aside className="relative hidden flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-800/80 p-10 text-slate-900 dark:text-white shadow-2xl lg:flex bg-surface-1 dark:bg-surface-1">
-          <div aria-hidden="true" className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-brand-secondary/20 dark:bg-brand-secondary/30 blur-3xl" />
-          <div aria-hidden="true" className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-brand-primary/20 dark:bg-brand-primary/30 blur-3xl" />
+        <aside className="relative hidden flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-border-default p-10 text-primary shadow-2xl lg:flex bg-surface-1">
+          <div
+            aria-hidden="true"
+            className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-brand-secondary/20 dark:bg-brand-secondary/30 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-brand-primary/20 dark:bg-brand-primary/30 blur-3xl"
+          />
           <div className="relative max-w-sm text-center">
-            <Mascot pose="study" size={200} className="mx-auto animate-float-y" />
-            <p className="mt-6 font-display text-2xl font-bold text-slate-900 dark:text-white">
+            <Mascot
+              pose="study"
+              size={200}
+              className="mx-auto animate-float-y"
+            />
+            <p className="mt-6 font-display text-2xl font-bold text-primary">
               Birlikte matematiği parçalayacağız!
             </p>
-            <ul className="mx-auto mt-5 space-y-2 text-left text-sm text-slate-700 dark:text-slate-200">
-              <li className="flex items-start gap-2"><span>✨</span> Seviyene özel içerikler</li>
-              <li className="flex items-start gap-2"><span>🏆</span> Rozetler ve XP ile motivasyon</li>
-              <li className="flex items-start gap-2"><span>📊</span> İlerlemen gerçek zamanlı grafiklerde</li>
-              <li className="flex items-start gap-2"><span>🎮</span> Eğlenceli matematik oyunları</li>
+            <ul className="mx-auto mt-5 space-y-2 text-left text-sm text-secondary">
+              <li className="flex items-start gap-2">
+                <span>✨</span> Seviyene özel içerikler
+              </li>
+              <li className="flex items-start gap-2">
+                <span>🏆</span> Rozetler ve XP ile motivasyon
+              </li>
+              <li className="flex items-start gap-2">
+                <span>📊</span> İlerlemen gerçek zamanlı grafiklerde
+              </li>
+              <li className="flex items-start gap-2">
+                <span>🎮</span> Eğlenceli matematik oyunları
+              </li>
             </ul>
           </div>
         </aside>
@@ -248,14 +278,16 @@ export default function RegisterPage() {
 
           <div className="glass rounded-3xl border border-default bg-surface-1 p-5 sm:p-8 shadow-brand-glow backdrop-blur-xl">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-brand-glow bg-brand-primary text-slate-950 dark:text-slate-950">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-brand-glow bg-brand-primary text-slate-950 dark:text-slate-950">
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
                 <h1 className="font-display text-2xl font-bold text-primary">
                   Hemen kayıt ol
                 </h1>
-                <p className="text-sm text-secondary">30 saniyede hesap oluştur</p>
+                <p className="text-sm text-secondary">
+                  30 saniyede hesap oluştur
+                </p>
               </div>
             </div>
 
@@ -265,7 +297,9 @@ export default function RegisterPage() {
                 autoComplete="name"
                 placeholder="Örn: Ahmet Yılmaz"
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
                 error={fieldErrors.name}
                 hint="Büyük/küçük harf fark etmez. Giriş için aynı ad soyadı kullanacaksın."
                 required
@@ -274,9 +308,13 @@ export default function RegisterPage() {
               <Select
                 label="Sınıf düzeyi"
                 value={formData.grade}
-                onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, grade: e.target.value })
+                }
                 error={fieldErrors.grade}
-                leadingIcon={<GraduationCap className="h-4 w-4" aria-hidden="true" />}
+                leadingIcon={
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                }
                 required
               >
                 <option value="" disabled>
@@ -306,7 +344,9 @@ export default function RegisterPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
+                      aria-label={
+                        showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'
+                      }
                       className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-secondary hover:bg-surface-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
                     >
                       {showPassword ? (
@@ -319,13 +359,14 @@ export default function RegisterPage() {
                 />
                 {formData.password.length > 0 ? (
                   <div className="space-y-1" aria-live="polite">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
                       <div
                         className={`h-full transition-all ${STRENGTH_TO_TONE[strength.score].width} ${STRENGTH_TO_TONE[strength.score].color}`}
                       />
                     </div>
                     <p className="text-xs text-secondary">
-                      Şifre gücü: {' '}<span className="font-semibold">{strength.label}</span>
+                      Şifre gücü:{' '}
+                      <span className="font-semibold">{strength.label}</span>
                     </p>
                   </div>
                 ) : null}
@@ -347,13 +388,19 @@ export default function RegisterPage() {
               {error && (
                 <div
                   role="alert"
-                  className="animate-fade-in rounded-xl border border-red-500/40 bg-red-500/15 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
+                  className="animate-fade-in rounded-xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm font-medium text-tone-danger-fg"
                 >
                   {error}
                 </div>
               )}
 
-              <Button type="submit" size="lg" fullWidth loading={loading}>
+              <Button
+                type="submit"
+                size="lg"
+                fullWidth
+                loading={loading}
+                disabled={loading}
+              >
                 Hesap oluştur
               </Button>
             </form>
@@ -367,22 +414,35 @@ export default function RegisterPage() {
                 Giriş yap
               </Link>
             </p>
-            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-900 dark:text-emerald-200">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-tone-success-border bg-tone-success-bg px-4 py-3 text-xs leading-relaxed text-tone-success-fg">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
               Platform öğrencilerin faydalanması için ücretsizdir. Profilin,
               mesajların, ödevlerin ve çalışma verilerin başka öğrencilerle
               paylaşılmaz.
             </p>
             <p className="mt-4 text-center text-xs leading-relaxed text-secondary">
               Devam ederek{' '}
-              <Link href="/gizlilik" className="text-accent-fg underline-offset-4 hover:text-primary hover:underline">
+              <Link
+                href="/gizlilik"
+                className="text-accent-fg underline-offset-4 hover:text-primary hover:underline"
+              >
                 Gizlilik Politikası
-              </Link>,{' '}
-              <Link href="/kvkk" className="text-accent-fg underline-offset-4 hover:text-primary hover:underline">
+              </Link>
+              ,{' '}
+              <Link
+                href="/kvkk"
+                className="text-accent-fg underline-offset-4 hover:text-primary hover:underline"
+              >
                 KVKK Aydınlatma Metni
               </Link>{' '}
               ve{' '}
-              <Link href="/cerez" className="text-accent-fg underline-offset-4 hover:text-primary hover:underline">
+              <Link
+                href="/cerez"
+                className="text-accent-fg underline-offset-4 hover:text-primary hover:underline"
+              >
                 Çerez Politikası
               </Link>{' '}
               metinlerini kabul etmiş olursun.

@@ -12,8 +12,8 @@ const sections = [
   { href: '/icerikler', label: 'İçerikler' },
   { href: '/testler', label: 'Testler' },
   { href: '/oyunlar', label: 'Oyunlar' },
-  { href: '/programlar', label: 'Rehberlik' },
   { href: '/araclar', label: 'Araçlar' },
+  { href: '/programlar', label: 'Rehberlik' },
   { href: '/odak-pomodoro', label: 'Odak' },
 ];
 

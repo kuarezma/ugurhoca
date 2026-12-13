@@ -21,6 +21,10 @@ import {
   getCurrentWeekStart,
   resolveCurrentGoal,
 } from '@/features/progress/utils';
+import {
+  STALE_OVERDUE_MS,
+  getIstanbulDayNumber,
+} from '@/features/assignments/home-summary-selector';
 import type { WeeklyWorksheetSuggestion } from '@/features/profile/weekly-worksheet';
 import { formatIstanbulDate } from '@/lib/date-format';
 
@@ -135,15 +139,13 @@ const getRelativeDueLabel = (
     return 'Teslime açık';
   }
 
-  const startOfToday = new Date(referenceDate);
-  startOfToday.setHours(0, 0, 0, 0);
+  const parsedDue = new Date(dueDate);
+  if (Number.isNaN(parsedDue.getTime())) {
+    return 'Teslime açık';
+  }
 
-  const due = new Date(dueDate);
-  due.setHours(0, 0, 0, 0);
-
-  const diffDays = Math.round(
-    (due.getTime() - startOfToday.getTime()) / (1000 * 60 * 60 * 24),
-  );
+  const diffDays =
+    getIstanbulDayNumber(parsedDue) - getIstanbulDayNumber(referenceDate);
 
   if (diffDays <= 0) {
     return diffDays === 0 ? 'Bugün teslim' : 'Süresi geçti';
@@ -294,16 +296,32 @@ export const buildProfileDashboardViewModel = ({
   const recentBadges = badges.slice(0, 3);
   const notificationList = sortNotificationsDesc(notifications);
 
-  const submittedAssignmentIds = new Set(
-    submissions
-      .filter((submission) => submission.status !== 'returned')
-      .map((submission) => submission.assignment_id),
-  );
+  const submissionsByAssignmentId = new Map<string, DashboardSubmission>();
+  const sortedSubmissions = sortSubmissionsDesc(submissions);
+  for (const submission of sortedSubmissions) {
+    if (!submissionsByAssignmentId.has(submission.assignment_id)) {
+      submissionsByAssignmentId.set(submission.assignment_id, submission);
+    }
+  }
+
   const pendingAssignments = sortPendingAssignments(
     assignments.filter(
-      (assignment) => !submittedAssignmentIds.has(assignment.id),
+      (assignment) => !submissionsByAssignmentId.has(assignment.id),
     ),
   );
+
+  const assignmentById = new Map(
+    assignments.map((assignment) => [assignment.id, assignment]),
+  );
+  const latestReturnedSubmission =
+    [...submissionsByAssignmentId.values()].find(
+      (submission) =>
+        submission.status === 'returned' &&
+        assignmentById.has(submission.assignment_id),
+    ) || null;
+  const returnedAssignment = latestReturnedSubmission
+    ? assignmentById.get(latestReturnedSubmission.assignment_id) || null
+    : null;
 
   const unreadImportantNotification =
     notificationList.find(
@@ -317,7 +335,15 @@ export const buildProfileDashboardViewModel = ({
       .find((row) => row.mastery_level < 60) || null;
 
   const tasks: DashboardTask[] = [];
-  const nearestAssignment = pendingAssignments[0] || null;
+  const referenceMs = (referenceDate ?? new Date()).getTime();
+  const nearestAssignment =
+    pendingAssignments.find((assignment) => {
+      if (!assignment.due_date) {
+        return true;
+      }
+      const dueMs = new Date(assignment.due_date).getTime();
+      return Number.isNaN(dueMs) || referenceMs - dueMs <= STALE_OVERDUE_MS;
+    }) || null;
 
   // Odak Görev 1: Yaklaşan Ödev (Varsa en yakın teslim tarihli ödev)
   if (nearestAssignment) {
@@ -333,8 +359,24 @@ export const buildProfileDashboardViewModel = ({
         nearestAssignment.title
       } ödevini teslim etmeyi unutmadan hemen tamamla.`,
       id: `assignment:${nearestAssignment.id}`,
-      meta: getRelativeDueLabel(nearestAssignment.due_date),
+      meta: getRelativeDueLabel(nearestAssignment.due_date, referenceDate),
       title: 'Yaklaşan ödevini tamamla',
+    });
+  }
+
+  if (returnedAssignment) {
+    tasks.push({
+      accentClass: 'from-brand-accent/20 to-brand-accent/20',
+      action: {
+        type: 'open-document',
+        url: `/odevler?assignmentId=${returnedAssignment.id}`,
+      },
+      actionLabel: 'Teslimi İncele',
+      badge: 'Geri Bildirim',
+      description: `${returnedAssignment.title} ödevin için öğretmen geri bildirimini ve teslim detayını incele.`,
+      id: `returned-assignment:${returnedAssignment.id}`,
+      meta: 'Öğretmen inceledi',
+      title: 'Geri gönderilen ödevini incele',
     });
   }
 

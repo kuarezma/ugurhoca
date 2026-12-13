@@ -12,12 +12,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function OdevlerPage() {
-  const initialData = await loadInitialAssignmentsPageData();
+export default async function OdevlerPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ assignmentId?: string | string[] }>;
+}) {
+  const [initialData, resolvedSearchParams] = await Promise.all([
+    loadInitialAssignmentsPageData(),
+    searchParams ?? Promise.resolve(undefined),
+  ]);
+
+  const rawAssignmentId = resolvedSearchParams?.assignmentId;
+  const initialSelectedAssignmentId = Array.isArray(rawAssignmentId)
+    ? (rawAssignmentId[0] ?? null)
+    : (rawAssignmentId ?? null);
 
   return (
     <AssignmentsPage
       initialAssignments={initialData.initialAssignments}
+      initialSelectedAssignmentId={initialSelectedAssignmentId}
       initialSubmissions={initialData.initialSubmissions}
       initialUser={initialData.initialUser}
       isHydrated={initialData.isHydrated}

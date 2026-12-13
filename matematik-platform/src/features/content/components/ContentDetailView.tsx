@@ -266,12 +266,12 @@ export function ContentDetailView({
             <div className="rounded-3xl border border-subtle bg-surface-1 overflow-hidden shadow-sm">
               <div className="flex items-center justify-between border-b border-subtle px-5 py-3.5 bg-surface-2/40">
                 <span className="text-xs font-bold text-secondary flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-accent" />
+                  <FileText className="h-4 w-4 text-accent-fg" />
                   Doküman Önizlemesi
                 </span>
                 <Link
                   href={`/icerikler?id=${doc.id}`}
-                  className="text-xs font-bold text-accent hover:underline flex items-center gap-1"
+                  className="text-xs font-bold text-accent-fg hover:underline flex items-center gap-1"
                 >
                   Kütüphanede Aç
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -375,7 +375,7 @@ export function ContentDetailView({
                   </h3>
                   <Link
                     href={`/icerikler?grade=${primaryGrade}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-fg hover:underline"
                   >
                     Bu sınıftaki tüm içerikleri gör
                     <ArrowLeft className="h-3 w-3 rotate-180" />

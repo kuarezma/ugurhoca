@@ -220,7 +220,10 @@ export function GamesLandingView({
                           : 'bg-surface-1 border border-border-default text-secondary hover:bg-surface-2 hover:text-primary'
                       }`}
                     >
-                      <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                      <GraduationCap
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
                       <span>{item.label}</span>
                     </button>
                   );
@@ -302,7 +305,7 @@ export function GamesLandingView({
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="h-full"
+                  className="card-notebook-play h-full rounded-3xl [&>button]:border-0 [&>button]:bg-transparent [&>button]:shadow-none [&>button]:backdrop-blur-none [&>button:focus-visible]:outline [&>button:focus-visible]:outline-2 [&>button:focus-visible]:outline-offset-2 [&>button:focus-visible]:outline-[var(--tone-play-fg)] [&_h3]:text-[var(--tone-play-fg)] [&_p]:text-[var(--tone-play-muted)] [&_span:has(>.lucide-arrow-right)]:text-[var(--tone-play-fg)]"
                 >
                   <GameCard game={game} onClick={() => onSelectGame(game)} />
                 </motion.div>

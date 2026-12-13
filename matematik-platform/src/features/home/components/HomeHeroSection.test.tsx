@@ -1,127 +1,294 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import type { ComponentProps } from 'react';
+import type { AppUser } from '@/types';
 import { HomeHeroSection } from './HomeHeroSection';
+import type { CurriculumCardInput } from './HomeWeeklyCurriculumSection';
+
+const weeklyItems: readonly CurriculumCardInput[] = [
+  {
+    grade: 5,
+    unit: 'Sayılar',
+    topic: 'Doğal sayılar',
+    outcomeCode: 'MAT.5.1.1',
+    outcomeSummary: 'Doğal sayıları oku.',
+  },
+  {
+    grade: 6,
+    unit: 'Geometrik nicelikler',
+    topic: 'Uzunluk ölçme',
+    outcomeCode: 'MAT.6.1.8',
+    outcomeSummary: 'Metreyi santimetreye çevir.',
+    period: 'upcoming',
+    shortDateLabel: '14–18 Aralık',
+    periodBadgeLabel: 'Sıradaki hafta · 14–18 Aralık',
+  },
+  {
+    grade: 7,
+    unit: 'Geometrik nicelikler',
+    topic: 'Prizmanın yüzey alanı',
+    outcomeCode: 'MAT.7.4.2',
+    outcomeSummary: 'Prizmanın açınımını çiz.',
+  },
+  {
+    grade: 8,
+    unit: 'Sayılar ve işlemler',
+    topic: 'Kareköklü ifadeler',
+    outcomeCode: 'M.8.1.3.5',
+    outcomeSummary: 'Kareköklü ifadeleri topla.',
+  },
+];
+
+const student: AppUser = {
+  id: 'student-1',
+  name: 'Öğrenci',
+  email: 'student@example.test',
+  grade: 6,
+};
+
+type Summary = NonNullable<ComponentProps<typeof HomeHeroSection>['summary']>;
+const emptySummary: Summary = {
+  authenticated: true,
+  userId: student.id,
+  grade: 6,
+  primaryAssignment: null,
+  activePendingCount: 0,
+  staleOverdueCount: 0,
+  returnedAssignment: null,
+  unreadSharedDocsCount: 0,
+};
+const pendingSummary: Summary = {
+  ...emptySummary,
+  primaryAssignment: {
+    id: 'assignment-1',
+    title: 'Kesirlerle dört işlem',
+    description: 'Kesirlerle işlem problemlerini çöz.',
+    unitOrTopic: 'Kesirler',
+    dueAt: null,
+    badgeLabel: 'Ödev · Yarın teslim',
+    isOverdue: false,
+    href: '/odevler?assignmentId=assignment-1',
+  },
+  activePendingCount: 3,
+};
+
+afterEach(() => window.localStorage.clear());
 
 describe('HomeHeroSection', () => {
-  const defaultProps = {
-    user: null,
-    onOpenFlashcards: vi.fn(),
-    onOpenScratchpad: vi.fn(),
-    onOpenCalculator: vi.fn(),
-    onOpenPomodoro: vi.fn(),
-    onOpenCheatSheet: vi.fn(),
-  };
+  it('misafir sınıfı değişince konuyu ve yaprak testi bağlantısını günceller', () => {
+    render(<HomeHeroSection user={null} weeklyItems={weeklyItems} />);
 
-  it('sınıf seçimini kompakt bir grupta ve içerik kartlarından önce sunar', () => {
-    render(<HomeHeroSection {...defaultProps} />);
-
-    const grades = screen.getByRole('region', { name: 'Sınıfını seç' });
-    const gradeLinks = within(grades).getAllByRole('link');
-    expect(gradeLinks.map((link) => link.getAttribute('href'))).toEqual(
-      [5, 6, 7, 8].map(
-        (grade) => `/icerikler?type=yaprak-test&grade=${grade}`,
-      ),
-    );
-    expect(gradeLinks[0]).toHaveClass('min-h-24', 'sm:min-h-36');
-    const firstPortal = screen.getByRole('link', {
-      name: 'Yaprak Testler ve Ders İçerikleri',
-    });
+    const picker = within(screen.getByRole('group', { name: 'Sınıfını seç' }));
     expect(
-      grades.compareDocumentPosition(firstPortal),
-    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  });
+      picker.getByRole('button', { name: '6. Sınıf', pressed: true }),
+    ).toBeInTheDocument();
 
-  it('misafir denemesi için örnek soruları, çözümleri ve 60 saniyelik oyunu tanıtır', () => {
-    render(<HomeHeroSection {...defaultProps} />);
-
-    const link = screen.getByRole('link', { name: /Misafir Deneme Salonu/i });
-    expect(link).toHaveAttribute('href', '/deneme-salonu');
-    expect(link).toHaveTextContent(
-      /örnek soruları.*adım adım çözümleri.*60 saniyelik zihin oyunu/i,
-    );
-    expect(link).not.toHaveTextContent(/tempo|süre analizi/i);
-  });
-
-  it('renders Yaprak Testler, Oyunlar Dünyası, Sınıf Kartları ve Pratik Araçlar', () => {
-    render(<HomeHeroSection {...defaultProps} />);
-
-    // 1. En üstteki iki süper aksiyon kartı
-    expect(screen.getByText('Yaprak Testler & İçerikler')).toBeInTheDocument();
-    expect(screen.getByText('Matematik Oyunları Dünyası')).toBeInTheDocument();
-
-    const testLink = screen.getByRole('link', { name: /Yaprak Testler ve Ders İçerikleri/i });
-    expect(testLink).toHaveAttribute('href', '/icerikler?type=yaprak-test');
-
-    const gamesLink = screen.getByRole('link', { name: /Matematik Oyunları Dünyası/i });
-    expect(gamesLink).toHaveAttribute('href', '/oyunlar');
-
-    // 2. 5, 6, 7 ve 8. Sınıf kartları
-    expect(screen.getByText('5. Sınıf Matematik')).toBeInTheDocument();
-    expect(screen.getByText('6. Sınıf Matematik')).toBeInTheDocument();
-    expect(screen.getByText('7. Sınıf Matematik')).toBeInTheDocument();
-    expect(screen.getAllByText('8. Sınıf (LGS)')[0]).toBeInTheDocument();
-
-    // 3. Popüler Oyunlar
-    expect(screen.getByText('Çarpım Tablosu')).toBeInTheDocument();
-    expect(screen.getByText('Pizza Ustası')).toBeInTheDocument();
-    expect(screen.getByText('Matematik Düellosu')).toBeInTheDocument();
-    expect(screen.getByText('Balon Patlatma')).toBeInTheDocument();
-
-    // 4. Pratik Araçlar
-    expect(screen.getByText('LGS Puan & Net Hesaplama')).toBeInTheDocument();
-    expect(screen.getByText('Odak Pomodoro Sayacı')).toBeInTheDocument();
-    expect(screen.getByText('Karalama & İşlem Tahtası')).toBeInTheDocument();
-  });
-
-  it('iki tamamlayıcı kartı ve beş ana sayfa görselini gösterir', () => {
-    render(<HomeHeroSection {...defaultProps} />);
-
-    expect(
-      screen.getByRole('link', { name: /Canlı Dersler/i }),
-    ).toHaveAttribute('href', '/canli-ders');
-    expect(
-      screen.getByRole('link', { name: /Deneme Salonu/i }),
-    ).toHaveAttribute('href', '/deneme-salonu');
-
-    const illustrations = [
-      ['hero-math-studio', 'Pergel, cetvel, defter ve saydam geometrik cisimler', '960', '720'],
-      ['feature-weekly-plan', 'Çalışma kâğıtları, mavi kalem ve yeşil onay rozeti', '800', '600'],
-      ['feature-math-games', 'Yeşil oyun kumandası, kesir dilimleri ve mor küp', '800', '600'],
-      ['feature-live-lesson', 'Dik üçgen ve koordinat ekseni bulunan dijital tahta, kamera ve ampul simgesi', '800', '600'],
-      ['feature-exam-hall', 'Mor kronometre ve onay işaretli deneme kontrol listesi', '800', '600'],
-    ];
-
-    expect(screen.getAllByRole('img')).toHaveLength(illustrations.length);
-    for (const [file, alt, width, height] of illustrations) {
-      const image = screen.getByRole('img', { name: alt });
-      const url = new URL(image.getAttribute('src') ?? '', window.location.href);
-
-      expect(url.searchParams.get('url') ?? url.pathname).toBe(
-        `/images/home/${file}.webp`,
+    for (const item of weeklyItems) {
+      fireEvent.click(
+        picker.getByRole('button', { name: `${item.grade}. Sınıf` }),
       );
-      expect(image).toHaveAttribute('width', width);
-      expect(image).toHaveAttribute('height', height);
-      expect(image.getAttribute('sizes')?.trim()).toBeTruthy();
-      expect(image).toHaveClass('dark:brightness-90');
+      expect(picker.getByRole('button', { pressed: true })).toHaveTextContent(
+        `${item.grade}. Sınıf`,
+      );
+      expect(
+        screen.getByRole('heading', { level: 1, name: item.topic }),
+      ).toBeInTheDocument();
+      const link = screen.getByRole('link', { name: 'Yaprak testleri gör' });
+      const url = new URL(
+        link.getAttribute('href') ?? '',
+        window.location.href,
+      );
+      expect(url.pathname).toBe('/icerikler');
+      expect(url.searchParams.get('type')).toBe('yaprak-test');
+      expect(url.searchParams.get('grade')).toBe(String(item.grade));
+      expect(url.searchParams.get('q')).toBe(item.topic);
     }
+
+    expect(window.localStorage.getItem('ugurhoca-guest-grade')).toBe('8');
+    expect(
+      screen.getByRole('link', { name: 'Giriş yapmadan soru ve oyun dene' }),
+    ).toHaveAttribute('href', '/deneme-salonu');
   });
 
-  it('triggers tool modals when tool buttons are clicked', () => {
-    render(<HomeHeroSection {...defaultProps} />);
+  it('tarayıcıdaki misafir sınıfını açılışta geri yükler', () => {
+    window.localStorage.setItem('ugurhoca-guest-grade', '7');
+    render(<HomeHeroSection user={null} weeklyItems={weeklyItems} />);
+    expect(
+      screen.getByRole('button', { name: '7. Sınıf', pressed: true }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Prizmanın yüzey alanı' }),
+    ).toBeInTheDocument();
+  });
 
-    // LGS Puan Hesaplama
-    const lgsBtn = screen.getByText('LGS Puan & Net Hesaplama');
-    fireEvent.click(lgsBtn);
-    expect(defaultProps.onOpenCalculator).toHaveBeenCalledWith('lgs');
+  it.each([{ summaryStatus: 'loading' as const }, { hasAuthHint: true }])(
+    'profil beklenirken misafir seçicisi yerine nötr iskeleti gösterir (%o)',
+    (props) => {
+      render(<HomeHeroSection user={null} {...props} />);
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Çalışma ekranı hazırlanıyor',
+      );
+      expect(
+        screen.queryByRole('group', { name: 'Sınıfını seç' }),
+      ).not.toBeInTheDocument();
+    },
+  );
 
-    // Odak Pomodoro Sayacı
-    const pomodoroBtn = screen.getByText('Odak Pomodoro Sayacı');
-    fireEvent.click(pomodoroBtn);
-    expect(defaultProps.onOpenPomodoro).toHaveBeenCalled();
+  it('ödevli öğrencide ödevi öne alır ve haftalık konuyu altta ayrı bağlantıda sunar', () => {
+    render(
+      <HomeHeroSection
+        user={student}
+        summary={pendingSummary}
+        summaryStatus="ready"
+        weeklyItems={weeklyItems}
+      />,
+    );
 
-    // Karalama Tahtası
-    const scratchpadBtn = screen.getByText('Karalama & İşlem Tahtası');
-    fireEvent.click(scratchpadBtn);
-    expect(defaultProps.onOpenScratchpad).toHaveBeenCalled();
+    const heading = screen.getByRole('heading', {
+      level: 1,
+      name: 'Kesirlerle dört işlem',
+    });
+    expect(screen.getByText('Ödev · Yarın teslim')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ödevi aç' })).toHaveAttribute(
+      'href',
+      '/odevler?assignmentId=assignment-1',
+    );
+    expect(
+      screen.getByRole('link', { name: '3 ödevin tümünü gör' }),
+    ).toHaveAttribute('href', '/odevler');
+    const weeklyLink = screen.getByRole('link', {
+      name: /Sıradaki hafta · 14–18 Aralık Uzunluk ölçme/,
+    });
+    expect(heading.compareDocumentPosition(weeklyLink)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(weeklyLink).toHaveAttribute(
+      'href',
+      '/icerikler?type=yaprak-test&grade=6&q=Uzunluk+%C3%B6l%C3%A7me',
+    );
+  });
+
+  it('bekleyen ödev yoksa kendi sınıfının haftalık konusunu ve geri bildirimleri gösterir', () => {
+    const summary = {
+      ...emptySummary,
+      returnedAssignment: {
+        id: 'returned-1',
+        title: 'Kesir çalışması',
+        href: '/odevler?assignmentId=returned-1',
+      },
+      unreadSharedDocsCount: 2,
+    };
+    render(
+      <HomeHeroSection
+        user={student}
+        summary={summary}
+        summaryStatus="ready"
+        weeklyItems={weeklyItems}
+      />,
+    );
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Uzunluk ölçme' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Metreyi santimetreye çevir.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tüm konular' })).toHaveAttribute(
+      'href',
+      '/icerikler?grade=6',
+    );
+    expect(
+      screen.queryByRole('link', { name: 'Ödevi aç' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText('Öğretmen teslimini inceledi: Kesir çalışması'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Teslimi incele' }),
+    ).toHaveAttribute('href', '/odevler?assignmentId=returned-1');
+    expect(
+      screen.getByText('Uğur Hoca sana 2 yeni belge gönderdi'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Profilde aç' })).toHaveAttribute(
+      'href',
+      '/profil',
+    );
+  });
+
+  it('ödev özeti hatasında haftalık konuyu korur ve yeniden denemeye izin verir', () => {
+    const onReloadSummary = vi.fn();
+    render(
+      <HomeHeroSection
+        user={student}
+        summaryStatus="error"
+        onReloadSummary={onReloadSummary}
+        weeklyItems={weeklyItems}
+      />,
+    );
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Uzunluk ölçme' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Ödevin yok')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Ödevlerini getiremedik',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Yeniden dene' }));
+    expect(onReloadSummary).toHaveBeenCalledOnce();
+  });
+
+  it('öğretmenin sınıf önizlemesini misafir tercihinden bağımsız değiştirir', () => {
+    window.localStorage.setItem('ugurhoca-guest-grade', '5');
+    render(
+      <HomeHeroSection
+        user={{ ...student, role: 'admin' }}
+        weeklyItems={weeklyItems}
+      />,
+    );
+
+    expect(screen.getByText('Öğretmen görünümü')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Yönetim paneli' }),
+    ).toHaveAttribute('href', '/admin');
+    const picker = within(
+      screen.getByRole('group', { name: 'Sınıf önizlemesi' }),
+    );
+    fireEvent.click(picker.getByRole('button', { name: '8. Sınıf' }));
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Kareköklü ifadeler' }),
+    ).toBeInTheDocument();
+    expect(window.localStorage.getItem('ugurhoca-guest-grade')).toBe('5');
+  });
+
+  it('kompakt hızlı araç düğmelerinden modalleri açar', () => {
+    const onOpenCalculator = vi.fn();
+    const onOpenPomodoro = vi.fn();
+    const onOpenFlashcards = vi.fn();
+    const onOpenScratchpad = vi.fn();
+    render(
+      <HomeHeroSection
+        user={null}
+        {...{
+          onOpenCalculator,
+          onOpenPomodoro,
+          onOpenFlashcards,
+          onOpenScratchpad,
+        }}
+      />,
+    );
+
+    const tools = within(
+      screen.getByRole('navigation', { name: 'Hızlı araçlar' }),
+    );
+    expect(tools.getByRole('link', { name: 'Hızlı araçlar' })).toHaveAttribute(
+      'href',
+      '/araclar',
+    );
+    fireEvent.click(tools.getByRole('button', { name: 'LGS Puan' }));
+    fireEvent.click(tools.getByRole('button', { name: 'Pomodoro' }));
+    fireEvent.click(tools.getByRole('button', { name: 'Formül Kartları' }));
+    fireEvent.click(tools.getByRole('button', { name: 'İşlem Tahtası' }));
+    expect(onOpenCalculator).toHaveBeenCalledWith('lgs');
+    expect(onOpenPomodoro).toHaveBeenCalledOnce();
+    expect(onOpenFlashcards).toHaveBeenCalledOnce();
+    expect(onOpenScratchpad).toHaveBeenCalledOnce();
   });
 });

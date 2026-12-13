@@ -4,7 +4,14 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Lock, CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  Lock,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+} from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
 import { isRecoverySession, trackRecoverySession } from '@/lib/auth-recovery';
 import { toUserMessage } from '@/lib/auth-user-message';
@@ -41,25 +48,35 @@ export default function ResetPasswordPage() {
       setRecoveryReady(false);
       router.replace('/sifremi-unuttum');
     };
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
       trackRecoverySession(event, session);
       if (!active) return;
       if (event === 'PASSWORD_RECOVERY' || event === 'TOKEN_REFRESHED') {
         if (isRecoverySession(session)) setRecoveryReady(true);
-      } else if (event === 'SIGNED_OUT' || (event === 'SIGNED_IN' && !isRecoverySession(session))) {
+      } else if (
+        event === 'SIGNED_OUT' ||
+        (event === 'SIGNED_IN' && !isRecoverySession(session))
+      ) {
         rejectRecovery();
       }
     });
     // SDK recovery bildirimini initialization'dan sonraki timer'da gönderir.
     let checkTimer: ReturnType<typeof setTimeout> | undefined;
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return;
-      checkTimer = setTimeout(() => {
+    void supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
         if (!active) return;
-        if (!error && isRecoverySession(data.session)) setRecoveryReady(true);
-        else rejectRecovery();
-      }, 0);
-    }).catch(() => { if (active) rejectRecovery(); });
+        checkTimer = setTimeout(() => {
+          if (!active) return;
+          if (!error && isRecoverySession(data.session)) setRecoveryReady(true);
+          else rejectRecovery();
+        }, 0);
+      })
+      .catch(() => {
+        if (active) rejectRecovery();
+      });
     return () => {
       active = false;
       clearTimeout(checkTimer);
@@ -67,15 +84,12 @@ export default function ResetPasswordPage() {
     };
   }, [router]);
 
-  const strength = useMemo(
-    () => passwordStrength(newPassword),
-    [newPassword]
-  );
+  const strength = useMemo(() => passwordStrength(newPassword), [newPassword]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (!recoveryReady) return;
+    if (!recoveryReady || loading) return;
 
     if (!newPassword || newPassword.length < 6) {
       setError('Şifre en az 6 karakter olmalıdır.');
@@ -116,25 +130,30 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <main className="page-surface relative min-h-screen overflow-hidden dark:bg-slate-950 text-primary">
+    <main className="page-surface relative min-h-screen overflow-hidden">
       <div
         className="absolute inset-0 -z-10 bg-transparent"
         aria-hidden="true"
       />
 
-      <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-10 px-6 py-10 lg:flex-row lg:items-center">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-8 sm:gap-10 px-4 sm:px-6 py-8 sm:py-10 lg:flex-row lg:items-center">
         <aside className="relative hidden flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-default bg-surface-1/60 p-10 text-primary lg:flex">
           <div
             aria-hidden="true"
             className="absolute -left-16 -top-16 h-72 w-72 rounded-full bg-indigo-500/30 blur-3xl"
           />
           <div className="relative max-w-sm text-center">
-            <Mascot pose="celebrate" size={200} className="mx-auto animate-float-y" />
+            <Mascot
+              pose="celebrate"
+              size={200}
+              className="mx-auto animate-float-y"
+            />
             <p className="mt-6 font-display text-2xl font-bold text-primary">
               Yeni şifreni belirle!
             </p>
             <p className="mt-3 text-sm text-secondary">
-              Güçlü bir şifre seçerek öğrenme macerana kaldığın yerden güvenle devam et.
+              Güçlü bir şifre seçerek öğrenme macerana kaldığın yerden güvenle
+              devam et.
             </p>
           </div>
         </aside>
@@ -153,9 +172,9 @@ export default function ResetPasswordPage() {
             Giriş sayfasına dön
           </Link>
 
-          <div className="glass rounded-3xl border border-default bg-surface-1 p-8 shadow-2xl backdrop-blur-xl">
+          <div className="glass rounded-3xl border border-default bg-surface-1 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg shadow-indigo-500/30 bg-brand-secondary text-slate-950 dark:text-slate-950">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg shadow-indigo-500/30 bg-brand-secondary text-slate-950 dark:text-slate-950">
                 <Lock className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
@@ -204,8 +223,10 @@ export default function ResetPasswordPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
-                        aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white"
+                        aria-label={
+                          showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'
+                        }
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-secondary hover:bg-surface-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -218,13 +239,16 @@ export default function ResetPasswordPage() {
 
                   {newPassword && (
                     <div className="mt-2 space-y-1">
-                      <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-surface-2 overflow-hidden">
                         <div
                           className={`h-full transition-all duration-300 ${STRENGTH_TO_TONE[strength.score].color} ${STRENGTH_TO_TONE[strength.score].width}`}
                         />
                       </div>
-                      <p className="text-[11px] text-slate-400">
-                        Güç: {' '}<strong className="text-slate-900 dark:text-white">{strength.label}</strong>
+                      <p className="text-[11px] text-secondary">
+                        Güç:{' '}
+                        <strong className="text-primary">
+                          {strength.label}
+                        </strong>
                       </p>
                     </div>
                   )}
@@ -243,25 +267,52 @@ export default function ResetPasswordPage() {
                 {error && (
                   <div
                     role="alert"
-                    className="animate-fade-in rounded-xl border border-red-500/40 bg-red-500/15 px-4 py-3 text-sm font-medium text-red-300"
+                    className="animate-fade-in rounded-xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm font-medium text-tone-danger-fg"
                   >
                     {error}
                   </div>
                 )}
 
-                <Button type="submit" size="lg" fullWidth loading={loading}>
+                <Button
+                  type="submit"
+                  size="lg"
+                  fullWidth
+                  loading={loading}
+                  disabled={loading}
+                >
                   Şifreyi Güncelle ve Giriş Yap
                 </Button>
               </form>
             ) : (
-              <p role="status" className="text-sm text-secondary">
-                Şifre sıfırlama bağlantınız kontrol ediliyor. Geçersizse yeni bağlantı isteyebilirsiniz.
-              </p>
+              <div className="space-y-4">
+                <p role="status" className="text-sm text-secondary">
+                  Şifre sıfırlama bağlantınız kontrol ediliyor. Bağlantı
+                  geçersiz veya süresi dolmuşsa yeni bağlantı isteyebilirsiniz.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 text-sm">
+                  <Link
+                    href="/sifremi-unuttum"
+                    className="font-semibold text-accent-fg underline underline-offset-4 hover:text-primary"
+                  >
+                    Yeni sıfırlama bağlantısı iste
+                  </Link>
+                  <Link
+                    href="/giris"
+                    className="font-semibold text-secondary underline underline-offset-4 hover:text-primary"
+                  >
+                    Giriş sayfasına dön
+                  </Link>
+                </div>
+              </div>
             )}
 
-            <p className="mt-6 flex items-start gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-900 dark:text-emerald-200">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              Yeni şifreniz Supabase uçtan uca şifreleme altyapısıyla güvenle saklanır.
+            <p className="mt-6 flex items-start gap-2 rounded-2xl border border-tone-success-border bg-tone-success-bg px-4 py-3 text-xs leading-relaxed text-tone-success-fg">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              Yeni şifreniz Supabase uçtan uca şifreleme altyapısıyla güvenle
+              saklanır.
             </p>
           </div>
         </motion.div>

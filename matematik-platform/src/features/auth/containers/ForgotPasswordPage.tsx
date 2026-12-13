@@ -3,7 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, KeyRound, CheckCircle2, ShieldCheck, Send } from 'lucide-react';
+import {
+  ArrowLeft,
+  KeyRound,
+  CheckCircle2,
+  ShieldCheck,
+  Send,
+} from 'lucide-react';
 import { Mascot } from '@/components/Mascot';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -61,12 +67,17 @@ export default function ForgotPasswordPage() {
             className="absolute -left-16 -top-16 h-72 w-72 rounded-full bg-indigo-500/30 blur-3xl"
           />
           <div className="relative max-w-sm text-center">
-            <Mascot pose="waving" size={200} className="mx-auto animate-float-y" />
+            <Mascot
+              pose="waving"
+              size={200}
+              className="mx-auto animate-float-y"
+            />
             <p className="mt-6 font-display text-2xl font-bold text-primary">
               Endişelenme, hesabın güvende!
             </p>
             <p className="mt-3 text-sm text-secondary">
-              Adını ve soyadını yazarak şifre sıfırlama talebini anında oluşturabilirsin.
+              Adını ve soyadını yazarak şifre sıfırlama talebini anında
+              oluşturabilirsin.
             </p>
           </div>
         </aside>
@@ -85,7 +96,7 @@ export default function ForgotPasswordPage() {
             Giriş sayfasına dön
           </Link>
 
-          <div className="glass rounded-3xl border border-default bg-surface-1 p-8 shadow-2xl backdrop-blur-xl">
+          <div className="glass rounded-3xl border border-default bg-surface-1 p-5 shadow-2xl sm:p-8 backdrop-blur-xl">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg shadow-indigo-500/30 bg-brand-secondary text-slate-950 dark:text-slate-950">
                 <KeyRound className="h-6 w-6" aria-hidden="true" />
@@ -124,7 +135,9 @@ export default function ForgotPasswordPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <p className="text-xs text-secondary leading-relaxed">
-                  Kayıt olurken kullandığın <strong>Ad ve Soyadı</strong> veya yöneticiysen <strong>e-posta adresini</strong> girerek şifreni kurtarabilirsin.
+                  Kayıt olurken kullandığın <strong>Ad ve Soyadı</strong> veya
+                  yöneticiysen <strong>e-posta adresini</strong> girerek şifreni
+                  kurtarabilirsin.
                 </p>
 
                 <Input
@@ -147,16 +160,29 @@ export default function ForgotPasswordPage() {
                   </div>
                 )}
 
-                <Button type="submit" size="lg" fullWidth loading={loading}>
-                  <Send className="h-4 w-4 mr-1.5" />
-                  <span>Şifre Sıfırlama Talebi Gönder</span>
+                <Button
+                  type="submit"
+                  size="lg"
+                  variant="action"
+                  className="px-3 sm:px-6"
+                  fullWidth
+                  loading={loading}
+                  leadingIcon={<Send className="h-4 w-4" aria-hidden="true" />}
+                  aria-label="Şifre sıfırlama talebi gönder"
+                >
+                  Sıfırlama talebi gönder
                 </Button>
               </form>
             )}
 
             <p className="mt-6 flex items-start gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-900 dark:text-emerald-200">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              Hesap kurtarma güvenliği: Öğrenci hesapları için şifre sıfırlama talepleri doğrudan sistem öğretmenine iletilir ve yetkisiz erişimler engellenir.
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              Hesap kurtarma güvenliği: Öğrenci hesapları için şifre sıfırlama
+              talepleri doğrudan sistem öğretmenine iletilir ve yetkisiz
+              erişimler engellenir.
             </p>
           </div>
         </motion.div>

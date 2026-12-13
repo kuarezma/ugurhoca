@@ -1,6 +1,7 @@
 import { normalizeProgressTopics } from '@/features/progress/constants';
 import 'server-only';
 
+import { applyAssignmentScope } from '@/features/assignments/scope';
 import {
   getServerAccessToken,
   getServerAuthSnapshot,
@@ -122,19 +123,14 @@ export const loadInitialProfileDashboardData =
         ? user.grade
         : 5;
 
-    const gradeClause =
-      typeof gradeValue === 'string'
-        ? `grade.eq.${gradeValue},student_id.eq.${user.id}`
-        : `grade.eq.${Number(gradeValue)},student_id.eq.${user.id}`;
-
     const numericGrade = Number(gradeValue);
     const today = getTodayInTimeZone();
 
-    const assignmentsQuery = supabase
-      .from('assignments')
-      .select('*')
-      .or(gradeClause)
-      .order('created_at', { ascending: false });
+    const assignmentsQuery = applyAssignmentScope(
+      supabase.from('assignments').select('*'),
+      user.id,
+      profile ? profile.grade : null,
+    ).order('created_at', { ascending: false });
 
     const availableQuizzesQuery = Number.isFinite(numericGrade)
       ? supabase

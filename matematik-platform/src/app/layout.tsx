@@ -12,6 +12,7 @@ import {
   PALETTE_STORAGE_KEY,
   DESIGN_MODE_STORAGE_KEY,
 } from '@/components/theme-constants';
+import { AUTH_SNAPSHOT_COOKIE_NAME } from '@/lib/auth-snapshot';
 import { SITE_URL, SITE_NAME } from '@/lib/site-metadata';
 // Not: `@livekit/components-styles` ve `katex/dist/katex.min.css` buradan
 // kaldirildi. Kok layout'tan import edilen her stil sayfasi TUM rotalarda
@@ -167,7 +168,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var tk='${THEME_STORAGE_KEY}',mk='${THEME_LIGHT_MIGRATION_KEY}';if(!localStorage.getItem(mk)){if(localStorage.getItem(tk)==='dark'){localStorage.setItem(tk,'light');}localStorage.setItem(mk,'1');}var theme=localStorage.getItem(tk);var nextTheme=theme?theme:'light';document.documentElement.dataset.theme=nextTheme;document.documentElement.classList.toggle('dark',nextTheme==='dark');document.documentElement.classList.toggle('light',nextTheme==='light');var palette=localStorage.getItem('${PALETTE_STORAGE_KEY}')||'classic';document.documentElement.dataset.palette=palette;var mode=localStorage.getItem('${DESIGN_MODE_STORAGE_KEY}')||'classic';document.documentElement.dataset.designMode=mode;}catch(e){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}})();`,
+            __html: `(function(){try{var tk='${THEME_STORAGE_KEY}',mk='${THEME_LIGHT_MIGRATION_KEY}';if(!localStorage.getItem(mk)){if(localStorage.getItem(tk)==='dark'){localStorage.setItem(tk,'light');}localStorage.setItem(mk,'1');}var theme=localStorage.getItem(tk);var nextTheme=theme?theme:'light';document.documentElement.dataset.theme=nextTheme;document.documentElement.classList.toggle('dark',nextTheme==='dark');document.documentElement.classList.toggle('light',nextTheme==='light');var palette=localStorage.getItem('${PALETTE_STORAGE_KEY}')||'classic';document.documentElement.dataset.palette=palette;var mode=localStorage.getItem('${DESIGN_MODE_STORAGE_KEY}')||'classic';document.documentElement.dataset.designMode=mode;document.documentElement.dataset.auth=document.cookie.indexOf('${AUTH_SNAPSHOT_COOKIE_NAME}=')!==-1?'1':'0';}catch(e){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');document.documentElement.dataset.auth='0';}})();`,
           }}
         />
         {supabaseOrigin ? (

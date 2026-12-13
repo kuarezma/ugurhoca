@@ -27,14 +27,13 @@ import {
 } from '@/lib/dailyGoalStorage';
 import { fireConfetti } from '@/components/ConfettiBurst';
 
-export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
+export function HomeDailyGoalWidget(_props: { isLight?: boolean }) {
   const [goalData, setGoalData] = useState<DailyGoalData>(() => getDailyGoal());
   const [isEditingTarget, setIsEditingTarget] = useState(false);
   const [newTargetInput, setNewTargetInput] = useState('20');
   const [isQuestsExpanded, setIsQuestsExpanded] = useState(true);
 
   useEffect(() => {
-    // Initial fetch from localStorage
     setGoalData(getDailyGoal());
 
     const handleUpdate = (e: Event) => {
@@ -47,10 +46,14 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
     };
 
     window.addEventListener('ugurhoca:daily-goal-updated', handleUpdate);
-    return () => window.removeEventListener('ugurhoca:daily-goal-updated', handleUpdate);
+    return () =>
+      window.removeEventListener('ugurhoca:daily-goal-updated', handleUpdate);
   }, []);
 
-  const progressPercent = Math.min(100, Math.round((goalData.solved / goalData.target) * 100));
+  const progressPercent = Math.min(
+    100,
+    Math.round((goalData.solved / goalData.target) * 100),
+  );
   const isCompleted = goalData.solved >= goalData.target;
   const remaining = Math.max(0, goalData.target - goalData.solved);
 
@@ -103,21 +106,20 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
   };
 
   return (
-    <section className="relative px-4 py-4 sm:py-6" aria-label="Günlük Soru Hedefim">
+    <section
+      className="relative px-4 py-4 sm:py-6"
+      aria-label="Günlük Soru Hedefim"
+    >
       <div className="relative mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`relative overflow-hidden rounded-3xl border p-5 sm:p-6 transition-all duration-300 ${
-            isLight
-              ? 'border-slate-200/90 bg-white/95 shadow-bento'
-              : 'border-white/10 bg-slate-900/90 shadow-2xl backdrop-blur-xl'
-          }`}
+          className="relative overflow-hidden rounded-3xl border border-border-default bg-surface-1 p-5 sm:p-6 shadow-bento transition-all duration-300"
         >
           {/* Subtle Ambient Glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-6 -bottom-6 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl"
+            className="pointer-events-none absolute -left-6 -bottom-6 h-40 w-40 rounded-full bg-tone-success-bg blur-3xl"
           />
 
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -125,28 +127,24 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
             <div className="flex-1">
               <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-start">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-bold shadow-sm">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-tone-success-border bg-tone-success-bg text-tone-success-fg font-bold shadow-sm">
                     <Target className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2
-                      className={`font-display text-sm sm:text-base font-bold flex items-center gap-2 ${
-                        isLight ? 'text-slate-900' : 'text-white'
-                      }`}
-                    >
+                    <h2 className="font-display text-sm sm:text-base font-bold text-primary flex items-center gap-2">
                       Günlük Soru Hedefim
                       {isCompleted && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-accent-success-ink">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-tone-success-border bg-tone-success-bg px-2 py-0.5 text-[11px] font-bold text-tone-success-fg">
                           <CheckCircle2 className="h-3.5 w-3.5" /> Hedef Tamam!
                         </span>
                       )}
                     </h2>
-                    <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                    <p className="text-xs text-secondary">
                       {isCompleted
                         ? 'Harika bir disiplin! Bugün hedefini aştın, çalışmaya devam edebilirsin 🚀'
                         : remaining > 0
-                        ? `Bugünkü hedefe ulaşmak için ${remaining} soru kaldı.`
-                        : 'Hedefine ulaştın!'}
+                          ? `Bugünkü hedefe ulaşmak için ${remaining} soru kaldı.`
+                          : 'Hedefine ulaştın!'}
                     </p>
                   </div>
                 </div>
@@ -155,18 +153,16 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                 <div
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold shadow-sm ${
                     goalData.streak > 0
-                      ? isLight
-                        ? 'border-amber-200 bg-amber-50 text-amber-900'
-                        : 'border-amber-500/30 bg-amber-500/15 text-amber-300'
-                      : isLight
-                      ? 'border-slate-200 bg-slate-100 text-slate-600'
-                      : 'border-white/10 bg-white/5 text-slate-400'
+                      ? 'border-tone-warn-border bg-tone-warn-bg text-tone-warn-fg'
+                      : 'border-border-subtle bg-surface-2 text-secondary'
                   }`}
                   title="Üst üste soru hedefini tamamladığın gün sayısı"
                 >
                   <Flame
                     className={`h-4 w-4 ${
-                      goalData.streak > 0 ? 'text-amber-500 fill-amber-500' : 'text-slate-400'
+                      goalData.streak > 0
+                        ? 'text-tone-warn-fg fill-current'
+                        : 'text-tertiary'
                     }`}
                   />
                   <span>
@@ -180,11 +176,17 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
               {/* Progress Bar & Numbers */}
               <div className="mt-4">
                 <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
-                  <span className={isLight ? 'text-slate-700' : 'text-slate-300'}>
-                    <strong data-testid="solved-count" className="text-sm font-bold text-accent-success-ink">{goalData.solved}</strong> {' '}/ {goalData.target} Soru
+                  <span className="text-secondary">
+                    <strong
+                      data-testid="solved-count"
+                      className="text-sm font-bold text-tone-success-fg"
+                    >
+                      {goalData.solved}
+                    </strong>{' '}
+                    / {goalData.target} Soru
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                    <span className="text-[11px] text-secondary">
                       %{progressPercent}
                     </span>
                     <button
@@ -193,9 +195,7 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                         setNewTargetInput(String(goalData.target));
                         setIsEditingTarget(!isEditingTarget);
                       }}
-                      className={`inline-flex items-center gap-1 text-[11px] font-semibold underline underline-offset-2 ${
-                        isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'
-                      }`}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-secondary hover:text-primary underline underline-offset-2"
                       aria-label="Günlük hedefi düzenle"
                     >
                       <Settings2 className="h-3 w-3" /> Hedef: {goalData.target}
@@ -205,9 +205,7 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
 
                 {/* Bar */}
                 <div
-                  className={`h-3 w-full overflow-hidden rounded-full ${
-                    isLight ? 'bg-slate-100' : 'bg-white/10'
-                  }`}
+                  className="h-3 w-full overflow-hidden rounded-full bg-surface-2"
                   role="progressbar"
                   aria-valuenow={goalData.solved}
                   aria-valuemin={0}
@@ -230,7 +228,7 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                 <button
                   type="button"
                   onClick={() => handleAdd(1)}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold transition active:scale-95 bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold transition active:scale-95 bg-brand-primary hover:bg-brand-primary-soft text-primary shadow-btn-3d-green active:translate-y-1 active:shadow-none"
                   aria-label="1 soru çözüldü ekle"
                 >
                   <Plus className="h-3.5 w-3.5" /> +1 Soru
@@ -238,7 +236,7 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                 <button
                   type="button"
                   onClick={() => handleAdd(5)}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-600/20 border border-emerald-500/30 px-3 py-2 text-xs font-bold text-accent-success-ink hover:bg-emerald-600/30 transition active:scale-95"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-xl bg-tone-success-bg border border-tone-success-border px-3 py-2 text-xs font-bold text-tone-success-fg hover:opacity-90 transition active:scale-95"
                   aria-label="5 soru çözüldü ekle"
                 >
                   <Sparkles className="h-3.5 w-3.5" /> +5 Soru
@@ -247,11 +245,7 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                   type="button"
                   onClick={handleDecrement}
                   disabled={goalData.solved <= 0}
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition ${
-                    isLight
-                      ? 'border-slate-200 text-slate-500 hover:bg-slate-100 disabled:opacity-40'
-                      : 'border-white/10 text-slate-400 hover:bg-white/10 disabled:opacity-30'
-                  }`}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-border-default bg-surface-1 text-secondary hover:bg-surface-2 disabled:opacity-40 transition"
                   aria-label="1 soru geri al"
                   title="Geri al"
                 >
@@ -260,12 +254,10 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
               </div>
 
               <div
-                className={`hidden md:flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-lg ${
-                  isLight ? 'bg-slate-100 text-slate-500' : 'bg-white/5 text-slate-400'
-                }`}
+                className="hidden md:flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-lg bg-surface-2 text-secondary"
                 title="Soru ve seri verileriniz yalnızca tarayıcınızda güvenle saklanır, sunucuya aktarılmaz."
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-accent-success-ink" />
+                <ShieldCheck className="h-3.5 w-3.5 text-tone-success-fg" />
                 <span>Gizli & Yerel</span>
               </div>
             </div>
@@ -278,12 +270,10 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className={`mt-4 pt-3 border-t overflow-hidden ${
-                  isLight ? 'border-slate-200' : 'border-white/10'
-                }`}
+                className="mt-4 pt-3 border-t border-border-subtle overflow-hidden"
               >
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className={`font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
+                  <span className="font-semibold text-secondary">
                     Günlük Hedef Belirle:
                   </span>
                   {[10, 20, 30, 50, 100].map((preset) => (
@@ -297,10 +287,8 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                       }}
                       className={`rounded-lg px-2.5 py-1 font-semibold transition ${
                         goalData.target === preset
-                          ? 'bg-brand-primary text-slate-950 dark:text-slate-950'
-                          : isLight
-                          ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10'
+                          ? 'bg-accent-bg text-accent-fg border border-border-strong'
+                          : 'bg-surface-2 text-secondary hover:bg-surface-3 hover:text-primary'
                       }`}
                     >
                       {preset} Soru
@@ -313,17 +301,13 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                       max={500}
                       value={newTargetInput}
                       onChange={(e) => setNewTargetInput(e.target.value)}
-                      className={`w-16 rounded-lg border px-2 py-1 text-xs font-bold ${
-                        isLight
-                          ? 'border-slate-300 bg-white text-slate-900'
-                          : 'border-white/20 bg-slate-800 text-white'
-                      }`}
+                      className="w-16 rounded-lg border border-border-default bg-surface-2 px-2 py-1 text-xs font-bold text-primary"
                       aria-label="Özel hedef sayısı"
                     />
                     <button
                       type="button"
                       onClick={handleSaveTarget}
-                      className="rounded-lg px-2.5 py-1 font-bold bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                      className="rounded-lg px-2.5 py-1 font-bold bg-brand-primary hover:bg-brand-primary-soft text-primary shadow-btn-3d-green active:translate-y-1 active:shadow-none"
                     >
                       Kaydet
                     </button>
@@ -334,29 +318,19 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
           </AnimatePresence>
 
           {/* Çok Aşamalı Günlük Görevler (Daily Quests) */}
-          <div
-            className={`mt-5 pt-4 border-t ${
-              isLight ? 'border-slate-200' : 'border-white/10'
-            }`}
-          >
+          <div className="mt-5 pt-4 border-t border-border-subtle">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400">
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent-bg text-accent-fg">
                   <Award className="h-3.5 w-3.5" />
                 </div>
-                <h3
-                  className={`text-xs sm:text-sm font-bold flex items-center gap-2 ${
-                    isLight ? 'text-slate-800' : 'text-slate-200'
-                  }`}
-                >
+                <h3 className="text-xs sm:text-sm font-bold text-primary flex items-center gap-2">
                   Günün Çalışma Görevleri
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       allQuestsCompleted
-                        ? 'bg-emerald-500/20 text-accent-success-ink dark:text-emerald-400'
-                        : isLight
-                        ? 'bg-indigo-100 text-indigo-800'
-                        : 'bg-indigo-500/20 text-indigo-300'
+                        ? 'bg-tone-success-bg text-tone-success-fg'
+                        : 'bg-accent-bg text-accent-fg'
                     }`}
                   >
                     {completedQuestsCount}/3 Tamamlandı
@@ -367,10 +341,10 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
               <button
                 type="button"
                 onClick={() => setIsQuestsExpanded((prev) => !prev)}
-                className={`p-1 rounded-lg text-xs flex items-center gap-1 transition ${
-                  isLight ? 'text-slate-500 hover:text-slate-800' : 'text-slate-400 hover:text-white'
-                }`}
-                aria-label={isQuestsExpanded ? 'Görevleri gizle' : 'Görevleri göster'}
+                className="p-1 rounded-lg text-xs flex items-center gap-1 text-secondary hover:text-primary transition"
+                aria-label={
+                  isQuestsExpanded ? 'Görevleri gizle' : 'Görevleri göster'
+                }
               >
                 <span className="text-[11px] hidden sm:inline">
                   {isQuestsExpanded ? 'Gizle' : 'Göster'}
@@ -390,40 +364,32 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                   <div
                     className={`p-3 rounded-2xl border transition-all flex items-start gap-2.5 ${
                       questStatus.challengeDone
-                        ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-500/30'
-                        : isLight
-                        ? 'bg-slate-50 border-slate-200'
-                        : 'bg-white/5 border-white/5'
+                        ? 'bg-tone-success-bg border-tone-success-border'
+                        : 'bg-surface-2 border-border-subtle'
                     }`}
                   >
                     <div className="mt-0.5">
                       {questStatus.challengeDone ? (
-                        <CheckCircle2 className="h-4 w-4 text-accent-success-ink shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-tone-success-fg shrink-0" />
                       ) : (
-                        <Circle className="h-4 w-4 text-slate-400 shrink-0" />
+                        <Circle className="h-4 w-4 text-tertiary shrink-0" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-tone-warn-fg">
                           1. Isınma · 10 XP
                         </span>
                         {questStatus.challengeDone && (
-                          <span className="text-[10px] font-bold text-accent-success-ink">Bitti</span>
+                          <span className="text-[10px] font-bold text-tone-success-fg">
+                            Bitti
+                          </span>
                         )}
                       </div>
-                      <p
-                        className={`text-xs font-semibold truncate ${
-                          isLight ? 'text-slate-900' : 'text-white'
-                        }`}
-                      >
+                      <p className="text-xs font-semibold truncate text-primary">
                         Günün Sorusunu Çöz
                       </p>
-                      <p
-                        className={`text-[11px] mt-0.5 ${
-                          isLight ? 'text-slate-500' : 'text-slate-400'
-                        }`}
-                      >
+                      <p className="text-[11px] mt-0.5 text-secondary">
                         Hızlı bir pratikle seriyi başlat.
                       </p>
                     </div>
@@ -433,40 +399,30 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                   <div
                     className={`p-3 rounded-2xl border transition-all flex items-start gap-2.5 ${
                       questStatus.targetProgressDone
-                        ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-500/30'
-                        : isLight
-                        ? 'bg-slate-50 border-slate-200'
-                        : 'bg-white/5 border-white/5'
+                        ? 'bg-tone-success-bg border-tone-success-border'
+                        : 'bg-surface-2 border-border-subtle'
                     }`}
                   >
                     <div className="mt-0.5">
                       {questStatus.targetProgressDone ? (
-                        <CheckCircle2 className="h-4 w-4 text-accent-success-ink shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-tone-success-fg shrink-0" />
                       ) : (
-                        <Circle className="h-4 w-4 text-slate-400 shrink-0" />
+                        <Circle className="h-4 w-4 text-tertiary shrink-0" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-teal-500">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-tone-info-fg">
                           2. Pekiştirme · 25 XP
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400">
+                        <span className="text-[10px] font-bold text-tertiary">
                           {Math.min(goalData.solved, 15)}/15
                         </span>
                       </div>
-                      <p
-                        className={`text-xs font-semibold truncate ${
-                          isLight ? 'text-slate-900' : 'text-white'
-                        }`}
-                      >
+                      <p className="text-xs font-semibold truncate text-primary">
                         En Az 15 Soru Tamamla
                       </p>
-                      <p
-                        className={`text-[11px] mt-0.5 ${
-                          isLight ? 'text-slate-500' : 'text-slate-400'
-                        }`}
-                      >
+                      <p className="text-[11px] mt-0.5 text-secondary">
                         Test veya serbest soru çöz.
                       </p>
                     </div>
@@ -476,10 +432,8 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                   <div
                     className={`p-3 rounded-2xl border transition-all flex items-start gap-2.5 ${
                       questStatus.reviewDone
-                        ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-500/30'
-                        : isLight
-                        ? 'bg-slate-50 border-slate-200'
-                        : 'bg-white/5 border-white/5'
+                        ? 'bg-tone-success-bg border-tone-success-border'
+                        : 'bg-surface-2 border-border-subtle'
                     }`}
                   >
                     <button
@@ -489,52 +443,45 @@ export function HomeDailyGoalWidget({ isLight }: { isLight: boolean }) {
                       aria-label="Formül veya hata tekrarını tamamlandı işaretle"
                     >
                       {questStatus.reviewDone ? (
-                        <CheckCircle2 className="h-4 w-4 text-accent-success-ink shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-tone-success-fg shrink-0" />
                       ) : (
-                        <Circle className="h-4 w-4 text-slate-400 hover:text-indigo-400 shrink-0 transition" />
+                        <Circle className="h-4 w-4 text-tertiary hover:text-accent-fg shrink-0 transition" />
                       )}
                     </button>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-purple-500">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent-fg">
                           3. Kalıcılık · 15 XP
                         </span>
                         {questStatus.reviewDone && (
-                          <span className="text-[10px] font-bold text-accent-success-ink">Bitti</span>
+                          <span className="text-[10px] font-bold text-tone-success-fg">
+                            Bitti
+                          </span>
                         )}
                       </div>
-                      <p
-                        className={`text-xs font-semibold truncate ${
-                          isLight ? 'text-slate-900' : 'text-white'
-                        }`}
-                      >
+                      <p className="text-xs font-semibold truncate text-primary">
                         Formül veya Hata Tekrarı
                       </p>
                       <button
                         type="button"
                         onClick={handleToggleReviewQuest}
-                        className={`text-[11px] mt-0.5 underline text-left block ${
-                          isLight
-                            ? 'text-indigo-600 hover:text-indigo-800'
-                            : 'text-indigo-400 hover:text-indigo-300'
-                        }`}
+                        className="text-[11px] mt-0.5 underline text-left block text-accent-fg hover:text-primary"
                       >
-                        {questStatus.reviewDone ? 'Tamamlandı (Geri Al)' : 'Tekrar Yapıldı İşaretle'}
+                        {questStatus.reviewDone
+                          ? 'Tamamlandı (Geri Al)'
+                          : 'Tekrar Yapıldı İşaretle'}
                       </button>
                     </div>
                   </div>
                 </div>
 
                 {allQuestsCompleted && (
-                  <div
-                    className={`p-2.5 rounded-xl text-center text-xs font-bold border flex items-center justify-center gap-2 animate-in fade-in ${
-                      isLight
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                        : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                    }`}
-                  >
-                    <Sparkles className="h-4 w-4 text-accent-success-ink" />
-                    <span>Tebrikler! Bugünkü tüm görevleri tamamladın (+50 XP). Seri Kalkanın güvende!</span>
+                  <div className="p-2.5 rounded-xl text-center text-xs font-bold border border-tone-success-border bg-tone-success-bg text-tone-success-fg flex items-center justify-center gap-2 animate-in fade-in">
+                    <Sparkles className="h-4 w-4 text-tone-success-fg" />
+                    <span>
+                      Tebrikler! Bugünkü tüm görevleri tamamladın (+50 XP). Seri
+                      Kalkanın güvende!
+                    </span>
                   </div>
                 )}
               </div>

@@ -49,6 +49,7 @@ CREATE TABLE public.notes (id uuid PRIMARY KEY, user_id uuid);
 CREATE TABLE public.assignments (
   id uuid PRIMARY KEY,
   grade integer,
+  due_date timestamptz,
   student_id uuid REFERENCES public.profiles(id)
 );
 CREATE TABLE public.comments (
@@ -101,3 +102,21 @@ ALTER TABLE public.live_lesson_events ENABLE ROW LEVEL SECURITY;
 CREATE POLICY live_lesson_chat_select_scoped ON public.live_lesson_chat_messages FOR SELECT TO authenticated USING (true);
 CREATE POLICY live_lesson_events_select_scoped ON public.live_lesson_events FOR SELECT TO authenticated USING (true);
 GRANT SELECT ON public.live_lesson_chat_messages, public.live_lesson_events TO authenticated;
+
+CREATE TABLE public.assignment_submissions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  assignment_id uuid NOT NULL REFERENCES public.assignments(id) ON DELETE CASCADE,
+  student_id uuid NOT NULL,
+  student_name text NOT NULL DEFAULT '',
+  file_url text NOT NULL DEFAULT '',
+  comment text,
+  status text DEFAULT 'pending',
+  grade integer,
+  feedback text,
+  annotated_feedback_url text,
+  submitted_at timestamptz DEFAULT now(),
+  late boolean NOT NULL DEFAULT false
+);
+ALTER TABLE public.assignment_submissions ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.assignment_submissions TO authenticated;
+GRANT SELECT ON public.assignment_submissions TO service_role;

@@ -37,6 +37,7 @@ export default function Home() {
 
   return (
     <HomePage
+      weeklyItems={weeklyCurriculum.items}
       weeklyCurriculumSlot={
         <HomeWeeklyCurriculumSection
           items={weeklyCurriculum.items}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { SafeLink } from '@/components/SafeLink';
 import { usePathname } from 'next/navigation';
 import {
@@ -8,7 +8,7 @@ import {
   BookOpen,
   FileCheck,
   Gamepad2,
-  User,
+  Ellipsis,
   MessageCircle,
 } from 'lucide-react';
 import { useHydrated } from '@/hooks/useClientPathname';
@@ -18,7 +18,11 @@ const NAV_ITEMS = [
   { href: '/icerikler', label: 'İçerikler', icon: BookOpen },
   { href: '/testler', label: 'Testler', icon: FileCheck },
   { href: '/oyunlar', label: 'Oyunlar', icon: Gamepad2 },
-  { href: '/profil', label: 'Profil', icon: User },
+];
+const MORE_ITEMS = [
+  { href: '/araclar', label: 'Araçlar' },
+  { href: '/programlar', label: 'Rehberlik' },
+  { href: '/profil', label: 'Profil' },
 ];
 
 const HIDDEN_PREFIXES = [
@@ -39,6 +43,9 @@ export function MobileBottomNav() {
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [chatOpen, setChatOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreId = useId();
 
   useEffect(() => {
     const updateChatState = (event: Event) => {
@@ -62,7 +69,15 @@ export function MobileBottomNav() {
   // Rota değiştiğinde bekleyen seçimi temizle
   useEffect(() => {
     setPendingHref(null);
+    setMoreOpen(false);
   }, [pathname]);
+
+  const closeMoreWithEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !moreOpen) return;
+    event.preventDefault();
+    setMoreOpen(false);
+    moreButtonRef.current?.focus();
+  };
 
   // Yönetici, giriş/kayıt ve canlı ders odası ekranlarında gizle
   if (
@@ -120,10 +135,47 @@ export function MobileBottomNav() {
                   }`}
                   aria-hidden="true"
                 />
-                <span className="mt-1 leading-none">{item.label}</span>
+                <span className="mt-1 text-center leading-none">
+                  {item.label}
+                </span>
               </SafeLink>
             );
           })}
+          <div className="relative flex min-w-11 flex-1">
+            <button
+              ref={moreButtonRef}
+              type="button"
+              aria-expanded={moreOpen}
+              aria-controls={moreOpen ? moreId : undefined}
+              onClick={() => setMoreOpen((open) => !open)}
+              onKeyDown={closeMoreWithEscape}
+              className="flex min-h-[46px] w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold text-secondary hover:text-primary aria-expanded:text-accent-fg"
+            >
+              <Ellipsis className="h-5 w-5" aria-hidden="true" />
+              <span className="mt-1 text-center leading-none">Daha fazla</span>
+            </button>
+            {moreOpen ? (
+              <div
+                id={moreId}
+                className="absolute bottom-full right-0 mb-2 min-w-36 rounded-2xl border border-border-default bg-surface-1 p-1 shadow-lg"
+              >
+                {MORE_ITEMS.map(({ href, label }) => (
+                  <SafeLink
+                    key={href}
+                    href={href}
+                    aria-current={
+                      pathname?.startsWith(href) ? 'page' : undefined
+                    }
+                    onClick={() => setMoreOpen(false)}
+                    onKeyDown={closeMoreWithEscape}
+                    className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-primary hover:bg-surface-2 aria-[current=page]:bg-accent-bg aria-[current=page]:text-accent-fg"
+                  >
+                    {label}
+                  </SafeLink>
+                ))}
+              </div>
+            ) : null}
+          </div>
           <button
             type="button"
             onClick={() =>

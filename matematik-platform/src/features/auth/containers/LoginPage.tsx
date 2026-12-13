@@ -79,6 +79,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
     setFieldErrors({});
 
@@ -173,7 +174,7 @@ export default function LoginPage() {
       />
 
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-8 sm:gap-10 px-4 sm:px-6 py-8 sm:py-10 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] lg:flex-row lg:items-center">
-        <aside className="relative hidden flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-800/80 p-10 text-slate-900 dark:text-white shadow-2xl lg:flex bg-surface-1 dark:bg-surface-1">
+        <aside className="relative hidden flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-border-default p-10 text-primary shadow-2xl lg:flex bg-surface-1">
           <div
             aria-hidden="true"
             className="absolute -left-16 -top-16 h-72 w-72 rounded-full bg-brand-primary/20 dark:bg-brand-primary/30 blur-3xl"
@@ -188,10 +189,10 @@ export default function LoginPage() {
               size={200}
               className="mx-auto animate-float-y"
             />
-            <p className="mt-6 font-display text-2xl font-bold text-slate-900 dark:text-white">
+            <p className="mt-6 font-display text-2xl font-bold text-primary">
               Hoş geldin! Seni tekrar görmek güzel.
             </p>
-            <p className="mt-3 text-sm text-slate-600 dark:text-slate-200">
+            <p className="mt-3 text-sm text-secondary">
               Kaldığın yerden devam et, rozetlerini topla ve seviyeni yükselt.
             </p>
           </div>
@@ -208,7 +209,7 @@ export default function LoginPage() {
 
           <div className="glass rounded-3xl border border-default bg-surface-1 p-5 sm:p-8 shadow-brand-glow backdrop-blur-xl">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-brand-glow bg-brand-primary text-slate-950 dark:text-slate-950">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-brand-glow bg-brand-primary text-slate-950 dark:text-slate-950">
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
@@ -284,13 +285,19 @@ export default function LoginPage() {
               {error && (
                 <div
                   role="alert"
-                  className="animate-fade-in rounded-xl border border-red-500/40 bg-red-500/15 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
+                  className="animate-fade-in rounded-xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm font-medium text-tone-danger-fg"
                 >
                   {error}
                 </div>
               )}
 
-              <Button type="submit" size="lg" fullWidth loading={loading}>
+              <Button
+                type="submit"
+                size="lg"
+                fullWidth
+                loading={loading}
+                disabled={loading}
+              >
                 Giriş yap
               </Button>
             </form>
@@ -340,7 +347,7 @@ export default function LoginPage() {
                 Hemen kayıt ol
               </Link>
             </p>
-            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-900 dark:text-emerald-200">
+            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-tone-success-border bg-tone-success-bg px-4 py-3 text-xs leading-relaxed text-tone-success-fg">
               <ShieldCheck
                 className="mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"

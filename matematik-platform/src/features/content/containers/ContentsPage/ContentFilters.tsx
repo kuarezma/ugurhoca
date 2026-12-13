@@ -42,9 +42,7 @@ type ContentFiltersProps = {
   setSortBy: Dispatch<SetStateAction<ContentSortOrder>>;
   setViewMode: Dispatch<SetStateAction<ContentViewMode>>;
   searchPlaceholder:
-    | 'Test veya içerik ara...'
-    | 'Sınıf düzeyi ara...'
-    | 'İçerik ara...';
+    'Test veya içerik ara...' | 'Sınıf düzeyi ara...' | 'İçerik ara...';
   searchTerm: string;
   worksheetSortBy: ContentSortOrder;
   activeTotalResults: number;
@@ -53,6 +51,7 @@ type ContentFiltersProps = {
   viewMode: ContentViewMode;
   handleGradeChange: (grade: string) => void;
   handleTypeChange: (type: string) => void;
+  onClearSearch?: () => void;
 };
 
 export function ContentFilters({
@@ -81,6 +80,7 @@ export function ContentFilters({
   viewMode,
   handleGradeChange,
   handleTypeChange,
+  onClearSearch,
 }: ContentFiltersProps) {
   return (
     <div className="relative overflow-hidden rounded-3xl p-5 sm:p-7 mb-8 border border-sky-200/75 dark:border-sky-400/20 bg-surface-1/75 shadow-[0_18px_46px_-18px_rgba(14,116,144,0.16),inset_0_1px_0_rgba(255,255,255,0.88)] dark:shadow-[0_22px_52px_-18px_rgba(2,6,23,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
@@ -118,7 +118,7 @@ export function ContentFilters({
       )}
       <ContentFilterBar
         isWorksheetBrowser={isWorksheetBrowser}
-        onClearSearch={() => setSearchTerm('')}
+        onClearSearch={onClearSearch ?? (() => setSearchTerm(''))}
         onQuickFilterChange={setQuickFilter}
         onSearchChange={setSearchTerm}
         onSortChange={isWorksheetBrowser ? setWorksheetSortBy : setSortBy}

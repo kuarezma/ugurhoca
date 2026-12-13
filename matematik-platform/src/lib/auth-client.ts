@@ -486,6 +486,7 @@ type AuthGlobalStore = {
   } | null> | null;
   inFlightSessionPromise: Promise<Session | null> | null;
   profileCache: CachedProfileEntry | null;
+  cacheEpoch?: number;
   serverSessionSync?: {
     promise: Promise<boolean>;
     // undefined: istek sürüyor; null: durum bilinmiyor; string: yazılan çerez durumu.
@@ -513,6 +514,7 @@ const getGlobalAuthStore = (): AuthGlobalStore => {
 
 export const clearUserProfileCache = () => {
   const store = getGlobalAuthStore();
+  store.cacheEpoch = (store.cacheEpoch ?? 0) + 1;
   store.profileCache = null;
   store.inFlightProfilePromise = null;
   store.cachedSession = null;
@@ -620,6 +622,7 @@ export const getCurrentUserProfile = async <TProfile extends AppUser = AppUser>(
     } | null;
   }
 
+  const requestEpoch = store.cacheEpoch ?? 0;
   const fetchPromise = (async () => {
     const session = await requireClientSession(options);
 
@@ -646,6 +649,8 @@ export const getCurrentUserProfile = async <TProfile extends AppUser = AppUser>(
 
     let result: { profile: AppUser; session: Session };
 
+    const isCurrentEpoch = () => (store.cacheEpoch ?? 0) === requestEpoch;
+
     if (profile) {
       const resolvedProfile = {
         ...(profile as Record<string, unknown>),
@@ -657,7 +662,9 @@ export const getCurrentUserProfile = async <TProfile extends AppUser = AppUser>(
             : isAdminEmail(session.user.email),
       } as AppUser;
 
-      writeAuthSnapshotCookie(createAuthSnapshot(resolvedProfile));
+      if (isCurrentEpoch()) {
+        writeAuthSnapshotCookie(createAuthSnapshot(resolvedProfile));
+      }
 
       result = {
         profile: resolvedProfile,
@@ -672,7 +679,9 @@ export const getCurrentUserProfile = async <TProfile extends AppUser = AppUser>(
         name: session.user.user_metadata?.name ?? 'Öğrenci',
       } as AppUser;
 
-      writeAuthSnapshotCookie(createAuthSnapshot(fallbackProfile));
+      if (isCurrentEpoch()) {
+        writeAuthSnapshotCookie(createAuthSnapshot(fallbackProfile));
+      }
 
       result = {
         profile: fallbackProfile,
@@ -680,11 +689,13 @@ export const getCurrentUserProfile = async <TProfile extends AppUser = AppUser>(
       };
     }
 
-    store.profileCache = {
-      expiresAt: Date.now() + 30_000,
-      result,
-      userId: session.user.id,
-    };
+    if (isCurrentEpoch()) {
+      store.profileCache = {
+        expiresAt: Date.now() + 30_000,
+        result,
+        userId: session.user.id,
+      };
+    }
 
     return result;
   })();

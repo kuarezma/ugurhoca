@@ -13,18 +13,48 @@ BEGIN
     RAISE EXCEPTION 'FAIL: İçerik okuma politikaları eksik';
   END IF;
   IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND policyname IN
-    ('profiles_admin_all', 'documents_update', 'assignments_admin_write',
-     'shared_documents_admin_write', 'notifications_admin_all',
-     'quizzes_admin_write', 'quiz_questions_admin_write')) <> 7 THEN
+    ('profiles_delete_admin', 'documents_update',
+     'assignments_insert_admin', 'assignments_update_admin', 'assignments_delete_admin',
+     'assignments_select_own_grade_or_admin',
+     'shared_documents_insert_admin', 'shared_documents_update_admin',
+     'notifications_own_select', 'notifications_own_update', 'notifications_own_delete',
+     'quizzes_insert_admin', 'quizzes_update_admin', 'quizzes_delete_admin',
+     'quiz_questions_insert_admin', 'quiz_questions_update_admin', 'quiz_questions_delete_admin',
+     'submissions_select_own_or_admin', 'submissions_insert_own_or_admin',
+     'submissions_update_admin', 'submissions_delete_admin')) <> 21 THEN
     RAISE EXCEPTION 'FAIL: Zorunlu yönetici politikası eksik';
   END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE policyname IN
-    ('profiles_admin_all', 'documents_update', 'assignments_admin_write',
-     'shared_documents_admin_write', 'notifications_admin_all',
-     'quizzes_admin_write', 'quiz_questions_admin_write')
-    AND (qual NOT LIKE '%SELECT is_admin_email()%'
-      OR with_check NOT LIKE '%SELECT is_admin_email()%')) THEN
+  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND policyname IN
+    ('profiles_delete_admin', 'documents_update',
+     'assignments_insert_admin', 'assignments_update_admin', 'assignments_delete_admin',
+     'assignments_select_own_grade_or_admin',
+     'shared_documents_insert_admin', 'shared_documents_update_admin',
+     'notifications_own_select', 'notifications_own_update', 'notifications_own_delete',
+     'quizzes_insert_admin', 'quizzes_update_admin', 'quizzes_delete_admin',
+     'quiz_questions_insert_admin', 'quiz_questions_update_admin', 'quiz_questions_delete_admin',
+     'submissions_select_own_or_admin', 'submissions_insert_own_or_admin',
+     'submissions_update_admin', 'submissions_delete_admin')
+    AND ((qual IS NOT NULL AND qual NOT LIKE '%SELECT is_admin_email()%')
+      OR (with_check IS NOT NULL AND with_check NOT LIKE '%SELECT is_admin_email()%'))) THEN
     RAISE EXCEPTION 'FAIL: Yönetici politikaları initplan helper kullanmalı';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
+    AND tablename = 'assignments' AND policyname = 'assignments_select_own_grade_or_admin'
+    AND qual ~* 'student_id\s+is\s+null') THEN
+    RAISE EXCEPTION 'FAIL: assignments okuma politikası bireysel ödev izolasyonunu korumalı';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
+    AND tablename = 'assignment_submissions' AND policyname = 'submissions_insert_own_or_admin'
+    AND with_check ~* 'assignments' AND with_check ~* 'student_id\s+is\s+null') THEN
+    RAISE EXCEPTION 'FAIL: assignment_submissions ekleme politikası ödev kapsamını doğrulamalı';
+  END IF;
+  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public'
+    AND tablename = 'assignments' AND cmd = 'SELECT' AND permissive = 'PERMISSIVE') <> 1 THEN
+    RAISE EXCEPTION 'FAIL: assignments tablosunda tam 1 permissive SELECT politikası olmalı';
+  END IF;
+  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public'
+    AND tablename = 'assignment_submissions' AND cmd = 'INSERT' AND permissive = 'PERMISSIVE') <> 1 THEN
+    RAISE EXCEPTION 'FAIL: assignment_submissions tablosunda tam 1 permissive INSERT politikası olmalı';
   END IF;
   IF (SELECT jsonb_object_agg(id, public) FROM storage.buckets) <>
     '{"documents":true,"submissions":false,"avatars":true,"quiz-images":true}'::jsonb THEN

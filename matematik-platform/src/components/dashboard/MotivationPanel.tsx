@@ -66,19 +66,19 @@ export default function MotivationPanel({
     {
       icon: Flame,
       label: 'Seri',
-      tone: 'text-orange-300',
+      tone: 'text-tone-warn-fg',
       value: `${streak} gün`,
     },
     {
       icon: Trophy,
       label: 'Son test',
-      tone: 'text-emerald-300',
+      tone: 'text-tone-success-fg',
       value: latestScore !== null ? `%${latestScore}` : 'Hazır değil',
     },
     {
       icon: Award,
       label: 'Rozet',
-      tone: 'text-sky-300',
+      tone: 'text-tone-info-fg',
       value: `${badges.length}`,
     },
   ];
@@ -88,25 +88,27 @@ export default function MotivationPanel({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.12 }}
-      className="rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-white/10 p-6 sm:p-8 dark:bg-surface-1"
+      className="rounded-3xl border border-border-default bg-surface-1 p-4 shadow-sm sm:p-8"
     >
-      <div className="mb-6 flex items-start justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-500/10 dark:bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-slate-200 border border-amber-500/20 dark:border-transparent">
-            <Sparkles className="h-3.5 w-3.5 text-amber-500 dark:text-amber-300" />
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-tone-warn-border bg-tone-warn-bg px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-tone-warn-fg">
+            <Sparkles className="h-3.5 w-3.5" />
             Motivasyon
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Ritmini koru</h2>
-          <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <h2 className="text-2xl font-bold text-primary">Ritmini koru</h2>
+          <p className="mt-1 text-sm leading-relaxed text-secondary">
             {message}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-4 py-3 text-right">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-border-default bg-surface-2 px-4 py-3 text-right">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">
             Sıradaki hedef
           </p>
-          <p className="mt-1 text-xl font-black text-slate-900 dark:text-white">{nextTarget} gün</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xl font-black text-primary">
+            {nextTarget} gün
+          </p>
+          <p className="text-xs text-secondary">
             {daysLeft === 0 ? 'Hazır' : `${daysLeft} gün kaldı`}
           </p>
         </div>
@@ -116,31 +118,31 @@ export default function MotivationPanel({
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4"
+            className="rounded-2xl border border-border-default bg-surface-2 p-4"
           >
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/10">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-surface-3">
               <stat.icon className={`h-5 w-5 ${stat.tone}`} />
             </div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
               {stat.label}
             </p>
-            <p className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{stat.value}</p>
+            <p className="mt-2 text-lg font-bold text-primary">{stat.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
+      <div className="card-notebook-reward mt-6 rounded-2xl p-3 sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-400">
+          <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--tone-reward-fg)]">
             Rozet Yolculuğu
           </h3>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[var(--tone-reward-muted)]">
             {badges.length} / {BADGE_CATALOG.length}
           </span>
         </div>
 
         <ul
-          className="grid grid-cols-2 gap-2 sm:grid-cols-3"
+          className="grid grid-cols-1 gap-2 min-[390px]:grid-cols-2 sm:grid-cols-3"
           aria-label="Rozet kataloğu"
         >
           {BADGE_CATALOG.map((entry) => {
@@ -150,7 +152,8 @@ export default function MotivationPanel({
             const lookup =
               earned ||
               badges.find(
-                (badge) => badge.name?.toLowerCase() === entry.name.toLowerCase(),
+                (badge) =>
+                  badge.name?.toLowerCase() === entry.name.toLowerCase(),
               );
             const isEarned = Boolean(lookup);
             const Icon = resolveBadgeIcon(lookup?.icon || entry.icon);
@@ -158,18 +161,18 @@ export default function MotivationPanel({
             return (
               <li
                 key={entry.type}
-                className={`flex items-start gap-3 rounded-xl border p-3 transition-colors ${
+                className={`flex items-start gap-2 rounded-xl border p-2 sm:gap-3 sm:p-3 ${
                   isEarned
-                    ? 'border-amber-500/30 bg-amber-500/10'
-                    : 'border-slate-200/80 dark:border-white/5 bg-white dark:bg-white/[0.03]'
+                    ? 'border-[var(--tone-reward-border)] bg-[var(--tone-reward-bg)]'
+                    : 'border-border-default bg-surface-1'
                 }`}
                 title={entry.description}
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                     isEarned
-                      ? 'bg-amber-500/30 text-amber-900 dark:text-amber-100'
-                      : 'bg-slate-100 dark:bg-white/10 text-slate-400 dark:text-slate-500'
+                      ? 'bg-tone-warn-bg text-tone-warn-fg'
+                      : 'bg-surface-3 text-secondary'
                   }`}
                   aria-hidden="true"
                 >
@@ -181,13 +184,13 @@ export default function MotivationPanel({
                 </span>
                 <div className="min-w-0 flex-1">
                   <p
-                    className={`text-xs font-bold ${
-                      isEarned ? 'text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-300'
-                    }`}
+                    className={`break-words text-xs font-bold ${isEarned ? 'text-[var(--tone-reward-fg)]' : 'text-primary'}`}
                   >
                     {entry.name}
                   </p>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p
+                    className={`mt-0.5 line-clamp-2 text-[11px] ${isEarned ? 'text-[var(--tone-reward-muted)]' : 'text-secondary'}`}
+                  >
                     {entry.description}
                   </p>
                 </div>

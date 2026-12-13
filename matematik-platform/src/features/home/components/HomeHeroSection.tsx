@@ -1,34 +1,40 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import Image from 'next/image';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowRight,
   BookOpen,
-  Calculator,
-  CalendarDays,
-  CheckSquare,
-  Compass,
-  FileSignature,
+  CalendarCheck,
+  ChevronRight,
+  ClipboardCheck,
   Gamepad2,
-  GraduationCap,
-  Library,
-  Lightbulb,
-  PenTool,
-  PieChart,
-  Sigma,
-  Target,
-  Timer,
-  Trophy,
-  Video,
-  Wind,
-  Zap,
+  Play,
+  Ruler,
+  Sparkles,
+  type LucideIcon,
 } from 'lucide-react';
 import { SafeLink } from '@/components/SafeLink';
+import type {
+  AuthenticatedHomeSummary,
+  HomeSummaryStatus,
+} from '@/features/home/hooks/useHomePageData';
 import type { AppUser } from '@/types';
+import {
+  buildWeeklyCurriculumHref,
+  type CurriculumCardInput,
+} from './HomeWeeklyCurriculumSection';
+import {
+  resolveIllustrationKind,
+  UnitNotebookIllustration,
+} from './UnitNotebookIllustration';
 
 type HomeHeroSectionProps = {
   user?: AppUser | null;
+  weeklyItems?: readonly CurriculumCardInput[];
+  summary?: AuthenticatedHomeSummary | null;
+  summaryStatus?: HomeSummaryStatus;
+  hasAuthHint?: boolean;
+  onReloadSummary?: () => void;
   recentDocumentsSlot?: ReactNode;
   onOpenFlashcards?: () => void;
   onOpenScratchpad?: () => void;
@@ -45,605 +51,527 @@ type HomeHeroSectionProps = {
 };
 
 const grades = [5, 6, 7, 8] as const;
-
-const gradeStyles = {
+type Grade = (typeof grades)[number];
+const guestGradeKey = 'ugurhoca-guest-grade';
+const defaultGrade = 6;
+const exampleBadge = 'ÖRNEK KONU';
+const curriculumExamples: Record<Grade, CurriculumCardInput> = {
   5: {
-    card: 'aurora-card-surface hover:border-sky-400/70 dark:hover:border-sky-400/40',
-    prismBar: 'from-[#7EE6FF] via-[#2861FF] to-[#C9A6FF]',
-    number:
-      'bg-gradient-to-br from-sky-700 to-blue-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-cyan-300 dark:text-slate-950',
-    svgWatermark: (
-      <svg
-        className="w-16 h-16 text-sky-500/10 dark:text-sky-400/10"
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-      >
-        <circle cx="24" cy="24" r="18" strokeWidth="2" strokeDasharray="3 3" />
-        <circle cx="24" cy="24" r="8" strokeWidth="2" />
-        <line x1="24" y1="6" x2="24" y2="42" strokeWidth="1.5" />
-      </svg>
-    ),
+    grade: 5,
+    unit: 'Sayılar ve Nicelikler',
+    topic: 'Çok basamaklı doğal sayılar',
+    outcomeCode: 'MAT.5.1.1',
+    outcomeSummary: 'Doğal sayıları bölüklerine ayır, oku ve yaz.',
+    periodBadgeLabel: exampleBadge,
   },
   6: {
-    card: 'aurora-card-surface hover:border-amber-400/70 dark:hover:border-amber-400/40',
-    prismBar: 'from-[#FDE68A] via-[#E76A3C] to-[#F43F5E]',
-    number:
-      'bg-gradient-to-br from-amber-700 to-orange-700 text-[var(--on-brand)] dark:from-amber-300 dark:to-orange-400 dark:text-slate-950',
-    svgWatermark: (
-      <svg
-        className="w-16 h-16 text-amber-500/10 dark:text-amber-400/10"
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-      >
-        <path d="M24 6 A18 18 0 0 1 42 24 L24 24 Z" strokeWidth="2" />
-        <circle cx="24" cy="24" r="18" strokeWidth="2" strokeDasharray="4 2" />
-      </svg>
-    ),
+    grade: 6,
+    unit: 'Sayılar ve Nicelikler',
+    topic: 'Uzunluk Ölçme',
+    outcomeCode: 'MAT.6.1.8',
+    outcomeSummary: 'Metreyi santimetreye çevir.',
+    periodBadgeLabel: exampleBadge,
   },
   7: {
-    card: 'aurora-card-surface hover:border-violet-400/70 dark:hover:border-violet-400/40',
-    prismBar: 'from-[#C9A6FF] via-[#6366F1] to-[#7EE6FF]',
-    number:
-      'bg-gradient-to-br from-violet-700 to-purple-700 text-[var(--on-brand)] dark:from-violet-400 dark:to-purple-400 dark:text-slate-950',
-    svgWatermark: (
-      <svg
-        className="w-16 h-16 text-violet-500/10 dark:text-violet-400/10"
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-      >
-        <line x1="6" y1="24" x2="42" y2="24" strokeWidth="2" />
-        <line x1="24" y1="6" x2="24" y2="42" strokeWidth="2" />
-        <path d="M12 36 L36 12" strokeWidth="2" strokeDasharray="3 3" />
-        <circle cx="24" cy="24" r="3" fill="currentColor" />
-      </svg>
-    ),
+    grade: 7,
+    unit: 'Geometrik Nicelikler',
+    topic: 'Dikdörtgenler prizmasının yüzey alanı',
+    outcomeCode: 'MAT.7.4.2',
+    outcomeSummary: 'Prizmanın açınımını kullanarak yüzey alanını bul.',
+    periodBadgeLabel: exampleBadge,
   },
   8: {
-    card: 'aurora-card-surface hover:border-emerald-500/80 dark:hover:border-emerald-400/50 ring-1 ring-emerald-500/20',
-    prismBar: 'from-[#3ED3A4] via-[#0D7F7B] to-[#36D9C6]',
-    number:
-      'bg-gradient-to-br from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-400 dark:text-slate-950',
-    svgWatermark: (
-      <svg
-        className="w-16 h-16 text-emerald-500/15 dark:text-emerald-400/15"
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-      >
-        <path
-          d="M8 28 L14 28 L18 38 L24 10 L40 10"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <polygon
-          points="26,16 38,36 26,36"
-          strokeWidth="1.5"
-          strokeDasharray="2 2"
-        />
-      </svg>
-    ),
+    grade: 8,
+    unit: 'Sayılar ve İşlemler',
+    topic: 'Kareköklü ifadelerde toplama ve çıkarma',
+    outcomeCode: 'M.8.1.3.5',
+    outcomeSummary: 'Kareköklü ifadelerde katsayıları düzenleyerek işlem yap.',
+    periodBadgeLabel: exampleBadge,
   },
 };
 
-const toolIconStyles = [
-  'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 shadow-xs',
-  'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-xs',
-  'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 shadow-xs',
-  'bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300 shadow-xs',
-];
+const rowClass =
+  'flex items-center justify-between gap-3 rounded-2xl border border-border-default bg-surface-1 px-4 py-3.5 transition-colors hover:bg-surface-2';
+const secondaryLinkClass =
+  'inline-flex min-h-11 items-center justify-center text-sm font-bold text-accent-fg hover:underline';
 
-const portals = [
-  {
-    title: 'Yaprak Testler & İçerikler',
-    href: '/icerikler?type=yaprak-test',
-    label: 'Yaprak Testler ve Ders İçerikleri',
-    icon: FileSignature,
-    image: '/images/home/feature-weekly-plan.webp',
-    imageAlt: 'Çalışma kâğıtları, mavi kalem ve yeşil onay rozeti',
-    prismBar: 'from-[#36D9C6] via-[#0D7F7B] to-[#2861FF]',
-    accent:
-      'aurora-card-surface hover:border-sky-400/70 dark:hover:border-sky-400/40 hover:-translate-y-1',
-    iconStyle:
-      'bg-gradient-to-br from-sky-700 to-indigo-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-indigo-400 dark:text-slate-950',
-    chipStyle: 'aurora-glass-pill text-tone-info-fg',
-    actionStyle:
-      'bg-gradient-to-r from-sky-700 to-indigo-700 text-[var(--on-brand)] dark:from-sky-400 dark:to-cyan-300 dark:text-slate-950 hover:opacity-95',
-    description:
-      'Kazanım testleri, yeni nesil soru föyleri ve çalışma kağıtlarıyla öğrendiklerini pekiştir.',
-    topics: ['Yaprak testler', 'Çalışma kağıtları', 'Ders içerikleri'],
-    action: 'Yaprak Test İçeriklerini Aç',
-  },
-  {
-    title: 'Matematik Oyunları Dünyası',
-    href: '/oyunlar',
-    label: 'Matematik Oyunları Dünyası',
-    icon: Gamepad2,
-    image: '/images/home/feature-math-games.webp',
-    imageAlt: 'Yeşil oyun kumandası, kesir dilimleri ve mor küp',
-    prismBar: 'from-[#3ED3A4] via-[#0E8F6E] to-[#36D9C6]',
-    accent:
-      'aurora-card-surface hover:border-emerald-400/70 dark:hover:border-emerald-400/40 hover:-translate-y-1',
-    iconStyle:
-      'bg-gradient-to-br from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-400 dark:text-slate-950',
-    chipStyle: 'aurora-glass-pill text-tone-success-fg',
-    actionStyle:
-      'bg-gradient-to-r from-emerald-700 to-teal-800 text-[var(--on-brand)] dark:from-emerald-400 dark:to-teal-300 dark:text-slate-950 hover:opacity-95',
-    description:
-      'Sayılar, kesirler ve zihinden işlemlerle düşünme becerilerini oyun oynayarak geliştir.',
-    topics: ['Zihin egzersizleri', 'İşlem becerileri', 'Eğlenerek öğren'],
-    action: 'Tüm Oyunları Keşfet',
-  },
-];
+function isGrade(value: unknown): value is Grade {
+  return grades.some((grade) => grade === value);
+}
 
-const highlights = [
-  {
-    title: 'Canlı Dersler & Soru Masası',
-    href: '/canli-ders',
-    icon: Video,
-    image: '/images/home/feature-live-lesson.webp',
-    imageAlt:
-      'Dik üçgen ve koordinat ekseni bulunan dijital tahta, kamera ve ampul simgesi',
-    description:
-      'Etkileşimli dijital tahta, anlık soru çözümü ve ders kayıt arşiviyle konuları canlı pekiştir.',
-    action: 'Canlı Derslere Git',
-  },
-  {
-    title: 'Misafir Deneme Salonu',
-    href: '/deneme-salonu',
-    icon: Timer,
-    image: '/images/home/feature-exam-hall.webp',
-    imageAlt: 'Mor kronometre ve onay işaretli deneme kontrol listesi',
-    description:
-      'Örnek soruları çöz, adım adım çözümleri incele ve 60 saniyelik zihin oyunu oyna.',
-    action: 'Deneme Salonunu Aç',
-  },
-];
+function GradeSelector({
+  label,
+  selected,
+  onSelect,
+}: {
+  label: string;
+  selected: Grade;
+  onSelect: (grade: Grade) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="grid grid-cols-4 gap-2">
+      {grades.map((grade) => (
+        <button
+          key={grade}
+          type="button"
+          aria-pressed={selected === grade}
+          onClick={() => onSelect(grade)}
+          className={`min-h-[44px] rounded-xl border px-1 text-sm font-bold transition-colors ${
+            selected === grade
+              ? 'border-transparent bg-action-primary-bg text-action-primary-fg'
+              : 'border-border-default bg-surface-1 text-primary hover:bg-surface-2'
+          }`}
+        >
+          {grade}. Sınıf
+        </button>
+      ))}
+    </div>
+  );
+}
 
-const games = [
-  {
-    title: 'Çarpım Tablosu',
-    borderStyle: 'border-amber-200/80 dark:border-amber-800/60',
-    iconStyle:
-      'bg-gradient-to-br from-amber-400 to-orange-500 text-[var(--on-brand)] dark:from-amber-300 dark:to-orange-400 dark:text-slate-950 shadow-xs',
-    href: '/oyunlar?id=1',
-    icon: Zap,
-    description: 'Çarpma becerini geliştir',
-  },
-  {
-    title: 'Pizza Ustası',
-    borderStyle: 'border-rose-200/80 dark:border-rose-800/60',
-    iconStyle:
-      'bg-gradient-to-br from-rose-400 to-pink-500 text-[var(--on-brand)] dark:from-rose-300 dark:to-pink-400 dark:text-slate-950 shadow-xs',
-    href: '/oyunlar?id=13',
-    icon: PieChart,
-    description: 'Kesirleri keşfet',
-  },
-  {
-    title: 'Matematik Düellosu',
-    borderStyle: 'border-sky-200/80 dark:border-sky-800/60',
-    iconStyle:
-      'bg-gradient-to-br from-sky-400 to-blue-500 text-[var(--on-brand)] dark:from-sky-300 dark:to-blue-400 dark:text-slate-950 shadow-xs',
-    href: '/oyunlar?id=19',
-    icon: Trophy,
-    description: 'Sayılarla düşün',
-  },
-  {
-    title: 'Balon Patlatma',
-    borderStyle: 'border-emerald-200/80 dark:border-emerald-800/60',
-    iconStyle:
-      'bg-gradient-to-br from-emerald-400 to-teal-500 text-[var(--on-brand)] dark:from-emerald-300 dark:to-teal-400 dark:text-slate-950 shadow-xs',
-    href: '/oyunlar?id=11',
-    icon: Wind,
-    description: 'İşlemlerle pratik yap',
-  },
-];
+function AccessLink({
+  title,
+  subtitle,
+  href,
+  icon: Icon,
+  tone = 'accent',
+}: {
+  title: string;
+  subtitle: string;
+  href: string;
+  icon: LucideIcon;
+  tone?: 'accent' | 'success';
+}) {
+  return (
+    <SafeLink href={href} className={`${rowClass} shadow-sm`}>
+      <span
+        className={`grid size-11 shrink-0 place-items-center rounded-xl ${
+          tone === 'success'
+            ? 'bg-tone-success-bg text-tone-success-fg'
+            : 'bg-accent-bg text-accent-fg'
+        }`}
+      >
+        <Icon className="size-6" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-base font-extrabold leading-tight text-primary sm:text-lg">
+          {title}
+        </span>{' '}
+        <span className="mt-0.5 block text-sm text-secondary">{subtitle}</span>
+      </span>
+      <ChevronRight
+        className="size-5 shrink-0 text-secondary"
+        aria-hidden="true"
+      />
+    </SafeLink>
+  );
+}
 
-const cardClassName =
-  'rounded-3xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0';
+function StudyHeroSkeleton({ visible }: { visible: boolean }) {
+  return (
+    <div
+      className={visible ? 'block' : "hidden [[data-auth='1']_&]:block"}
+      role="status"
+    >
+      <span className="sr-only">Çalışma ekranı hazırlanıyor</span>
+      <div
+        aria-hidden="true"
+        className="surface-study-hero min-h-[268px] max-w-[720px] rounded-3xl p-5 sm:p-7"
+      >
+        <div className="mt-2 h-3 w-24 rounded-full bg-surface-3" />
+        <div className="mt-5 h-8 w-3/5 rounded-lg bg-surface-3" />
+        <div className="mt-3 h-4 w-2/5 rounded-lg bg-surface-3" />
+        <div className="mt-6 h-12 w-full rounded-2xl bg-surface-3 sm:w-44" />
+      </div>
+    </div>
+  );
+}
 
 export function HomeHeroSection({
   user,
+  weeklyItems,
+  summary,
+  summaryStatus,
+  hasAuthHint,
+  onReloadSummary,
   recentDocumentsSlot,
-  onOpenFlashcards,
-  onOpenScratchpad,
   onOpenCalculator,
   onOpenPomodoro,
-  onOpenChecklist,
-  onOpenGraph,
-  onOpenProofs,
-  onOpenCheatSheet,
-  onOpenGlossary,
-  onOpenTopicWeights,
-  onOpenWeeklyPlanner,
-  onOpenSpeedDrill,
+  onOpenFlashcards,
+  onOpenScratchpad,
 }: HomeHeroSectionProps) {
-  const firstName = user?.name?.split(' ')[0];
-  const greeting = firstName
-    ? `Merhaba ${firstName}!`
-    : 'Matematiğe Hoş Geldin!';
+  const [guestGrade, setGuestGrade] = useState<Grade>(defaultGrade);
+  const [previewGrade, setPreviewGrade] = useState<Grade>(defaultGrade);
+
+  useEffect(() => {
+    try {
+      const storedGrade = Number(window.localStorage.getItem(guestGradeKey));
+      if (isGrade(storedGrade)) setGuestGrade(storedGrade);
+    } catch {
+      // Tarayıcı depolamayı kısıtlasa da sınıf seçimi kullanılabilir.
+    }
+  }, []);
+
+  const selectGuestGrade = (grade: Grade) => {
+    setGuestGrade(grade);
+    try {
+      window.localStorage.setItem(guestGradeKey, String(grade));
+    } catch {
+      // Seçim bu ziyaret boyunca bellekte kalır.
+    }
+  };
+
+  const studentSummary = user && summary?.userId === user.id ? summary : null;
+  const isAdmin = Boolean(
+    user &&
+    (user.role === 'admin' || user.isAdmin || studentSummary?.role === 'admin'),
+  );
+  const profileGrade = studentSummary?.grade ?? user?.grade;
+  const studentGrade = isGrade(profileGrade) ? profileGrade : null;
+  const activeGrade = isAdmin
+    ? previewGrade
+    : user
+      ? (studentGrade ?? defaultGrade)
+      : guestGrade;
+  const weeklyItem = weeklyItems?.find((item) => item.grade === activeGrade);
+  const curriculum = weeklyItem ?? curriculumExamples[activeGrade];
+  const curriculumHref = buildWeeklyCurriculumHref(curriculum);
+  const topicsHref = `/icerikler?grade=${activeGrade}`;
+
+  const isError = Boolean(user && summaryStatus === 'error');
+  const waitingForUser =
+    !user &&
+    summaryStatus !== 'error' &&
+    (summaryStatus === 'loading' || hasAuthHint === true);
+  const assignment = isError ? null : studentSummary?.primaryAssignment;
+  const pendingCount = studentSummary?.activePendingCount ?? 0;
+  const returnedAssignment = studentSummary?.returnedAssignment;
+  const unreadCount = studentSummary?.unreadSharedDocsCount ?? 0;
+  const description = assignment
+    ? assignment.description ||
+      assignment.unitOrTopic ||
+      (studentGrade
+        ? `${studentGrade}. sınıf matematik ödevi`
+        : 'Matematik ödevi')
+    : curriculum.outcomeSummary;
+  const illustrationTopic = assignment?.title ?? curriculum.topic;
+  const illustrationUnit = assignment
+    ? assignment.unitOrTopic
+    : curriculum.unit;
+  const illustrationKind = resolveIllustrationKind(illustrationTopic);
+  const curriculumPeriod = !weeklyItem
+    ? 'Örnek konu'
+    : curriculum.period === 'upcoming'
+      ? 'Sıradaki hafta'
+      : curriculum.period === 'past'
+        ? 'Önceki hafta'
+        : 'Bu hafta';
   const tools = [
     {
-      title: 'LGS Puan & Net Hesaplama',
-      icon: Calculator,
-      onOpen: onOpenCalculator ? () => onOpenCalculator('lgs') : undefined,
+      label: 'LGS Puan',
+      open: onOpenCalculator && (() => onOpenCalculator('lgs')),
     },
-    { title: 'Odak Pomodoro Sayacı', icon: Timer, onOpen: onOpenPomodoro },
-    {
-      title: 'Karalama & İşlem Tahtası',
-      icon: PenTool,
-      onOpen: onOpenScratchpad,
-    },
-    {
-      title: 'Hızlı Formül & Kural Kartları',
-      icon: Sigma,
-      onOpen: onOpenCheatSheet,
-    },
-    {
-      title: 'Görsel İspatlar & Geometri',
-      icon: Compass,
-      onOpen: onOpenProofs,
-    },
-    {
-      title: 'Matematik Terimler Sözlüğü',
-      icon: BookOpen,
-      onOpen: onOpenGlossary,
-    },
-    { title: 'Fonksiyon & Grafik Çizici', icon: Target, onOpen: onOpenGraph },
-    {
-      title: 'Haftalık Çalışma Planlayıcı',
-      icon: CalendarDays,
-      onOpen: onOpenWeeklyPlanner,
-    },
-    {
-      title: 'LGS Konu Ağırlık Matrisi',
-      icon: GraduationCap,
-      onOpen: onOpenTopicWeights,
-    },
-    { title: 'Formül Hız Antrenmanı', icon: Zap, onOpen: onOpenSpeedDrill },
-    {
-      title: 'Konu Takip Çizelgesi',
-      icon: CheckSquare,
-      onOpen: onOpenChecklist,
-    },
-    {
-      title: 'Formül Hafıza Kartları',
-      icon: Library,
-      onOpen: onOpenFlashcards,
-    },
+    { label: 'Pomodoro', open: onOpenPomodoro },
+    { label: 'Formül Kartları', open: onOpenFlashcards },
+    { label: 'İşlem Tahtası', open: onOpenScratchpad },
   ];
 
   return (
-    <section
-      aria-label="Matematik öğrenme merkezi"
-      className="px-4 pb-10 pt-3 sm:pb-16 sm:pt-10"
-    >
-      <div className="mx-auto max-w-6xl space-y-6 sm:space-y-10">
-        <div className="grid gap-3 sm:gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="aurora-card-surface relative space-y-3 overflow-hidden rounded-3xl p-4 sm:space-y-5 sm:p-8 lg:col-span-7">
-            {/* Üst Prizmatik Işık Kırılım Çizgisi */}
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#7EE6FF] via-[#36D9C6] to-[#3ED3A4]" />
-            <div aria-hidden="true" className="aurora-mesh-ridge" />
-
-            <div className="relative flex items-center gap-2.5 sm:gap-5">
-              <div className="min-w-0 flex-1 space-y-2 sm:space-y-3">
-                <div className="aurora-glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-tone-success-fg sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs">
-                  <GraduationCap
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-tone-success-fg"
-                  />
-                  <span>Ortaokul Matematik · MEB 2026–2027</span>
-                </div>
-                <h1 className="font-display break-words text-2xl font-extrabold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-[2.65rem] xl:text-5xl">
-                  {greeting}
-                </h1>
-                <p className="max-w-xl text-sm leading-relaxed text-secondary sm:text-lg">
-                  5–8. sınıflar için MEB uyumlu yaprak testler, ders içerikleri
-                  ve matematik oyunları.
-                </p>
-              </div>
-              <div className="w-20 max-w-full shrink-0 sm:w-44 md:w-48 lg:w-44 xl:w-52">
-                <Image
-                  src="/images/home/hero-math-studio.webp"
-                  alt="Pergel, cetvel, defter ve saydam geometrik cisimler"
-                  priority
-                  width={960}
-                  height={720}
-                  sizes="(max-width: 639px) 80px, (min-width: 1280px) 208px, (min-width: 1024px) 176px, (min-width: 768px) 192px, 176px"
-                  className="h-auto w-full object-contain drop-shadow-[0_12px_20px_rgba(15,23,42,0.12)] dark:brightness-90 dark:contrast-[1.02] dark:drop-shadow-[0_14px_24px_rgba(2,6,23,0.45)]"
-                />
-              </div>
-            </div>
-
-            {/* Mini Kristal İstatistik Kapsülleri */}
-            <div className="relative grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-1/65 backdrop-blur-md px-2 sm:px-3 py-2 text-center shadow-xs">
-                <div className="text-sm sm:text-base font-black text-primary">
-                  Ücretsiz
-                </div>
-                <div className="text-[11px] font-semibold text-secondary truncate max-w-full">
-                  PDF Föy
-                </div>
-              </div>
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-1/65 backdrop-blur-md px-2 sm:px-3 py-2 text-center shadow-xs">
-                <div className="text-sm sm:text-base font-black text-primary">
-                  27
-                </div>
-                <div className="text-[11px] font-semibold text-secondary truncate max-w-full">
-                  Zihin Oyunu
-                </div>
-              </div>
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-1/65 backdrop-blur-md px-2 sm:px-3 py-2 text-center shadow-xs">
-                <div className="text-sm sm:text-base font-black text-primary">
-                  12
-                </div>
-                <div className="text-[11px] font-semibold leading-tight text-secondary whitespace-normal">
-                  Akademik Stüdyo
-                </div>
-              </div>
-            </div>
-
-            <div className="relative flex flex-wrap items-center gap-2 sm:gap-3 sm:pt-2">
-              <p className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/80 bg-emerald-100/70 px-3 py-1.5 text-xs font-semibold leading-relaxed text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-200 sm:py-2 sm:text-sm">
-                <Lightbulb
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
-                />
-                <span>%100 Ücretsiz ve Reklamsız</span>
+    <section className="mx-auto max-w-[1120px] px-4 pb-8 pt-3 sm:px-6">
+      {!user && <StudyHeroSkeleton visible={waitingForUser} />}
+      <div
+        hidden={waitingForUser}
+        className={!user ? "[[data-auth='1']_&]:hidden" : undefined}
+      >
+        {user ? (
+          <div className="mb-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-display text-xl font-extrabold text-primary sm:text-2xl">
+                {isAdmin ? 'Öğretmen görünümü' : 'Bugünkü çalışman'}
               </p>
-              {!user ? (
-                <SafeLink
-                  href="/deneme-salonu"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-default bg-surface-1 px-3.5 py-2 text-sm font-semibold text-primary shadow-xs transition-colors hover:border-strong hover:bg-surface-2"
-                >
-                  <Trophy
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-accent-fg"
-                  />
-                  <span>Üye Olmadan Soru ve Oyun Dene</span>
+              {isAdmin ? (
+                <SafeLink href="/admin" className={secondaryLinkClass}>
+                  Yönetim paneli
                 </SafeLink>
-              ) : null}
+              ) : studentGrade ? (
+                <span className="text-sm font-bold text-secondary">
+                  {studentGrade}. sınıf
+                </span>
+              ) : (
+                <SafeLink href="/profil" className={secondaryLinkClass}>
+                  Sınıfını seç
+                </SafeLink>
+              )}
             </div>
-          </div>
-
-          <section
-            aria-label="Sınıfını seç"
-            className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:col-span-5"
-          >
-            {grades.map((grade) => (
-              <SafeLink
-                key={grade}
-                href={`/icerikler?type=yaprak-test&grade=${grade}`}
-                className={`${cardClassName} group relative flex min-h-24 flex-col justify-between gap-2 overflow-hidden p-3 sm:min-h-36 sm:p-5 ${gradeStyles[grade].card}`}
-              >
-                {/* Üst Parlayan Prizmatik Renk Kırılım Şeridi */}
-                <div
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${gradeStyles[grade].prismBar}`}
-                />
-                <div aria-hidden="true" className="aurora-mesh-ridge" />
-                {/* Sağ Alt Köşede Yarı Saydam SVG Geometrik Prizma/Motif */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2 -right-2 select-none"
-                >
-                  {gradeStyles[grade].svgWatermark}
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-xl font-display text-xl font-extrabold sm:h-12 sm:w-12 sm:rounded-2xl sm:text-3xl ${gradeStyles[grade].number}`}
-                >
-                  {grade}
-                </span>
-                <span className="flex w-full items-center justify-between gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold leading-snug text-primary z-10">
-                  <span>
-                    {grade === 8
-                      ? '8. Sınıf (LGS)'
-                      : `${grade}. Sınıf Matematik`}
-                  </span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-tertiary transition-transform group-hover:translate-x-0.5"
-                  />
-                </span>
-              </SafeLink>
-            ))}
-          </section>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          {portals.map(
-            ({
-              title,
-              href,
-              label,
-              icon: Icon,
-              image,
-              imageAlt,
-              accent,
-              prismBar,
-              iconStyle,
-              chipStyle,
-              actionStyle,
-              description,
-              topics,
-              action,
-            }) => (
-              <SafeLink
-                key={href}
-                href={href}
-                aria-label={label}
-                className={`${cardClassName} ${accent} group flex flex-col justify-between gap-5 p-4 sm:p-8 relative overflow-hidden`}
-              >
-                <div
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${prismBar}`}
-                />
-                <div aria-hidden="true" className="aurora-mesh-ridge" />
-                <div className="relative space-y-4">
-                  <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-b from-surface-2/75 to-surface-2/25 p-3 sm:p-4 dark:from-surface-2/85 dark:to-surface-3/40">
-                    <Image
-                      src={image}
-                      alt={imageAlt}
-                      width={800}
-                      height={600}
-                      sizes="(min-width: 1184px) 500px, (min-width: 768px) calc(50vw - 92px), (min-width: 640px) calc(100vw - 98px), calc(100vw - 66px)"
-                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
-                    />
-                  </div>
-                  <div className="min-w-0 space-y-2">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
-                      >
-                        <Icon aria-hidden="true" className="h-4.5 w-4.5 shrink-0" />
-                      </span>
-                      <h2 className="font-display text-xl font-extrabold leading-tight text-primary sm:text-2xl lg:text-3xl">
-                        {title}
-                      </h2>
-                    </div>
-                    <p className="text-sm leading-relaxed text-secondary line-clamp-2 sm:line-clamp-none sm:text-base">
-                      {description}
-                    </p>
-                  </div>
-                  <div className="hidden flex-wrap gap-2 pt-1 sm:flex">
-                    {topics.map((topic) => (
-                      <span
-                        key={topic}
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${chipStyle}`}
-                      >
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div
-                  className={`relative mt-4 flex items-center justify-between gap-3 rounded-2xl px-5 py-3 text-sm font-bold ${actionStyle}`}
-                >
-                  <span>{action}</span>
-                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
-                </div>
-              </SafeLink>
-            ),
-          )}
-        </div>
-
-        <div className="grid gap-5 lg:grid-cols-2">
-          {highlights.map(
-            ({ title, href, icon: Icon, image, imageAlt, description, action }) => (
-              <SafeLink
-                key={href}
-                href={href}
-                className={`${cardClassName} group flex min-w-0 flex-row items-center gap-4 border border-border-subtle bg-surface-1/80 p-4 shadow-sm hover:-translate-y-0.5 hover:border-border-strong`}
-              >
-                <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-b from-surface-2/75 to-surface-2/25 p-2 sm:w-40 sm:p-2.5 dark:from-surface-2/85 dark:to-surface-3/40">
-                  <Image
-                    src={image}
-                    alt={imageAlt}
-                    width={800}
-                    height={600}
-                    sizes="(max-width: 639px) 96px, 160px"
-                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none dark:brightness-90 dark:contrast-[1.02]"
-                  />
-                </div>
-                <div className="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
-                  <h2 className="flex items-start gap-2 font-display text-lg font-extrabold leading-tight text-primary sm:text-xl">
-                    <Icon
-                      aria-hidden="true"
-                      className="mt-0.5 h-4.5 w-4.5 shrink-0 text-accent-fg"
-                    />
-                    <span>{title}</span>
-                  </h2>
-                  <p className="text-xs leading-relaxed text-secondary sm:text-sm">
-                    {description}
-                  </p>
-                  <span className="inline-flex items-center gap-1.5 pt-0.5 text-xs font-semibold text-accent-fg group-hover:underline sm:text-sm">
-                    {action}
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </div>
-              </SafeLink>
-            ),
-          )}
-        </div>
-
-        {recentDocumentsSlot}
-
-        <section aria-labelledby="popular-math-games" className="space-y-4">
-          <h2
-            id="popular-math-games"
-            className="font-display text-2xl font-extrabold text-primary"
-          >
-            Popüler Matematik Oyunları
-          </h2>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {games.map(
-              ({
-                title,
-                href,
-                icon: Icon,
-                description,
-                borderStyle,
-                iconStyle,
-              }) => (
-                <SafeLink
-                  key={href}
-                  href={href}
-                  className={`rounded-2xl border ${borderStyle} bg-surface-1/80 hover:bg-surface-2/90 flex items-start gap-3.5 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info`}
-                >
-                  <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
-                  >
-                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-primary">{title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-tertiary">
-                      {description}
-                    </p>
-                  </div>
-                </SafeLink>
-              ),
+            {isAdmin && (
+              <GradeSelector
+                label="Sınıf önizlemesi"
+                selected={previewGrade}
+                onSelect={setPreviewGrade}
+              />
             )}
           </div>
-        </section>
+        ) : null}
 
-        <details className="rounded-2xl border border-border-subtle bg-surface-1 p-4 sm:p-5">
-          <summary className="cursor-pointer rounded-xl py-2 text-primary">
-            <h2
-              id="academic-study-tools"
-              className="font-display text-2xl font-extrabold text-primary"
-            >
-              Çalışma ve Hesaplama Araçları
-            </h2>
-          </summary>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {tools.map(({ title, icon: Icon, onOpen }, index) => (
-              <button
-                key={title}
-                type="button"
-                onClick={onOpen}
-                disabled={!onOpen}
-                className="rounded-2xl border border-default bg-surface-1/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] font-sans transition-all duration-200 hover:border-sky-500 dark:hover:border-sky-400 hover:bg-surface-2/90 hover:-translate-y-0.5 flex min-h-20 items-center gap-3.5 p-4 text-left disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toolIconStyles[index % toolIconStyles.length]}`}
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,720px)_376px] lg:gap-6">
+          <div className="min-w-0 space-y-3.5">
+            {!user && (
+              <div className="space-y-2">
+                <p className="font-display text-xl font-extrabold text-primary">
+                  Sınıfını seç
+                </p>
+                <GradeSelector
+                  label="Sınıfını seç"
+                  selected={guestGrade}
+                  onSelect={selectGuestGrade}
+                />
+              </div>
+            )}
+            {isError && (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-tone-danger-border bg-tone-danger-bg px-4 py-2 text-sm text-tone-danger-fg">
+                <p role="status" className="font-bold">
+                  Ödevlerini getiremedik
+                </p>
+                {onReloadSummary && (
+                  <button
+                    type="button"
+                    onClick={onReloadSummary}
+                    className="min-h-11 font-bold underline"
+                  >
+                    Yeniden dene
+                  </button>
+                )}
+              </div>
+            )}
+            <div className="surface-study-hero rounded-3xl p-5 sm:min-h-[268px] sm:p-7">
+              <div className="flex items-center gap-2 sm:gap-5">
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={`inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide ${
+                      assignment?.isOverdue
+                        ? 'text-tone-danger-fg'
+                        : 'text-[var(--study-hero-badge)]'
+                    }`}
+                  >
+                    {assignment && (
+                      <CalendarCheck
+                        className="size-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {assignment?.badgeLabel ??
+                      curriculum.periodBadgeLabel ??
+                      'HAFTANIN KONUSU'}
+                  </p>
+                  <h1 className="mt-2 break-words font-display text-2xl font-extrabold leading-tight tracking-tight text-primary sm:text-4xl">
+                    {assignment?.title ?? curriculum.topic}
+                  </h1>
+                  <p className="mt-2.5 break-words text-sm text-secondary sm:text-base">
+                    {description}
+                  </p>
+                </div>
+                <UnitNotebookIllustration
+                  unitOrTopic={illustrationUnit || illustrationTopic}
+                  kind={
+                    illustrationKind === 'general'
+                      ? undefined
+                      : illustrationKind
+                  }
+                  className="h-auto w-[26%] max-w-24 shrink-0 sm:w-40 sm:max-w-none md:w-52"
+                />
+              </div>
+              <div className="mt-5 flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5">
+                <SafeLink
+                  href={assignment?.href ?? curriculumHref}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-action-primary-bg px-5 py-3 font-display font-bold text-action-primary-fg shadow-[0_4px_0_var(--action-primary-edge)] transition-colors hover:bg-action-primary-hover sm:w-auto"
                 >
-                  <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  {assignment ? 'Ödevi aç' : 'Yaprak testleri gör'}
+                  <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+                </SafeLink>
+                {assignment ? (
+                  pendingCount > 1 && (
+                    <SafeLink href="/odevler" className={secondaryLinkClass}>
+                      {pendingCount} ödevin tümünü gör
+                    </SafeLink>
+                  )
+                ) : (
+                  <SafeLink href={topicsHref} className={secondaryLinkClass}>
+                    Tüm konular
+                  </SafeLink>
+                )}
+              </div>
+            </div>
+
+            {assignment && (
+              <SafeLink href={curriculumHref} className={rowClass}>
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-bg text-accent-fg">
+                  <Ruler className="size-5" aria-hidden="true" />
                 </span>
-                <span className="min-w-0 text-sm font-semibold leading-relaxed text-primary break-words">
-                  {title}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold text-secondary">
+                    {curriculumPeriod}
+                    {curriculum.shortDateLabel &&
+                      ` · ${curriculum.shortDateLabel}`}
+                  </span>{' '}
+                  <span className="block break-words font-display text-base font-bold text-primary">
+                    {curriculum.topic}
+                  </span>
                 </span>
-              </button>
-            ))}
+                <ArrowRight
+                  className="size-5 shrink-0 text-accent-fg"
+                  aria-hidden="true"
+                />
+              </SafeLink>
+            )}
+            {!user && (
+              <SafeLink href="/deneme-salonu" className={rowClass}>
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-bg text-accent-fg">
+                  <Play className="size-4" aria-hidden="true" />
+                </span>
+                <span className="flex-1 font-display text-sm font-bold text-primary sm:text-base">
+                  Giriş yapmadan soru ve oyun dene
+                </span>
+                <ArrowRight
+                  className="size-5 shrink-0 text-accent-fg"
+                  aria-hidden="true"
+                />
+              </SafeLink>
+            )}
+            {returnedAssignment && (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-default bg-surface-1 px-4 py-2">
+                <p className="min-w-0 break-words text-sm text-secondary">
+                  Öğretmen teslimini inceledi: {returnedAssignment.title}
+                </p>
+                <SafeLink
+                  href={returnedAssignment.href}
+                  className={secondaryLinkClass}
+                >
+                  Teslimi incele
+                </SafeLink>
+              </div>
+            )}
+            {unreadCount > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-default bg-surface-1 px-4 py-2">
+                <p className="text-sm text-secondary">
+                  Uğur Hoca sana {unreadCount} yeni belge gönderdi
+                </p>
+                <SafeLink href="/profil" className={secondaryLinkClass}>
+                  Profilde aç
+                </SafeLink>
+              </div>
+            )}
           </div>
-        </details>
+
+          <div className="space-y-3.5">
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
+              <AccessLink
+                title="Konu anlatımları"
+                subtitle="Örneklerle öğren"
+                href={topicsHref}
+                icon={BookOpen}
+              />
+              <AccessLink
+                title="Çevrim içi testler"
+                subtitle={user ? 'Kendini dene' : 'Giriş yaparak çöz'}
+                href="/testler"
+                icon={ClipboardCheck}
+                tone="success"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3.5">
+              <SafeLink
+                href="/oyunlar"
+                className="card-notebook-play flex min-h-[144px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"
+              >
+                <span className="relative shrink-0" aria-hidden="true">
+                  <Gamepad2
+                    className="size-12 -rotate-12"
+                    fill="var(--tone-play-grid)"
+                  />
+                  <Sparkles className="absolute -right-1 -top-1 size-4 text-[var(--tone-play-muted)]" />
+                </span>
+                <span>
+                  <span className="block font-display text-base font-extrabold leading-tight sm:text-lg">
+                    Zihin oyunları
+                  </span>{' '}
+                  <span className="mt-1 block text-xs text-[var(--tone-play-muted)]">
+                    {user ? 'Oynayarak pratik yap' : 'Giriş yaparak oyna'}
+                  </span>
+                </span>
+              </SafeLink>
+              <SafeLink
+                href={user ? '/profil' : '/meydan-okuma'}
+                className="card-notebook-reward flex min-h-[144px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"
+              >
+                <svg
+                  viewBox="0 0 48 48"
+                  className="size-12 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m15 26-5 17 9-4 5 6 4-16m3-3 7 17-9-4-5 6"
+                    fill="var(--tone-play-edge)"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    cx="24"
+                    cy="18"
+                    r="14"
+                    fill="var(--tone-reward-bg)"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <circle
+                    cx="24"
+                    cy="18"
+                    r="11"
+                    fill="var(--tone-reward-grid)"
+                    stroke="var(--tone-reward-border)"
+                  />
+                  <path
+                    d="m24 10 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8Z"
+                    fill="var(--tone-reward-border)"
+                    stroke="currentColor"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>
+                  <span className="block font-display text-base font-extrabold leading-tight sm:text-lg">
+                    {user ? 'Rozetlerim' : 'Meydan okuma'}
+                  </span>{' '}
+                  <span className="mt-1 block text-xs text-[var(--tone-reward-muted)]">
+                    {user ? 'Kazandığın rozetler' : 'Günlük hedef ve rozet'}
+                  </span>
+                </span>
+              </SafeLink>
+            </div>
+          </div>
+        </div>
       </div>
+      <nav
+        aria-label="Hızlı araçlar"
+        className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-secondary"
+      >
+        <SafeLink href="/araclar" className={secondaryLinkClass}>
+          Hızlı araçlar
+        </SafeLink>
+        {tools.map(
+          ({ label, open }) =>
+            open && (
+              <button
+                key={label}
+                type="button"
+                onClick={open}
+                className="min-h-11 rounded-full border border-border-default bg-surface-1 px-3 font-semibold text-primary transition-colors hover:bg-surface-2"
+              >
+                {label}
+              </button>
+            ),
+        )}
+      </nav>
+      {recentDocumentsSlot}
     </section>
   );
 }

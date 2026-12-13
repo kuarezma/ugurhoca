@@ -1,3 +1,4 @@
+import { applyAssignmentScope } from '@/features/assignments/scope';
 import { normalizeProgressTopics } from '@/features/progress/constants';
 import type { Session } from '@supabase/supabase-js';
 import { isAdminEmail } from '@/lib/admin';
@@ -90,19 +91,14 @@ export const loadClientProfileDashboardCollections = async (
       ? user.grade
       : 5;
 
-  const gradeClause =
-    typeof gradeValue === 'string'
-      ? `grade.eq.${gradeValue},student_id.eq.${user.id}`
-      : `grade.eq.${Number(gradeValue)},student_id.eq.${user.id}`;
-
   const numericGrade = Number(gradeValue);
   const today = getTodayInTimeZone();
 
-  const assignmentsQuery = supabase
-    .from('assignments')
-    .select('*')
-    .or(gradeClause)
-    .order('created_at', { ascending: false });
+  const assignmentsQuery = applyAssignmentScope(
+    supabase.from('assignments').select('*'),
+    user.id,
+    user.grade,
+  ).order('created_at', { ascending: false });
 
   const availableQuizzesQuery = Number.isFinite(numericGrade)
     ? supabase

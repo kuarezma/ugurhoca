@@ -42,9 +42,7 @@ export type ContentsViewProps = {
   setSortBy: Dispatch<SetStateAction<ContentSortOrder>>;
   setViewMode: Dispatch<SetStateAction<ContentViewMode>>;
   searchPlaceholder:
-    | 'Test veya içerik ara...'
-    | 'Sınıf düzeyi ara...'
-    | 'İçerik ara...';
+    'Test veya içerik ara...' | 'Sınıf düzeyi ara...' | 'İçerik ara...';
   searchTerm: string;
   worksheetSortBy: ContentSortOrder;
   activeTotalResults: number;
@@ -56,6 +54,7 @@ export type ContentsViewProps = {
     outcome?: string | null,
   ) => void;
   handleGradeChange: (grade: string) => void;
+  handleClearTopicFilter: () => void;
   handleTypeChange: (type: string) => void;
   worksheetGradeLabel: string | null;
   setSelectedWorksheetOutcome: Dispatch<SetStateAction<string | null>>;

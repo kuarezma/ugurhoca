@@ -100,7 +100,7 @@ function GameAliasModal({
         <button
           type="submit"
           disabled={saving || alias.trim().length < 3}
-          className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl border border-emerald-500 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+          className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-action-primary-bg text-sm font-bold text-action-primary-fg shadow-[0_4px_0_var(--action-primary-edge)] transition hover:bg-action-primary-hover active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? 'Kaydediliyor...' : 'Rumuzu Kaydet'}
         </button>

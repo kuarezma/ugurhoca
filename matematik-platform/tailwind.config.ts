@@ -100,7 +100,29 @@ const config: Config = {
         'border-strong': 'var(--border-strong)',
         'accent-fg': 'var(--accent-fg)',
         'accent-bg': 'var(--accent-bg)',
+        action: {
+          primary: {
+            bg: 'var(--action-primary-bg)',
+            hover: 'var(--action-primary-hover)',
+            fg: 'var(--action-primary-fg)',
+            edge: 'var(--action-primary-edge)',
+          },
+        },
         tone: {
+          play: {
+            bg: 'var(--tone-play-bg)',
+            fg: 'var(--tone-play-fg)',
+            muted: 'var(--tone-play-muted)',
+            border: 'var(--tone-play-border)',
+            edge: 'var(--tone-play-edge)',
+          },
+          reward: {
+            bg: 'var(--tone-reward-bg)',
+            fg: 'var(--tone-reward-fg)',
+            muted: 'var(--tone-reward-muted)',
+            border: 'var(--tone-reward-border)',
+            edge: 'var(--tone-reward-edge)',
+          },
           success: {
             fg: 'var(--tone-success-fg)',
             bg: 'var(--tone-success-bg)',
