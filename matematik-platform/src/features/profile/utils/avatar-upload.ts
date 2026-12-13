@@ -1,3 +1,8 @@
+import {
+  extractObjectPath,
+  normalizeImageUploadFile,
+} from '@/lib/storage/private-files';
+
 export const PROFILE_AVATAR_MAX_BYTES = 500 * 1024;
 export const PROFILE_AVATAR_MAX_LABEL = '500 KB';
 export const PROFILE_AVATAR_ACCEPT =
@@ -15,7 +20,11 @@ const QUALITY_STEPS = [0.92, 0.86, 0.8, 0.74, 0.68, 0.62, 0.56, 0.5, 0.44];
 const SCALE_STEPS = [1, 0.85, 0.72, 0.6, 0.5, 0.4, 0.3, 0.24, 0.18, 0.12];
 
 export const isAvatarImage = (value?: string | null) =>
-  Boolean(value && /^https?:\/\//i.test(value));
+  Boolean(
+    value &&
+    (/^https?:\/\//i.test(value) ||
+      extractObjectPath(PROFILE_AVATAR_BUCKET, value) !== null),
+  );
 
 export const buildProfileAvatarPath = (userId: string) =>
   `${userId}/profile-avatar.jpg`;
@@ -58,17 +67,19 @@ export const compressProfileAvatar = async (
   file: File,
   maxBytes = PROFILE_AVATAR_MAX_BYTES,
 ) => {
-  if (!file.type.startsWith('image/')) {
+  const normalizedFile = normalizeImageUploadFile(file);
+
+  if (!normalizedFile.type.startsWith('image/')) {
     throw new Error('Lütfen geçerli bir görsel dosyası seçin.');
   }
 
-  if (!SUPPORTED_AVATAR_TYPES.has(file.type)) {
+  if (!SUPPORTED_AVATAR_TYPES.has(normalizedFile.type)) {
     throw new Error(
       'Şimdilik JPG, PNG, WEBP veya AVIF destekleniyor. iPhone HEIC fotoğraflarını önce JPG/PNG olarak kaydedin.',
     );
   }
 
-  const image = await loadImageFromFile(file);
+  const image = await loadImageFromFile(normalizedFile);
   const baseScale = Math.min(
     1,
     MAX_AVATAR_DIMENSION / Math.max(image.naturalWidth, image.naturalHeight),

@@ -6,21 +6,45 @@ import { formatAudioDuration } from './constants';
 
 export function VoiceNotePlayer({
   audioUrl,
-  isOwn,
   isLight = true,
+  isOwn,
+  onPlaybackError,
+  sourceKey,
 }: {
   audioUrl: string;
   isOwn: boolean;
   isLight?: boolean;
+  onPlaybackError?: () => void;
+  sourceKey?: string;
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const activeUrlRef = useRef<string>(audioUrl);
+  const latestUrlRef = useRef<string>(audioUrl);
+  const isPlayingRef = useRef(false);
+  const onPlaybackErrorRef = useRef(onPlaybackError);
+
+  const stableKey = sourceKey ?? audioUrl;
 
   useEffect(() => {
-    const audio = new Audio(audioUrl);
+    latestUrlRef.current = audioUrl;
+  }, [audioUrl]);
+
+  useEffect(() => {
+    onPlaybackErrorRef.current = onPlaybackError;
+  }, [onPlaybackError]);
+
+  useEffect(() => {
+    const initialUrl = latestUrlRef.current;
+    const audio = new Audio(initialUrl);
     audioRef.current = audio;
+    activeUrlRef.current = initialUrl;
+    isPlayingRef.current = false;
+    setIsPlaying(false);
+    setProgress(0);
+    setDuration(0);
 
     const onLoaded = () => {
       if (Number.isFinite(audio.duration)) {
@@ -35,29 +59,66 @@ export function VoiceNotePlayer({
     };
 
     const onEnded = () => {
+      isPlayingRef.current = false;
       setIsPlaying(false);
       setProgress(0);
+    };
+
+    const onError = () => {
+      const latest = latestUrlRef.current;
+      if (latest && latest !== activeUrlRef.current) {
+        const resumeTime = audio.currentTime;
+        const shouldResume = isPlayingRef.current;
+        activeUrlRef.current = latest;
+        audio.src = latest;
+        if (resumeTime > 0) {
+          audio.currentTime = resumeTime;
+        }
+        if (shouldResume) {
+          void audio.play();
+        }
+        return;
+      }
+      isPlayingRef.current = false;
+      setIsPlaying(false);
+      onPlaybackErrorRef.current?.();
     };
 
     audio.addEventListener('loadedmetadata', onLoaded);
     audio.addEventListener('timeupdate', onTimeUpdate);
     audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
 
     return () => {
       audio.pause();
+      isPlayingRef.current = false;
       audio.removeEventListener('loadedmetadata', onLoaded);
       audio.removeEventListener('timeupdate', onTimeUpdate);
       audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
     };
-  }, [audioUrl]);
+  }, [stableKey]);
 
   const togglePlay = () => {
-    if (!audioRef.current) return;
+    const audio = audioRef.current;
+    if (!audio) return;
     if (isPlaying) {
-      audioRef.current.pause();
+      audio.pause();
+      isPlayingRef.current = false;
       setIsPlaying(false);
     } else {
-      void audioRef.current.play();
+      // Yalnızca baştan / yeniden oynatmada taze imzalı URL'ye geç; çalan sesi asla kesme.
+      const latest = latestUrlRef.current;
+      if (
+        latest &&
+        latest !== activeUrlRef.current &&
+        (audio.ended || audio.currentTime === 0)
+      ) {
+        activeUrlRef.current = latest;
+        audio.src = latest;
+      }
+      isPlayingRef.current = true;
+      void audio.play();
       setIsPlaying(true);
     }
   };

@@ -20,7 +20,7 @@ export function HomeSupportAttachmentList({
     <div className="flex flex-wrap gap-2">
       {attachments.map((file, index) => (
         <div
-          key={`${file.url}-${index}`}
+          key={`${file.path || file.url || file.name}-${index}`}
           className="flex items-center gap-2 px-3 py-2 rounded-xl border border-default bg-surface-2 text-sm text-primary"
         >
           {file.kind === 'image' ? (

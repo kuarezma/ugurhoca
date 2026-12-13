@@ -1,12 +1,73 @@
 'use client';
 
-import { Ban, Flag, Paperclip, Send, Trash2, VolumeX, X } from 'lucide-react';
+import {
+  Ban,
+  Flag,
+  Paperclip,
+  RefreshCw,
+  Send,
+  Trash2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import type {
   AdminNotification,
   ModerationPayload,
 } from '@/features/admin/types';
 import { useAccessibleModal } from '@/hooks/useAccessibleModal';
 import { formatIstanbulDate, formatIstanbulDateTime } from '@/lib/date-format';
+import { usePrivateFileUrl } from '@/lib/storage/usePrivateFileUrl';
+
+function AdminAttachmentChip({
+  name,
+  refValue,
+}: {
+  name: string;
+  refValue: string;
+}) {
+  const { retry, status, url } = usePrivateFileUrl(
+    'support-attachments',
+    refValue,
+    { allowExternalUrlFallback: true, allowLegacyPublicUrl: true },
+  );
+
+  if (status === 'loading' || status === 'idle') {
+    return (
+      <span className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-2 px-3 py-2 text-xs text-secondary animate-pulse">
+        <Paperclip className="h-4 w-4" />
+        {name} hazırlanıyor...
+      </span>
+    );
+  }
+
+  if (status === 'error' || !url) {
+    return (
+      <div className="inline-flex items-center gap-2 rounded-xl border border-tone-danger-border bg-tone-danger-bg px-3 py-2 text-xs text-tone-danger-fg">
+        <span>{name} açılamadı.</span>
+        <button
+          type="button"
+          onClick={retry}
+          className="inline-flex items-center gap-1 rounded-lg border border-tone-danger-border bg-surface-1 px-2 py-0.5 font-semibold text-primary"
+        >
+          <RefreshCw className="h-3 w-3" />
+          Tekrar dene
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-2 px-3 py-2 text-primary transition-colors hover:bg-surface-3"
+    >
+      <Paperclip className="h-4 w-4" />
+      {name}
+    </a>
+  );
+}
 
 type SenderActionStatus = {
   blocked: boolean;
@@ -131,18 +192,16 @@ export default function AdminNotificationDetailModal({
                 Ekler
               </p>
               <div className="flex flex-wrap gap-2">
-                {payload?.attachments?.map((file) => (
-                  <a
-                    key={file.url}
-                    href={file.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
-                  >
-                    <Paperclip className="w-4 h-4" />
-                    {file.name}
-                  </a>
-                ))}
+                {payload?.attachments?.map((file, index) => {
+                  const refValue = file.path || file.url || '';
+                  return (
+                    <AdminAttachmentChip
+                      key={`${refValue}-${index}`}
+                      name={file.name}
+                      refValue={refValue}
+                    />
+                  );
+                })}
               </div>
             </div>
           )}

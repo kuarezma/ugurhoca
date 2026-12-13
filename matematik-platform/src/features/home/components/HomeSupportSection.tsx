@@ -12,6 +12,7 @@ import { HomeSupportForm } from '@/features/home/components/support/HomeSupportF
 import { HomeSupportHeader } from '@/features/home/components/support/HomeSupportHeader';
 import { HomeSupportLockedState } from '@/features/home/components/support/HomeSupportLockedState';
 import {
+  cleanupSupportAttachments,
   sendSupportMessage,
   uploadSupportFiles,
 } from '@/features/home/queries';
@@ -34,7 +35,10 @@ export function HomeSupportSection({ user }: HomeSupportSectionProps) {
       return;
     }
 
-    const uploads = await uploadSupportFiles(files, { imagesOnly: true });
+    const uploads = await uploadSupportFiles(files, {
+      imagesOnly: true,
+      ownerUserId: user?.id,
+    });
     setSupportAttachments((currentAttachments) => [
       ...currentAttachments,
       ...uploads,
@@ -42,11 +46,15 @@ export function HomeSupportSection({ user }: HomeSupportSectionProps) {
   };
 
   const removeSupportAttachment = (index: number) => {
+    const removed = supportAttachments[index];
     setSupportAttachments((currentAttachments) =>
       currentAttachments.filter(
         (_, attachmentIndex) => attachmentIndex !== index,
       ),
     );
+    if (removed?.path) {
+      void cleanupSupportAttachments([removed.path]);
+    }
   };
 
   const handleSupportSubmit = async (event: FormEvent) => {
@@ -95,6 +103,12 @@ export function HomeSupportSection({ user }: HomeSupportSectionProps) {
       setSupportSent(true);
       window.setTimeout(() => setSupportSent(false), 3000);
     } catch (error) {
+      if (supportAttachments.length > 0) {
+        await cleanupSupportAttachments(
+          supportAttachments.map((attachment) => attachment.path),
+        );
+        setSupportAttachments([]);
+      }
       log.error('Support message error', error);
       showToast(
         'error',

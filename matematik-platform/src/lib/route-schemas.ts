@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isSafeStorageObjectPath } from '@/lib/storage/private-files';
 
 const difficultySchema = z.enum(['Kolay', 'Orta', 'Zor']);
 
@@ -29,34 +30,30 @@ export const quizImportSchema = z.object({
 });
 
 const SUPPORT_IMAGE_EXT_REGEX = /\.(jpe?g|png|webp)$/i;
+const SUPPORT_AUDIO_EXT_REGEX = /\.(webm|m4a|mp4|ogg|mp3|wav|aac)$/i;
 
-const hasAllowedImageExtension = (filenameOrUrl: string) => {
-  try {
-    const rawPath =
-      filenameOrUrl.startsWith('http://') || filenameOrUrl.startsWith('https://')
-        ? new URL(filenameOrUrl).pathname
-        : filenameOrUrl.split('?')[0];
-    return SUPPORT_IMAGE_EXT_REGEX.test(rawPath || '');
-  } catch {
-    return SUPPORT_IMAGE_EXT_REGEX.test(filenameOrUrl.split('?')[0] || '');
-  }
-};
+const hasAllowedImageExtension = (filenameOrPath: string) =>
+  SUPPORT_IMAGE_EXT_REGEX.test(filenameOrPath.split('?')[0] || '');
 
 export const supportAttachmentSchema = z
   .object({
     kind: z.enum(['image', 'audio']),
     name: z.string().trim().min(1),
-    url: z.string().trim().url(),
+    path: z
+      .string()
+      .trim()
+      .min(1)
+      .refine(isSafeStorageObjectPath, 'Geçersiz dosya yolu.'),
   })
   .refine(
     (attachment) => {
       if (attachment.kind === 'image') {
         return (
           hasAllowedImageExtension(attachment.name) &&
-          hasAllowedImageExtension(attachment.url)
+          hasAllowedImageExtension(attachment.path)
         );
       }
-      return true;
+      return SUPPORT_AUDIO_EXT_REGEX.test(attachment.path);
     },
     {
       message: 'Sadece JPG, PNG veya WebP görsel eklenebilir.',
@@ -80,21 +77,42 @@ export const supportMessageSchema = z
     },
   );
 
+const adminMessageImageRefSchema = z
+  .string()
+  .trim()
+  .refine(
+    (val) =>
+      val === '' || /^https?:\/\//i.test(val) || isSafeStorageObjectPath(val),
+    'Geçerli bir görsel yolu veya URL giriniz.',
+  );
+
 export const adminMessageSchema = z
   .object({
-    image_url: z.string().trim().url().nullable().optional().or(z.literal('')),
-    message: z.string().trim().nullable().optional().transform((value) => value ?? ''),
+    attachments: z.array(supportAttachmentSchema).default([]),
+    image_url: adminMessageImageRefSchema.nullable().optional(),
+    message: z
+      .string()
+      .trim()
+      .nullable()
+      .optional()
+      .transform((value) => value ?? ''),
     sender_id: z.string().trim().nullable().optional(),
     sender_name: z.string().trim().nullable().optional(),
     student_id: z.string().trim().min(1, 'Öğrenci seçimi zorunludur.'),
     student_name: z.string().trim().nullable().optional(),
-    title: z.string().trim().nullable().optional().transform((value) => value ?? ''),
+    title: z
+      .string()
+      .trim()
+      .nullable()
+      .optional()
+      .transform((value) => value ?? ''),
   })
   .refine(
     (payload) =>
       payload.message.length > 0 ||
       payload.title.length > 0 ||
-      Boolean(payload.image_url?.trim()),
+      Boolean(payload.image_url?.trim()) ||
+      payload.attachments.length > 0,
     {
       message: 'Mesaj, başlık veya görsel zorunludur.',
       path: ['message'],
@@ -140,10 +158,11 @@ export const adminAnnouncementCreateSchema = z.object({
 
 export const adminAnnouncementUpdateSchema = z.object({
   announcement_id: z.string().uuid(),
-  updates: adminAnnouncementPayloadSchema.partial().refine(
-    (payload) => Object.keys(payload).length > 0,
-    { message: 'Güncellenecek en az bir alan gerekli.' },
-  ),
+  updates: adminAnnouncementPayloadSchema
+    .partial()
+    .refine((payload) => Object.keys(payload).length > 0, {
+      message: 'Güncellenecek en az bir alan gerekli.',
+    }),
 });
 
 export const adminAnnouncementDeleteSchema = z.object({
@@ -167,5 +186,3 @@ export const adminResetPasswordSchema = z.object({
 export const forgotPasswordSchema = z.object({
   identifier: z.string().trim().min(2, 'Ad soyad veya e-posta adresi giriniz.'),
 });
-
-

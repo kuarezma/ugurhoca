@@ -5,6 +5,7 @@ import {
   notifyAdminForSupportMessage,
   recordSelfCopyForStudent,
   sendSupportEmail,
+  validateSupportAttachmentsOwnership,
 } from '@/features/support/server/supportMessages';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 
@@ -12,13 +13,19 @@ vi.mock('@/lib/supabase/server', () => ({
   createServerSupabaseClient: vi.fn(),
 }));
 
-vi.mock('@/features/support/server/supportMessages', () => ({
-  buildSupportNotificationPayload: vi.fn(),
-  findActiveModerationAction: vi.fn(),
-  notifyAdminForSupportMessage: vi.fn(),
-  recordSelfCopyForStudent: vi.fn(),
-  sendSupportEmail: vi.fn(),
-}));
+vi.mock('@/features/support/server/supportMessages', async () => {
+  const actual = await vi.importActual<
+    typeof import('@/features/support/server/supportMessages')
+  >('@/features/support/server/supportMessages');
+  return {
+    ...actual,
+    buildSupportNotificationPayload: vi.fn(),
+    findActiveModerationAction: vi.fn(),
+    notifyAdminForSupportMessage: vi.fn(),
+    recordSelfCopyForStudent: vi.fn(),
+    sendSupportEmail: vi.fn(),
+  };
+});
 
 const createSupabaseStub = (userId = 'student-1', adminId = 'admin-1') =>
   ({
@@ -111,5 +118,39 @@ describe('POST /api/support-message', () => {
     );
     expect(sendSupportEmail).toHaveBeenCalledWith(body);
     await expect(response.json()).resolves.toEqual({ data: { ok: true } });
+  });
+
+  it('rejects attachments located inside another student folder with 403', async () => {
+    const supabaseClient = createSupabaseStub('student-1');
+    vi.mocked(createServerSupabaseClient).mockReturnValue(
+      supabaseClient as never,
+    );
+
+    const response = await POST(
+      new Request('http://localhost/api/support-message', {
+        body: JSON.stringify({
+          attachments: [
+            {
+              kind: 'image',
+              name: 'baskasi.png',
+              path: 'student-2/550e8400-e29b-41d4-a716-446655440000.png',
+            },
+          ],
+          sender_email: 'ogrenci@example.com',
+          sender_id: 'student-1',
+          sender_name: 'Öğrenci 1',
+          text: 'Bakar mısınız?',
+        }),
+        headers: {
+          authorization: 'Bearer test-token',
+          'content-type': 'application/json',
+        },
+        method: 'POST',
+      }),
+    );
+
+    expect(response.status).toBe(403);
+    expect(notifyAdminForSupportMessage).not.toHaveBeenCalled();
+    expect(typeof validateSupportAttachmentsOwnership).toBe('function');
   });
 });

@@ -182,4 +182,42 @@ describe('POST /api/admin-message', () => {
     const body = (await res.json()) as { success: boolean };
     expect(body.success).toBe(true);
   });
+
+  it('yol biçimindeki image_url başka öğrencinin klasöründeyse 400 döner', async () => {
+    const req = new Request('https://ugurhoca.com/api/admin-message', {
+      method: 'POST',
+      body: JSON.stringify({
+        student_id: 'stu-1',
+        student_name: 'Öğrenci A',
+        message: 'Görseli incele',
+        image_url: 'stu-2/baska-ogrenci.png',
+      }),
+    });
+
+    const res = (await POST(req)) as Response;
+    expect(res.status).toBe(400);
+    expect(mockInsert).not.toHaveBeenCalled();
+  });
+
+  it('yol biçimindeki image_url ilgili öğrencinin klasöründeyse 200 döner', async () => {
+    const req = new Request('https://ugurhoca.com/api/admin-message', {
+      method: 'POST',
+      body: JSON.stringify({
+        student_id: 'stu-1',
+        student_name: 'Öğrenci A',
+        message: 'Görseli incele',
+        image_url: 'stu-1/dogru-klasor.png',
+      }),
+    });
+
+    const res = (await POST(req)) as Response;
+    expect(res.status).toBe(200);
+    expect(mockInsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        metadata: expect.objectContaining({
+          image_url: 'stu-1/dogru-klasor.png',
+        }),
+      }),
+    );
+  });
 });

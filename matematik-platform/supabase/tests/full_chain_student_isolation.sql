@@ -103,8 +103,16 @@ INSERT INTO public.assignments (id, title, grade) VALUES
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.assignment_submissions (id, assignment_id, student_id, student_name, file_url) VALUES
-  ('60000000-0000-4000-8000-00000000006a', '60000000-0000-4000-8000-000000000041', '60000000-0000-4000-8000-00000000000a', 'Öğrenci A', '/submissions/60000000-0000-4000-8000-00000000000a/odev1.jpg'),
-  ('60000000-0000-4000-8000-00000000006b', '60000000-0000-4000-8000-000000000042', '60000000-0000-4000-8000-00000000000b', 'Öğrenci B', '/submissions/60000000-0000-4000-8000-00000000000b/odev2.jpg');
+  ('60000000-0000-4000-8000-00000000006a', '60000000-0000-4000-8000-000000000041', '60000000-0000-4000-8000-00000000000a', 'Öğrenci A', '60000000-0000-4000-8000-00000000000a/odev1.jpg'),
+  ('60000000-0000-4000-8000-00000000006b', '60000000-0000-4000-8000-000000000042', '60000000-0000-4000-8000-00000000000b', 'Öğrenci B', '60000000-0000-4000-8000-00000000000b/odev2.jpg');
+
+UPDATE public.assignment_submissions
+SET annotated_feedback_url = 'annotations/60000000-0000-4000-8000-00000000006a_1.png'
+WHERE id = '60000000-0000-4000-8000-00000000006a';
+
+UPDATE public.assignment_submissions
+SET annotated_feedback_url = 'annotations/60000000-0000-4000-8000-00000000006b_1.png'
+WHERE id = '60000000-0000-4000-8000-00000000006b';
 
 -- 3. Yüzey: quizzes ve quiz_results
 INSERT INTO public.quizzes (id, title, grade, difficulty, time_limit) VALUES
@@ -137,9 +145,11 @@ INSERT INTO public.student_weekly_plan_items (id, plan_id, title) VALUES
   ('60000000-0000-4000-8000-0000000000bc', '60000000-0000-4000-8000-0000000000ba', 'B İkinci Madde');
 
 -- 6. Yüzey: notifications, shared_documents, comments
-INSERT INTO public.notifications (id, user_id, title, type) VALUES
-  ('60000000-0000-4000-8000-0000000000ca', '60000000-0000-4000-8000-00000000000a', 'A Bildirimi', 'system'),
-  ('60000000-0000-4000-8000-0000000000cb', '60000000-0000-4000-8000-00000000000b', 'B Bildirimi', 'system');
+INSERT INTO public.notifications (id, user_id, title, type, message) VALUES
+  ('60000000-0000-4000-8000-0000000000ca', '60000000-0000-4000-8000-00000000000a', 'A Bildirimi', 'system', NULL),
+  ('60000000-0000-4000-8000-0000000000cb', '60000000-0000-4000-8000-00000000000b', 'B Bildirimi', 'system', NULL),
+  ('60000000-0000-4000-8000-0000000000cd', '60000000-0000-4000-8000-0000000000ad', 'Öğrenci A sana yazdı', 'message',
+    '{"sender_id":"60000000-0000-4000-8000-00000000000a","text":"Sorum var","attachments":[{"kind":"image","name":"ek-a.png","path":"60000000-0000-4000-8000-00000000000a/ek-a.png"}]}');
 
 INSERT INTO public.shared_documents (id, student_id, student_name, student_email, document_title) VALUES
   ('60000000-0000-4000-8000-0000000000da', '60000000-0000-4000-8000-00000000000a', 'Öğrenci A', 'rls-ogrenci-a@example.com', 'A Dokümanı'),
@@ -153,6 +163,13 @@ INSERT INTO public.comments (id, user_id, content) VALUES
 INSERT INTO storage.objects (bucket_id, name, owner_id) VALUES
   ('submissions', '60000000-0000-4000-8000-00000000000a/odev1.jpg', '60000000-0000-4000-8000-00000000000a'),
   ('submissions', '60000000-0000-4000-8000-00000000000b/odev2.jpg', '60000000-0000-4000-8000-00000000000b'),
+  ('submissions', 'annotations/60000000-0000-4000-8000-00000000006a_1.png', '60000000-0000-4000-8000-0000000000ad'),
+  ('submissions', 'annotations/60000000-0000-4000-8000-00000000006b_1.png', '60000000-0000-4000-8000-0000000000ad'),
+  ('avatars', '60000000-0000-4000-8000-00000000000a/profile-avatar.jpg', '60000000-0000-4000-8000-00000000000a'),
+  ('avatars', '60000000-0000-4000-8000-00000000000b/profile-avatar.jpg', '60000000-0000-4000-8000-00000000000b'),
+  ('support-attachments', '60000000-0000-4000-8000-00000000000a/ek-a.png', '60000000-0000-4000-8000-00000000000a'),
+  ('support-attachments', '60000000-0000-4000-8000-00000000000b/ek-b.png', '60000000-0000-4000-8000-00000000000b'),
+  ('support-attachments', '_unowned/sahipsiz-ek.png', '60000000-0000-4000-8000-0000000000ad'),
   ('documents', 'resmi_ders_plani.pdf', '60000000-0000-4000-8000-0000000000ad');
 
 -- ------------------------------------------------------------------------------
@@ -472,6 +489,72 @@ END $$;
 -- Documents bucket'ı:
 SELECT pg_temp.expect_denied('Öğrenci A documents bucketına dosya ekleyemez',
   'INSERT INTO storage.objects (bucket_id, name) VALUES (''documents'', ''izinsiz_dokuman.pdf'')');
+SELECT pg_temp.expect_denied('Öğrenci A documents bucketına eski support_ adıyla dosya ekleyemez',
+  'INSERT INTO storage.objects (bucket_id, name) VALUES (''documents'', ''support_eski_yol.png'')');
+
+-- Submissions annotations: Öğrenci A yalnız kendi çizimli geri bildirimini görür, yazamaz
+SELECT pg_temp.expect_count('Öğrenci A kendi teslimine ait çizimli geri bildirimi görür',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'submissions' AND name = 'annotations/60000000-0000-4000-8000-00000000006a_1.png'), 1);
+SELECT pg_temp.expect_count('Öğrenci A Öğrenci B çizimli geri bildirimini göremez',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'submissions' AND name = 'annotations/60000000-0000-4000-8000-00000000006b_1.png'), 0);
+SELECT pg_temp.expect_denied('Öğrenci A submissions/annotations klasörüne yazamaz',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''submissions'', ''annotations/sahte.png'', ''60000000-0000-4000-8000-00000000000a'')');
+
+-- Avatars bucket'ı: Öğrenci A yalnız kendi klasörünü okur/yazar
+SELECT pg_temp.expect_count('Öğrenci A kendi avatarını görür',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'avatars'), 1);
+SELECT pg_temp.expect_count('Öğrenci A Öğrenci B avatarını göremez',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'avatars' AND name LIKE '60000000-0000-4000-8000-00000000000b/%'), 0);
+SELECT pg_temp.expect_denied('Öğrenci A Öğrenci B avatar klasörüne yazamaz',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''avatars'', ''60000000-0000-4000-8000-00000000000b/sahte.jpg'', ''60000000-0000-4000-8000-00000000000a'')');
+
+-- Support-attachments bucket'ı: Öğrenci A yalnız kendi klasörünü okur/yazar;
+-- _unowned/ klasörünü göremez; gönderilmiş (bildirimde geçen) eki SİLEMEZ, sahipsiz kendi ekini silebilir.
+SELECT pg_temp.expect_count('Öğrenci A support-attachments kovasında yalnız kendi ekini görür',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'support-attachments'), 1);
+SELECT pg_temp.expect_count('Öğrenci A Öğrenci B destek ekini göremez',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name LIKE '60000000-0000-4000-8000-00000000000b/%'), 0);
+SELECT pg_temp.expect_count('Öğrenci A _unowned destek ekini göremez',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name LIKE '_unowned/%'), 0);
+INSERT INTO storage.objects (bucket_id, name, owner_id)
+VALUES ('support-attachments', '60000000-0000-4000-8000-00000000000a/yetim-ek.png', '60000000-0000-4000-8000-00000000000a');
+SELECT pg_temp.expect_count('Öğrenci A kendi support-attachments klasörüne dosya ekleyebilir',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/yetim-ek.png'), 1);
+SELECT pg_temp.expect_denied('Öğrenci A Öğrenci B support-attachments klasörüne yazamaz',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''support-attachments'', ''60000000-0000-4000-8000-00000000000b/sahte.png'', ''60000000-0000-4000-8000-00000000000a'')');
+SELECT pg_temp.expect_denied('Öğrenci A _unowned klasörüne yazamaz',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''support-attachments'', ''_unowned/sahte.png'', ''60000000-0000-4000-8000-00000000000a'')');
+DO $$
+DECLARE changed int;
+BEGIN
+  -- Gönderilmiş (admin gelen kutusundaki bildirim satırında geçen) ek SİLİNEMEZ
+  DELETE FROM storage.objects
+  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/ek-a.png';
+  GET DIAGNOSTICS changed = ROW_COUNT;
+  IF changed <> 0 THEN RAISE EXCEPTION 'Öğrenci A gönderilmiş support-attachments ekini silememeli'; END IF;
+
+  -- _unowned nesnesi SİLİNEMEZ
+  DELETE FROM storage.objects
+  WHERE bucket_id = 'support-attachments' AND name = '_unowned/sahipsiz-ek.png';
+  GET DIAGNOSTICS changed = ROW_COUNT;
+  IF changed <> 0 THEN RAISE EXCEPTION 'Öğrenci A _unowned nesnesini silememeli'; END IF;
+
+  -- Hiçbir bildirim satırında geçmeyen kendi sahipsiz eki temizlenebilir
+  DELETE FROM storage.objects
+  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/yetim-ek.png';
+  GET DIAGNOSTICS changed = ROW_COUNT;
+  IF changed <> 1 THEN RAISE EXCEPTION 'Öğrenci A sahipsiz kendi support-attachments ekini temizleyebilmeli'; END IF;
+END $$;
 
 DO $$
 DECLARE changed int;
@@ -680,6 +763,19 @@ END $$;
 
 SELECT pg_temp.expect_denied('Öğrenci B documents bucketına dosya ekleyemez',
   'INSERT INTO storage.objects (bucket_id, name) VALUES (''documents'', ''b_izinsiz.pdf'')');
+SELECT pg_temp.expect_count('Öğrenci B yalnız kendi çizimli geri bildirimini görür',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'submissions' AND name LIKE 'annotations/%'), 1);
+SELECT pg_temp.expect_count('Öğrenci B yalnız kendi avatarını görür',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'avatars'), 1);
+SELECT pg_temp.expect_count('Öğrenci B yalnız kendi support-attachments ekini görür',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'support-attachments'), 1);
+SELECT pg_temp.expect_count('Öğrenci B _unowned destek ekini göremez',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name LIKE '_unowned/%'), 0);
+SELECT pg_temp.expect_denied('Öğrenci B Öğrenci A support-attachments klasörüne yazamaz',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''support-attachments'', ''60000000-0000-4000-8000-00000000000a/b_hack.png'', ''60000000-0000-4000-8000-00000000000b'')');
 
 -- ------------------------------------------------------------------------------
 -- 6. Pozitif İzolasyon Testleri: Öğretmen / Admin Rolü (8 Yüzeyin Tamamı)
@@ -725,7 +821,7 @@ SELECT pg_temp.expect_count('Admin öğrenci için yeni haftalık plan oluştura
 
 -- Yüzey 6: notifications, shared_documents, comments
 SELECT pg_temp.expect_count('Admin tüm bildirimleri görür',
-  (SELECT count(*) FROM public.notifications), 2);
+  (SELECT count(*) FROM public.notifications), 3);
 SELECT pg_temp.expect_count('Admin tüm paylaşılan dokümanları görür',
   (SELECT count(*) FROM public.shared_documents), 2);
 SELECT pg_temp.expect_count('Admin tüm yorumları görür',
@@ -741,8 +837,37 @@ SELECT pg_temp.expect_count('Admin Öğrenci A grade, is_favorite, is_private_st
    WHERE id = '60000000-0000-4000-8000-00000000000a' AND grade = 6 AND is_favorite = true AND is_private_student = true), 1);
 
 -- Yüzey 8: storage.objects
-SELECT pg_temp.expect_count('Admin her iki öğrencinin teslim nesnelerini görür',
-  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'submissions'), 4);
+SELECT pg_temp.expect_count('Admin her iki öğrencinin teslim ve çizim nesnelerini görür',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'submissions'), 6);
+SELECT pg_temp.expect_count('Admin tüm avatarları görür',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'avatars'), 2);
+SELECT pg_temp.expect_count('Admin tüm support-attachments eklerini görür (_unowned dahil)',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'support-attachments'), 3);
+SELECT pg_temp.expect_count('Admin _unowned destek ekini okuyabilir',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name = '_unowned/sahipsiz-ek.png'), 1);
+
+INSERT INTO storage.objects (bucket_id, name, owner_id)
+VALUES ('submissions', 'annotations/60000000-0000-4000-8000-00000000006a_2.png', '60000000-0000-4000-8000-0000000000ad');
+UPDATE storage.objects
+SET name = 'annotations/60000000-0000-4000-8000-00000000006a_3.png'
+WHERE bucket_id = 'submissions' AND name = 'annotations/60000000-0000-4000-8000-00000000006a_2.png';
+SELECT pg_temp.expect_count('Admin submissions/annotations klasörüne yazıp güncelleyebilir',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'submissions' AND name = 'annotations/60000000-0000-4000-8000-00000000006a_3.png'), 1);
+DELETE FROM storage.objects
+WHERE bucket_id = 'submissions' AND name = 'annotations/60000000-0000-4000-8000-00000000006a_3.png';
+
+INSERT INTO storage.objects (bucket_id, name, owner_id)
+VALUES ('support-attachments', '60000000-0000-4000-8000-00000000000a/admin-cevap.png', '60000000-0000-4000-8000-0000000000ad');
+SELECT pg_temp.expect_count('Admin öğrencinin support-attachments klasörüne ek yükleyebilir',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/admin-cevap.png'), 1);
+DELETE FROM storage.objects
+WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/admin-cevap.png';
+SELECT pg_temp.expect_count('Admin support-attachments ekini silebilir',
+  (SELECT count(*) FROM storage.objects
+   WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/admin-cevap.png'), 0);
 
 INSERT INTO storage.objects (bucket_id, name) VALUES ('documents', 'admin_resmi_belge.pdf');
 SELECT pg_temp.expect_count('Admin documents bucketına dosya ekleyebilir',
@@ -799,9 +924,19 @@ SELECT pg_temp.expect_denied('anon comments okuyamaz (REVOKE)', 'SELECT count(*)
 SELECT pg_temp.expect_denied('anon profilleri güncelleyemez',
   'UPDATE public.profiles SET grade = 5 WHERE id = ''60000000-0000-4000-8000-00000000000a''');
 
--- anon storage submissions bucketındaki nesneleri göremez:
+-- anon özel storage kovalarındaki nesneleri göremez/listeleyemez ve ekleyemez:
 SELECT pg_temp.expect_count('anon submissions bucketındaki dosyaları göremez',
   (SELECT count(*) FROM storage.objects WHERE bucket_id = 'submissions'), 0);
+SELECT pg_temp.expect_count('anon avatars bucketındaki dosyaları göremez',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'avatars'), 0);
+SELECT pg_temp.expect_count('anon support-attachments bucketındaki dosyaları göremez',
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'support-attachments'), 0);
+SELECT pg_temp.expect_denied('anon support-attachments bucketına dosya ekleyemez',
+  'INSERT INTO storage.objects (bucket_id, name) VALUES (''support-attachments'', ''60000000-0000-4000-8000-00000000000a/anon.png'')');
+SELECT pg_temp.expect_denied('anon avatars bucketına dosya ekleyemez',
+  'INSERT INTO storage.objects (bucket_id, name) VALUES (''avatars'', ''60000000-0000-4000-8000-00000000000a/anon.jpg'')');
+SELECT pg_temp.expect_denied('anon submissions bucketına dosya ekleyemez',
+  'INSERT INTO storage.objects (bucket_id, name) VALUES (''submissions'', ''60000000-0000-4000-8000-00000000000a/anon.pdf'')');
 
 -- anon documents bucketına yazamaz:
 SELECT pg_temp.expect_denied('anon documents bucketına dosya ekleyemez',

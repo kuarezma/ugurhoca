@@ -11,6 +11,12 @@ import { supabase } from '@/lib/supabase/client';
 
 vi.mock('@/lib/supabase/client', () => ({
   supabase: {
+    auth: {
+      getSession: vi.fn().mockResolvedValue({
+        data: { session: { user: { id: 'student-1' } } },
+        error: null,
+      }),
+    },
     from: vi.fn(),
     storage: {
       from: vi.fn(),
@@ -60,59 +66,109 @@ describe('home queries support image validation', () => {
     );
   });
 
-  it('uploads support images only after enforcing the 1 MB limit', async () => {
-    const upload = vi
-      .fn()
-      .mockResolvedValue({ data: { path: 'support/small.jpg' }, error: null });
-    const getPublicUrl = vi.fn().mockReturnValue({
-      data: { publicUrl: 'https://example.com/support/small.jpg' },
-    });
+  it('uploads support images into private support-attachments bucket under owner folder and returns path', async () => {
+    const upload = vi.fn().mockImplementation(async (path: string) => ({
+      data: { path },
+      error: null,
+    }));
     vi.mocked(supabase.storage.from).mockReturnValue({
-      getPublicUrl,
       upload,
     } as never);
 
-    await expect(
-      uploadSupportFiles([createFile('image/jpeg', 1024, 'small.jpg')], {
-        imagesOnly: true,
-      }),
-    ).resolves.toEqual([
+    const results = await uploadSupportFiles(
+      [createFile('image/jpeg', 1024, 'small.jpg')],
       {
-        kind: 'image',
-        name: 'small.jpg',
-        url: 'https://example.com/support/small.jpg',
+        imagesOnly: true,
+        ownerUserId: 'student-42',
       },
-    ]);
+    );
+
+    expect(supabase.storage.from).toHaveBeenCalledWith('support-attachments');
+    expect(results).toHaveLength(1);
+    expect(results[0]).toEqual({
+      kind: 'image',
+      name: 'small.jpg',
+      path: expect.stringMatching(/^student-42\/[\da-f-]+\.jpg$/),
+    });
 
     const uploadedFile = upload.mock.calls[0]?.[1] as File;
     expect(uploadedFile.size).toBeLessThanOrEqual(SUPPORT_IMAGE_MAX_BYTES);
     expect(uploadedFile.type).toBe('image/jpeg');
   });
 
-  it('automatically applies compression to image files even without imagesOnly option', async () => {
-    const upload = vi
-      .fn()
-      .mockResolvedValue({ data: { path: 'support/auto.png' }, error: null });
-    const getPublicUrl = vi.fn().mockReturnValue({
-      data: { publicUrl: 'https://example.com/support/auto.png' },
-    });
+  it('automatically applies compression to image files and falls back to session user folder', async () => {
+    const upload = vi.fn().mockImplementation(async (path: string) => ({
+      data: { path },
+      error: null,
+    }));
     vi.mocked(supabase.storage.from).mockReturnValue({
-      getPublicUrl,
       upload,
     } as never);
 
-    await expect(
-      uploadSupportFiles([createFile('image/png', 1024, 'auto.png')]),
-    ).resolves.toEqual([
+    const results = await uploadSupportFiles([
+      createFile('image/png', 1024, 'auto.png'),
+    ]);
+
+    expect(supabase.storage.from).toHaveBeenCalledWith('support-attachments');
+    expect(results).toEqual([
       {
         kind: 'image',
         name: 'auto.png',
-        url: 'https://example.com/support/auto.png',
+        path: expect.stringMatching(/^student-1\/[\da-f-]+\.png$/),
       },
     ]);
 
     const uploadedFile = upload.mock.calls[0]?.[1] as File;
     expect(uploadedFile.size).toBeLessThanOrEqual(SUPPORT_IMAGE_MAX_BYTES);
+  });
+
+  it('normalizes image/jpg to image/jpeg before uploading support attachments', async () => {
+    const upload = vi.fn().mockImplementation(async (path: string) => ({
+      data: { path },
+      error: null,
+    }));
+    vi.mocked(supabase.storage.from).mockReturnValue({
+      upload,
+    } as never);
+
+    await uploadSupportFiles([createFile('image/jpg', 512, 'foto.jpg')], {
+      imagesOnly: true,
+      ownerUserId: 'student-42',
+    });
+
+    const uploadedFile = upload.mock.calls[0]?.[1] as File;
+    const uploadOptions = upload.mock.calls[0]?.[2] as { contentType: string };
+    expect(uploadedFile.type).toBe('image/jpeg');
+    expect(uploadOptions.contentType).toBe('image/jpeg');
+  });
+
+  it('cleans up already uploaded files via Promise.allSettled when another attachment fails and preserves the original error', async () => {
+    let call = 0;
+    const upload = vi.fn().mockImplementation(async (path: string) => {
+      call += 1;
+      if (call === 1) {
+        return { data: { path }, error: null };
+      }
+      return { data: null, error: new Error('İkinci ek yüklenemedi') };
+    });
+    const remove = vi.fn().mockRejectedValue(new Error('Silme hatası'));
+    vi.mocked(supabase.storage.from).mockReturnValue({
+      remove,
+      upload,
+    } as never);
+
+    await expect(
+      uploadSupportFiles(
+        [
+          createFile('image/png', 512, 'birinci.png'),
+          createFile('image/png', 512, 'ikinci.png'),
+        ],
+        { imagesOnly: true, ownerUserId: 'student-42' },
+      ),
+    ).rejects.toThrow('İkinci ek yüklenemedi');
+
+    const firstUploadedPath = upload.mock.calls[0]?.[0] as string;
+    expect(remove).toHaveBeenCalledWith([firstUploadedPath]);
   });
 });
 
