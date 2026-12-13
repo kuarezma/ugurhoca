@@ -1,6 +1,7 @@
 -- ==========================================================
 -- F0-A (1/2): Özel depolama kovaları ve politikaları
 -- Kod yayınından ÖNCE çalışır; mevcut public avatar/destek akışını bozmaz.
+-- avatars kovasının anonim LİSTELENMESİNİ hemen kapatır; public adresler göç 2'ye kadar açılır.
 -- Tekrar çalıştırılabilir.
 -- ==========================================================
 
@@ -150,6 +151,9 @@ BEGIN
     );
 
   -- 3b. avatars: kendi klasörü + yönetici SELECT; yazma/güncelleme/silme authenticated + initplan
+  --     Herkese açık SELECT politikası yalnız listelemeye yarar (public kova adresi RLS'ye takılmaz).
+  DROP POLICY IF EXISTS "avatars_public_select" ON storage.objects;
+
   DROP POLICY IF EXISTS "avatars_select_own_or_admin" ON storage.objects;
   CREATE POLICY "avatars_select_own_or_admin" ON storage.objects
     FOR SELECT TO authenticated
@@ -330,6 +334,16 @@ BEGIN
 
   IF missing_policies IS NOT NULL THEN
     RAISE EXCEPTION 'Eksik storage.objects politikası: %; işlem geri alındı.', missing_policies;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1
+    FROM pg_policies p
+    WHERE p.schemaname = 'storage'
+      AND p.tablename = 'objects'
+      AND p.policyname = 'avatars_public_select'
+  ) THEN
+    RAISE EXCEPTION 'avatars_public_select hâlâ aktif (avatarlar anonim listelenebilir); işlem geri alındı.';
   END IF;
 END $$;
 

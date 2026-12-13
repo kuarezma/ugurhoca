@@ -309,6 +309,27 @@ try {
   );
   await database.exec('ROLLBACK');
 
+  // 3b) Göç 1, kod yayınını beklemeden avatarların anonim listelenmesini kapatır; public bayrağına dokunmaz.
+  await database.exec(`
+    UPDATE storage.buckets SET public = true WHERE id = 'avatars';
+    CREATE POLICY "avatars_public_select" ON storage.objects
+      FOR SELECT USING (bucket_id = 'avatars');
+  `);
+  await database.exec(privateStorageSql);
+  assert.deepEqual(
+    (
+      await database.query(`
+        SELECT
+          (SELECT public FROM storage.buckets WHERE id = 'avatars') AS public,
+          (SELECT count(*)::integer FROM pg_policies
+            WHERE schemaname = 'storage' AND tablename = 'objects'
+              AND policyname = 'avatars_public_select') AS total
+      `)
+    ).rows[0],
+    { public: true, total: 0 },
+    'Göç 1 avatars_public_select politikasını kaldırmalı, avatars.public değişmemeli',
+  );
+
   // 4) Göç 2 sıra kilidi: documents kovasında taşınmamış support_ nesnesi varken hata verir
   //    ve hiçbir şeyi değiştirmez; yalnız '/' içermeyen support_ nesneleri engeller, yokken geçer.
   await database.exec(`

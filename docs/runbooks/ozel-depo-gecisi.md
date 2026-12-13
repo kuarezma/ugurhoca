@@ -10,7 +10,7 @@
 
 1. **Göç 1 — Özel kovalar ve politikalar**
    - `matematik-platform/supabase/migrations/20261213120000_private_storage_buckets.sql` dosyasını canlı DB'de çalıştır.
-   - Bu göç `support-attachments` özel kovasını ve yeni RLS politikalarını ekler; mevcut public akışı bozmaz.
+   - Bu göç `support-attachments` özel kovasını ve yeni RLS politikalarını ekler; `avatars_public_select` politikasını kaldırarak avatarların anonim listelenmesini hemen kapatır; mevcut public akışı bozmaz.
    - **Geri dönüş:** Eklenen fonksiyon/politika ve boş `support-attachments` kovası kaldırılabilir (kod henüz yayında değilse eski akış etkilenmez).
 
 2. **Kod yayını**
