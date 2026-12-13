@@ -22,3 +22,12 @@ it('öğrenci akışını dört sıralı adımda anlatır', () => {
   expect(section.getByText(/ödevlerini, haftalık planını/)).toBeInTheDocument();
   expect(section.getByText(/Canlı ders akışını/)).toBeInTheDocument();
 });
+
+it('etkin test sayısı 0 iken interaktif test vadetmez', () => {
+  render(<HomeHowItWorksSection activeQuizCount={0} />);
+  const section = within(screen.getByRole('region', { name: 'Nasıl çalışır' }));
+  expect(section.queryByText(/İnteraktif testleri/)).not.toBeInTheDocument();
+  expect(
+    section.getByText(/Yaprak testleri ve örnek soruları/),
+  ).toBeInTheDocument();
+});

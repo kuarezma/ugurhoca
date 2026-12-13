@@ -29,6 +29,8 @@ type TestsCatalogViewProps = {
   handleStartAdaptiveQuiz: (count?: number) => void;
   loading: boolean;
   visibleQuizzes: Quiz[];
+  siteActiveQuizCount?: number | null;
+  onRetry?: () => void;
   startQuiz: (quiz: Quiz) => Promise<void>;
   handleOpenWorksheetPreview: (quiz: Quiz) => Promise<void>;
   isMistakeNotebookOpen: boolean;
@@ -67,6 +69,8 @@ export function TestsCatalogView({
   handleStartAdaptiveQuiz,
   loading,
   visibleQuizzes,
+  siteActiveQuizCount,
+  onRetry,
   startQuiz,
   handleOpenWorksheetPreview,
   isMistakeNotebookOpen,
@@ -107,6 +111,8 @@ export function TestsCatalogView({
         handleStartAdaptiveQuiz={handleStartAdaptiveQuiz}
         loading={loading}
         visibleQuizzes={visibleQuizzes}
+        siteActiveQuizCount={siteActiveQuizCount}
+        onRetry={onRetry}
         user={user}
         startQuiz={startQuiz}
         handleOpenWorksheetPreview={handleOpenWorksheetPreview}

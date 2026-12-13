@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { ChallengePageContainer } from '@/features/challenge/containers/ChallengePageContainer';
+import { loadActiveQuizCount } from '@/features/home/server/loadHomeFeed';
 import { createPageMetadata } from '@/lib/site-metadata';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Meydan Okuma & Günlük Hedefler',
@@ -10,6 +13,7 @@ export const metadata: Metadata = createPageMetadata({
   noIndex: true,
 });
 
-export default function MeydanOkumaPage() {
-  return <ChallengePageContainer />;
+export default async function MeydanOkumaPage() {
+  const activeQuizCount = await loadActiveQuizCount();
+  return <ChallengePageContainer activeQuizCount={activeQuizCount} />;
 }

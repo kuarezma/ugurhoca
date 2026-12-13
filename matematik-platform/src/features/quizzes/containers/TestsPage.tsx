@@ -43,6 +43,7 @@ export default function TestsPage({
   initialQuizzes = [],
   initialUser = null,
   isHydrated = false,
+  initialSiteActiveQuizCount = null,
 }: TestsPageProps) {
   const [user, setUser] = useState<AppUser | null>(initialUser);
   const [selectedQuiz, setSelectedQuiz] = useState<Quiz | null>(null);
@@ -56,6 +57,12 @@ export default function TestsPage({
   const [showResult, setShowResult] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
   const [quizzes, setQuizzes] = useState<Quiz[]>(initialQuizzes);
+  const [siteActiveQuizCount, setSiteActiveQuizCount] = useState<number | null>(
+    initialSiteActiveQuizCount ??
+      (isHydrated && (initialQuizzes.length > 0 || initialUser?.isAdmin)
+        ? initialQuizzes.length
+        : null),
+  );
   const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
   const [startTime, setStartTime] = useState<number | null>(null);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
@@ -213,6 +220,7 @@ export default function TestsPage({
     handleResumeDraft,
     handleDiscardDraft,
     startQuiz,
+    reloadQuizzes,
     quizIdParam,
   } = useQuizLoading({
     isHydrated,
@@ -224,6 +232,7 @@ export default function TestsPage({
     initialUserKey,
     setLoading,
     setQuizzes,
+    setSiteActiveQuizCount,
     setError,
     setQuizQuestions,
     showToast,
@@ -596,6 +605,8 @@ export default function TestsPage({
       handleStartAdaptiveQuiz={handleStartAdaptiveQuiz}
       loading={loading}
       visibleQuizzes={visibleQuizzes}
+      siteActiveQuizCount={siteActiveQuizCount}
+      onRetry={reloadQuizzes}
       startQuiz={startQuiz}
       handleOpenWorksheetPreview={handleOpenWorksheetPreview}
       isMistakeNotebookOpen={isMistakeNotebookOpen}
