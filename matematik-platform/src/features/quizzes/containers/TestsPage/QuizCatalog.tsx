@@ -24,6 +24,7 @@ import type { AppUser } from '@/types';
 
 type QuizCatalogProps = {
   error: string | null;
+  onRetry?: () => void;
   setIsPacingStrategyModalOpen: Dispatch<SetStateAction<boolean>>;
   setIsLeagueModalOpen: Dispatch<SetStateAction<boolean>>;
   setIsMistakeNotebookOpen: Dispatch<SetStateAction<boolean>>;
@@ -35,6 +36,7 @@ type QuizCatalogProps = {
   handleStartAdaptiveQuiz: (count?: number) => void;
   loading: boolean;
   visibleQuizzes: Quiz[];
+  siteActiveQuizCount?: number | null;
   user: AppUser;
   startQuiz: (quiz: Quiz) => Promise<void>;
   handleOpenWorksheetPreview: (quiz: Quiz) => Promise<void>;
@@ -42,6 +44,7 @@ type QuizCatalogProps = {
 
 export function QuizCatalog({
   error,
+  onRetry,
   setIsPacingStrategyModalOpen,
   setIsLeagueModalOpen,
   setIsMistakeNotebookOpen,
@@ -53,16 +56,31 @@ export function QuizCatalog({
   handleStartAdaptiveQuiz,
   loading,
   visibleQuizzes,
+  siteActiveQuizCount,
   user,
   startQuiz,
   handleOpenWorksheetPreview,
 }: QuizCatalogProps) {
+  const hasVerifiedZeroSiteWide = siteActiveQuizCount === 0;
+
   return (
     <div className="pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-24 px-4 sm:px-6">
       <div className="container mx-auto">
         {error && (
-          <div className="mb-6 rounded-2xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm text-tone-danger-fg dark:text-tone-danger-fg">
-            {error}
+          <div
+            role="alert"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm text-tone-danger-fg dark:text-tone-danger-fg"
+          >
+            <span>{error}</span>
+            {onRetry && (
+              <button
+                type="button"
+                onClick={onRetry}
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-tone-danger-border bg-surface-1 px-4 py-2 text-xs font-bold text-tone-danger-fg hover:bg-surface-2 transition"
+              >
+                Yeniden dene
+              </button>
+            )}
           </div>
         )}
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -240,7 +258,7 @@ export function QuizCatalog({
                 Testler yükleniyor
               </span>
             </>
-          ) : visibleQuizzes.length === 0 ? (
+          ) : !error && visibleQuizzes.length === 0 ? (
             <div className="col-span-full">
               <EmptyState
                 tone="soft"
@@ -248,19 +266,25 @@ export function QuizCatalog({
                 title={
                   user.isAdmin
                     ? 'Henüz aktif test bulunamadı'
-                    : `${user.grade}. sınıf için aktif test yok`
+                    : hasVerifiedZeroSiteWide
+                      ? `${user.grade}. sınıf için aktif test yok`
+                      : 'Bu sınıf için henüz test yok'
                 }
                 description={
                   user.isAdmin
-                    ? 'Admin panelinden yeni bir test oluşturabilir veya mevcut bir testi yayınlayabilirsin.'
-                    : 'Uğur Hoca yeni testler hazırlıyor. Bu arada içerikler bölümünden konuları tekrar edebilirsin.'
+                    ? hasVerifiedZeroSiteWide
+                      ? 'Admin panelinden yeni bir test oluşturabilir veya mevcut bir testi yayınlayabilirsin. Öğrenciler şu an PDF yaprak testlerden çalışabilir.'
+                      : 'Admin panelinden yeni bir test oluşturabilir veya mevcut bir testi yayınlayabilirsin.'
+                    : hasVerifiedZeroSiteWide
+                      ? 'Yeni çevrim içi testler hazırlanıyor; şu anda yayında aktif test bulunmuyor. Bu arada PDF yaprak testler ve çözümlerle çalışabilirsin.'
+                      : `${user.grade}. sınıf düzeyinde şu anda aktif test bulunmuyor. Bu arada PDF yaprak testler ve çözümlerle çalışabilirsin.`
                 }
                 action={
                   <Link
-                    href="/icerikler"
+                    href="/icerikler?type=yaprak-test"
                     className="inline-flex h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong bg-accent-bg hover:bg-accent-bg text-primary dark:text-primary shadow-btn-3d-green active:translate-y-1 active:shadow-none"
                   >
-                    İçeriklere git
+                    Yaprak testlere git
                   </Link>
                 }
               />

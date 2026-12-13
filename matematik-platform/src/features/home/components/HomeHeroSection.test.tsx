@@ -291,4 +291,47 @@ describe('HomeHeroSection', () => {
     expect(onOpenFlashcards).toHaveBeenCalledOnce();
     expect(onOpenScratchpad).toHaveBeenCalledOnce();
   });
+
+  it('etkin test sayısı 0 iken test kartında yakında mesajı gösterir ve yaprak testlere götürür', () => {
+    render(
+      <HomeHeroSection
+        user={null}
+        weeklyItems={weeklyItems}
+        activeQuizCount={0}
+      />,
+    );
+
+    const card = screen.getByRole('link', {
+      name: /Yakında · Yeni testler hazırlanıyor/i,
+    });
+    expect(card).toHaveAttribute('href', '/icerikler?type=yaprak-test');
+  });
+
+  it('etkin test sayısı 0 dan büyük veya null iken bugünkü testler bağlantısını korur', () => {
+    const { rerender } = render(
+      <HomeHeroSection
+        user={null}
+        weeklyItems={weeklyItems}
+        activeQuizCount={2}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', {
+        name: /Çevrim içi testler\s*Giriş yaparak çöz/i,
+      }),
+    ).toHaveAttribute('href', '/testler');
+
+    rerender(
+      <HomeHeroSection
+        user={student}
+        weeklyItems={weeklyItems}
+        activeQuizCount={null}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', { name: /Çevrim içi testler\s*Kendini dene/i }),
+    ).toHaveAttribute('href', '/testler');
+  });
 });

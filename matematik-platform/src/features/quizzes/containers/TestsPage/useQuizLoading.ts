@@ -30,6 +30,7 @@ type UseQuizLoadingProps = {
   initialUserKey: string | null;
   setLoading: Dispatch<SetStateAction<boolean>>;
   setQuizzes: Dispatch<SetStateAction<Quiz[]>>;
+  setSiteActiveQuizCount: Dispatch<SetStateAction<number | null>>;
   setError: Dispatch<SetStateAction<string | null>>;
   setQuizQuestions: Dispatch<SetStateAction<QuizQuestion[]>>;
   showToast: ReturnType<typeof useToast>['showToast'];
@@ -61,6 +62,7 @@ export function useQuizLoading({
   initialUserKey,
   setLoading,
   setQuizzes,
+  setSiteActiveQuizCount,
   setError,
   setQuizQuestions,
   showToast,
@@ -93,16 +95,16 @@ export function useQuizLoading({
     void checkSession();
   }, [initialUser, isHydrated, router, setUser]);
 
-  useEffect(() => {
-    let active = true;
-    const loadQuizzes = async () => {
+  const fetchQuizzes = useCallback(
+    async ({ force = false }: { force?: boolean } = {}) => {
       if (!user) return;
-      if (isHydrated && currentUserKey === initialUserKey) {
+      if (!force && isHydrated && currentUserKey === initialUserKey) {
         setLoading(false);
         return;
       }
       try {
         setLoading(true);
+        setError(null);
         let query = supabase
           .from('quizzes')
           .select('*')
@@ -115,30 +117,52 @@ export function useQuizLoading({
 
         const { data, error: quizError } = await query;
 
-        if (!active) return;
         if (quizError) throw quizError;
-        if (data) setQuizzes(data);
+        const rows = data || [];
+        setQuizzes(rows);
+
+        if (user.isAdmin || rows.length > 0) {
+          setSiteActiveQuizCount(rows.length);
+        } else {
+          const { data: anyActiveData, error: anyActiveError } = await supabase
+            .from('quizzes')
+            .select('id')
+            .eq('is_active', true)
+            .limit(1);
+
+          if (!anyActiveError && Array.isArray(anyActiveData)) {
+            setSiteActiveQuizCount(anyActiveData.length);
+          } else {
+            setSiteActiveQuizCount(null);
+          }
+        }
       } catch (err) {
-        if (!active) return;
         log.error('Testler yüklenirken hata', err);
+        setSiteActiveQuizCount(null);
         setError('Testler yüklenemedi. Lütfen sayfayı yenileyin.');
       } finally {
-        if (active) setLoading(false);
+        setLoading(false);
       }
-    };
-    void loadQuizzes();
-    return () => {
-      active = false;
-    };
-  }, [
-    currentUserKey,
-    initialUserKey,
-    isHydrated,
-    setError,
-    setLoading,
-    setQuizzes,
-    user,
-  ]);
+    },
+    [
+      currentUserKey,
+      initialUserKey,
+      isHydrated,
+      setError,
+      setLoading,
+      setQuizzes,
+      setSiteActiveQuizCount,
+      user,
+    ],
+  );
+
+  useEffect(() => {
+    void fetchQuizzes();
+  }, [fetchQuizzes]);
+
+  const reloadQuizzes = useCallback(() => {
+    void fetchQuizzes({ force: true });
+  }, [fetchQuizzes]);
 
   const loadQuizQuestions = useCallback(
     async (quizId: string) => {
@@ -303,6 +327,7 @@ export function useQuizLoading({
     handleResumeDraft,
     handleDiscardDraft,
     startQuiz,
+    reloadQuizzes,
     quizIdParam,
   };
 }

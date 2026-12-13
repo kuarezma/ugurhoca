@@ -5,6 +5,7 @@ import { HomeRecentDocumentsSection } from '@/features/home/components/HomeRecen
 import { HomeWeeklyCurriculumSection } from '@/features/home/components/HomeWeeklyCurriculumSection';
 import HomePage from '@/features/home/containers/HomePage';
 import {
+  loadActiveQuizCount,
   loadInitialHomeFeed,
   loadRecentHomeDocuments,
 } from '@/features/home/server/loadHomeFeed';
@@ -20,23 +21,35 @@ export const metadata: Metadata = createPageMetadata({
 
 export const revalidate = 60;
 
-async function HomeAnnouncementsSlot() {
-  const initialFeed = await loadInitialHomeFeed();
+async function HomeAnnouncementsSlot({
+  feedPromise,
+}: {
+  feedPromise: ReturnType<typeof loadInitialHomeFeed>;
+}) {
+  const initialFeed = await feedPromise;
 
   return <HomeAnnouncementsFeed announcements={initialFeed.announcements} />;
 }
 
-async function HomeRecentDocumentsSlot() {
-  const documents = await loadRecentHomeDocuments();
+async function HomeRecentDocumentsSlot({
+  documentsPromise,
+}: {
+  documentsPromise: ReturnType<typeof loadRecentHomeDocuments>;
+}) {
+  const documents = await documentsPromise;
 
   return <HomeRecentDocumentsSection documents={documents} />;
 }
 
 export default function Home() {
   const weeklyCurriculum = resolveWeeklyCurriculumForDate();
+  const announcementsPromise = loadInitialHomeFeed();
+  const recentDocumentsPromise = loadRecentHomeDocuments();
+  const activeQuizCountPromise = loadActiveQuizCount();
 
   return (
     <HomePage
+      activeQuizCountPromise={activeQuizCountPromise}
       weeklyItems={weeklyCurriculum.items}
       weeklyCurriculumSlot={
         <HomeWeeklyCurriculumSection
@@ -47,12 +60,12 @@ export default function Home() {
       }
       recentDocumentsSlot={
         <Suspense fallback={null}>
-          <HomeRecentDocumentsSlot />
+          <HomeRecentDocumentsSlot documentsPromise={recentDocumentsPromise} />
         </Suspense>
       }
       announcementsSlot={
         <Suspense fallback={null}>
-          <HomeAnnouncementsSlot />
+          <HomeAnnouncementsSlot feedPromise={announcementsPromise} />
         </Suspense>
       }
     />

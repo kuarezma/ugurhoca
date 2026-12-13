@@ -1,0 +1,92 @@
+name: Gece Bağlantı Denetimi
+
+on:
+  schedule:
+    # Her gece 03:00 Türkiye saati (UTC+3 -> 00:00 UTC)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  link-check:
+    name: İçerik bağlantıları denetimi
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
+    defaults:
+      run:
+        working-directory: matematik-platform
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: matematik-platform/package-lock.json
+
+      - run: npm ci
+
+      - name: Bağlantıları denetle
+        id: link_check
+        continue-on-error: true
+        run: node scripts/check-content-links.mjs --json artifacts/link-check-report.json
+
+      - name: Özet tablosunu yaz
+        if: always()
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+            const reportPath = "artifacts/link-check-report.json";
+            if (!summaryPath) process.exit(0);
+            const esc = (v) => String(v ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+            if (!fs.existsSync(reportPath)) {
+              fs.appendFileSync(summaryPath, "## Bağlantı Denetimi\n\nRapor üretilemedi (ortam değişkenlerini veya çalışma günlüğünü kontrol edin).\n");
+              process.exit(0);
+            }
+            const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+            const s = report.summary || {};
+            const lines = [
+              "## Bağlantı Denetimi Özeti",
+              "",
+              "| Metrik | Değer |",
+              "| --- | ---: |",
+              `| Toplam Belge | ${s.totalDocuments ?? 0} |`,
+              `| Toplam Bağlantı | ${s.totalLinks ?? 0} |`,
+              `| Tekil Adres | ${s.uniqueUrls ?? 0} |`,
+              `| Sağlam | ${s.saglam ?? 0} |`,
+              `| Kırık | ${s.kirik ?? 0} |`,
+              `| Belirsiz | ${s.belirsiz ?? 0} |`,
+              "",
+            ];
+            const issues = (report.results || []).filter((r) => r.status !== "saglam");
+            if (issues.length > 0) {
+              lines.push("### Kırık ve Belirsiz Bağlantılar", "");
+              lines.push("| Başlık | Sınıf | Alan | Durum | Neden | Adres |");
+              lines.push("| --- | --- | --- | --- | --- | --- |");
+              for (const item of issues) {
+                lines.push(`| ${esc(item.title)} | ${esc(item.grade)} | ${esc(item.field)} | ${esc(item.status)} | ${esc(item.reason)} | ${esc(item.url)} |`);
+              }
+              lines.push("");
+            } else {
+              lines.push("Tüm bağlantılar sağlam görünüyor.", "");
+            }
+            fs.appendFileSync(summaryPath, lines.join("\n"));
+          '
+
+      - name: Kırık bağlantı kapısı
+        if: always()
+        run: test "${{ steps.link_check.outcome }}" = "success"

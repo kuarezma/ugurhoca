@@ -121,6 +121,10 @@ const FormulaSpeedDrillModal = dynamic(
 );
 
 type HomePageProps = {
+  /** Yayındaki etkin test sayısı (0 ise yaprak testlere yönlendirilir, null ise varsayılan davranış korunur). */
+  activeQuizCount?: number | null;
+  /** İlk HTML'i bekletmemek için sunucudan akışla iletilen etkin test sayısı sözü. */
+  activeQuizCountPromise?: Promise<number | null>;
   /** Duyurular kendi Suspense sınırında stream edilir; hero bu sorguyu beklemez. */
   announcementsSlot?: ReactNode;
   /** Son eklenen içerikler kendi Suspense sınırında stream edilir; hero bu sorguyu beklemez. */
@@ -131,6 +135,8 @@ type HomePageProps = {
 };
 
 export default function HomePage({
+  activeQuizCount,
+  activeQuizCountPromise,
   announcementsSlot,
   recentDocumentsSlot,
   weeklyCurriculumSlot,
@@ -230,6 +236,8 @@ export default function HomePage({
         <div className="pt-[calc(5.25rem+env(safe-area-inset-top))] md:pt-24">
           <HomeHeroSection
             user={user}
+            activeQuizCount={activeQuizCount}
+            activeQuizCountPromise={activeQuizCountPromise}
             weeklyItems={weeklyItems}
             summary={summary}
             summaryStatus={summaryStatus}
@@ -277,7 +285,10 @@ export default function HomePage({
             <div id={guideId} hidden={!isGuideOpen}>
               {isGuideOpen && (
                 <>
-                  <HomeHowItWorksSection />
+                  <HomeHowItWorksSection
+                    activeQuizCount={activeQuizCount}
+                    activeQuizCountPromise={activeQuizCountPromise}
+                  />
                   {announcementsSlot}
                 </>
               )}
@@ -308,7 +319,10 @@ export default function HomePage({
 
           {/* 6. Footer */}
           <div className="defer-section">
-            <HomeFooter />
+            <HomeFooter
+              activeQuizCount={activeQuizCount}
+              activeQuizCountPromise={activeQuizCountPromise}
+            />
           </div>
         </div>
         {isFlashcardsOpen ? (

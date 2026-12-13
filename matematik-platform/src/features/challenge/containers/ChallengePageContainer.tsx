@@ -38,7 +38,13 @@ const FormulaFlashcardsModal = dynamic(
   { ssr: false },
 );
 
-export function ChallengePageContainer() {
+type ChallengePageContainerProps = {
+  activeQuizCount?: number | null;
+};
+
+export function ChallengePageContainer({
+  activeQuizCount,
+}: ChallengePageContainerProps = {}) {
   const router = useRouter();
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -182,12 +188,13 @@ export function ChallengePageContainer() {
             <HomeSuccessRoadmap
               isLight={isLight}
               onOpenFlashcards={() => setIsFlashcardsOpen(true)}
+              activeQuizCount={activeQuizCount}
             />
           </section>
         </div>
       </main>
 
-      <HomeFooter isLight={isLight} />
+      <HomeFooter isLight={isLight} activeQuizCount={activeQuizCount} />
 
       {isFlashcardsOpen ? (
         <FormulaFlashcardsModal

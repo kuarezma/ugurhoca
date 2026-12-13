@@ -1,4 +1,5 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 
 import { hasSupabasePublicEnv } from '@/lib/env.server';
 import { createCachedPublicSupabaseClient } from '@/lib/supabase/server';
@@ -11,6 +12,7 @@ const log = createLogger('home:load-feed');
 
 // Supabase yanıt vermezse build/ISR 60 sn'lik üretim sınırına takılmasın.
 const ANNOUNCEMENTS_QUERY_TIMEOUT_MS = 10_000;
+export const ACTIVE_QUIZ_COUNT_TIMEOUT_MS = 1_500;
 const RECENT_DOCUMENTS_DEFAULT_LIMIT = 16;
 
 async function fetchAnnouncementsServer(
@@ -151,5 +153,44 @@ export async function loadRecentHomeDocuments(
   } catch {
     log.warn('Son eklenen içerikler yüklenemedi');
     return [];
+  }
+}
+
+async function fetchActiveQuizCountStrict(): Promise<number> {
+  const supabase = createCachedPublicSupabaseClient('home-active-quizzes');
+  const { data, error } = await supabase
+    .from('quizzes')
+    .select('id')
+    .eq('is_active', true)
+    .limit(1)
+    .abortSignal(AbortSignal.timeout(ACTIVE_QUIZ_COUNT_TIMEOUT_MS));
+
+  if (error || !Array.isArray(data)) {
+    throw new Error(error?.message || 'Etkin test sayısı alınamadı');
+  }
+
+  return data.length;
+}
+
+// Hata/zaman aşımı durumunda inner fonksiyon fırlatır; böylece başarısız sonuç önbelleğe yazılmaz.
+const getCachedActiveQuizCount = unstable_cache(
+  fetchActiveQuizCountStrict,
+  ['home-active-quizzes-v1'],
+  {
+    revalidate: 60,
+    tags: ['home-active-quizzes'],
+  },
+);
+
+export async function loadActiveQuizCount(): Promise<number | null> {
+  if (!hasSupabasePublicEnv()) {
+    return null;
+  }
+
+  try {
+    return await getCachedActiveQuizCount();
+  } catch {
+    log.warn('Etkin test sayısı yüklenemedi');
+    return null;
   }
 }

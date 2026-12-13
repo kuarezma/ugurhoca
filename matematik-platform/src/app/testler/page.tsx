@@ -21,6 +21,7 @@ export default async function TestlerPage() {
         initialQuizzes={initialData.initialQuizzes}
         initialUser={initialData.initialUser}
         isHydrated={initialData.isHydrated}
+        initialSiteActiveQuizCount={initialData.initialSiteActiveQuizCount}
       />
     </Suspense>
   );

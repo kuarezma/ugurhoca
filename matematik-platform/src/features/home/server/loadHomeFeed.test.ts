@@ -1,8 +1,31 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { loadInitialHomeFeed, loadRecentHomeDocuments } from './loadHomeFeed';
 
-const mockFrom = vi.fn();
-const mockSelect = vi.fn();
+const { cacheStore, mockFrom, mockSelect } = vi.hoisted(() => ({
+  cacheStore: new Map<string, unknown>(),
+  mockFrom: vi.fn(),
+  mockSelect: vi.fn(),
+}));
+
+vi.mock('next/cache', () => ({
+  unstable_cache: (fn: () => Promise<unknown>, keyParts: string[]) => {
+    const cacheKey = keyParts.join(':');
+    return async () => {
+      if (cacheStore.has(cacheKey)) {
+        return cacheStore.get(cacheKey);
+      }
+      const value = await fn();
+      cacheStore.set(cacheKey, value);
+      return value;
+    };
+  },
+}));
+
+import {
+  ACTIVE_QUIZ_COUNT_TIMEOUT_MS,
+  loadActiveQuizCount,
+  loadInitialHomeFeed,
+  loadRecentHomeDocuments,
+} from './loadHomeFeed';
 
 vi.mock('@/lib/env.server', () => ({
   hasSupabasePublicEnv: () => true,
@@ -239,5 +262,120 @@ describe('loadRecentHomeDocuments', () => {
     });
 
     await expect(loadRecentHomeDocuments()).resolves.toEqual([]);
+  });
+});
+
+describe('loadActiveQuizCount', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    cacheStore.clear();
+  });
+
+  it('etkin test yoksa 0 döner, 1500 ms zaman aşımı kullanır ve exact count kullanmaz', async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+    const mockEq = vi.fn().mockReturnValue({
+      limit: () => ({
+        abortSignal: () => Promise.resolve({ data: [], error: null }),
+      }),
+    });
+    mockFrom.mockImplementation((table: string) => ({
+      select: (...args: unknown[]) => {
+        mockSelect(table, ...args);
+        return { eq: mockEq };
+      },
+    }));
+
+    try {
+      await expect(loadActiveQuizCount()).resolves.toBe(0);
+      expect(ACTIVE_QUIZ_COUNT_TIMEOUT_MS).toBe(1500);
+      expect(timeoutSpy).toHaveBeenCalledWith(1500);
+      expect(mockFrom).toHaveBeenCalledWith('quizzes');
+      expect(mockSelect).toHaveBeenCalledWith('quizzes', 'id');
+      expect(mockEq).toHaveBeenCalledWith('is_active', true);
+    } finally {
+      timeoutSpy.mockRestore();
+    }
+  });
+
+  it('etkin test varsa 1 döner', async () => {
+    mockFrom.mockReturnValue({
+      select: () => ({
+        eq: () => ({
+          limit: () => ({
+            abortSignal: () =>
+              Promise.resolve({ data: [{ id: 'quiz-1' }], error: null }),
+          }),
+        }),
+      }),
+    });
+
+    await expect(loadActiveQuizCount()).resolves.toBe(1);
+  });
+
+  it('hata, ağ kesintisi veya zaman aşımında null döner ve başarısız sonucu önbelleğe yazmaz', async () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      mockFrom.mockReturnValueOnce({
+        select: () => ({
+          eq: () => ({
+            limit: () => ({
+              abortSignal: () =>
+                Promise.resolve({ data: null, error: { code: '57014' } }),
+            }),
+          }),
+        }),
+      });
+
+      await expect(loadActiveQuizCount()).resolves.toBeNull();
+      expect(cacheStore.size).toBe(0);
+
+      mockFrom.mockReturnValueOnce({
+        select: () => ({
+          eq: () => ({
+            limit: () => ({
+              abortSignal: () =>
+                Promise.reject(new DOMException('Timed out', 'TimeoutError')),
+            }),
+          }),
+        }),
+      });
+
+      await expect(loadActiveQuizCount()).resolves.toBeNull();
+      expect(cacheStore.size).toBe(0);
+
+      // Sonraki başarılı çağrı önbellekten null almak yerine Supabase'i yeniden sorgulamalı
+      mockFrom.mockReturnValue({
+        select: () => ({
+          eq: () => ({
+            limit: () => ({
+              abortSignal: () =>
+                Promise.resolve({ data: [{ id: 'quiz-1' }], error: null }),
+            }),
+          }),
+        }),
+      });
+
+      await expect(loadActiveQuizCount()).resolves.toBe(1);
+      expect(cacheStore.get('home-active-quizzes-v1')).toBe(1);
+      // Başarılı sonuç önbellekten dönmeli
+      await expect(loadActiveQuizCount()).resolves.toBe(1);
+      expect(mockFrom).toHaveBeenCalledTimes(3);
+    } finally {
+      warning.mockRestore();
+    }
+  });
+
+  it('Supabase env yoksa null döner', async () => {
+    vi.resetModules();
+    vi.doMock('@/lib/env.server', () => ({
+      hasSupabasePublicEnv: () => false,
+    }));
+
+    const { loadActiveQuizCount: loadWithoutEnv } =
+      await import('./loadHomeFeed');
+    await expect(loadWithoutEnv()).resolves.toBeNull();
+
+    vi.doUnmock('@/lib/env.server');
+    vi.resetModules();
   });
 });

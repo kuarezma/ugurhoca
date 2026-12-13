@@ -14,12 +14,15 @@ import {
 type HomeSuccessRoadmapProps = {
   isLight: boolean;
   onOpenFlashcards: () => void;
+  activeQuizCount?: number | null;
 };
 
 export function HomeSuccessRoadmap({
   isLight,
   onOpenFlashcards,
+  activeQuizCount,
 }: HomeSuccessRoadmapProps) {
+  const hasNoActiveQuizzes = activeQuizCount === 0;
   const steps = [
     {
       step: '01',
@@ -33,11 +36,16 @@ export function HomeSuccessRoadmap({
     {
       step: '02',
       title: 'Soru ve Test Çöz',
-      desc: 'Yaprak testler ve interaktif denemeleri çöz, karalama tahtasında işlemlerini yap.',
+      desc: hasNoActiveQuizzes
+        ? 'Yaprak testler ve örnek soruları çöz, karalama tahtasında işlemlerini yap.'
+        : 'Yaprak testler ve interaktif denemeleri çöz, karalama tahtasında işlemlerini yap.',
       icon: FileCheck,
       gradient: 'from-purple-500 to-purple-500',
-      actionLabel: 'Testlere Başla',
-      href: '/testler',
+      actionLabel: hasNoActiveQuizzes
+        ? 'Yaprak Testlere Git'
+        : 'Testlere Başla',
+      href: hasNoActiveQuizzes ? '/icerikler?type=yaprak-test' : '/testler',
+      note: hasNoActiveQuizzes ? 'Çevrim içi testler yakında' : undefined,
     },
     {
       step: '03',
@@ -79,7 +87,8 @@ export function HomeSuccessRoadmap({
               isLight ? 'text-slate-600' : 'text-slate-300'
             }`}
           >
-            Yeni eğitim yılında düzenli çalış, eksiklerini anında kapat ve hedeflerine adım adım ulaş.
+            Yeni eğitim yılında düzenli çalış, eksiklerini anında kapat ve
+            hedeflerine adım adım ulaş.
           </p>
         </div>
 
@@ -103,9 +112,7 @@ export function HomeSuccessRoadmap({
                   >
                     {item.step}
                   </span>
-                  <div
-                    className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-secondary text-slate-950 dark:text-slate-950 shadow-md"
-                  >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-secondary text-slate-950 dark:text-slate-950 shadow-md">
                     <item.icon className="h-5 w-5" />
                   </div>
                 </div>
@@ -153,6 +160,15 @@ export function HomeSuccessRoadmap({
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 )}
+                {item.note ? (
+                  <p
+                    className={`mt-2 text-center text-[11px] font-medium ${
+                      isLight ? 'text-slate-500' : 'text-slate-400'
+                    }`}
+                  >
+                    {item.note}
+                  </p>
+                ) : null}
               </div>
             </motion.div>
           ))}

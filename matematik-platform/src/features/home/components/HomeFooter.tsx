@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense, use } from 'react';
 import Image from 'next/image';
 import { SafeLink } from '@/components/SafeLink';
 import { Sparkles, Shield, Heart } from 'lucide-react';
@@ -7,9 +8,41 @@ import { Sparkles, Shield, Heart } from 'lucide-react';
 type HomeFooterProps = {
   /** @deprecated Ignored: theme classes come from CSS. Kept for callers outside the home feature. */
   isLight?: boolean;
+  activeQuizCount?: number | null;
+  activeQuizCountPromise?: Promise<number | null>;
 };
 
-export function HomeFooter(_props: HomeFooterProps) {
+function FooterTestsLink({
+  activeQuizCount,
+}: {
+  activeQuizCount?: number | null;
+}) {
+  const hasNoActiveQuizzes = activeQuizCount === 0;
+  return (
+    <SafeLink
+      href={hasNoActiveQuizzes ? '/icerikler?type=yaprak-test' : '/testler'}
+      className="hover:text-primary transition"
+    >
+      {hasNoActiveQuizzes
+        ? 'Çevrim İçi Testler (Yakında)'
+        : 'İnteraktif Testler'}
+    </SafeLink>
+  );
+}
+
+function ResolvedFooterTestsLink({
+  activeQuizCountPromise,
+}: {
+  activeQuizCountPromise: Promise<number | null>;
+}) {
+  const resolvedCount = use(activeQuizCountPromise);
+  return <FooterTestsLink activeQuizCount={resolvedCount} />;
+}
+
+export function HomeFooter({
+  activeQuizCount,
+  activeQuizCountPromise,
+}: HomeFooterProps) {
   return (
     <footer className="relative border-t border-sky-200/60 dark:border-sky-400/20 mt-12 px-4 pt-12 pb-[calc(6.25rem+env(safe-area-inset-bottom,0px))] md:pb-12 bg-surface-1/80 font-sans">
       {/* Üst Prizmatik Işık Kırılım Çizgisi */}
@@ -71,12 +104,21 @@ export function HomeFooter(_props: HomeFooterProps) {
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/testler"
-                  className="hover:text-primary transition"
-                >
-                  İnteraktif Testler
-                </SafeLink>
+                {activeQuizCountPromise ? (
+                  <Suspense
+                    fallback={
+                      <FooterTestsLink
+                        activeQuizCount={activeQuizCount ?? null}
+                      />
+                    }
+                  >
+                    <ResolvedFooterTestsLink
+                      activeQuizCountPromise={activeQuizCountPromise}
+                    />
+                  </Suspense>
+                ) : (
+                  <FooterTestsLink activeQuizCount={activeQuizCount} />
+                )}
               </li>
               <li>
                 <SafeLink
