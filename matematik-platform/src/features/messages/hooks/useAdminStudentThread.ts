@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/client';
 import type { ThreadMessage } from '@/features/messages/types';
-import { parseSupportPayload } from '@/features/messages/supportChatUtils';
+import {
+  getSupportAttachmentRef,
+  parseSupportPayload,
+} from '@/features/messages/supportChatUtils';
+import type { MessageAttachment } from '@/features/messages/types';
 
 function rowToIncomingThreadMessage(row: {
   id: string;
@@ -11,9 +15,28 @@ function rowToIncomingThreadMessage(row: {
   message: string;
 }): ThreadMessage {
   const parsed = parseSupportPayload(row.message);
-  const imageUrl =
-    parsed?.attachments?.find((a) => a.kind === 'image')?.url ?? null;
+  const attachments: MessageAttachment[] = (parsed?.attachments ?? [])
+    .map((a) => {
+      const ref = getSupportAttachmentRef(a);
+      if (!ref) return null;
+      return {
+        kind:
+          a.kind === 'audio'
+            ? ('audio' as const)
+            : a.kind === 'file'
+              ? ('file' as const)
+              : ('image' as const),
+        name: a.name || 'Ek',
+        ...(a.path ? { path: a.path } : {}),
+        url: ref,
+      };
+    })
+    .filter((item): item is MessageAttachment => item !== null);
+  const imageUrl = attachments.find((a) => a.kind === 'image')?.url ?? null;
+  const audioUrl = attachments.find((a) => a.kind === 'audio')?.url ?? null;
   return {
+    attachments,
+    audioUrl,
     created_at: row.created_at,
     id: `in-${row.id}`,
     imageUrl,
@@ -26,12 +49,43 @@ function rowToOutgoingThreadMessage(row: {
   id: string;
   created_at: string;
   message: string | null;
-  metadata?: { image_url?: string | null } | null;
+  metadata?: {
+    attachments?: Array<{
+      kind?: string;
+      name?: string;
+      path?: string;
+      url?: string;
+    }> | null;
+    image_url?: string | null;
+  } | null;
 }): ThreadMessage {
+  const attachments: MessageAttachment[] = (row.metadata?.attachments ?? [])
+    .map((a) => {
+      const ref = getSupportAttachmentRef(a);
+      if (!ref) return null;
+      return {
+        kind:
+          a.kind === 'audio'
+            ? ('audio' as const)
+            : a.kind === 'file'
+              ? ('file' as const)
+              : ('image' as const),
+        name: a.name || 'Ek',
+        ...(a.path ? { path: a.path } : {}),
+        url: ref,
+      };
+    })
+    .filter((item): item is MessageAttachment => item !== null);
+  const audioUrl = attachments.find((a) => a.kind === 'audio')?.url ?? null;
   return {
+    attachments,
+    audioUrl,
     created_at: row.created_at,
     id: `out-${row.id}`,
-    imageUrl: row.metadata?.image_url ?? null,
+    imageUrl:
+      row.metadata?.image_url ??
+      attachments.find((a) => a.kind === 'image')?.url ??
+      null,
     isOwn: true,
     text: row.message || '',
   };
@@ -107,9 +161,10 @@ export function useAdminStudentThread({
         },
       );
 
-      const json = (await res.json().catch(() => null)) as
-        | { data?: { messages?: ThreadMessage[] }; error?: { message?: string } }
-        | null;
+      const json = (await res.json().catch(() => null)) as {
+        data?: { messages?: ThreadMessage[] };
+        error?: { message?: string };
+      } | null;
 
       if (!res.ok || !json) {
         setMessages([]);

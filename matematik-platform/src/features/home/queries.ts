@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase/client';
 import { trackStudentActivityEvent } from '@/features/analytics/trackActivity';
 import { getRemoteImageSrc } from '@/lib/image-url';
+import { normalizeImageUploadFile } from '@/lib/storage/private-files';
 import type { ApiErrorResponse, ApiSuccessResponse } from '@/lib/api-response';
 import type {
   Announcement,
@@ -9,7 +10,35 @@ import type {
   SupportAttachment,
 } from '@/types';
 
-const SUPPORT_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const SUPPORT_ATTACHMENTS_BUCKET = 'support-attachments';
+const SUPPORT_IMAGE_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+]);
+const SUPPORT_AUDIO_TYPES = new Set([
+  'audio/webm',
+  'audio/mp4',
+  'audio/mpeg',
+  'audio/ogg',
+  'audio/wav',
+  'audio/x-m4a',
+  'audio/aac',
+]);
+const SUPPORT_EXT_BY_MIME: Record<string, string> = {
+  'audio/aac': 'aac',
+  'audio/mp4': 'm4a',
+  'audio/mpeg': 'mp3',
+  'audio/ogg': 'ogg',
+  'audio/wav': 'wav',
+  'audio/webm': 'webm',
+  'audio/x-m4a': 'm4a',
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
 export const SUPPORT_IMAGE_MAX_BYTES = 1 * 1024 * 1024;
 const SUPPORT_IMAGE_MAX_LABEL = '1 MB';
 const SUPPORT_IMAGE_MAX_DIMENSION = 1600;
@@ -18,11 +47,13 @@ const SUPPORT_IMAGE_QUALITY_STEPS = [
 ];
 const SUPPORT_IMAGE_SCALE_STEPS = [1, 0.85, 0.7, 0.55, 0.42, 0.32, 0.24, 0.18];
 
+const normalizeMimeType = (mimeType: string) =>
+  mimeType.split(';')[0]?.trim().toLowerCase() || '';
+
 export const validateSupportImageFile = (file: File) => {
-  if (!SUPPORT_IMAGE_TYPES.has(file.type)) {
+  if (!SUPPORT_IMAGE_TYPES.has(normalizeMimeType(file.type))) {
     throw new Error('Sadece JPG, PNG veya WebP görsel eklenebilir.');
   }
-
 };
 
 const loadImageFromFile = (file: File) =>
@@ -280,7 +311,10 @@ export const fetchUserAssignments = async (userId: string) => {
       []) as SharedDocumentAssignment[];
 
     const result = [
-      ...sharedDocuments.map((item) => ({ ...item, source: 'shared' as const })),
+      ...sharedDocuments.map((item) => ({
+        ...item,
+        source: 'shared' as const,
+      })),
       ...notifications
         .filter(
           (item) =>
@@ -321,43 +355,110 @@ export const dismissHomeAssignment = async (
   }
 };
 
+export const cleanupSupportAttachments = async (paths: string[]) => {
+  const uniquePaths = [
+    ...new Set(
+      paths
+        .map((p) => (typeof p === 'string' ? p.trim() : ''))
+        .filter((p) => Boolean(p)),
+    ),
+  ];
+  if (uniquePaths.length === 0) {
+    return;
+  }
+
+  try {
+    await supabase.storage.from(SUPPORT_ATTACHMENTS_BUCKET).remove(uniquePaths);
+  } catch {
+    // Temizlik hatası asıl kullanıcı hatasını gizlememeli.
+  }
+};
+
 export const uploadSupportFiles = async (
   files: FileList | File[],
-  options: { imagesOnly?: boolean } = {},
-) => {
-  const uploads = await Promise.all(
+  options: { imagesOnly?: boolean; ownerUserId?: string } = {},
+): Promise<SupportAttachment[]> => {
+  let ownerUid = options.ownerUserId?.trim() || '';
+  if (!ownerUid && supabase.auth?.getSession) {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    ownerUid = session?.user?.id?.trim() || '';
+  }
+
+  if (!ownerUid || ownerUid.includes('/') || ownerUid.includes('..')) {
+    throw new Error('Oturum açmanız gerekiyor.');
+  }
+
+  const settled = await Promise.allSettled(
     Array.from(files).map(async (file) => {
       let uploadFile = file;
-      if (options.imagesOnly || !uploadFile.type.startsWith('audio/')) {
+      const baseType = normalizeMimeType(uploadFile.type);
+      const isAudio = baseType.startsWith('audio/');
+
+      if (options.imagesOnly || !isAudio) {
         validateSupportImageFile(uploadFile);
+      } else if (!SUPPORT_AUDIO_TYPES.has(baseType)) {
+        throw new Error('Desteklenmeyen ses dosyası türü.');
       }
-      if (uploadFile.type.startsWith('image/')) {
+
+      if (baseType.startsWith('image/')) {
         uploadFile = await compressSupportImageFile(uploadFile);
       }
 
-      const safeName = uploadFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      const fileName = `support_${Date.now()}_${Math.random().toString(36).slice(2)}_${safeName}`;
+      uploadFile = normalizeImageUploadFile(uploadFile);
+
+      const finalMimeType = normalizeMimeType(uploadFile.type);
+      const normalizedContentType =
+        finalMimeType === 'image/jpg' ? 'image/jpeg' : finalMimeType;
+      const extension =
+        SUPPORT_EXT_BY_MIME[finalMimeType] || (isAudio ? 'webm' : 'webp');
+      const filePath = `${ownerUid}/${crypto.randomUUID()}.${extension}`;
+
       const { data, error } = await supabase.storage
-        .from('documents')
-        .upload(fileName, uploadFile, { upsert: false });
+        .from(SUPPORT_ATTACHMENTS_BUCKET)
+        .upload(filePath, uploadFile, {
+          contentType: normalizedContentType,
+          upsert: false,
+        });
 
       if (error) {
         throw error;
       }
 
-      const { data: urlData } = supabase.storage
-        .from('documents')
-        .getPublicUrl(data.path);
-
-      const kind: SupportAttachment['kind'] = uploadFile.type.startsWith('audio/')
+      const kind: SupportAttachment['kind'] = normalizedContentType.startsWith(
+        'audio/',
+      )
         ? 'audio'
         : 'image';
 
-      return { kind, name: uploadFile.name, url: urlData.publicUrl };
+      return {
+        kind,
+        name: uploadFile.name,
+        path: data?.path || filePath,
+      };
     }),
   );
 
-  return uploads;
+  const succeeded: SupportAttachment[] = [];
+  let firstError: unknown = null;
+
+  for (const result of settled) {
+    if (result.status === 'fulfilled') {
+      succeeded.push(result.value);
+    } else if (firstError === null) {
+      firstError = result.reason;
+    }
+  }
+
+  if (firstError !== null) {
+    if (succeeded.length > 0) {
+      await cleanupSupportAttachments(succeeded.map((item) => item.path));
+    }
+    throw firstError;
+  }
+
+  return succeeded;
 };
 
 export const sendSupportMessage = async (
@@ -454,7 +555,10 @@ export const proxiedImageSrc = (url?: string | null) => {
     return '';
   }
 
-  if (!/^https?:\/\//i.test(url) || /^https?:\/\/[^/]+\.supabase\.co\//i.test(url)) {
+  if (
+    !/^https?:\/\//i.test(url) ||
+    /^https?:\/\/[^/]+\.supabase\.co\//i.test(url)
+  ) {
     return getRemoteImageSrc(url);
   }
 

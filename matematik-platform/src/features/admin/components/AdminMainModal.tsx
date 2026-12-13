@@ -1,7 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import type { ChangeEvent, Dispatch, SetStateAction } from 'react';
+import {
+  useRef,
+  type ChangeEvent,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import { X } from 'lucide-react';
 import { useToast } from '@/components/Toast';
 import { getErrorMessage } from '@/lib/error-utils';
@@ -14,7 +19,11 @@ import AdminGenericContentForm from '@/features/admin/components/modal/AdminGene
 import AdminMessageForm from '@/features/admin/components/modal/AdminMessageForm';
 import AdminModalSuccessState from '@/features/admin/components/modal/AdminModalSuccessState';
 import AdminSendDocumentForm from '@/features/admin/components/modal/AdminSendDocumentForm';
-import { uploadSupportFiles } from '@/features/home/queries';
+import {
+  cleanupSupportAttachments,
+  uploadSupportFiles,
+} from '@/features/home/queries';
+import { isSafeStorageObjectPath } from '@/lib/storage/private-files';
 import {
   getModalTitle,
   type AdminFormUpdate,
@@ -88,6 +97,7 @@ export default function AdminMainModal({
 }: AdminMainModalProps) {
   const { showToast } = useToast();
   const modalRef = useAccessibleModal<HTMLDivElement>(true, onClose);
+  const uploadedAdminImagePathRef = useRef('');
 
   const updateFormData: AdminFormUpdate = (nextValue) => {
     setFormData((current) => ({ ...current, ...nextValue }));
@@ -101,6 +111,11 @@ export default function AdminMainModal({
   };
 
   const clearAdminMessageImage = () => {
+    const previousPath = uploadedAdminImagePathRef.current;
+    uploadedAdminImagePathRef.current = '';
+    if (isSafeStorageObjectPath(previousPath)) {
+      void cleanupSupportAttachments([previousPath]);
+    }
     setAdminMsgImageUrl('');
     setAdminMsgImagePreview(null);
   };
@@ -110,12 +125,26 @@ export default function AdminMainModal({
   ) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    if (!adminMsgRecipient?.id) {
+      showToast('error', 'Önce alıcı öğrenciyi seçin.');
+      return;
+    }
 
     try {
+      const previousPath = uploadedAdminImagePathRef.current;
       const [uploadedImage] = await uploadSupportFiles([file], {
         imagesOnly: true,
+        ownerUserId: adminMsgRecipient.id,
       });
-      setAdminMsgImageUrl(uploadedImage.url);
+      if (
+        previousPath &&
+        previousPath !== uploadedImage.path &&
+        isSafeStorageObjectPath(previousPath)
+      ) {
+        void cleanupSupportAttachments([previousPath]);
+      }
+      uploadedAdminImagePathRef.current = uploadedImage.path;
+      setAdminMsgImageUrl(uploadedImage.path);
       setAdminMsgImagePreview(URL.createObjectURL(file));
     } catch (error) {
       showToast(
@@ -147,9 +176,8 @@ export default function AdminMainModal({
 
     try {
       const buffer = await file.arrayBuffer();
-      const { parseExcelFile, parseQuizBundleFile } = await import(
-        '@/lib/question-import'
-      );
+      const { parseExcelFile, parseQuizBundleFile } =
+        await import('@/lib/question-import');
       const isBundle = file.name.toLowerCase().endsWith('.zip');
       const result = isBundle
         ? await parseQuizBundleFile(buffer, {
@@ -165,10 +193,7 @@ export default function AdminMainModal({
         importResult: result,
       });
     } catch (error) {
-      showToast(
-        'error',
-        `Import dosyası okunamadı: ${getErrorMessage(error)}`,
-      );
+      showToast('error', `Import dosyası okunamadı: ${getErrorMessage(error)}`);
     }
   };
 
@@ -186,17 +211,16 @@ export default function AdminMainModal({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ bundle_url: normalizedUrl, preview: true }),
       });
-      const payload = (await response.json().catch(() => null)) as
-        | {
-            data?: { importResult?: unknown };
-            error?: { message?: string };
-          }
-        | null;
+      const payload = (await response.json().catch(() => null)) as {
+        data?: { importResult?: unknown };
+        error?: { message?: string };
+      } | null;
       if (!response.ok || !payload?.data?.importResult) {
         throw new Error(payload?.error?.message || 'ZIP linki işlenemedi.');
       }
 
-      const importResult = payload.data.importResult as AdminFormState['importResult'];
+      const importResult = payload.data
+        .importResult as AdminFormState['importResult'];
       updateFormData({
         importBundleFile: null,
         importBundleUrl: normalizedUrl,
@@ -348,7 +372,10 @@ export default function AdminMainModal({
         className="glass rounded-3xl p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between mb-6">
-          <h2 id="admin-main-modal-title" className="min-w-0 text-2xl font-bold text-primary">
+          <h2
+            id="admin-main-modal-title"
+            className="min-w-0 text-2xl font-bold text-primary"
+          >
             {getModalTitle(modalType)}
           </h2>
           <button

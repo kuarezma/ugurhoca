@@ -10,12 +10,17 @@ import {
   X,
   PenTool,
   ExternalLink,
+  RefreshCw,
 } from 'lucide-react';
 import type { Assignment, Submission } from '@/types';
 import { useAccessibleModal } from '@/hooks/useAccessibleModal';
 import { MathInputToolbar } from '@/components/MathInputToolbar';
 import MathText from '@/components/MathText';
 import { formatIstanbulDateTime } from '@/lib/date-format';
+import {
+  usePrivateFileUrl,
+  useStableMediaUrl,
+} from '@/lib/storage/usePrivateFileUrl';
 
 type AssignmentSubmissionModalProps = {
   assignment: Assignment;
@@ -23,6 +28,7 @@ type AssignmentSubmissionModalProps = {
   comment: string;
   isDragging: boolean;
   isLight?: boolean;
+  onCancelUpload?: () => void;
   onClose: () => void;
   onCommentChange: (value: string) => void;
   onDragLeave: (event: DragEvent<HTMLLabelElement>) => void;
@@ -40,6 +46,7 @@ export function AssignmentSubmissionModal({
   comment,
   isDragging,
   isLight: _isLight,
+  onCancelUpload,
   onClose,
   onCommentChange,
   onDragLeave,
@@ -57,6 +64,22 @@ export function AssignmentSubmissionModal({
   const isReturned = activeSubmission?.status === 'returned';
   const isReviewed = activeSubmission?.status === 'reviewed';
   const hasTeacherFeedback = isReviewed || isReturned;
+  const submissionFile = usePrivateFileUrl(
+    'submissions',
+    activeSubmission?.file_url,
+  );
+  const annotatedFeedbackFile = usePrivateFileUrl(
+    'submissions',
+    activeSubmission?.annotated_feedback_url,
+  );
+  const {
+    displayUrl: annotatedDisplayUrl,
+    handleError: handleAnnotatedImageError,
+  } = useStableMediaUrl(
+    activeSubmission?.annotated_feedback_url,
+    annotatedFeedbackFile.url,
+    annotatedFeedbackFile.retry,
+  );
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -110,15 +133,34 @@ export function AssignmentSubmissionModal({
                 Teslimat Detayı
               </p>
               <div className="mb-4 flex items-center justify-between gap-3">
-                <a
-                  href={activeSubmission.file_url ?? '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 font-bold text-accent-fg hover:underline"
-                >
-                  <FileText className="h-5 w-5" />
-                  Dosyayı Görüntüle
-                </a>
+                {submissionFile.status === 'ready' && submissionFile.url ? (
+                  <a
+                    href={submissionFile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 font-bold text-accent-fg hover:underline"
+                  >
+                    <FileText className="h-5 w-5" />
+                    Dosyayı Görüntüle
+                  </a>
+                ) : submissionFile.status === 'error' ? (
+                  <div className="flex items-center gap-2 text-xs text-tone-danger-fg">
+                    <span>Teslim dosyası açılamadı.</span>
+                    <button
+                      type="button"
+                      onClick={submissionFile.retry}
+                      className="inline-flex items-center gap-1 rounded-lg border border-tone-danger-border bg-surface-1 px-2 py-1 font-semibold text-primary hover:bg-surface-3"
+                    >
+                      <RefreshCw className="h-3 w-3" />
+                      Tekrar dene
+                    </button>
+                  </div>
+                ) : (
+                  <span className="flex items-center gap-2 text-sm text-secondary animate-pulse">
+                    <FileText className="h-5 w-5" />
+                    Dosya bağlantısı hazırlanıyor...
+                  </span>
+                )}
                 <span className="text-xs font-medium text-tertiary">
                   {activeSubmission.submitted_at
                     ? formatIstanbulDateTime(activeSubmission.submitted_at)
@@ -185,25 +227,51 @@ export function AssignmentSubmissionModal({
                   </span>
                 </div>
                 <div className="mt-2 space-y-3">
-                  <div className="relative flex max-h-64 items-center justify-center overflow-hidden rounded-xl border border-tone-danger-border bg-surface-1">
-                    <Image
-                      src={activeSubmission.annotated_feedback_url}
-                      alt="Öğretmen çizimli geri bildirimi"
-                      width={640}
-                      height={360}
-                      unoptimized
-                      className="max-h-64 w-auto rounded-lg object-contain"
-                    />
-                  </div>
-                  <a
-                    href={activeSubmission.annotated_feedback_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-1 px-3.5 py-2 text-xs font-bold text-primary shadow-sm transition hover:bg-surface-2"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Öğretmen Çizimli Geri Bildirimi Gör
-                  </a>
+                  {annotatedFeedbackFile.status === 'ready' &&
+                  annotatedFeedbackFile.url &&
+                  annotatedDisplayUrl ? (
+                    <>
+                      <div className="relative flex max-h-64 items-center justify-center overflow-hidden rounded-xl border border-tone-danger-border bg-surface-1">
+                        <Image
+                          src={annotatedDisplayUrl}
+                          alt="Öğretmen çizimli geri bildirimi"
+                          width={640}
+                          height={360}
+                          onError={handleAnnotatedImageError}
+                          unoptimized
+                          className="max-h-64 w-auto rounded-lg object-contain"
+                        />
+                      </div>
+                      <a
+                        href={annotatedFeedbackFile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-1 px-3.5 py-2 text-xs font-bold text-primary shadow-sm transition hover:bg-surface-2"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Öğretmen Çizimli Geri Bildirimi Gör
+                      </a>
+                    </>
+                  ) : annotatedFeedbackFile.status === 'error' ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-tone-danger-border bg-surface-1 p-3 text-xs text-tone-danger-fg">
+                      <span>Çizimli geri bildirim görseli yüklenemedi.</span>
+                      <button
+                        type="button"
+                        onClick={annotatedFeedbackFile.retry}
+                        className="inline-flex items-center gap-1 rounded-lg border border-tone-danger-border bg-surface-2 px-2.5 py-1 font-semibold text-primary hover:bg-surface-3"
+                      >
+                        <RefreshCw className="h-3 w-3" />
+                        Tekrar dene
+                      </button>
+                    </div>
+                  ) : (
+                    <div
+                      role="status"
+                      className="flex h-40 items-center justify-center rounded-xl border border-tone-danger-border bg-surface-1 text-xs text-secondary animate-pulse"
+                    >
+                      Çizimli geri bildirim yükleniyor...
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -246,7 +314,7 @@ export function AssignmentSubmissionModal({
                 type="file"
                 id={fileUploadId}
                 className="hidden"
-                accept=".pdf,.jpg,.jpeg,.png"
+                accept=".pdf,.jpg,.jpeg,.png,.webp"
                 onChange={onFileChange}
                 disabled={!!uploading}
               />
@@ -316,6 +384,18 @@ export function AssignmentSubmissionModal({
                   </p>
                 </div>
               </label>
+              {uploading && onCancelUpload && (
+                <div className="mt-3 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={onCancelUpload}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-tone-danger-border bg-tone-danger-bg px-3.5 py-2 text-xs font-bold text-tone-danger-fg transition hover:bg-surface-2"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    İptal
+                  </button>
+                </div>
+              )}
             </div>
 
             <p className="text-center text-[10px] uppercase leading-relaxed tracking-tighter text-tertiary">

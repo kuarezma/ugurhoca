@@ -1,6 +1,7 @@
 export type MessageAttachment = {
   kind: 'image' | 'file' | 'audio';
   name: string;
+  path?: string;
   url: string;
   size?: number;
 };

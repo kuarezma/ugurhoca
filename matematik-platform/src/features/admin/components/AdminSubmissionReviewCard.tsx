@@ -12,6 +12,7 @@ import {
   Star,
   BookOpen,
   Layers,
+  RefreshCw,
 } from 'lucide-react';
 import type { AdminSubmission } from '@/features/admin/types';
 import { SubmissionDrawingModal } from './SubmissionDrawingModal';
@@ -19,6 +20,7 @@ import TeacherFeedbackLibraryModal, {
   type FeedbackTemplateItem,
 } from './TeacherFeedbackLibraryModal';
 import { formatIstanbulDateTime } from '@/lib/date-format';
+import { usePrivateFileUrl } from '@/lib/storage/usePrivateFileUrl';
 
 type AdminSubmissionReviewCardProps = {
   onUpdateSubmission: (
@@ -64,6 +66,7 @@ export default function AdminSubmissionReviewCard({
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const submissionFile = usePrivateFileUrl('submissions', submission.file_url);
 
   useEffect(() => {
     if (isRecording) {
@@ -142,15 +145,34 @@ export default function AdminSubmissionReviewCard({
         <div className="flex flex-wrap items-center gap-2">
           {submission.file_url && (
             <>
-              <a
-                href={submission.file_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 bg-indigo-500 hover:bg-indigo-600 text-white dark:text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-indigo-500/20"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Dosyayı Aç</span>
-              </a>
+              {submissionFile.status === 'ready' && submissionFile.url ? (
+                <a
+                  href={submissionFile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2 bg-indigo-500 hover:bg-indigo-600 text-white dark:text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-indigo-500/20"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Dosyayı Aç</span>
+                </a>
+              ) : submissionFile.status === 'error' ? (
+                <div className="inline-flex items-center gap-1.5 rounded-xl border border-tone-danger-border bg-tone-danger-bg px-3 py-1.5 text-xs text-tone-danger-fg">
+                  <span>Dosya açılamadı.</span>
+                  <button
+                    type="button"
+                    onClick={submissionFile.retry}
+                    className="inline-flex items-center gap-1 rounded-lg border border-tone-danger-border bg-surface-1 px-2 py-0.5 font-semibold text-primary hover:bg-surface-2"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    Tekrar dene
+                  </button>
+                </div>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-border-default bg-surface-2 px-3 py-2 text-xs font-semibold text-secondary animate-pulse">
+                  <FileText className="w-4 h-4" />
+                  <span>Hazırlanıyor...</span>
+                </span>
+              )}
 
               <button
                 type="button"
@@ -333,6 +355,7 @@ export default function AdminSubmissionReviewCard({
           isOpen={isDrawingOpen}
           onClose={() => setIsDrawingOpen(false)}
           imageUrl={submission.file_url}
+          submissionId={submission.id}
           studentName={submission.student_name ?? 'Öğrenci'}
           onSaveFeedback={(notes) => {
             setFeedback((prev) => (prev ? `${prev} - ${notes}` : notes));

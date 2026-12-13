@@ -1,3 +1,4 @@
+import { isAdminEmail } from '@/lib/admin';
 import { apiError, apiOk } from '@/lib/api-response';
 import { createLogger } from '@/lib/logger';
 import { enforceRateLimit } from '@/lib/rate-limit';
@@ -11,6 +12,7 @@ import {
   notifyAdminForSupportMessage,
   recordSelfCopyForStudent,
   sendSupportEmail,
+  validateSupportAttachmentsOwnership,
 } from '@/features/support/server/supportMessages';
 
 export async function POST(request: Request) {
@@ -54,6 +56,19 @@ export async function POST(request: Request) {
 
   if (parsed.data.sender_id !== user.id) {
     return apiError('Geçersiz istek.', 403, 'sender_mismatch');
+  }
+
+  const ownership = validateSupportAttachmentsOwnership(
+    parsed.data.attachments,
+    user.id,
+    { isAdmin: isAdminEmail(user.email) },
+  );
+  if (!ownership.ok) {
+    return apiError(
+      ownership.message || 'Geçersiz ek dosya yolu.',
+      403,
+      'forbidden_attachment_path',
+    );
   }
 
   const { data: adminIdFromRpc } = await supabase.rpc('get_admin_profile_id');
@@ -104,10 +119,6 @@ export async function POST(request: Request) {
     return apiOk({ ok: true, message: selfCopy });
   } catch (error) {
     log.error('Destek mesajı kaydedilemedi', error);
-    return apiError(
-      'Mesaj gönderilemedi.',
-      500,
-      'support_message_failed',
-    );
+    return apiError('Mesaj gönderilemedi.', 500, 'support_message_failed');
   }
 }

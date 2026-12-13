@@ -19,13 +19,13 @@ describe('route-schemas', () => {
     expect(parsed.error?.issues[0]?.message).toBe('Mesaj içeriği eksik.');
   });
 
-  it('accepts image and audio attachments and rejects file or pdf attachment', () => {
+  it('accepts safe private paths for image/audio attachments and rejects URLs, traversal, file or pdf', () => {
     const validImage = supportMessageSchema.safeParse({
       attachments: [
         {
           kind: 'image',
           name: 'soru.png',
-          url: 'https://example.com/soru.png',
+          path: 'student-1/550e8400-e29b-41d4-a716-446655440000.png',
         },
       ],
       sender_id: 'student-1',
@@ -38,7 +38,7 @@ describe('route-schemas', () => {
         {
           kind: 'audio',
           name: 'ses.webm',
-          url: 'https://example.com/ses.webm',
+          path: 'student-1/550e8400-e29b-41d4-a716-446655440001.webm',
         },
       ],
       sender_id: 'student-1',
@@ -46,12 +46,51 @@ describe('route-schemas', () => {
     });
     expect(validAudio.success).toBe(true);
 
+    const rejectedUrlField = supportMessageSchema.safeParse({
+      attachments: [
+        {
+          kind: 'image',
+          name: 'soru.png',
+          url: 'https://example.com/soru.png',
+        },
+      ],
+      sender_id: 'student-1',
+      text: '',
+    });
+    expect(rejectedUrlField.success).toBe(false);
+
+    const rejectedUrlInPath = supportMessageSchema.safeParse({
+      attachments: [
+        {
+          kind: 'image',
+          name: 'soru.png',
+          path: 'https://example.com/soru.png',
+        },
+      ],
+      sender_id: 'student-1',
+      text: '',
+    });
+    expect(rejectedUrlInPath.success).toBe(false);
+
+    const rejectedTraversal = supportMessageSchema.safeParse({
+      attachments: [
+        {
+          kind: 'image',
+          name: 'soru.png',
+          path: 'student-1/../student-2/soru.png',
+        },
+      ],
+      sender_id: 'student-1',
+      text: '',
+    });
+    expect(rejectedTraversal.success).toBe(false);
+
     const invalidFile = supportMessageSchema.safeParse({
       attachments: [
         {
           kind: 'file',
           name: 'odev.pdf',
-          url: 'https://example.com/odev.pdf',
+          path: 'student-1/odev.pdf',
         },
       ],
       sender_id: 'student-1',
@@ -64,7 +103,7 @@ describe('route-schemas', () => {
         {
           kind: 'image',
           name: 'odev.pdf',
-          url: 'https://example.com/odev.pdf',
+          path: 'student-1/odev.pdf',
         },
       ],
       sender_id: 'student-1',
@@ -77,7 +116,7 @@ describe('route-schemas', () => {
         {
           kind: 'image',
           name: 'animasyon.gif',
-          url: 'https://example.com/animasyon.gif',
+          path: 'student-1/animasyon.gif',
         },
       ],
       sender_id: 'student-1',
@@ -90,7 +129,7 @@ describe('route-schemas', () => {
         {
           kind: 'image',
           name: 'resim.svg',
-          url: 'https://example.com/resim.svg',
+          path: 'student-1/resim.svg',
         },
       ],
       sender_id: 'student-1',
@@ -103,7 +142,7 @@ describe('route-schemas', () => {
         {
           kind: 'image',
           name: 'soru.jpg',
-          url: 'https://example.com/soru.jpg?token=123',
+          path: 'student-1/550e8400-e29b-41d4-a716-446655440002.jpg',
         },
       ],
       sender_id: 'student-1',
@@ -116,7 +155,7 @@ describe('route-schemas', () => {
         {
           kind: 'video',
           name: 'video.mp4',
-          url: 'https://example.com/video.mp4',
+          path: 'student-1/video.mp4',
         },
       ],
       sender_id: 'student-1',
@@ -136,12 +175,7 @@ describe('route-schemas', () => {
       questions: [
         {
           correct_index: 1,
-          option_image_urls: [
-            '',
-            'https://example.com/option-b.png',
-            '',
-            '',
-          ],
+          option_image_urls: ['', 'https://example.com/option-b.png', '', ''],
           options: ['1', '2', '3', '4'],
           question: '1 + 1 kaç eder?',
           question_image_url: 'https://example.com/question.png',
@@ -160,7 +194,9 @@ describe('route-schemas', () => {
     });
 
     expect(parsed.success).toBe(false);
-    expect(parsed.error?.issues[0]?.message).toBe('Mesaj, başlık veya görsel zorunludur.');
+    expect(parsed.error?.issues[0]?.message).toBe(
+      'Mesaj, başlık veya görsel zorunludur.',
+    );
   });
 
   it('accepts admin message payload when image_url is null', () => {
@@ -215,7 +251,9 @@ describe('route-schemas', () => {
         new_password: 'ValidPassword123',
       });
       expect(parsed.success).toBe(false);
-      expect(parsed.error?.issues[0]?.message).toBe('Geçerli bir öğrenci ID giriniz.');
+      expect(parsed.error?.issues[0]?.message).toBe(
+        'Geçerli bir öğrenci ID giriniz.',
+      );
     });
 
     it('rejects passwords shorter than 8 characters', () => {
@@ -224,7 +262,9 @@ describe('route-schemas', () => {
         new_password: 'Short1',
       });
       expect(parsed.success).toBe(false);
-      expect(parsed.error?.issues[0]?.message).toBe('Şifre en az 8 karakter olmalıdır.');
+      expect(parsed.error?.issues[0]?.message).toBe(
+        'Şifre en az 8 karakter olmalıdır.',
+      );
     });
 
     it('rejects passwords without letters', () => {
@@ -233,7 +273,9 @@ describe('route-schemas', () => {
         new_password: '12345678',
       });
       expect(parsed.success).toBe(false);
-      expect(parsed.error?.issues[0]?.message).toBe('Şifre en az bir harf içermelidir.');
+      expect(parsed.error?.issues[0]?.message).toBe(
+        'Şifre en az bir harf içermelidir.',
+      );
     });
 
     it('rejects passwords without numbers', () => {
@@ -242,7 +284,9 @@ describe('route-schemas', () => {
         new_password: 'abcdefgh',
       });
       expect(parsed.success).toBe(false);
-      expect(parsed.error?.issues[0]?.message).toBe('Şifre en az bir rakam içermelidir.');
+      expect(parsed.error?.issues[0]?.message).toBe(
+        'Şifre en az bir rakam içermelidir.',
+      );
     });
 
     it('accepts valid UUID and strong password', () => {

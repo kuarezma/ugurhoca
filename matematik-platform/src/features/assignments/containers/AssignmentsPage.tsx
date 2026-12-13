@@ -21,7 +21,13 @@ import { useTheme } from '@/components/ThemeProvider';
 import { requireClientSession } from '@/lib/auth-client';
 import { getErrorMessage } from '@/lib/error-utils';
 import { createLogger } from '@/lib/logger';
+import {
+  isUploadAbortError,
+  normalizeImageUploadFile,
+  uploadPrivateFileWithProgress,
+} from '@/lib/storage/private-files';
 import { supabase } from '@/lib/supabase/client';
+import { compressSupportImageFile } from '@/features/home/queries';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { formatIstanbulDate } from '@/lib/date-format';
@@ -74,6 +80,7 @@ export default function OdevlerPage({
   const [submissions, setSubmissions] =
     useState<Record<string, Submission>>(initialSubmissions);
   const uploadInFlight = useRef(false);
+  const uploadAbortControllerRef = useRef<AbortController | null>(null);
   const handledDeepLinkRef = useRef<string | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
   const [selectedAssignment, setSelectedAssignment] =
@@ -217,29 +224,45 @@ export default function OdevlerPage({
   const handleFileUpload = async (assignmentId: string, file: File) => {
     if (!user || uploadInFlight.current) return;
 
-    // Güvenlik kontrolleri
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('warning', "Dosya boyutu 5MB'dan küçük olmalıdır.");
-      return;
-    }
-
     const allowedTypes = [
       'application/pdf',
       'image/jpeg',
       'image/png',
       'image/jpg',
+      'image/webp',
     ];
     if (!allowedTypes.includes(file.type)) {
       showToast(
         'warning',
-        'Sadece PDF ve Görsel (JPG, PNG) dosyaları yüklenebilir.',
+        'Sadece PDF ve Görsel (JPG, PNG, WebP) dosyaları yüklenebilir.',
       );
+      return;
+    }
+
+    if (file.type === 'application/pdf' && file.size > 5 * 1024 * 1024) {
+      showToast('warning', "Dosya boyutu 5MB'dan küçük olmalıdır.");
       return;
     }
 
     uploadInFlight.current = true;
     setUploading(assignmentId);
-    let progressInterval: ReturnType<typeof setInterval> | undefined;
+    const abortController = new AbortController();
+    uploadAbortControllerRef.current = abortController;
+    let uploadedFilePath: string | null = null;
+    let succeeded = false;
+
+    const cleanupUploadedSubmission = async (pathToDelete: string) => {
+      try {
+        const { error: cleanupError } = await supabase.storage
+          .from('submissions')
+          .remove([pathToDelete]);
+        if (cleanupError) {
+          log.error('Teslim dosyası temizlenemedi', cleanupError);
+        }
+      } catch (cleanupError) {
+        log.error('Teslim dosyası temizlenemedi', cleanupError);
+      }
+    };
 
     const readExistingSubmission = () =>
       supabase
@@ -267,30 +290,32 @@ export default function OdevlerPage({
         notifyAlreadySubmitted(existingSubmission);
         return;
       }
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${user.id}/${assignmentId}_${crypto.randomUUID()}.${fileExt}`;
-      const filePath = `${fileName}`;
 
-      // Fake progress animation for better UX
-      setUploadProgress(10);
-      progressInterval = setInterval(() => {
-        setUploadProgress((prev) =>
-          prev && prev < 90 ? prev + Math.random() * 15 : prev,
-        );
-      }, 300);
+      const rawUploadFile = file.type.startsWith('image/')
+        ? await compressSupportImageFile(file)
+        : file;
+      const uploadFile = normalizeImageUploadFile(rawUploadFile);
 
-      const { error: uploadError } = await supabase.storage
-        .from('submissions')
-        .upload(filePath, file);
+      if (uploadFile.size > 5 * 1024 * 1024) {
+        showToast('warning', "Dosya boyutu 5MB'dan küçük olmalıdır.");
+        return;
+      }
 
-      clearInterval(progressInterval);
-      if (uploadError) throw uploadError;
+      const fileExt =
+        uploadFile.name
+          .split('.')
+          .pop()
+          ?.toLowerCase()
+          .replace(/[^a-z0-9]/g, '') ||
+        (uploadFile.type === 'application/pdf' ? 'pdf' : 'webp');
+      const filePath = `${user.id}/${assignmentId}_${crypto.randomUUID()}.${fileExt}`;
 
-      setUploadProgress(100);
-
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from('submissions').getPublicUrl(filePath);
+      setUploadProgress(0);
+      await uploadPrivateFileWithProgress('submissions', filePath, uploadFile, {
+        onProgress: (percent) => setUploadProgress(percent),
+        signal: abortController.signal,
+      });
+      uploadedFilePath = filePath;
 
       const { data: submissionData, error: dbError } = await supabase
         .from('assignment_submissions')
@@ -299,7 +324,7 @@ export default function OdevlerPage({
             assignment_id: assignmentId,
             student_id: user.id,
             student_name: user.name,
-            file_url: publicUrl,
+            file_url: filePath,
             comment: comment,
             submitted_at: new Date().toISOString(),
           },
@@ -309,11 +334,8 @@ export default function OdevlerPage({
 
       if (dbError?.code === '23505') {
         // Another request won the race; remove only this request's unique file.
-        const { error: cleanupError } = await supabase.storage
-          .from('submissions')
-          .remove([filePath]);
-        if (cleanupError)
-          log.error('Teslim dosyası temizlenemedi', cleanupError);
+        await cleanupUploadedSubmission(uploadedFilePath);
+        uploadedFilePath = null;
         const { data: existingSubmission, error: lookupError } =
           await readExistingSubmission();
         if (lookupError) log.error('Mevcut teslim okunamadı', lookupError);
@@ -321,6 +343,9 @@ export default function OdevlerPage({
         return;
       }
       if (dbError) throw dbError;
+
+      uploadedFilePath = null;
+      succeeded = true;
 
       setTimeout(() => {
         setSubmissions((prev) => ({ ...prev, [assignmentId]: submissionData }));
@@ -330,16 +355,26 @@ export default function OdevlerPage({
         showToast('success', 'Ödev başarıyla yüklendi.');
       }, 500);
     } catch (error) {
-      log.error('Yükleme hatası', error);
-      showToast(
-        'error',
-        `Ödev yüklenirken bir hata oluştu: ${getErrorMessage(error)}`,
-      );
-      setUploadProgress(null);
+      if (uploadedFilePath) {
+        await cleanupUploadedSubmission(uploadedFilePath);
+        uploadedFilePath = null;
+      }
+      if (isUploadAbortError(error)) {
+        showToast('info', 'Yükleme iptal edildi.');
+      } else {
+        log.error('Yükleme hatası', error);
+        showToast(
+          'error',
+          `Ödev yüklenirken bir hata oluştu: ${getErrorMessage(error)}`,
+        );
+      }
     } finally {
-      clearInterval(progressInterval);
+      uploadAbortControllerRef.current = null;
       uploadInFlight.current = false;
       setUploading(null);
+      if (!succeeded) {
+        setUploadProgress(null);
+      }
     }
   };
 
@@ -618,6 +653,9 @@ export default function OdevlerPage({
             comment={comment}
             isDragging={isDragging}
             isLight={isLight}
+            onCancelUpload={() => {
+              uploadAbortControllerRef.current?.abort();
+            }}
             onClose={() => setSelectedAssignment(null)}
             onCommentChange={setComment}
             onDragLeave={handleDragLeave}

@@ -125,9 +125,7 @@ export interface Submission {
 }
 
 export type QuizQuestionType =
-  | 'multiple_choice'
-  | 'short_answer'
-  | 'open_ended';
+  'multiple_choice' | 'short_answer' | 'open_ended';
 
 export interface Quiz {
   id: string;
@@ -198,7 +196,8 @@ export interface ChatMessage {
 }
 
 export interface SupportAttachment {
-  name: string;
-  url: string;
   kind: 'image' | 'audio';
+  name: string;
+  path: string;
+  url?: string;
 }

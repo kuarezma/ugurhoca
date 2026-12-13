@@ -15,4 +15,26 @@ describe('admin sınıf düzenleme başlangıcı', () => {
     );
     expect(result.current.formData.grade).toBe('Mezun');
   });
+
+  it('openAdminMessage önceki öğrencinin görsel yolunu ve önizlemesini sıfırlar', () => {
+    const { result } = renderHook(() => useAdminModalState());
+    act(() => {
+      result.current.setAdminMsgImageUrl('stu-1/onceki.png');
+      result.current.setAdminMsgImagePreview('blob:onceki');
+    });
+    expect(result.current.adminMsgImageUrl).toBe('stu-1/onceki.png');
+
+    act(() => {
+      result.current.openAdminMessage({
+        id: 'stu-2',
+        name: 'Öğrenci B',
+        email: 'b@example.com',
+        grade: 7,
+      });
+    });
+
+    expect(result.current.adminMsgRecipient?.id).toBe('stu-2');
+    expect(result.current.adminMsgImageUrl).toBe('');
+    expect(result.current.adminMsgImagePreview).toBeNull();
+  });
 });

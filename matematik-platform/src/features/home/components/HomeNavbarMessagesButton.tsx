@@ -14,6 +14,7 @@ import {
 import { useTheme } from '@/components/ThemeProvider';
 import { supabase } from '@/lib/supabase/client';
 import {
+  cleanupSupportAttachments,
   sendSupportMessage,
   uploadSupportFiles,
   validateSupportImageFile,
@@ -143,6 +144,7 @@ export function HomeNavbarMessagesButton({
 
       setSending(true);
       setError(null);
+      let uploadedPaths: string[] = [];
 
       try {
         const {
@@ -155,8 +157,12 @@ export function HomeNavbarMessagesButton({
         }
 
         const attachments = selectedImage
-          ? await uploadSupportFiles([selectedImage], { imagesOnly: true })
+          ? await uploadSupportFiles([selectedImage], {
+              imagesOnly: true,
+              ownerUserId: userId,
+            })
           : [];
+        uploadedPaths = attachments.map((attachment) => attachment.path);
 
         const sentRow = await sendSupportMessage(
           {
@@ -168,6 +174,7 @@ export function HomeNavbarMessagesButton({
           },
           session.access_token,
         );
+        uploadedPaths = [];
 
         if (sentRow && typeof sentRow === 'object' && 'id' in sentRow) {
           appendMessage(sentRow as DashboardNotification);
@@ -185,7 +192,7 @@ export function HomeNavbarMessagesButton({
               attachments,
               image_url:
                 attachments.find((attachment) => attachment.kind === 'image')
-                  ?.url || null,
+                  ?.path || null,
               sender_id: userId,
               sender_name: userName || 'Sen',
             },
@@ -198,6 +205,9 @@ export function HomeNavbarMessagesButton({
         setDraft('');
         clearAttachment();
       } catch (sendError) {
+        if (uploadedPaths.length > 0) {
+          await cleanupSupportAttachments(uploadedPaths);
+        }
         setError(
           sendError instanceof Error
             ? sendError.message
@@ -227,9 +237,7 @@ export function HomeNavbarMessagesButton({
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={
-          unreadCount > 0
-            ? `Mesajlar: ${unreadCount} okunmamış`
-            : 'Mesajlar'
+          unreadCount > 0 ? `Mesajlar: ${unreadCount} okunmamış` : 'Mesajlar'
         }
         aria-expanded={open}
         aria-haspopup="dialog"

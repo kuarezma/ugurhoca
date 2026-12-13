@@ -284,13 +284,9 @@ export const uploadProfileAvatar = async (userId: string, file: File) => {
     throw uploadError;
   }
 
-  const {
-    data: { publicUrl },
-  } = supabase.storage.from(PROFILE_AVATAR_BUCKET).getPublicUrl(avatarPath);
+  const versionedAvatarPath = `${avatarPath}?v=${Date.now()}`;
 
-  const cacheBustedUrl = `${publicUrl}?v=${Date.now()}`;
+  await updateProfileAvatar(userId, versionedAvatarPath);
 
-  await updateProfileAvatar(userId, cacheBustedUrl);
-
-  return cacheBustedUrl;
+  return versionedAvatarPath;
 };

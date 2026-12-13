@@ -24,19 +24,26 @@ describe('avatar-upload utils', () => {
   });
 
   describe('isAvatarImage', () => {
-    it('identifies http/https URLs as valid avatar images', () => {
+    it('identifies legacy http/https URLs and private avatar paths as valid avatar images', () => {
       expect(isAvatarImage('https://example.com/avatar.jpg')).toBe(true);
       expect(isAvatarImage('http://example.com/avatar.png')).toBe(true);
       expect(isAvatarImage('HTTP://EXAMPLE.COM/AVATAR.WEBP')).toBe(true);
+      expect(isAvatarImage('user-abc-123/profile-avatar.jpg')).toBe(true);
+      expect(
+        isAvatarImage('user-abc-123/profile-avatar.jpg?v=1730000000'),
+      ).toBe(true);
     });
 
-    it('rejects invalid or non-http values', () => {
+    it('rejects invalid, emoji, preset, or traversal values', () => {
       expect(isAvatarImage(null)).toBe(false);
       expect(isAvatarImage(undefined)).toBe(false);
       expect(isAvatarImage('')).toBe(false);
+      expect(isAvatarImage('🦊')).toBe(false);
       expect(isAvatarImage('ftp://example.com/photo.jpg')).toBe(false);
       expect(isAvatarImage('data:image/png;base64,123')).toBe(false);
       expect(isAvatarImage('avatar-uuid-123')).toBe(false);
+      expect(isAvatarImage('../other/profile-avatar.jpg')).toBe(false);
+      expect(isAvatarImage('user-1/../user-2/profile-avatar.jpg')).toBe(false);
     });
   });
 
@@ -53,7 +60,9 @@ describe('avatar-upload utils', () => {
 
   describe('compressProfileAvatar', () => {
     it('throws error for non-image file type', async () => {
-      const file = new File(['text'], 'document.pdf', { type: 'application/pdf' });
+      const file = new File(['text'], 'document.pdf', {
+        type: 'application/pdf',
+      });
       await expect(compressProfileAvatar(file)).rejects.toThrow(
         'Lütfen geçerli bir görsel dosyası seçin.',
       );
@@ -83,7 +92,9 @@ describe('avatar-upload utils', () => {
 
       try {
         const file = new File(['dummy'], 'photo.jpg', { type: 'image/jpeg' });
-        await expect(compressProfileAvatar(file)).rejects.toThrow('Görsel okunamadı.');
+        await expect(compressProfileAvatar(file)).rejects.toThrow(
+          'Görsel okunamadı.',
+        );
         expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:test-image-url');
       } finally {
         global.Image = originalImage;
@@ -110,26 +121,30 @@ describe('avatar-upload utils', () => {
         drawImage: mockDrawImage,
       };
 
-      vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
-        if (tagName === 'canvas') {
-          return {
-            getContext: vi.fn().mockReturnValue(mockContext),
-            height: 0,
-            toBlob: vi.fn((callback: (blob: Blob | null) => void) => {
-              // Return a small blob within limit
-              const smallBlob = new Blob(['compressed-image'], {
-                type: 'image/jpeg',
-              });
-              callback(smallBlob);
-            }),
-            width: 0,
-          } as unknown as HTMLCanvasElement;
-        }
-        return originalCreateElement(tagName);
-      });
+      vi.spyOn(document, 'createElement').mockImplementation(
+        (tagName: string) => {
+          if (tagName === 'canvas') {
+            return {
+              getContext: vi.fn().mockReturnValue(mockContext),
+              height: 0,
+              toBlob: vi.fn((callback: (blob: Blob | null) => void) => {
+                // Return a small blob within limit
+                const smallBlob = new Blob(['compressed-image'], {
+                  type: 'image/jpeg',
+                });
+                callback(smallBlob);
+              }),
+              width: 0,
+            } as unknown as HTMLCanvasElement;
+          }
+          return originalCreateElement(tagName);
+        },
+      );
 
       try {
-        const file = new File(['valid-data'], 'photo.png', { type: 'image/png' });
+        const file = new File(['valid-data'], 'photo.png', {
+          type: 'image/png',
+        });
         const result = await compressProfileAvatar(file);
 
         expect(result).toBeInstanceOf(Blob);
@@ -155,17 +170,21 @@ describe('avatar-upload utils', () => {
       }
       global.Image = MockImage as unknown as typeof Image;
 
-      vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
-        if (tagName === 'canvas') {
-          return {
-            getContext: vi.fn().mockReturnValue(null),
-          } as unknown as HTMLCanvasElement;
-        }
-        return originalCreateElement(tagName);
-      });
+      vi.spyOn(document, 'createElement').mockImplementation(
+        (tagName: string) => {
+          if (tagName === 'canvas') {
+            return {
+              getContext: vi.fn().mockReturnValue(null),
+            } as unknown as HTMLCanvasElement;
+          }
+          return originalCreateElement(tagName);
+        },
+      );
 
       try {
-        const file = new File(['valid-data'], 'photo.webp', { type: 'image/webp' });
+        const file = new File(['valid-data'], 'photo.webp', {
+          type: 'image/webp',
+        });
         await expect(compressProfileAvatar(file)).rejects.toThrow(
           'Tarayıcı görsel sıkıştırmayı desteklemiyor.',
         );
@@ -188,22 +207,26 @@ describe('avatar-upload utils', () => {
       }
       global.Image = MockImage as unknown as typeof Image;
 
-      vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
-        if (tagName === 'canvas') {
-          return {
-            getContext: vi.fn().mockReturnValue({ drawImage: vi.fn() }),
-            height: 0,
-            toBlob: vi.fn((callback: (blob: Blob | null) => void) => {
-              callback(null);
-            }),
-            width: 0,
-          } as unknown as HTMLCanvasElement;
-        }
-        return originalCreateElement(tagName);
-      });
+      vi.spyOn(document, 'createElement').mockImplementation(
+        (tagName: string) => {
+          if (tagName === 'canvas') {
+            return {
+              getContext: vi.fn().mockReturnValue({ drawImage: vi.fn() }),
+              height: 0,
+              toBlob: vi.fn((callback: (blob: Blob | null) => void) => {
+                callback(null);
+              }),
+              width: 0,
+            } as unknown as HTMLCanvasElement;
+          }
+          return originalCreateElement(tagName);
+        },
+      );
 
       try {
-        const file = new File(['valid-data'], 'photo.avif', { type: 'image/avif' });
+        const file = new File(['valid-data'], 'photo.avif', {
+          type: 'image/avif',
+        });
         await expect(compressProfileAvatar(file)).rejects.toThrow(
           'Görsel sıkıştırılamadı.',
         );
@@ -231,22 +254,26 @@ describe('avatar-upload utils', () => {
         type: 'image/jpeg',
       });
 
-      vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
-        if (tagName === 'canvas') {
-          return {
-            getContext: vi.fn().mockReturnValue({ drawImage: vi.fn() }),
-            height: 0,
-            toBlob: vi.fn((callback: (blob: Blob | null) => void) => {
-              callback(hugeBlob);
-            }),
-            width: 0,
-          } as unknown as HTMLCanvasElement;
-        }
-        return originalCreateElement(tagName);
-      });
+      vi.spyOn(document, 'createElement').mockImplementation(
+        (tagName: string) => {
+          if (tagName === 'canvas') {
+            return {
+              getContext: vi.fn().mockReturnValue({ drawImage: vi.fn() }),
+              height: 0,
+              toBlob: vi.fn((callback: (blob: Blob | null) => void) => {
+                callback(hugeBlob);
+              }),
+              width: 0,
+            } as unknown as HTMLCanvasElement;
+          }
+          return originalCreateElement(tagName);
+        },
+      );
 
       try {
-        const file = new File(['valid-data'], 'photo.jpg', { type: 'image/jpeg' });
+        const file = new File(['valid-data'], 'photo.jpg', {
+          type: 'image/jpeg',
+        });
         await expect(compressProfileAvatar(file)).rejects.toThrow(
           'Görsel 500 KB altına indirilemedi.',
         );

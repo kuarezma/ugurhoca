@@ -1,5 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  act,
+} from '@testing-library/react';
 import ChatBubble from './ChatBubble';
 
 const mockGetClientSession = vi.fn();
@@ -14,6 +20,7 @@ vi.mock('@/lib/admin', () => ({
 }));
 
 vi.mock('@/features/home/queries', () => ({
+  cleanupSupportAttachments: vi.fn().mockResolvedValue(undefined),
   sendSupportMessage: (...args: unknown[]) => mockSendSupportMessage(...args),
   uploadSupportFiles: vi.fn().mockResolvedValue([]),
   validateSupportImageFile: vi.fn(),
@@ -134,7 +141,9 @@ describe('ChatBubble Component', () => {
     });
     fireEvent.click(triggerBtn);
 
-    const textarea = await screen.findByPlaceholderText(/Uğur Hoca'ya mesaj yaz/i);
+    const textarea = await screen.findByPlaceholderText(
+      /Uğur Hoca'ya mesaj yaz/i,
+    );
     fireEvent.change(textarea, { target: { value: 'Merhaba hocam' } });
 
     const submitBtn = screen.getByRole('button', { name: 'Gönder' });
@@ -185,7 +194,9 @@ describe('ChatBubble Component', () => {
     expect(
       await screen.findByText(/Uğur Hoca ile Sohbet/i),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Giriş Yap/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Giriş Yap/i }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /Ücretsiz Hesap Oluştur/i }),
     ).toBeInTheDocument();
@@ -238,12 +249,18 @@ describe('ChatBubble Component', () => {
     });
     fireEvent.click(triggerBtn);
 
-    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const fileInput = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
     expect(fileInput).not.toBeNull();
 
-    const pdfFile = new File(['%PDF-1.4'], 'odev.pdf', { type: 'application/pdf' });
+    const pdfFile = new File(['%PDF-1.4'], 'odev.pdf', {
+      type: 'application/pdf',
+    });
     fireEvent.change(fileInput, { target: { files: [pdfFile] } });
 
-    expect(await screen.findByText('Sadece JPG, PNG veya WebP görsel eklenebilir.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Sadece JPG, PNG veya WebP görsel eklenebilir.'),
+    ).toBeInTheDocument();
   });
 });
