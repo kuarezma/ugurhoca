@@ -8,7 +8,8 @@
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 
--- 1. support-attachments özel kovası (5 MB; yalnız kodun kabul ettiği görsel/ses türleri)
+-- 1. support-attachments özel kovası (5 MB; kodun kabul ettiği görsel/ses türleri ve
+--    taşınacak eski destek ekleri arasında bulunan PDF)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES (
   'support-attachments',
@@ -25,7 +26,8 @@ VALUES (
     'audio/ogg',
     'audio/wav',
     'audio/x-m4a',
-    'audio/aac'
+    'audio/aac',
+    'application/pdf'
   ]
 )
 ON CONFLICT (id) DO UPDATE

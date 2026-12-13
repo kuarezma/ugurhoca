@@ -17,6 +17,7 @@ const LEGACY_SUPPORT_URL_REGEX =
 const SAFE_SEGMENT_REGEX = /^[a-zA-Z0-9._-]+$/;
 
 const SUPPORT_EXT_BY_MIME = {
+  'application/pdf': 'pdf',
   'audio/aac': 'aac',
   'audio/mp4': 'm4a',
   'audio/mpeg': 'mp3',
@@ -37,6 +38,7 @@ const SUPPORT_MIME_BY_EXT = {
   mp3: 'audio/mpeg',
   mp4: 'audio/mp4',
   ogg: 'audio/ogg',
+  pdf: 'application/pdf',
   png: 'image/png',
   wav: 'audio/wav',
   webm: 'audio/webm',

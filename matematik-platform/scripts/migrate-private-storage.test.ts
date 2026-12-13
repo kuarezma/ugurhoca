@@ -458,6 +458,9 @@ describe('migrate-private-storage pure helpers', () => {
 
     expect(normalizeMimeType('audio/webm;codecs=opus')).toBe('audio/webm');
     expect(normalizeMimeType('VIDEO/WEBM; codecs=opus')).toBe('audio/webm');
+    expect(
+      resolveSupportMimeAndExt('application/pdf', 'support_x.pdf'),
+    ).toEqual({ contentType: 'application/pdf', ext: 'pdf' });
     expect(normalizeMimeType('image/jpg')).toBe('image/jpeg');
     expect(
       resolveSupportMimeAndExt('video/webm;codecs=opus', 'support_ses.webm'),

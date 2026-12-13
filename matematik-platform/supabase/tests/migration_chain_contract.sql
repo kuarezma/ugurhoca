@@ -86,6 +86,10 @@ BEGIN
         AND coalesce(array_length(allowed_mime_types, 1), 0) > 0) <> 3 THEN
     RAISE EXCEPTION 'FAIL: Özel kovaların boyut veya MIME sınırları eksik';
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'support-attachments'
+    AND allowed_mime_types @> ARRAY['image/jpeg', 'image/png', 'audio/webm', 'application/pdf']) THEN
+    RAISE EXCEPTION 'FAIL: support-attachments taşınacak dosya türlerini (PDF dahil) kabul etmeli';
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
     AND tablename = 'chat_users' AND policyname = 'chat_users_deny_clients'
     AND permissive = 'RESTRICTIVE' AND qual = 'false' AND with_check = 'false') THEN
