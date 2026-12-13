@@ -323,6 +323,8 @@ export default function AdminPage({
     resetModalState,
     selectedDoc,
     selectedQuiz,
+    setAdminMsgImagePreview,
+    setAdminMsgImageUrl,
     setAnnouncements,
     setAssignments,
     setDocuments,

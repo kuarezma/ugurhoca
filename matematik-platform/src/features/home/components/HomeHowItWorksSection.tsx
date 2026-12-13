@@ -1,3 +1,5 @@
+import { Suspense, use } from 'react';
+
 const steps = [
   {
     title: 'Konuyu öğren',
@@ -21,7 +23,34 @@ const steps = [
   },
 ];
 
-export function HomeHowItWorksSection() {
+const ZERO_QUIZZES_STEP_DESCRIPTION =
+  'Yaprak testleri ve örnek soruları çöz, çözümlerle eksik kaldığın konulara yeniden dön.';
+
+type HomeHowItWorksSectionProps = {
+  activeQuizCount?: number | null;
+  activeQuizCountPromise?: Promise<number | null>;
+};
+
+function ResolvedTestStepDescription({
+  activeQuizCountPromise,
+  defaultDescription,
+}: {
+  activeQuizCountPromise: Promise<number | null>;
+  defaultDescription: string;
+}) {
+  const resolvedCount = use(activeQuizCountPromise);
+  return (
+    <>
+      {resolvedCount === 0 ? ZERO_QUIZZES_STEP_DESCRIPTION : defaultDescription}
+    </>
+  );
+}
+
+export function HomeHowItWorksSection({
+  activeQuizCount,
+  activeQuizCountPromise,
+}: HomeHowItWorksSectionProps = {}) {
+  const hasNoActiveQuizzes = activeQuizCount === 0;
   return (
     <section
       aria-labelledby="how-it-works-title"
@@ -59,7 +88,20 @@ export function HomeHowItWorksSection() {
                 {step.title}
               </h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-secondary font-medium">
-                {step.description}
+                {step.title === 'Testlerle pekiştir' &&
+                activeQuizCountPromise ? (
+                  <Suspense fallback={step.description}>
+                    <ResolvedTestStepDescription
+                      activeQuizCountPromise={activeQuizCountPromise}
+                      defaultDescription={step.description}
+                    />
+                  </Suspense>
+                ) : step.title === 'Testlerle pekiştir' &&
+                  hasNoActiveQuizzes ? (
+                  ZERO_QUIZZES_STEP_DESCRIPTION
+                ) : (
+                  step.description
+                )}
               </p>
             </li>
           ))}

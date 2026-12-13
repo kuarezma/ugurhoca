@@ -10,9 +10,12 @@ import {
   Palette,
   Eraser,
   Loader2,
+  RefreshCw,
 } from 'lucide-react';
 import { useAccessibleModal } from '@/hooks/useAccessibleModal';
 import { useToast } from '@/components/Toast';
+import { getErrorMessage } from '@/lib/error-utils';
+import { usePrivateFileUrl } from '@/lib/storage/usePrivateFileUrl';
 import { supabase } from '@/lib/supabase/client';
 
 type SubmissionDrawingModalProps = {
@@ -48,31 +51,65 @@ export function SubmissionDrawingModal({
   const [isEraser, setIsEraser] = useState(false);
   const [hasDrawn, setHasDrawn] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [imageLoadError, setImageLoadError] = useState(false);
+  const resolvedImage = usePrivateFileUrl(
+    'submissions',
+    isOpen ? imageUrl : null,
+  );
+  const resolvedImageUrl = resolvedImage.url;
+  const loadedPathRef = useRef<string | null>(null);
+  const latestSignedUrlRef = useRef<string | null>(resolvedImageUrl);
 
-  // Initialize canvas with student image
   useEffect(() => {
-    if (!isOpen || !imageUrl) return;
+    latestSignedUrlRef.current = resolvedImageUrl;
+  }, [resolvedImageUrl]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      loadedPathRef.current = null;
+      setHasDrawn(false);
+      setImageLoadError(false);
+    }
+  }, [isOpen]);
+
+  // Kanvas yalnızca dosya YOLU değişince kurulur; imzalı URL yenilenmesi çizimi asla sıfırlamaz.
+  useEffect(() => {
+    if (!isOpen || !imageUrl || !resolvedImageUrl) return;
+    if (loadedPathRef.current === imageUrl) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    let cancelled = false;
+    setImageLoadError(false);
+
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = imageUrl;
     img.onload = () => {
+      if (cancelled) return;
       canvas.width = img.width || 800;
       canvas.height = img.height || 600;
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      loadedPathRef.current = imageUrl;
       setHasDrawn(false);
     };
-  }, [isOpen, imageUrl]);
+    img.onerror = () => {
+      if (!cancelled) {
+        setImageLoadError(true);
+      }
+    };
+    img.src = resolvedImageUrl;
+
+    return () => {
+      cancelled = true;
+    };
+  }, [imageUrl, isOpen, resolvedImageUrl]);
 
   const getCoordinates = (
     e:
-      | React.MouseEvent<HTMLCanvasElement>
-      | React.TouchEvent<HTMLCanvasElement>,
+      React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>,
   ) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
@@ -95,8 +132,7 @@ export function SubmissionDrawingModal({
 
   const startDrawing = (
     e:
-      | React.MouseEvent<HTMLCanvasElement>
-      | React.TouchEvent<HTMLCanvasElement>,
+      React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>,
   ) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -115,8 +151,7 @@ export function SubmissionDrawingModal({
 
   const draw = (
     e:
-      | React.MouseEvent<HTMLCanvasElement>
-      | React.TouchEvent<HTMLCanvasElement>,
+      React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>,
   ) => {
     if (!isDrawing) return;
     const canvas = canvasRef.current;
@@ -135,6 +170,8 @@ export function SubmissionDrawingModal({
   };
 
   const handleClear = useCallback(() => {
+    const activeUrl = latestSignedUrlRef.current;
+    if (!activeUrl) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -142,13 +179,13 @@ export function SubmissionDrawingModal({
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = imageUrl;
+    img.src = activeUrl;
     img.onload = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       setHasDrawn(false);
     };
-  }, [imageUrl]);
+  }, []);
 
   const handleDownload = () => {
     const canvas = canvasRef.current;
@@ -161,7 +198,8 @@ export function SubmissionDrawingModal({
 
   const handleCompleteAnnotation = async () => {
     setIsSaving(true);
-    let publicUrl: string | undefined = undefined;
+    let savedPath: string | undefined = undefined;
+    let uploadedPath: string | null = null;
 
     try {
       const canvas = canvasRef.current;
@@ -170,54 +208,65 @@ export function SubmissionDrawingModal({
           canvas.toBlob((b) => resolve(b), 'image/png');
         });
 
-        if (blob) {
-          const targetId = submissionId || `sub_${Date.now()}`;
-          const filePath = `annotations/${targetId}_${Date.now()}.png`;
+        if (!blob) {
+          throw new Error('Çizim görseli oluşturulamadı.');
+        }
 
-          if (supabase && typeof supabase.from === 'function') {
-            const { error: uploadError } = await supabase.storage
-              .from('submissions')
-              .upload(filePath, blob, {
-                contentType: 'image/png',
-                upsert: true,
-              });
+        const targetId = submissionId || `sub_${Date.now()}`;
+        const filePath = `annotations/${targetId}_${Date.now()}.png`;
 
-            if (!uploadError) {
-              const { data } = supabase.storage
-                .from('submissions')
-                .getPublicUrl(filePath);
-              publicUrl = data?.publicUrl;
+        const { error: uploadError } = await supabase.storage
+          .from('submissions')
+          .upload(filePath, blob, {
+            contentType: 'image/png',
+            upsert: true,
+          });
 
-              if (submissionId && publicUrl) {
-                await supabase
-                  .from('assignment_submissions')
-                  .update({ annotated_feedback_url: publicUrl })
-                  .eq('id', submissionId);
-              }
-            }
+        if (uploadError) {
+          throw uploadError;
+        }
+
+        uploadedPath = filePath;
+        savedPath = filePath;
+
+        if (submissionId) {
+          const { error: dbError } = await supabase
+            .from('assignment_submissions')
+            .update({ annotated_feedback_url: savedPath })
+            .eq('id', submissionId);
+
+          if (dbError) {
+            throw dbError;
           }
         }
       }
 
-      showToast('success', 'Çizimli geri bildirim kaydedildi.');
+      if (hasDrawn) {
+        showToast('success', 'Çizimli geri bildirim kaydedildi.');
+      } else {
+        showToast('info', 'Çizim eklenmeden inceleme tamamlandı.');
+      }
       if (onSaveFeedback) {
         onSaveFeedback(
           hasDrawn
             ? 'Ödev üzerinde işaretlemeler ve çizim notları yapıldı.'
             : 'Ödev incelendi.',
-          publicUrl,
+          savedPath,
         );
       }
       onClose();
-    } catch {
-      showToast(
-        'warning',
-        'Çizim kaydedilirken bir sorun oluştu, yerel olarak tamamlandı.',
-      );
-      if (onSaveFeedback) {
-        onSaveFeedback('Ödev üzerinde işaretlemeler ve çizim notları yapıldı.');
+    } catch (error) {
+      if (uploadedPath) {
+        try {
+          await supabase.storage.from('submissions').remove([uploadedPath]);
+        } catch {
+          // Temizlik hatası asıl kaydetme hatasını gizlememeli.
+        }
       }
-      onClose();
+      showToast(
+        'error',
+        `Çizimli geri bildirim kaydedilemedi: ${getErrorMessage(error)}`,
+      );
     } finally {
       setIsSaving(false);
     }
@@ -340,18 +389,45 @@ export function SubmissionDrawingModal({
         </div>
 
         {/* CANVAS WORKSPACE */}
-        <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-slate-100 dark:bg-slate-950/80 min-h-[400px]">
-          <canvas
-            ref={canvasRef}
-            onMouseDown={startDrawing}
-            onMouseMove={draw}
-            onMouseUp={stopDrawing}
-            onMouseLeave={stopDrawing}
-            onTouchStart={startDrawing}
-            onTouchMove={draw}
-            onTouchEnd={stopDrawing}
-            className="border border-slate-200 dark:border-slate-700/60 rounded-xl shadow-lg cursor-crosshair max-w-full max-h-[65vh] object-contain bg-white dark:bg-slate-900"
-          />
+        <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-surface-2 min-h-[400px]">
+          {resolvedImage.status === 'loading' ||
+          resolvedImage.status === 'idle' ? (
+            <div
+              role="status"
+              className="flex flex-col items-center gap-2 rounded-2xl border border-border-default bg-surface-1 px-6 py-8 text-sm text-secondary"
+            >
+              <Loader2 className="h-6 w-6 animate-spin" />
+              <span>Ödev görseli yükleniyor...</span>
+            </div>
+          ) : resolvedImage.status === 'error' || imageLoadError ? (
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-tone-danger-border bg-tone-danger-bg px-6 py-8 text-center text-sm text-tone-danger-fg">
+              <span>Ödev görseli yüklenemedi.</span>
+              <button
+                type="button"
+                onClick={() => {
+                  loadedPathRef.current = null;
+                  setImageLoadError(false);
+                  resolvedImage.retry();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-tone-danger-border bg-surface-1 px-4 py-2 text-xs font-bold text-primary hover:bg-surface-2"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Tekrar dene
+              </button>
+            </div>
+          ) : (
+            <canvas
+              ref={canvasRef}
+              onMouseDown={startDrawing}
+              onMouseMove={draw}
+              onMouseUp={stopDrawing}
+              onMouseLeave={stopDrawing}
+              onTouchStart={startDrawing}
+              onTouchMove={draw}
+              onTouchEnd={stopDrawing}
+              className="border border-border-default rounded-xl shadow-lg cursor-crosshair max-w-full max-h-[65vh] object-contain bg-surface-1"
+            />
+          )}
         </div>
 
         {/* FOOTER */}

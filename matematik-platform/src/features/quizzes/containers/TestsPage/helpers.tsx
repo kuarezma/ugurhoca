@@ -10,6 +10,7 @@ export type TestsPageProps = {
   initialQuizzes?: Quiz[];
   initialUser?: AppUser | null;
   isHydrated?: boolean;
+  initialSiteActiveQuizCount?: number | null;
 };
 
 export const hasOptionImage = (question: QuizQuestion, optionIndex: number) =>

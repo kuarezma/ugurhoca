@@ -94,10 +94,12 @@ function ContentsPageInner({
   const [documents, setDocuments] =
     useState<ContentDocument[]>(initialDocuments);
   const [searchTerm, setSearchTerm] = useState(searchFromUrl);
-  useEffect(() => {
-    setSearchTerm(searchFromUrl);
-  }, [searchFromUrl]);
   const [debouncedSearch, setDebouncedSearch] = useState(searchFromUrl);
+  useEffect(() => {
+    // URL'den gelen q geciktirilmez; 300 ms fark boş durum düğmesini söküp ilk tıklamayı yutar.
+    setSearchTerm(searchFromUrl);
+    setDebouncedSearch(searchFromUrl);
+  }, [searchFromUrl]);
   const [sortBy, setSortBy] = useState<ContentSortOrder>('newest');
   const [worksheetSortBy, setWorksheetSortBy] =
     useState<ContentSortOrder>('curriculum');

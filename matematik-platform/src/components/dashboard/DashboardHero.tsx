@@ -6,6 +6,7 @@ import {
   BookOpen,
   ChevronRight,
   Flame,
+  RefreshCw,
   Sparkles,
   Target,
   Trophy,
@@ -15,7 +16,14 @@ import type {
   DashboardTask,
   StudentProfile,
 } from '@/types/dashboard';
-import { isAvatarImage } from '@/features/profile/utils/avatar-upload';
+import {
+  isAvatarImage,
+  PROFILE_AVATAR_BUCKET,
+} from '@/features/profile/utils/avatar-upload';
+import {
+  usePrivateFileUrl,
+  useStableMediaUrl,
+} from '@/lib/storage/usePrivateFileUrl';
 
 interface DashboardHeroProps {
   goalSnapshot: DashboardGoalSnapshot;
@@ -38,6 +46,17 @@ export default function DashboardHero({
   user,
 }: DashboardHeroProps) {
   const hasImageAvatar = isAvatarImage(user.avatar_id);
+  const avatarFile = usePrivateFileUrl(
+    PROFILE_AVATAR_BUCKET,
+    hasImageAvatar ? user.avatar_id : null,
+    { allowExternalUrlFallback: true },
+  );
+  const { displayUrl: avatarDisplayUrl, handleError: handleAvatarError } =
+    useStableMediaUrl(
+      hasImageAvatar ? user.avatar_id : null,
+      avatarFile.url,
+      avatarFile.retry,
+    );
 
   return (
     <motion.section
@@ -92,13 +111,27 @@ export default function DashboardHero({
                 className="group relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-default bg-surface-2 text-4xl font-bold text-primary shadow-xl backdrop-blur-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {hasImageAvatar ? (
-                  <Image
-                    src={user.avatar_id || ''}
-                    alt={`${user.name} profil fotoğrafı`}
-                    fill
-                    sizes="96px"
-                    className="h-full w-full object-cover"
-                  />
+                  avatarFile.status === 'ready' && avatarDisplayUrl ? (
+                    <Image
+                      src={avatarDisplayUrl}
+                      alt={`${user.name} profil fotoğrafı`}
+                      fill
+                      sizes="96px"
+                      onError={handleAvatarError}
+                      unoptimized
+                      className="h-full w-full object-cover"
+                    />
+                  ) : avatarFile.status === 'error' ? (
+                    <span className="px-2 text-center text-[11px] font-semibold text-tone-danger-fg">
+                      Fotoğraf yüklenemedi
+                    </span>
+                  ) : (
+                    <span
+                      role="status"
+                      aria-label="Profil fotoğrafı yükleniyor"
+                      className="h-full w-full bg-surface-3 animate-pulse"
+                    />
+                  )
                 ) : user.avatar_id ? (
                   <span className="text-5xl">{user.avatar_id}</span>
                 ) : (
@@ -116,6 +149,16 @@ export default function DashboardHero({
               >
                 %{goalSnapshot.progressPercent}
               </span>
+              {hasImageAvatar && avatarFile.status === 'error' && (
+                <button
+                  type="button"
+                  onClick={avatarFile.retry}
+                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-tone-danger-border bg-tone-danger-bg px-2 py-0.5 text-[11px] font-semibold text-tone-danger-fg hover:bg-surface-2"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  Tekrar dene
+                </button>
+              )}
             </div>
 
             <div>

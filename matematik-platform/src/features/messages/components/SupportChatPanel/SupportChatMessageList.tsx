@@ -2,11 +2,191 @@
 
 import type { RefObject } from 'react';
 import Image from 'next/image';
-import { Calculator, Check, CheckCheck, FileText, Reply } from 'lucide-react';
+import {
+  Calculator,
+  Check,
+  CheckCheck,
+  FileText,
+  RefreshCw,
+  Reply,
+} from 'lucide-react';
 import type { ThreadMessage } from '@/features/messages/types';
 import MathText from '@/components/MathText';
+import {
+  usePrivateFileUrl,
+  useStableMediaUrl,
+} from '@/lib/storage/usePrivateFileUrl';
 import { VoiceNotePlayer } from './VoiceNotePlayer';
 import { formatTime } from './constants';
+
+function PrivateSupportImage({
+  alt,
+  onOpenLightbox,
+  src,
+}: {
+  alt: string;
+  onOpenLightbox: (imageUrl: string) => void;
+  src: string;
+}) {
+  const { retry, status, url } = usePrivateFileUrl('support-attachments', src, {
+    allowExternalUrlFallback: true,
+    allowLegacyPublicUrl: true,
+  });
+  const { displayUrl, handleError } = useStableMediaUrl(src, url, retry);
+
+  if (status === 'loading' || status === 'idle') {
+    return (
+      <div
+        role="status"
+        aria-label="Görsel yükleniyor"
+        className="mb-1.5 flex h-36 w-[220px] items-center justify-center rounded-xl border border-border-subtle bg-surface-2 text-xs text-secondary animate-pulse"
+      >
+        Görsel yükleniyor...
+      </div>
+    );
+  }
+
+  if (status === 'error' || !url || !displayUrl) {
+    return (
+      <div className="mb-1.5 flex flex-col items-start gap-1.5 rounded-xl border border-tone-danger-border bg-tone-danger-bg px-3 py-2 text-xs text-tone-danger-fg">
+        <span>Görsel yüklenemedi.</span>
+        <button
+          type="button"
+          onClick={retry}
+          className="inline-flex items-center gap-1 rounded-lg border border-tone-danger-border bg-surface-1 px-2 py-1 text-[11px] font-semibold text-primary transition hover:bg-surface-2"
+        >
+          <RefreshCw className="h-3 w-3" />
+          Tekrar dene
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpenLightbox(url)}
+      aria-label="Görseli büyüt"
+      className="mb-1.5 block overflow-hidden rounded-xl cursor-zoom-in text-left transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+    >
+      <Image
+        src={displayUrl}
+        alt={alt}
+        width={260}
+        height={190}
+        onError={handleError}
+        className="h-auto w-full max-w-[260px] rounded-xl object-cover shadow-xs"
+        unoptimized
+      />
+    </button>
+  );
+}
+
+function PrivateSupportAudio({
+  isLight,
+  isOwn,
+  src,
+}: {
+  isLight: boolean;
+  isOwn: boolean;
+  src: string;
+}) {
+  const { retry, status, url } = usePrivateFileUrl('support-attachments', src, {
+    allowLegacyPublicUrl: true,
+  });
+
+  if (status === 'loading' || status === 'idle') {
+    return (
+      <div className="my-1 rounded-xl border border-border-subtle bg-surface-2 px-3 py-2 text-xs text-secondary animate-pulse">
+        Ses kaydı hazırlanıyor...
+      </div>
+    );
+  }
+
+  if (status === 'error' || !url) {
+    return (
+      <div className="my-1 flex items-center justify-between gap-2 rounded-xl border border-tone-danger-border bg-tone-danger-bg px-3 py-2 text-xs text-tone-danger-fg">
+        <span>Ses kaydı yüklenemedi.</span>
+        <button
+          type="button"
+          onClick={retry}
+          className="inline-flex items-center gap-1 rounded-lg border border-tone-danger-border bg-surface-1 px-2 py-0.5 text-[11px] font-semibold text-primary"
+        >
+          <RefreshCw className="h-3 w-3" />
+          Tekrar dene
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <VoiceNotePlayer
+      audioUrl={url}
+      sourceKey={src}
+      onPlaybackError={retry}
+      isOwn={isOwn}
+      isLight={isLight}
+    />
+  );
+}
+
+function PrivateSupportFileLink({
+  isLight,
+  isOwn,
+  name,
+  src,
+}: {
+  isLight: boolean;
+  isOwn: boolean;
+  name: string;
+  src: string;
+}) {
+  const { retry, status, url } = usePrivateFileUrl('support-attachments', src, {
+    allowExternalUrlFallback: true,
+    allowLegacyPublicUrl: true,
+  });
+
+  if (status === 'loading' || status === 'idle') {
+    return (
+      <span className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-2 p-2 text-xs text-secondary">
+        Dosya hazırlanıyor...
+      </span>
+    );
+  }
+
+  if (status === 'error' || !url) {
+    return (
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-tone-danger-border bg-tone-danger-bg p-2 text-xs text-tone-danger-fg">
+        <span>Dosya açılamadı.</span>
+        <button
+          type="button"
+          onClick={retry}
+          className="rounded-lg border border-tone-danger-border bg-surface-1 px-2 py-0.5 text-[11px] font-semibold text-primary"
+        >
+          Tekrar dene
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`flex items-center gap-2 rounded-xl p-2 text-xs transition ${
+        isOwn
+          ? 'bg-white/15 text-white hover:bg-white/25'
+          : isLight
+            ? 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+            : 'bg-slate-700/60 text-slate-100 hover:bg-slate-700'
+      }`}
+    >
+      <FileText className="h-4 w-4 shrink-0 text-red-400" />
+      <span className="truncate font-medium flex-1">{name || 'Belge'}</span>
+    </a>
+  );
+}
 
 export type SupportChatMessageListProps = {
   listRef: RefObject<HTMLDivElement | null>;
@@ -163,68 +343,38 @@ export function SupportChatMessageList({
                   {/* Tekil veya Çoklu Görsel Eki */}
                   {message.imageUrl &&
                   !message.attachments?.some((a) => a.kind === 'image') ? (
-                    <button
-                      type="button"
-                      onClick={() => onOpenLightbox(message.imageUrl || '')}
-                      aria-label="Görseli tam ekran incele"
-                      className="mb-1.5 block overflow-hidden rounded-xl cursor-zoom-in text-left transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
-                    >
-                      <Image
-                        src={message.imageUrl}
-                        alt="Ek görsel"
-                        width={260}
-                        height={190}
-                        className="h-auto w-full max-w-[260px] rounded-xl object-cover shadow-xs"
-                        unoptimized
-                      />
-                    </button>
+                    <PrivateSupportImage
+                      src={message.imageUrl}
+                      alt="Ek görsel"
+                      onOpenLightbox={onOpenLightbox}
+                    />
                   ) : null}
 
                   {/* Ekler Listesi */}
                   {message.attachments && message.attachments.length > 0 ? (
                     <div className="mb-1.5 flex flex-col gap-1.5">
                       {message.attachments.map((att, idx) => {
+                        const ref = att.path || att.url;
                         if (att.kind === 'image') {
                           return (
-                            <button
-                              key={`${att.url}-${idx}`}
-                              type="button"
-                              onClick={() => onOpenLightbox(att.url)}
-                              aria-label="Görseli büyüt"
-                              className="block overflow-hidden rounded-xl cursor-zoom-in text-left transition hover:opacity-95"
-                            >
-                              <Image
-                                src={att.url}
-                                alt={att.name || 'Ek görsel'}
-                                width={260}
-                                height={190}
-                                className="h-auto w-full max-w-[260px] rounded-xl object-cover shadow-xs"
-                                unoptimized
-                              />
-                            </button>
+                            <PrivateSupportImage
+                              key={`${ref}-${idx}`}
+                              src={ref}
+                              alt={att.name || 'Ek görsel'}
+                              onOpenLightbox={onOpenLightbox}
+                            />
                           );
                         }
 
                         if (att.kind === 'file') {
                           return (
-                            <a
-                              key={`${att.url}-${idx}`}
-                              href={att.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`flex items-center gap-2 rounded-xl p-2 text-xs transition ${
-                                isOwn
-                                  ? 'bg-white/15 text-white hover:bg-white/25'
-                                  : isLight
-                                    ? 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                                    : 'bg-slate-700/60 text-slate-100 hover:bg-slate-700'
-                              }`}
-                            >
-                              <FileText className="h-4 w-4 shrink-0 text-red-400" />
-                              <span className="truncate font-medium flex-1">
-                                {att.name || 'Belge'}
-                              </span>
-                            </a>
+                            <PrivateSupportFileLink
+                              key={`${ref}-${idx}`}
+                              src={ref}
+                              name={att.name || 'Belge'}
+                              isOwn={isOwn}
+                              isLight={isLight}
+                            />
                           );
                         }
 
@@ -235,8 +385,8 @@ export function SupportChatMessageList({
 
                   {/* Sesli Mesaj Oynatıcısı */}
                   {message.audioUrl && (
-                    <VoiceNotePlayer
-                      audioUrl={message.audioUrl}
+                    <PrivateSupportAudio
+                      src={message.audioUrl}
                       isOwn={isOwn}
                       isLight={isLight}
                     />

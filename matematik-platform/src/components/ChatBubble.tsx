@@ -13,6 +13,7 @@ import { supabase } from '@/lib/supabase/client';
 import { isAdminEmail } from '@/lib/admin';
 import { getClientSession } from '@/lib/auth-client';
 import {
+  cleanupSupportAttachments,
   sendSupportMessage,
   uploadSupportFiles,
 } from '@/features/home/queries';
@@ -32,6 +33,24 @@ import { ChatBubbleTrigger } from './ChatBubble/ChatBubbleTrigger';
 import { ChatBubbleModal } from './ChatBubble/ChatBubbleModal';
 import { useChatBubbleTyping } from './ChatBubble/useChatBubbleTyping';
 import { useChatBubbleAttachments } from './ChatBubble/useChatBubbleAttachments';
+
+class ServerResponseError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ServerResponseError';
+    this.status = status;
+  }
+}
+
+const isServerRejectionError = (error: unknown): boolean => {
+  if (!error || typeof error !== 'object') {
+    return false;
+  }
+  const status = (error as { status?: unknown }).status;
+  return typeof status === 'number' && status >= 400 && status < 600;
+};
 
 export default function ChatBubble() {
   const pathname = usePathname();
@@ -365,21 +384,27 @@ export default function ChatBubble() {
 
     setSending(true);
     setSendError(null);
+    let uploadedPaths: string[] = [];
     try {
       const session = await getClientSession();
       if (!session?.access_token) {
         throw new Error('Oturum açmanız gerekiyor.');
       }
       const attachments =
-        selectedFiles.length > 0 ? await uploadSupportFiles(selectedFiles) : [];
-      const imageUrl =
-        attachments.find((attachment) => attachment.kind === 'image')?.url ||
+        selectedFiles.length > 0
+          ? await uploadSupportFiles(selectedFiles, {
+              ownerUserId: selectedStudentId,
+            })
+          : [];
+      uploadedPaths = attachments.map((attachment) => attachment.path);
+      const imagePath =
+        attachments.find((attachment) => attachment.kind === 'image')?.path ||
         null;
 
       const response = await fetch('/api/admin-message', {
         body: JSON.stringify({
           attachments,
-          image_url: imageUrl,
+          image_url: imagePath,
           message: text,
           sender_id: currentUser?.id,
           sender_name: 'Uğur Hoca',
@@ -395,14 +420,23 @@ export default function ChatBubble() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.error || 'Mesaj gönderilemedi.');
+        throw new ServerResponseError(
+          errorData?.error || 'Mesaj gönderilemedi.',
+          typeof response.status === 'number' ? response.status : 500,
+        );
       }
 
+      uploadedPaths = [];
       setDraft('');
       clearAttachments();
       await fetchAdminThread();
       if (currentUser) void loadAdminMessages(currentUser.id);
     } catch (err) {
+      if (uploadedPaths.length > 0 && isServerRejectionError(err)) {
+        await cleanupSupportAttachments(uploadedPaths);
+        uploadedPaths = [];
+        clearAttachments();
+      }
       setSendError(
         err instanceof Error ? err.message : 'Mesaj gönderilirken hata oluştu.',
       );
@@ -420,6 +454,7 @@ export default function ChatBubble() {
 
     setSending(true);
     setSendError(null);
+    let uploadedPaths: string[] = [];
     try {
       const session = await getClientSession();
       if (!session?.access_token) {
@@ -427,7 +462,12 @@ export default function ChatBubble() {
       }
 
       const attachments =
-        selectedFiles.length > 0 ? await uploadSupportFiles(selectedFiles) : [];
+        selectedFiles.length > 0
+          ? await uploadSupportFiles(selectedFiles, {
+              ownerUserId: currentUser.id,
+            })
+          : [];
+      uploadedPaths = attachments.map((attachment) => attachment.path);
 
       const sentRow = await sendSupportMessage(
         {
@@ -439,6 +479,7 @@ export default function ChatBubble() {
         },
         session.access_token,
       );
+      uploadedPaths = [];
 
       if (sentRow && typeof sentRow === 'object' && 'id' in sentRow) {
         appendStudentMessage(sentRow as DashboardNotification);
@@ -461,6 +502,11 @@ export default function ChatBubble() {
       clearAttachments();
       void refetchStudentMessages();
     } catch (err) {
+      if (uploadedPaths.length > 0 && isServerRejectionError(err)) {
+        await cleanupSupportAttachments(uploadedPaths);
+        uploadedPaths = [];
+        clearAttachments();
+      }
       setSendError(
         err instanceof Error ? err.message : 'Mesaj gönderilirken hata oluştu.',
       );
@@ -475,6 +521,7 @@ export default function ChatBubble() {
       if (!currentUser) return;
       setSending(true);
       setSendError(null);
+      let uploadedPaths: string[] = [];
 
       try {
         const session = await getClientSession();
@@ -482,9 +529,16 @@ export default function ChatBubble() {
           throw new Error('Oturum açmanız gerekiyor.');
         }
 
-        const uploaded = await uploadSupportFiles([audioFile]);
+        const ownerUserId =
+          currentUser.isAdmin && selectedStudentId
+            ? selectedStudentId
+            : currentUser.id;
+        const uploaded = await uploadSupportFiles([audioFile], {
+          ownerUserId,
+        });
         const audioAttachment = uploaded[0];
         if (!audioAttachment) throw new Error('Ses kaydı yüklenemedi.');
+        uploadedPaths = [audioAttachment.path];
 
         if (currentUser.isAdmin && selectedStudentId) {
           const response = await fetch('/api/admin-message', {
@@ -505,8 +559,12 @@ export default function ChatBubble() {
           });
 
           if (!response.ok) {
-            throw new Error('Sesli mesaj gönderilemedi.');
+            throw new ServerResponseError(
+              'Sesli mesaj gönderilemedi.',
+              typeof response.status === 'number' ? response.status : 500,
+            );
           }
+          uploadedPaths = [];
           await fetchAdminThread();
         } else {
           const sentRow = await sendSupportMessage(
@@ -519,6 +577,7 @@ export default function ChatBubble() {
             },
             session.access_token,
           );
+          uploadedPaths = [];
 
           if (sentRow && typeof sentRow === 'object' && 'id' in sentRow) {
             appendStudentMessage(sentRow as DashboardNotification);
@@ -526,6 +585,10 @@ export default function ChatBubble() {
           void refetchStudentMessages();
         }
       } catch (err) {
+        if (uploadedPaths.length > 0 && isServerRejectionError(err)) {
+          await cleanupSupportAttachments(uploadedPaths);
+          uploadedPaths = [];
+        }
         setSendError(
           err instanceof Error ? err.message : 'Sesli mesaj gönderilemedi.',
         );

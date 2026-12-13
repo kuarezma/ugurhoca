@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
 import { toDisplayGrade } from '@/lib/grade';
-import { useState } from "react";
+import { useState } from 'react';
 import type {
   AdminAnnouncement,
   AdminAssignment,
@@ -10,18 +10,18 @@ import type {
   AdminModalType,
   AdminQuiz,
   AdminUser,
-} from "@/features/admin/types";
+} from '@/features/admin/types';
 
 type OpenableAdminModalType =
-  | "announcement"
-  | "editAnnouncement"
-  | "document"
-  | "assignment"
-  | "sendDoc"
-  | "quiz"
-  | "editQuiz"
-  | "addQuestion"
-  | "importQuestions";
+  | 'announcement'
+  | 'editAnnouncement'
+  | 'document'
+  | 'assignment'
+  | 'sendDoc'
+  | 'quiz'
+  | 'editQuiz'
+  | 'addQuestion'
+  | 'importQuestions';
 
 export function useAdminModalState() {
   const [showSubmissionsModal, setShowSubmissionsModal] = useState(false);
@@ -29,28 +29,26 @@ export function useAdminModalState() {
     useState<AdminAssignment | null>(null);
   const [selectedQuiz, setSelectedQuiz] = useState<AdminQuiz | null>(null);
   const [showModal, setShowModal] = useState(false);
-  const [modalType, setModalType] = useState<AdminModalType>("announcement");
+  const [modalType, setModalType] = useState<AdminModalType>('announcement');
   const [formData, setFormData] = useState<AdminFormState>({});
   const [selectedDoc, setSelectedDoc] = useState<AdminDocument | null>(null);
   const [editingAnnouncement, setEditingAnnouncement] =
     useState<AdminAnnouncement | null>(null);
   const [editingUser, setEditingUser] = useState<AdminUser | null>(null);
   const [editingDoc, setEditingDoc] = useState<AdminDocument | null>(null);
-  const [adminMsgRecipient, setAdminMsgRecipient] =
-    useState<AdminUser | null>(null);
-  const [adminMsgTitle, setAdminMsgTitle] = useState("");
-  const [adminMsgText, setAdminMsgText] = useState("");
-  const [adminMsgImageUrl, setAdminMsgImageUrl] = useState("");
+  const [adminMsgRecipient, setAdminMsgRecipient] = useState<AdminUser | null>(
+    null,
+  );
+  const [adminMsgTitle, setAdminMsgTitle] = useState('');
+  const [adminMsgText, setAdminMsgText] = useState('');
+  const [adminMsgImageUrl, setAdminMsgImageUrl] = useState('');
   const [adminMsgImagePreview, setAdminMsgImagePreview] = useState<
     string | null
   >(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const openModal = (
-    type: OpenableAdminModalType,
-    doc?: AdminDocument,
-  ) => {
+  const openModal = (type: OpenableAdminModalType, doc?: AdminDocument) => {
     setModalType(type);
     if (doc) {
       setSelectedDoc(doc);
@@ -74,7 +72,7 @@ export function useAdminModalState() {
   ) => {
     setEditingAnnouncement(announcement);
     setFormData(nextFormData);
-    setModalType("editAnnouncement");
+    setModalType('editAnnouncement');
     setShowModal(true);
   };
 
@@ -84,7 +82,7 @@ export function useAdminModalState() {
   ) => {
     setEditingDoc(document);
     setFormData(nextFormData);
-    setModalType("editDocument");
+    setModalType('editDocument');
     setShowModal(true);
   };
 
@@ -92,24 +90,26 @@ export function useAdminModalState() {
     setEditingUser(user);
     setFormData({
       grade: toDisplayGrade(user.grade),
-      name: user.name || "",
+      name: user.name || '',
     });
-    setModalType("editUser");
+    setModalType('editUser');
     setShowModal(true);
   };
 
   const openAdminMessage = (recipient: AdminUser) => {
     setAdminMsgRecipient(recipient);
-    setAdminMsgTitle("");
-    setAdminMsgText("");
-    setModalType("adminMessage");
+    setAdminMsgTitle('');
+    setAdminMsgText('');
+    setAdminMsgImageUrl('');
+    setAdminMsgImagePreview(null);
+    setModalType('adminMessage');
     setShowModal(true);
   };
 
   const openEditQuiz = (quiz: AdminQuiz, nextFormData: AdminFormState) => {
     setSelectedQuiz(quiz);
     setFormData(nextFormData);
-    setModalType("editQuiz");
+    setModalType('editQuiz');
     setShowModal(true);
   };
 
@@ -137,9 +137,9 @@ export function useAdminModalState() {
     setEditingDoc(null);
     setSelectedQuiz(null);
     setAdminMsgRecipient(null);
-    setAdminMsgTitle("");
-    setAdminMsgText("");
-    setAdminMsgImageUrl("");
+    setAdminMsgTitle('');
+    setAdminMsgText('');
+    setAdminMsgImageUrl('');
     setAdminMsgImagePreview(null);
   };
 

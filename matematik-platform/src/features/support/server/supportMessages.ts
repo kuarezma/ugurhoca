@@ -1,7 +1,35 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 import { getResendApiKey } from '@/lib/env.server';
+import { isSafeStorageObjectPath } from '@/lib/storage/private-files';
 import type { SupportAttachment } from '@/types';
+
+export const validateSupportAttachmentsOwnership = (
+  attachments: SupportAttachment[],
+  verifiedUserId: string,
+  options: { isAdmin?: boolean } = {},
+): { message?: string; ok: boolean } => {
+  for (const attachment of attachments) {
+    if (!isSafeStorageObjectPath(attachment.path)) {
+      return {
+        message: 'Geçersiz ek dosya yolu.',
+        ok: false,
+      };
+    }
+
+    if (!options.isAdmin) {
+      const folderOwner = attachment.path.split('/')[0];
+      if (!verifiedUserId || folderOwner !== verifiedUserId) {
+        return {
+          message: 'Yalnızca kendi yüklediğiniz ekleri gönderebilirsiniz.',
+          ok: false,
+        };
+      }
+    }
+  }
+
+  return { ok: true };
+};
 
 type SupportBody = {
   attachments: SupportAttachment[];
@@ -121,8 +149,7 @@ export const recordSelfCopyForStudent = async (
     .filter(Boolean)
     .join(', ');
   const messageText =
-    payload.text ||
-    (attachmentNames ? `[Dosya eki: ${attachmentNames}]` : '');
+    payload.text || (attachmentNames ? `[Dosya eki: ${attachmentNames}]` : '');
 
   const { data, error } = await supabase
     .from('notifications')
@@ -132,7 +159,7 @@ export const recordSelfCopyForStudent = async (
         message: messageText,
         metadata: {
           attachments: payload.attachments,
-          image_url: firstImage?.url || null,
+          image_url: firstImage?.path || firstImage?.url || null,
           sender_id: payload.sender_id,
           sender_name: payload.sender_name || 'Sen',
         },

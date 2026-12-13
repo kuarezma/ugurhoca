@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { Suspense, use, useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -30,6 +30,8 @@ import {
 
 type HomeHeroSectionProps = {
   user?: AppUser | null;
+  activeQuizCount?: number | null;
+  activeQuizCountPromise?: Promise<number | null>;
   weeklyItems?: readonly CurriculumCardInput[];
   summary?: AuthenticatedHomeSummary | null;
   summaryStatus?: HomeSummaryStatus;
@@ -187,8 +189,45 @@ function StudyHeroSkeleton({ visible }: { visible: boolean }) {
   );
 }
 
+function OnlineTestsAccessLink({
+  user,
+  activeQuizCount,
+}: {
+  user?: AppUser | null;
+  activeQuizCount?: number | null;
+}) {
+  return (
+    <AccessLink
+      title="Çevrim içi testler"
+      subtitle={
+        activeQuizCount === 0
+          ? 'Yakında · Yeni testler hazırlanıyor'
+          : user
+            ? 'Kendini dene'
+            : 'Giriş yaparak çöz'
+      }
+      href={activeQuizCount === 0 ? '/icerikler?type=yaprak-test' : '/testler'}
+      icon={ClipboardCheck}
+      tone="success"
+    />
+  );
+}
+
+function ResolvedOnlineTestsAccessLink({
+  user,
+  activeQuizCountPromise,
+}: {
+  user?: AppUser | null;
+  activeQuizCountPromise: Promise<number | null>;
+}) {
+  const resolvedCount = use(activeQuizCountPromise);
+  return <OnlineTestsAccessLink user={user} activeQuizCount={resolvedCount} />;
+}
+
 export function HomeHeroSection({
   user,
+  activeQuizCount,
+  activeQuizCountPromise,
   weeklyItems,
   summary,
   summaryStatus,
@@ -470,13 +509,26 @@ export function HomeHeroSection({
                 href={topicsHref}
                 icon={BookOpen}
               />
-              <AccessLink
-                title="Çevrim içi testler"
-                subtitle={user ? 'Kendini dene' : 'Giriş yaparak çöz'}
-                href="/testler"
-                icon={ClipboardCheck}
-                tone="success"
-              />
+              {activeQuizCountPromise ? (
+                <Suspense
+                  fallback={
+                    <OnlineTestsAccessLink
+                      user={user}
+                      activeQuizCount={activeQuizCount ?? null}
+                    />
+                  }
+                >
+                  <ResolvedOnlineTestsAccessLink
+                    user={user}
+                    activeQuizCountPromise={activeQuizCountPromise}
+                  />
+                </Suspense>
+              ) : (
+                <OnlineTestsAccessLink
+                  user={user}
+                  activeQuizCount={activeQuizCount}
+                />
+              )}
             </div>
             <div className="grid grid-cols-2 gap-3.5">
               <SafeLink

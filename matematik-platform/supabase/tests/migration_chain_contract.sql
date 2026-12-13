@@ -57,8 +57,38 @@ BEGIN
     RAISE EXCEPTION 'FAIL: assignment_submissions tablosunda tam 1 permissive INSERT politikası olmalı';
   END IF;
   IF (SELECT jsonb_object_agg(id, public) FROM storage.buckets) <>
-    '{"documents":true,"submissions":false,"avatars":true,"quiz-images":true}'::jsonb THEN
+    '{"documents":true,"submissions":false,"avatars":false,"quiz-images":true,"support-attachments":false}'::jsonb THEN
     RAISE EXCEPTION 'FAIL: Bucket sözleşmesi';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'storage'
+    AND tablename = 'objects'
+    AND policyname IN ('avatars_public_select', 'documents_support_upload')) THEN
+    RAISE EXCEPTION 'FAIL: Kapatılan public storage politikası hala aktif';
+  END IF;
+  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'storage'
+      AND tablename = 'objects'
+      AND policyname IN (
+        'support_attachments_insert_own_or_admin',
+        'support_attachments_select_own_or_admin',
+        'support_attachments_delete_admin',
+        'support_attachments_student_delete_orphan',
+        'avatars_select_own_or_admin',
+        'submissions_admin_annotations_insert',
+        'submissions_admin_annotations_update',
+        'submissions_admin_annotations_delete',
+        'submissions_student_select_own_annotation'
+      )) <> 9 THEN
+    RAISE EXCEPTION 'FAIL: Özel depolama politikaları eksik';
+  END IF;
+  IF (SELECT count(*) FROM storage.buckets
+      WHERE id IN ('support-attachments', 'avatars', 'submissions')
+        AND file_size_limit IS NOT NULL
+        AND coalesce(array_length(allowed_mime_types, 1), 0) > 0) <> 3 THEN
+    RAISE EXCEPTION 'FAIL: Özel kovaların boyut veya MIME sınırları eksik';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'support-attachments'
+    AND allowed_mime_types @> ARRAY['image/jpeg', 'image/png', 'audio/webm', 'application/pdf']) THEN
+    RAISE EXCEPTION 'FAIL: support-attachments taşınacak dosya türlerini (PDF dahil) kabul etmeli';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
     AND tablename = 'chat_users' AND policyname = 'chat_users_deny_clients'

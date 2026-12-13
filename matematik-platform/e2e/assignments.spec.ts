@@ -142,13 +142,31 @@ async function seedStudentAuthAndAssignmentRoutes(page: Page) {
     });
   });
 
-  await page.route('**/storage/v1/object/submissions/**', async (route) => {
+  // İki adımlı yükleme: POST imzalı adres üretir, PUT dosyayı gönderir.
+  await page.route(
+    '**/storage/v1/object/upload/sign/submissions/**',
+    async (route) => {
+      const url = new URL(route.request().url());
+      const objectPath = url.pathname.split('/upload/sign/')[1];
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(
+          route.request().method() === 'PUT'
+            ? { Key: objectPath }
+            : {
+                url: `/object/upload/sign/${objectPath}?token=e2e-upload-token`,
+              },
+        ),
+      });
+    },
+  );
+
+  await page.route('**/storage/v1/object/sign/submissions**', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({
-        Key: `submissions/${TEST_STUDENT_USER.id}/cozum.png`,
-      }),
+      body: JSON.stringify([]),
     });
   });
 
@@ -195,6 +213,17 @@ test.describe('3. Ödev Teslim Akışı', () => {
       .getByPlaceholder(/Ödevle ilgili eklemek istediğin bir şey var mı/i)
       .fill('Tüm soruları çözdüm hocam.');
 
+    const uploadRequest = page.waitForRequest(
+      (request) =>
+        request.method() === 'PUT' &&
+        request.url().includes('/object/upload/sign/submissions/'),
+    );
+    const saveRequest = page.waitForRequest(
+      (request) =>
+        request.method() === 'POST' &&
+        request.url().includes('/rest/v1/assignment_submissions'),
+    );
+
     const fileInput = modal.locator('input[type="file"]');
     await fileInput.setInputFiles({
       name: 'cozum.png',
@@ -206,5 +235,14 @@ test.describe('3. Ödev Teslim Akışı', () => {
     });
 
     await expect(page.getByText('Teslim edildi').first()).toBeVisible();
+
+    const uploadedPath = decodeURIComponent(
+      new URL((await uploadRequest).url()).pathname.split('/submissions/')[1],
+    );
+    const savedBody = (await saveRequest).postDataJSON();
+    const savedRow = Array.isArray(savedBody) ? savedBody[0] : savedBody;
+    expect(uploadedPath.startsWith(`${TEST_STUDENT_USER.id}/`)).toBe(true);
+    // Kayda herkese açık adres değil, özel depodaki yol yazılır.
+    expect(savedRow.file_url).toBe(uploadedPath);
   });
 });

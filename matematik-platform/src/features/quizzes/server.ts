@@ -14,6 +14,7 @@ type InitialTestsPageData = {
   initialQuizzes: Quiz[];
   initialUser: AppUser | null;
   isHydrated: boolean;
+  initialSiteActiveQuizCount: number | null;
 };
 
 export const loadInitialTestsPageData =
@@ -31,6 +32,7 @@ export const loadInitialTestsPageData =
         initialQuizzes: [],
         initialUser: skeleton,
         isHydrated: false,
+        initialSiteActiveQuizCount: null,
       };
     }
 
@@ -50,11 +52,40 @@ export const loadInitialTestsPageData =
       query = query.eq('grade', toStoredGrade(verifiedUser.grade));
     }
 
-    const { data } = await query;
+    const [quizzesResult, siteCountResult] = await Promise.all([
+      query,
+      verifiedUser.isAdmin
+        ? Promise.resolve(null)
+        : supabase.from('quizzes').select('id').eq('is_active', true).limit(1),
+    ]);
+
+    if (quizzesResult.error) {
+      return {
+        initialQuizzes: [],
+        initialUser,
+        isHydrated: false,
+        initialSiteActiveQuizCount: null,
+      };
+    }
+
+    const initialQuizzes = (quizzesResult.data || []) as Quiz[];
+    let initialSiteActiveQuizCount: number | null = null;
+    if (verifiedUser.isAdmin) {
+      initialSiteActiveQuizCount = initialQuizzes.length;
+    } else if (initialQuizzes.length > 0) {
+      initialSiteActiveQuizCount = initialQuizzes.length;
+    } else if (
+      siteCountResult &&
+      !siteCountResult.error &&
+      Array.isArray(siteCountResult.data)
+    ) {
+      initialSiteActiveQuizCount = siteCountResult.data.length;
+    }
 
     return {
-      initialQuizzes: (data || []) as Quiz[],
+      initialQuizzes,
       initialUser,
       isHydrated: true,
+      initialSiteActiveQuizCount,
     };
   };

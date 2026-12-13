@@ -62,6 +62,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  serverExternalPackages: ['exceljs'],
   experimental: {
     // Next 15+ varsayilani `dynamic: 0`: cerez okuyan (dinamik) her rota icin
     // istemci router onbellegi aninda bayatliyor. Bu yuzden az once ayrildigin
@@ -83,7 +84,6 @@ const nextConfig = {
       'clsx',
       'tailwind-merge',
       'zod',
-      'exceljs',
       'canvas-confetti',
     ],
   },

@@ -1,13 +1,29 @@
 import type { DashboardNotification } from '@/types/dashboard';
-import type { MessageAttachment, MessageReplyReference } from '@/features/messages/types';
+import type {
+  MessageAttachment,
+  MessageReplyReference,
+} from '@/features/messages/types';
 
 export type ParsedSupportPayload = {
   sender_id: string;
   sender_name: string;
   sender_email?: string;
   text: string;
-  attachments?: { kind?: string; name: string; url: string }[];
+  attachments?: { kind?: string; name: string; path?: string; url?: string }[];
 };
+
+export function getSupportAttachmentRef(item: {
+  path?: string | null;
+  url?: string | null;
+}): string | null {
+  if (typeof item.path === 'string' && item.path.trim()) {
+    return item.path.trim();
+  }
+  if (typeof item.url === 'string' && item.url.trim()) {
+    return item.url.trim();
+  }
+  return null;
+}
 
 export function parseSupportPayload(raw: string): ParsedSupportPayload | null {
   try {
@@ -25,18 +41,27 @@ export function getAttachmentsFromNotification(
 
   const result: MessageAttachment[] = [];
   for (const item of rawList) {
-    if (
-      item &&
-      typeof item === 'object' &&
-      'url' in item &&
-      typeof (item as { url?: string }).url === 'string'
-    ) {
-      const rawObj = item as { kind?: string; name?: string; url: string; size?: number };
-      const kind = rawObj.kind === 'audio' ? 'audio' : rawObj.kind === 'file' ? 'file' : 'image';
+    if (item && typeof item === 'object') {
+      const rawObj = item as {
+        kind?: string;
+        name?: string;
+        path?: string;
+        url?: string;
+        size?: number;
+      };
+      const ref = getSupportAttachmentRef(rawObj);
+      if (!ref) continue;
+      const kind =
+        rawObj.kind === 'audio'
+          ? 'audio'
+          : rawObj.kind === 'file'
+            ? 'file'
+            : 'image';
       result.push({
         kind,
         name: rawObj.name || (kind === 'audio' ? 'Sesli Mesaj' : 'Ek'),
-        url: rawObj.url,
+        ...(rawObj.path ? { path: rawObj.path } : {}),
+        url: ref,
         size: rawObj.size,
       });
     }

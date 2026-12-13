@@ -95,10 +95,7 @@ try {
 
   await database.exec(
     await readFile(
-      resolve(
-        projectRoot,
-        'supabase/tests/full_chain_student_isolation.sql',
-      ),
+      resolve(projectRoot, 'supabase/tests/full_chain_student_isolation.sql'),
       'utf8',
     ),
   );
@@ -140,18 +137,68 @@ try {
     return result;
   }
   const before = await snapshot();
+  assert.equal(
+    before.buckets.find((bucket) => bucket.id === 'avatars')?.public,
+    false,
+    'İkinci F0-A göçü avatars kovasını kapatmış olmalı',
+  );
+  // 20260401000000 canlıda uygulanmış göç olduğundan değiştirilmez;
+  // 20261213130000 göçünün bilinçli kapattığı avatars.public farkı en dar biçimde tanınır.
+  const baseRepairRaw = await readFile(
+    resolve(
+      projectRoot,
+      'supabase/migrations/20260401000000_restore_base_schema.sql',
+    ),
+    'utf8',
+  );
+  const avatarsExpectedLine = "        ('avatars', true),";
+  assert.ok(
+    baseRepairRaw.includes(avatarsExpectedLine),
+    '20260401000000_restore_base_schema.sql içinde avatars public denetimi bulunmalı',
+  );
+  const baseRepairAdapted = baseRepairRaw.replace(
+    avatarsExpectedLine,
+    "        ('avatars', false),",
+  );
   const repairs = [
-    '20260401000000_restore_base_schema.sql',
-    '20261110110000_unify_admin_email_and_live_lesson_docs.sql',
+    {
+      name: '20260401000000_restore_base_schema.sql',
+      sql: baseRepairAdapted,
+    },
+    {
+      name: '20261110110000_unify_admin_email_and_live_lesson_docs.sql',
+      sql: await readFile(
+        resolve(
+          projectRoot,
+          'supabase/migrations/20261110110000_unify_admin_email_and_live_lesson_docs.sql',
+        ),
+        'utf8',
+      ),
+    },
+    {
+      name: '20261213120000_private_storage_buckets.sql',
+      sql: await readFile(
+        resolve(
+          projectRoot,
+          'supabase/migrations/20261213120000_private_storage_buckets.sql',
+        ),
+        'utf8',
+      ),
+    },
+    {
+      name: '20261213130000_close_public_storage.sql',
+      sql: await readFile(
+        resolve(
+          projectRoot,
+          'supabase/migrations/20261213130000_close_public_storage.sql',
+        ),
+        'utf8',
+      ),
+    },
   ];
   for (let pass = 0; pass < 2; pass++) {
-    for (const file of repairs) {
-      await database.exec(
-        await readFile(
-          resolve(projectRoot, 'supabase/migrations', file),
-          'utf8',
-        ),
-      );
+    for (const repair of repairs) {
+      await database.exec(repair.sql);
     }
     assert.deepEqual(
       await snapshot(),
@@ -167,6 +214,175 @@ try {
   );
   console.log(
     'PASS repair idempotence and populated schema preservation (2 replays)',
+  );
+
+  // F0-A göçleri politika eksikliğinde veya sahiplik hatasında sessizce geçmemeli.
+  const privateStorageSql = await readFile(
+    resolve(
+      projectRoot,
+      'supabase/migrations/20261213120000_private_storage_buckets.sql',
+    ),
+    'utf8',
+  );
+  const closePublicSql = await readFile(
+    resolve(
+      projectRoot,
+      'supabase/migrations/20261213130000_close_public_storage.sql',
+    ),
+    'utf8',
+  );
+
+  // 1) Eksik zorunlu politika varsa göç 1 RAISE EXCEPTION ile başarısız olur.
+  await database.exec(
+    'DROP POLICY submissions_admin_select ON storage.objects',
+  );
+  await assert.rejects(
+    database.exec(privateStorageSql),
+    /Eksik storage\.objects politikası: submissions_admin_select/,
+  );
+  await database.exec('ROLLBACK');
+  // Politikayı geri yükle
+  await database.exec(`
+    CREATE POLICY submissions_admin_select ON storage.objects
+      FOR SELECT TO authenticated
+      USING (bucket_id = 'submissions' AND (SELECT public.is_admin_email()));
+  `);
+
+  // 2) storage.objects sahibi olmayan rol çalıştırırsa insufficient_privilege yutulmaz.
+  await database.exec(`
+    CREATE ROLE f0a_non_owner;
+    GRANT USAGE ON SCHEMA storage, public TO f0a_non_owner;
+    GRANT SELECT, INSERT, UPDATE ON storage.buckets TO f0a_non_owner;
+    GRANT SELECT ON storage.objects TO f0a_non_owner;
+    GRANT CREATE ON SCHEMA public TO f0a_non_owner;
+    ALTER FUNCTION public.is_support_attachment_referenced(text) OWNER TO f0a_non_owner;
+  `);
+  await database.exec('SET ROLE f0a_non_owner');
+  await assert.rejects(
+    database.exec(privateStorageSql),
+    /must be owner of (?:table|relation) objects/i,
+  );
+  await database.exec('ROLLBACK');
+  await database.exec('RESET ROLE');
+  await database.exec(`
+    CREATE POLICY "avatars_public_select" ON storage.objects
+      FOR SELECT USING (bucket_id = 'avatars');
+  `);
+  await database.exec('SET ROLE f0a_non_owner');
+  await assert.rejects(
+    database.exec(closePublicSql),
+    /must be owner of (?:table|relation) objects/i,
+  );
+  await database.exec('ROLLBACK');
+  await database.exec('RESET ROLE');
+  await database.exec('DROP POLICY "avatars_public_select" ON storage.objects');
+  await database.exec(
+    'ALTER FUNCTION public.is_support_attachment_referenced(text) OWNER TO postgres',
+  );
+
+  // 3) Göç 2 sonuç denetimi, public=true veya kapanması gereken politika duruyorsa hata verir.
+  const closeVerifyStart = closePublicSql.lastIndexOf('DO $$');
+  const closeVerifyEnd = closePublicSql.indexOf('END $$;', closeVerifyStart);
+  assert.ok(
+    closeVerifyStart >= 0 && closeVerifyEnd > closeVerifyStart,
+    '20261213130000 göçünde sonuç denetimi bloğu bulunmalı',
+  );
+  const closeVerifyBlock = closePublicSql.slice(
+    closeVerifyStart,
+    closeVerifyEnd + 'END $$;'.length,
+  );
+  await database.exec('BEGIN');
+  await database.exec(
+    "UPDATE storage.buckets SET public = true WHERE id = 'avatars'",
+  );
+  await assert.rejects(database.exec(closeVerifyBlock), /avatars kovası özel/);
+  await database.exec('ROLLBACK');
+
+  await database.exec('BEGIN');
+  await database.exec(`
+    CREATE POLICY "avatars_public_select" ON storage.objects
+      FOR SELECT USING (bucket_id = 'avatars');
+  `);
+  await assert.rejects(
+    database.exec(closeVerifyBlock),
+    /Kapatılması gereken storage\.objects politikası hâlâ aktif: avatars_public_select/,
+  );
+  await database.exec('ROLLBACK');
+
+  // 3b) Göç 1, kod yayınını beklemeden avatarların anonim listelenmesini kapatır; public bayrağına dokunmaz.
+  await database.exec(`
+    UPDATE storage.buckets SET public = true WHERE id = 'avatars';
+    CREATE POLICY "avatars_public_select" ON storage.objects
+      FOR SELECT USING (bucket_id = 'avatars');
+  `);
+  await database.exec(privateStorageSql);
+  assert.deepEqual(
+    (
+      await database.query(`
+        SELECT
+          (SELECT public FROM storage.buckets WHERE id = 'avatars') AS public,
+          (SELECT count(*)::integer FROM pg_policies
+            WHERE schemaname = 'storage' AND tablename = 'objects'
+              AND policyname = 'avatars_public_select') AS total
+      `)
+    ).rows[0],
+    { public: true, total: 0 },
+    'Göç 1 avatars_public_select politikasını kaldırmalı, avatars.public değişmemeli',
+  );
+
+  // 4) Göç 2 sıra kilidi: documents kovasında taşınmamış support_ nesnesi varken hata verir
+  //    ve hiçbir şeyi değiştirmez; yalnız '/' içermeyen support_ nesneleri engeller, yokken geçer.
+  await database.exec(`
+    UPDATE storage.buckets SET public = true WHERE id = 'avatars';
+    CREATE POLICY "avatars_public_select" ON storage.objects
+      FOR SELECT USING (bucket_id = 'avatars');
+    INSERT INTO storage.objects (bucket_id, name) VALUES
+      ('documents', 'support_eski_bekleyen.png'),
+      ('documents', 'klasor/support_icinde.png'),
+      ('documents', 'supportXbenzeri.png');
+  `);
+  await assert.rejects(
+    database.exec(closePublicSql),
+    /önce migrate-private-storage\.mjs --apply ve --delete-public/,
+  );
+  await database.exec('ROLLBACK');
+  assert.equal(
+    (
+      await database.query(
+        "SELECT public FROM storage.buckets WHERE id = 'avatars'",
+      )
+    ).rows[0].public,
+    true,
+    'Sıra kilidi takıldığında avatars.public değişmemeli',
+  );
+  assert.equal(
+    (
+      await database.query(
+        "SELECT count(*)::integer AS total FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'avatars_public_select'",
+      )
+    ).rows[0].total,
+    1,
+    'Sıra kilidi takıldığında avatars_public_select politikası silinmemeli',
+  );
+  // Taşınmamış kök support_ nesnesi temizlenince (klasör içi ve kaçışsız _ benzeri adlar engellemeden) göç 2 geçer.
+  await database.exec(
+    "DELETE FROM storage.objects WHERE bucket_id = 'documents' AND name = 'support_eski_bekleyen.png'",
+  );
+  await database.exec(closePublicSql);
+  assert.equal(
+    (
+      await database.query(
+        "SELECT public FROM storage.buckets WHERE id = 'avatars'",
+      )
+    ).rows[0].public,
+    false,
+    'Taşınmamış support_ nesnesi yokken göç 2 avatars kovasını kapatmalı',
+  );
+  await database.exec(
+    "DELETE FROM storage.objects WHERE bucket_id = 'documents' AND name IN ('klasor/support_icinde.png', 'supportXbenzeri.png')",
+  );
+  console.log(
+    'PASS F0-A migrations fail loudly on missing policy, insufficient privilege, or unclosed public state',
   );
 } finally {
   await database.close();

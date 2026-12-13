@@ -14,6 +14,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: matematik-platform
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: matematik-platform/package-lock.json
+      - run: npm ci
+      # Engelleyen kapı yalnız production bağımlılıkları: dev araçlarındaki
+      # (tailwind/eslint → braces) yamasız açıklar üretim paketine girmez.
+      - run: npm audit --omit=dev --audit-level=high
+
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -87,9 +105,6 @@ jobs:
           else
             echo "Kontrol edilecek değişen dosya bulunamadı veya ilk commit."
           fi
-      # Engelleyen kapı yalnız production bağımlılıkları: dev araçlarındaki
-      # (tailwind/eslint → braces) yamasız açıklar üretim paketine girmez.
-      - run: npm audit --omit=dev --audit-level=high
       - name: Tam bağımlılık denetimi (rapor, engellemez)
         run: npm audit --audit-level=high
         continue-on-error: true
