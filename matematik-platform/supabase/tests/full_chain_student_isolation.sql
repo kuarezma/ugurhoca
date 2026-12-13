@@ -149,7 +149,7 @@ INSERT INTO public.notifications (id, user_id, title, type, message) VALUES
   ('60000000-0000-4000-8000-0000000000ca', '60000000-0000-4000-8000-00000000000a', 'A Bildirimi', 'system', NULL),
   ('60000000-0000-4000-8000-0000000000cb', '60000000-0000-4000-8000-00000000000b', 'B Bildirimi', 'system', NULL),
   ('60000000-0000-4000-8000-0000000000cd', '60000000-0000-4000-8000-0000000000ad', 'Öğrenci A sana yazdı', 'message',
-    '{"sender_id":"60000000-0000-4000-8000-00000000000a","text":"Sorum var","attachments":[{"kind":"image","name":"ek-a.png","path":"60000000-0000-4000-8000-00000000000a/ek-a.png"}]}');
+    '{"sender_id":"60000000-0000-4000-8000-00000000000a","text":"Sorum var","attachments":[{"kind":"image","name":"ek-a.png","path":"60000000-0000-4000-8000-00000000000a/22222222-2222-4222-8222-222222222222.png"}]}');
 
 INSERT INTO public.shared_documents (id, student_id, student_name, student_email, document_title) VALUES
   ('60000000-0000-4000-8000-0000000000da', '60000000-0000-4000-8000-00000000000a', 'Öğrenci A', 'rls-ogrenci-a@example.com', 'A Dokümanı'),
@@ -167,8 +167,8 @@ INSERT INTO storage.objects (bucket_id, name, owner_id) VALUES
   ('submissions', 'annotations/60000000-0000-4000-8000-00000000006b_1.png', '60000000-0000-4000-8000-0000000000ad'),
   ('avatars', '60000000-0000-4000-8000-00000000000a/profile-avatar.jpg', '60000000-0000-4000-8000-00000000000a'),
   ('avatars', '60000000-0000-4000-8000-00000000000b/profile-avatar.jpg', '60000000-0000-4000-8000-00000000000b'),
-  ('support-attachments', '60000000-0000-4000-8000-00000000000a/ek-a.png', '60000000-0000-4000-8000-00000000000a'),
-  ('support-attachments', '60000000-0000-4000-8000-00000000000b/ek-b.png', '60000000-0000-4000-8000-00000000000b'),
+  ('support-attachments', '60000000-0000-4000-8000-00000000000a/22222222-2222-4222-8222-222222222222.png', '60000000-0000-4000-8000-00000000000a'),
+  ('support-attachments', '60000000-0000-4000-8000-00000000000b/33333333-3333-4333-8333-333333333333.png', '60000000-0000-4000-8000-00000000000b'),
   ('support-attachments', '_unowned/sahipsiz-ek.png', '60000000-0000-4000-8000-0000000000ad'),
   ('documents', 'resmi_ders_plani.pdf', '60000000-0000-4000-8000-0000000000ad');
 
@@ -524,10 +524,12 @@ SELECT pg_temp.expect_count('Öğrenci A _unowned destek ekini göremez',
   (SELECT count(*) FROM storage.objects
    WHERE bucket_id = 'support-attachments' AND name LIKE '_unowned/%'), 0);
 INSERT INTO storage.objects (bucket_id, name, owner_id)
-VALUES ('support-attachments', '60000000-0000-4000-8000-00000000000a/yetim-ek.png', '60000000-0000-4000-8000-00000000000a');
+VALUES
+  ('support-attachments', '60000000-0000-4000-8000-00000000000a/11111111-1111-4111-8111-111111111111.png', '60000000-0000-4000-8000-00000000000a'),
+  ('support-attachments', '60000000-0000-4000-8000-00000000000a/abcdef0123456789abcdef0123456789.png', '60000000-0000-4000-8000-00000000000a');
 SELECT pg_temp.expect_count('Öğrenci A kendi support-attachments klasörüne dosya ekleyebilir',
   (SELECT count(*) FROM storage.objects
-   WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/yetim-ek.png'), 1);
+   WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/11111111-1111-4111-8111-111111111111.png'), 1);
 SELECT pg_temp.expect_denied('Öğrenci A Öğrenci B support-attachments klasörüne yazamaz',
   'INSERT INTO storage.objects (bucket_id, name, owner_id)
    VALUES (''support-attachments'', ''60000000-0000-4000-8000-00000000000b/sahte.png'', ''60000000-0000-4000-8000-00000000000a'')');
@@ -539,9 +541,15 @@ DECLARE changed int;
 BEGIN
   -- Gönderilmiş (admin gelen kutusundaki bildirim satırında geçen) ek SİLİNEMEZ
   DELETE FROM storage.objects
-  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/ek-a.png';
+  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/22222222-2222-4222-8222-222222222222.png';
   GET DIAGNOSTICS changed = ROW_COUNT;
   IF changed <> 0 THEN RAISE EXCEPTION 'Öğrenci A gönderilmiş support-attachments ekini silememeli'; END IF;
+
+  -- Taşıma betiğinin ürettiği 32 hex'lik ad da (bildirimde geçmese bile) güvenli tarafta kalır ve SİLİNEMEZ
+  DELETE FROM storage.objects
+  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/abcdef0123456789abcdef0123456789.png';
+  GET DIAGNOSTICS changed = ROW_COUNT;
+  IF changed <> 0 THEN RAISE EXCEPTION 'Öğrenci A 32 hex taşıma ekini silememeli'; END IF;
 
   -- _unowned nesnesi SİLİNEMEZ
   DELETE FROM storage.objects
@@ -549,12 +557,32 @@ BEGIN
   GET DIAGNOSTICS changed = ROW_COUNT;
   IF changed <> 0 THEN RAISE EXCEPTION 'Öğrenci A _unowned nesnesini silememeli'; END IF;
 
-  -- Hiçbir bildirim satırında geçmeyen kendi sahipsiz eki temizlenebilir
+  -- Biçim dışı / JSON parçası içeren sorgular arama yapmadan true (silinemez) döner; var olan ve olmayan JSON parçası ayırt edilemez
+  IF NOT public.is_support_attachment_referenced('60000000-0000-4000-8000-00000000000a/22222222-2222-4222-8222-222222222222.png"}]') THEN
+    RAISE EXCEPTION 'JSON parçası içeren var olan sorgu bilgi sızdırmamalı (true dönmeli)';
+  END IF;
+  IF NOT public.is_support_attachment_referenced('60000000-0000-4000-8000-00000000000a/","text":"olmayan-gizli"}') THEN
+    RAISE EXCEPTION 'JSON parçası içeren olmayan sorgu bilgi sızdırmamalı (true dönmeli)';
+  END IF;
+  IF NOT public.is_support_attachment_referenced('60000000-0000-4000-8000-00000000000a/abcdef0123456789abcdef0123456789.png') THEN
+    RAISE EXCEPTION '32 hex ad güvenli tarafta kalmalı (true dönmeli)';
+  END IF;
+  IF public.is_support_attachment_referenced('60000000-0000-4000-8000-00000000000a/11111111-1111-4111-8111-111111111111.png') THEN
+    RAISE EXCEPTION 'Sahipsiz geçerli UUID ek için false dönmeli';
+  END IF;
+
+  -- Hiçbir bildirim satırında geçmeyen kendi sahipsiz UUID eki temizlenebilir
   DELETE FROM storage.objects
-  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/yetim-ek.png';
+  WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/11111111-1111-4111-8111-111111111111.png';
   GET DIAGNOSTICS changed = ROW_COUNT;
   IF changed <> 1 THEN RAISE EXCEPTION 'Öğrenci A sahipsiz kendi support-attachments ekini temizleyebilmeli'; END IF;
 END $$;
+RESET ROLE;
+DELETE FROM storage.objects
+WHERE bucket_id = 'support-attachments' AND name = '60000000-0000-4000-8000-00000000000a/abcdef0123456789abcdef0123456789.png';
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claims',
+  '{"sub":"60000000-0000-4000-8000-00000000000a","email":"rls-ogrenci-a@example.com","role":"authenticated"}', true);
 
 DO $$
 DECLARE changed int;

@@ -253,6 +253,7 @@ try {
     CREATE ROLE f0a_non_owner;
     GRANT USAGE ON SCHEMA storage, public TO f0a_non_owner;
     GRANT SELECT, INSERT, UPDATE ON storage.buckets TO f0a_non_owner;
+    GRANT SELECT ON storage.objects TO f0a_non_owner;
     GRANT CREATE ON SCHEMA public TO f0a_non_owner;
     ALTER FUNCTION public.is_support_attachment_referenced(text) OWNER TO f0a_non_owner;
   `);
@@ -307,6 +308,58 @@ try {
     /Kapatılması gereken storage\.objects politikası hâlâ aktif: avatars_public_select/,
   );
   await database.exec('ROLLBACK');
+
+  // 4) Göç 2 sıra kilidi: documents kovasında taşınmamış support_ nesnesi varken hata verir
+  //    ve hiçbir şeyi değiştirmez; yalnız '/' içermeyen support_ nesneleri engeller, yokken geçer.
+  await database.exec(`
+    UPDATE storage.buckets SET public = true WHERE id = 'avatars';
+    CREATE POLICY "avatars_public_select" ON storage.objects
+      FOR SELECT USING (bucket_id = 'avatars');
+    INSERT INTO storage.objects (bucket_id, name) VALUES
+      ('documents', 'support_eski_bekleyen.png'),
+      ('documents', 'klasor/support_icinde.png'),
+      ('documents', 'supportXbenzeri.png');
+  `);
+  await assert.rejects(
+    database.exec(closePublicSql),
+    /önce migrate-private-storage\.mjs --apply ve --delete-public/,
+  );
+  await database.exec('ROLLBACK');
+  assert.equal(
+    (
+      await database.query(
+        "SELECT public FROM storage.buckets WHERE id = 'avatars'",
+      )
+    ).rows[0].public,
+    true,
+    'Sıra kilidi takıldığında avatars.public değişmemeli',
+  );
+  assert.equal(
+    (
+      await database.query(
+        "SELECT count(*)::integer AS total FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'avatars_public_select'",
+      )
+    ).rows[0].total,
+    1,
+    'Sıra kilidi takıldığında avatars_public_select politikası silinmemeli',
+  );
+  // Taşınmamış kök support_ nesnesi temizlenince (klasör içi ve kaçışsız _ benzeri adlar engellemeden) göç 2 geçer.
+  await database.exec(
+    "DELETE FROM storage.objects WHERE bucket_id = 'documents' AND name = 'support_eski_bekleyen.png'",
+  );
+  await database.exec(closePublicSql);
+  assert.equal(
+    (
+      await database.query(
+        "SELECT public FROM storage.buckets WHERE id = 'avatars'",
+      )
+    ).rows[0].public,
+    false,
+    'Taşınmamış support_ nesnesi yokken göç 2 avatars kovasını kapatmalı',
+  );
+  await database.exec(
+    "DELETE FROM storage.objects WHERE bucket_id = 'documents' AND name IN ('klasor/support_icinde.png', 'supportXbenzeri.png')",
+  );
   console.log(
     'PASS F0-A migrations fail loudly on missing policy, insufficient privilege, or unclosed public state',
   );

@@ -157,6 +157,7 @@ export function parseMigrationFlags(argv = process.argv, options = {}) {
   const rawArgs = Array.isArray(argv) ? argv.slice(2) : [];
   const modes = new Set();
   let manifestPath = null;
+  let codeDeployed = false;
 
   for (let i = 0; i < rawArgs.length; i += 1) {
     const token = rawArgs[i];
@@ -174,6 +175,10 @@ export function parseMigrationFlags(argv = process.argv, options = {}) {
     }
     if (token === '--rollback') {
       modes.add('rollback');
+      continue;
+    }
+    if (token === '--code-deployed') {
+      codeDeployed = true;
       continue;
     }
     if (token === '--manifest') {
@@ -212,6 +217,9 @@ export function parseMigrationFlags(argv = process.argv, options = {}) {
   const mode = modes.size === 1 ? [...modes][0] : 'dry-run';
 
   if (mode === 'dry-run') {
+    if (codeDeployed) {
+      throw new Error('--code-deployed yalnız --apply ile kullanılır.');
+    }
     if (manifestPath !== null) {
       throw new Error(
         '--manifest yalnız --apply, --delete-public veya --rollback ile kullanılır.',
@@ -219,12 +227,23 @@ export function parseMigrationFlags(argv = process.argv, options = {}) {
     }
     return {
       apply: false,
+      codeDeployed: false,
       deletePublic: false,
       dryRun: true,
       manifestPath: null,
       mode: 'dry-run',
       rollback: false,
     };
+  }
+
+  if (mode === 'apply' && !codeDeployed) {
+    throw new Error(
+      '--apply için yeni kod yayında olmalı (--code-deployed bayrağı zorunludur).',
+    );
+  }
+
+  if (mode !== 'apply' && codeDeployed) {
+    throw new Error('--code-deployed yalnız --apply ile kullanılır.');
   }
 
   if (!manifestPath) {
@@ -238,6 +257,7 @@ export function parseMigrationFlags(argv = process.argv, options = {}) {
 
   return {
     apply: mode === 'apply',
+    codeDeployed,
     deletePublic: mode === 'delete-public',
     dryRun: false,
     manifestPath: validatedManifest,
@@ -726,14 +746,17 @@ function upsertManifestNotification(manifest, record) {
   const idx = manifest.notifications.findIndex((item) => item.id === record.id);
   if (idx >= 0) {
     // Orijinal değerler yeniden çalıştırmada asla ezilmez.
-    manifest.notifications[idx] = {
+    const nextRecord = {
+      ...manifest.notifications[idx],
       ...record,
       originalMessage: manifest.notifications[idx].originalMessage,
       originalMetadata: manifest.notifications[idx].originalMetadata,
     };
-  } else {
-    manifest.notifications.push(record);
+    manifest.notifications[idx] = nextRecord;
+    return nextRecord;
   }
+  manifest.notifications.push(record);
+  return record;
 }
 
 function stableJsonEqual(a, b) {
@@ -967,10 +990,13 @@ async function runApply(adminClient, flags, logger) {
       blob.type,
       item.legacyFileName,
     );
+    const uploadBlob = new Blob([await blob.arrayBuffer()], {
+      type: contentType,
+    });
 
     const { error: uploadError } = await adminClient.storage
       .from(PRIVATE_SUPPORT_BUCKET)
-      .upload(item.targetPath, blob, {
+      .upload(item.targetPath, uploadBlob, {
         contentType,
         upsert: Boolean(existingPrivate?.exists),
       });
@@ -1022,11 +1048,52 @@ async function runApply(adminClient, flags, logger) {
     await writeManifestAtomically(flags.manifestPath, manifest);
   }
 
+  const manifestNotificationById = new Map(
+    manifest.notifications.map((item) => [item.id, item]),
+  );
+
   for (const row of notifications) {
     const rewritten = rewriteNotificationRow(row, verifiedOwnedMap);
+    const existingNotif = manifestNotificationById.get(row.id);
+
     if (!rewritten.changed) {
+      if (
+        existingNotif &&
+        !existingNotif.rolledBack &&
+        existingNotif.status === 'pending' &&
+        (row.message ?? null) === (existingNotif.writtenMessage ?? null) &&
+        stableJsonEqual(
+          row.metadata ?? null,
+          existingNotif.writtenMetadata ?? null,
+        )
+      ) {
+        existingNotif.status = 'done';
+        await writeManifestAtomically(flags.manifestPath, manifest);
+      }
       continue;
     }
+
+    const writtenMessage =
+      'message' in rewritten.updates
+        ? rewritten.updates.message
+        : (row.message ?? null);
+    const writtenMetadata =
+      'metadata' in rewritten.updates
+        ? rewritten.updates.metadata
+        : (row.metadata ?? null);
+
+    // Bildirim satırını güncellemeden ÖNCE özgün değerler pending olarak kalıcılaştırılır.
+    const pendingRecord = upsertManifestNotification(manifest, {
+      id: row.id,
+      originalMessage: row.message ?? null,
+      originalMetadata: row.metadata ?? null,
+      rolledBack: false,
+      status: 'pending',
+      writtenMessage,
+      writtenMetadata,
+    });
+    manifestNotificationById.set(row.id, pendingRecord);
+    await writeManifestAtomically(flags.manifestPath, manifest);
 
     const { error: updateError } = await adminClient
       .from('notifications')
@@ -1039,20 +1106,16 @@ async function runApply(adminClient, flags, logger) {
     }
 
     stats.rowsUpdatedCount += 1;
-    upsertManifestNotification(manifest, {
+    const doneRecord = upsertManifestNotification(manifest, {
       id: row.id,
       originalMessage: row.message ?? null,
       originalMetadata: row.metadata ?? null,
       rolledBack: false,
-      writtenMessage:
-        'message' in rewritten.updates
-          ? rewritten.updates.message
-          : (row.message ?? null),
-      writtenMetadata:
-        'metadata' in rewritten.updates
-          ? rewritten.updates.metadata
-          : (row.metadata ?? null),
+      status: 'done',
+      writtenMessage,
+      writtenMetadata,
     });
+    manifestNotificationById.set(row.id, doneRecord);
     await writeManifestAtomically(flags.manifestPath, manifest);
   }
 
@@ -1212,6 +1275,13 @@ async function runRollback(adminClient, flags, logger) {
 
   for (const record of manifest.notifications) {
     if (record.rolledBack) {
+      continue;
+    }
+    if (
+      record.status !== undefined &&
+      record.status !== 'pending' &&
+      record.status !== 'done'
+    ) {
       continue;
     }
 

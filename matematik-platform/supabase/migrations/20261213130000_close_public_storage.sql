@@ -7,6 +7,20 @@
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 
+-- Sıra kilidi: documents kovasında taşınmamış eski destek nesnesi duruyorsa kapatmayı reddet.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1
+    FROM storage.objects
+    WHERE bucket_id = 'documents'
+      AND name LIKE 'support\_%' ESCAPE '\'
+      AND strpos(name, '/') = 0
+  ) THEN
+    RAISE EXCEPTION 'documents kovasında taşınmamış support_ nesnesi var; önce migrate-private-storage.mjs --apply ve --delete-public çalıştırın.';
+  END IF;
+END $$;
+
 UPDATE storage.buckets
 SET public = false
 WHERE id = 'avatars';

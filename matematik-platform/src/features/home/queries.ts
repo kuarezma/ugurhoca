@@ -461,6 +461,16 @@ export const uploadSupportFiles = async (
   return succeeded;
 };
 
+export class SupportMessageHttpError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'SupportMessageHttpError';
+    this.status = status;
+  }
+}
+
 export const sendSupportMessage = async (
   payload: {
     attachments: SupportAttachment[];
@@ -491,10 +501,11 @@ export const sendSupportMessage = async (
     | null;
 
   if (!response.ok) {
-    throw new Error(
+    throw new SupportMessageHttpError(
       responseData && 'error' in responseData
         ? responseData.error.message
         : `Sunucu hatası (${response.status}).`,
+      typeof response.status === 'number' ? response.status : 500,
     );
   }
 

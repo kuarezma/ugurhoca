@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import {
+  useEffect,
   useRef,
   type ChangeEvent,
   type Dispatch,
@@ -99,6 +100,12 @@ export default function AdminMainModal({
   const modalRef = useAccessibleModal<HTMLDivElement>(true, onClose);
   const uploadedAdminImagePathRef = useRef('');
 
+  useEffect(() => {
+    if (!adminMsgImagePreview) {
+      uploadedAdminImagePathRef.current = '';
+    }
+  }, [adminMsgImagePreview]);
+
   const updateFormData: AdminFormUpdate = (nextValue) => {
     setFormData((current) => ({ ...current, ...nextValue }));
   };
@@ -124,6 +131,7 @@ export default function AdminMainModal({
     event: ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
     if (!adminMsgRecipient?.id) {
       showToast('error', 'Önce alıcı öğrenciyi seçin.');

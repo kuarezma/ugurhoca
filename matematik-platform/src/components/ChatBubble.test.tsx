@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   render,
   screen,
@@ -10,6 +10,8 @@ import ChatBubble from './ChatBubble';
 
 const mockGetClientSession = vi.fn();
 const mockSendSupportMessage = vi.fn();
+const mockCleanupSupportAttachments = vi.fn().mockResolvedValue(undefined);
+const mockUploadSupportFiles = vi.fn().mockResolvedValue([]);
 
 vi.mock('@/lib/auth-client', () => ({
   getClientSession: () => mockGetClientSession(),
@@ -20,55 +22,65 @@ vi.mock('@/lib/admin', () => ({
 }));
 
 vi.mock('@/features/home/queries', () => ({
-  cleanupSupportAttachments: vi.fn().mockResolvedValue(undefined),
+  cleanupSupportAttachments: (...args: unknown[]) =>
+    mockCleanupSupportAttachments(...args),
   sendSupportMessage: (...args: unknown[]) => mockSendSupportMessage(...args),
-  uploadSupportFiles: vi.fn().mockResolvedValue([]),
+  uploadSupportFiles: (...args: unknown[]) => mockUploadSupportFiles(...args),
   validateSupportImageFile: vi.fn(),
 }));
 
-vi.mock('@/lib/supabase/client', () => ({
-  supabase: {
-    auth: {
-      onAuthStateChange: () => ({
-        data: { subscription: { unsubscribe: vi.fn() } },
+vi.mock('@/lib/supabase/client', () => {
+  const adminInboxRows = [
+    {
+      id: 'admin-msg-1',
+      user_id: 'admin-id',
+      type: 'message',
+      title: 'Öğrenci Mesajı',
+      message: JSON.stringify({
+        sender_id: 'student-99',
+        sender_name: 'Zeynep Kaya',
+        text: 'Hocam 5. soruyu anlamadım',
       }),
-      getSession: vi.fn().mockResolvedValue({
-        data: { session: { access_token: 'fake-token' } },
-      }),
+      is_read: false,
+      created_at: new Date().toISOString(),
     },
-    channel: () => ({
-      on: () => ({ subscribe: vi.fn() }),
-    }),
-    removeChannel: vi.fn(),
-    from: () => ({
-      select: () => ({
-        eq: () => ({
+  ];
+  const makeChannel = () => {
+    const channel = {
+      on: () => channel,
+      subscribe: vi.fn(),
+    };
+    return channel;
+  };
+  return {
+    supabase: {
+      auth: {
+        onAuthStateChange: () => ({
+          data: { subscription: { unsubscribe: vi.fn() } },
+        }),
+        getSession: vi.fn().mockResolvedValue({
+          data: { session: { access_token: 'fake-token' } },
+        }),
+      },
+      channel: makeChannel,
+      removeChannel: vi.fn(),
+      from: () => ({
+        select: () => ({
           eq: () => ({
-            order: () => ({
-              limit: vi.fn().mockResolvedValue({
-                data: [
-                  {
-                    id: 'admin-msg-1',
-                    user_id: 'admin-id',
-                    type: 'message',
-                    title: 'Öğrenci Mesajı',
-                    message: JSON.stringify({
-                      sender_id: 'student-99',
-                      sender_name: 'Zeynep Kaya',
-                      text: 'Hocam 5. soruyu anlamadım',
-                    }),
-                    is_read: false,
-                    created_at: new Date().toISOString(),
-                  },
-                ],
+            eq: () => ({
+              eq: vi.fn().mockResolvedValue({ data: [] }),
+              order: () => ({
+                limit: vi.fn().mockResolvedValue({
+                  data: adminInboxRows,
+                }),
               }),
             }),
           }),
         }),
       }),
-    }),
-  },
-}));
+    },
+  };
+});
 
 vi.mock('@/features/home/hooks/useNavbarMessages', () => ({
   useNavbarMessages: () => ({
@@ -89,9 +101,23 @@ vi.mock('@/features/home/hooks/useNavbarMessages', () => ({
   }),
 }));
 
+const originalCreateObjectUrl = URL.createObjectURL;
+const originalRevokeObjectUrl = URL.revokeObjectURL;
+
 describe('ChatBubble Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockCleanupSupportAttachments.mockReset().mockResolvedValue(undefined);
+    mockUploadSupportFiles.mockReset().mockResolvedValue([]);
+    mockSendSupportMessage.mockReset();
+    URL.createObjectURL = vi.fn(() => 'blob:mock-chat-preview');
+    URL.revokeObjectURL = vi.fn();
+  });
+
+  afterEach(() => {
+    URL.createObjectURL = originalCreateObjectUrl;
+    URL.revokeObjectURL = originalRevokeObjectUrl;
+    vi.unstubAllGlobals();
   });
 
   it('giriş yapmış öğrenci için Uğur Hoca sohbet butonunu ve okunmamış rozetini gösterir', async () => {
@@ -262,5 +288,227 @@ describe('ChatBubble Component', () => {
     expect(
       await screen.findByText('Sadece JPG, PNG veya WebP görsel eklenebilir.'),
     ).toBeInTheDocument();
+  });
+
+  it('öğrenci gönderiminde HTTP 500 hatasında yüklenen eki siler, ek listesini sıfırlar, metni korur ve yeniden seçime izin verir', async () => {
+    mockGetClientSession.mockResolvedValue({
+      access_token: 'fake-student-token',
+      user: {
+        id: 'student-123',
+        email: 'ogrenci@ugurhoca.local',
+        user_metadata: { name: 'Ahmet Yılmaz' },
+      },
+    });
+    mockUploadSupportFiles.mockResolvedValueOnce([
+      {
+        kind: 'image',
+        name: 'soru.png',
+        path: 'student-123/11111111-1111-4111-8111-111111111111.png',
+      },
+    ]);
+    mockSendSupportMessage
+      .mockRejectedValueOnce(
+        Object.assign(new Error('Sunucu hatası (500).'), { status: 500 }),
+      )
+      .mockResolvedValueOnce({
+        id: 'sent-2',
+        type: 'sent-message',
+        created_at: new Date().toISOString(),
+      });
+
+    const { container } = render(<ChatBubble />);
+
+    const triggerBtn = await screen.findByRole('button', {
+      name: /Uğur Hoca'ya mesaj yaz/i,
+    });
+    fireEvent.click(triggerBtn);
+
+    const textarea = (await screen.findByPlaceholderText(
+      /Uğur Hoca'ya mesaj yaz/i,
+    )) as HTMLTextAreaElement;
+    fireEvent.change(textarea, {
+      target: { value: 'Bu soruya bakar mısınız?' },
+    });
+
+    const fileInput = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    const imgFile = new File(['png'], 'soru.png', { type: 'image/png' });
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+
+    expect(
+      await screen.findByRole('button', { name: 'Eki kaldır' }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+
+    await waitFor(() => {
+      expect(mockCleanupSupportAttachments).toHaveBeenCalledWith([
+        'student-123/11111111-1111-4111-8111-111111111111.png',
+      ]);
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('button', { name: 'Eki kaldır' }),
+      ).not.toBeInTheDocument();
+    });
+    expect(textarea.value).toBe('Bu soruya bakar mısınız?');
+
+    // Yeniden gönderimde silinmiş yola işaret edilmez.
+    fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+    await waitFor(() => {
+      expect(mockSendSupportMessage).toHaveBeenCalledTimes(2);
+    });
+    expect(mockSendSupportMessage.mock.calls[1]?.[0]).toMatchObject({
+      attachments: [],
+      text: 'Bu soruya bakar mısınız?',
+    });
+
+    // Dosya yeniden seçilebilir.
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+    expect(
+      await screen.findByRole('button', { name: 'Eki kaldır' }),
+    ).toBeInTheDocument();
+  });
+
+  it('öğrenci gönderiminde yanıt alınamadığında (ağ kopması) yüklenen eki SİLMEZ ve metni korur', async () => {
+    mockGetClientSession.mockResolvedValue({
+      access_token: 'fake-student-token',
+      user: {
+        id: 'student-123',
+        email: 'ogrenci@ugurhoca.local',
+        user_metadata: { name: 'Ahmet Yılmaz' },
+      },
+    });
+    mockUploadSupportFiles.mockResolvedValueOnce([
+      {
+        kind: 'image',
+        name: 'soru.png',
+        path: 'student-123/22222222-2222-4222-8222-222222222222.png',
+      },
+    ]);
+    mockSendSupportMessage.mockRejectedValueOnce(
+      new TypeError('Failed to fetch'),
+    );
+
+    const { container } = render(<ChatBubble />);
+
+    const triggerBtn = await screen.findByRole('button', {
+      name: /Uğur Hoca'ya mesaj yaz/i,
+    });
+    fireEvent.click(triggerBtn);
+
+    const textarea = (await screen.findByPlaceholderText(
+      /Uğur Hoca'ya mesaj yaz/i,
+    )) as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: 'Ağ koptu metni' } });
+
+    const fileInput = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    const imgFile = new File(['png'], 'soru.png', { type: 'image/png' });
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+
+    expect(await screen.findByText('Failed to fetch')).toBeInTheDocument();
+    expect(mockCleanupSupportAttachments).not.toHaveBeenCalled();
+    expect(textarea.value).toBe('Ağ koptu metni');
+    expect(
+      screen.getByRole('button', { name: 'Eki kaldır' }),
+    ).toBeInTheDocument();
+  });
+
+  it('admin sohbet gönderiminde HTTP 4xx hatasında eki silip sıfırlar, ağ hatasında ise silmez', async () => {
+    mockGetClientSession.mockResolvedValue({
+      access_token: 'fake-admin-token',
+      user: {
+        id: 'admin-1',
+        email: 'admin@ugurhoca.com',
+        user_metadata: { name: 'Uğur Hoca' },
+      },
+    });
+
+    const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+      if (String(url).startsWith('/api/admin-conversation-thread')) {
+        return {
+          json: async () => ({ data: { messages: [] } }),
+          ok: true,
+          status: 200,
+        };
+      }
+      if (
+        fetchMock.mock.calls.filter((c) => c[0] === '/api/admin-message')
+          .length === 1
+      ) {
+        return {
+          json: async () => ({ error: 'Geçersiz istek' }),
+          ok: false,
+          status: 400,
+        };
+      }
+      throw new TypeError('Network timeout');
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    mockUploadSupportFiles
+      .mockResolvedValueOnce([
+        {
+          kind: 'image',
+          name: 'cozum1.png',
+          path: 'student-99/33333333-3333-4333-8333-333333333333.png',
+        },
+      ])
+      .mockResolvedValueOnce([
+        {
+          kind: 'image',
+          name: 'cozum2.png',
+          path: 'student-99/44444444-4444-4444-8444-444444444444.png',
+        },
+      ]);
+
+    const { container } = render(<ChatBubble />);
+
+    const triggerBtn = await screen.findByRole('button', {
+      name: /Öğrenci mesajları/i,
+    });
+    fireEvent.click(triggerBtn);
+
+    const studentItem = await screen.findByText('Zeynep Kaya');
+    fireEvent.click(studentItem);
+
+    const textarea = (await screen.findByPlaceholderText(
+      /Öğrenciye yanıt yaz/i,
+    )) as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: 'Çözüm notu' } });
+
+    const fileInput = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    const imgFile = new File(['png'], 'cozum.png', { type: 'image/png' });
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+
+    await waitFor(() => {
+      expect(mockCleanupSupportAttachments).toHaveBeenCalledWith([
+        'student-99/33333333-3333-4333-8333-333333333333.png',
+      ]);
+    });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('button', { name: 'Eki kaldır' }),
+      ).not.toBeInTheDocument();
+    });
+    expect(textarea.value).toBe('Çözüm notu');
+
+    // İkinci denemede ağ hatası -> silinmemeli
+    fireEvent.change(fileInput, { target: { files: [imgFile] } });
+    fireEvent.click(screen.getByRole('button', { name: 'Gönder' }));
+
+    expect(await screen.findByText('Network timeout')).toBeInTheDocument();
+    expect(mockCleanupSupportAttachments).toHaveBeenCalledTimes(1);
+    expect(textarea.value).toBe('Çözüm notu');
   });
 });

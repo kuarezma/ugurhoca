@@ -34,6 +34,24 @@ import { ChatBubbleModal } from './ChatBubble/ChatBubbleModal';
 import { useChatBubbleTyping } from './ChatBubble/useChatBubbleTyping';
 import { useChatBubbleAttachments } from './ChatBubble/useChatBubbleAttachments';
 
+class ServerResponseError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ServerResponseError';
+    this.status = status;
+  }
+}
+
+const isServerRejectionError = (error: unknown): boolean => {
+  if (!error || typeof error !== 'object') {
+    return false;
+  }
+  const status = (error as { status?: unknown }).status;
+  return typeof status === 'number' && status >= 400 && status < 600;
+};
+
 export default function ChatBubble() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -402,7 +420,10 @@ export default function ChatBubble() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.error || 'Mesaj gönderilemedi.');
+        throw new ServerResponseError(
+          errorData?.error || 'Mesaj gönderilemedi.',
+          typeof response.status === 'number' ? response.status : 500,
+        );
       }
 
       uploadedPaths = [];
@@ -411,8 +432,10 @@ export default function ChatBubble() {
       await fetchAdminThread();
       if (currentUser) void loadAdminMessages(currentUser.id);
     } catch (err) {
-      if (uploadedPaths.length > 0) {
+      if (uploadedPaths.length > 0 && isServerRejectionError(err)) {
         await cleanupSupportAttachments(uploadedPaths);
+        uploadedPaths = [];
+        clearAttachments();
       }
       setSendError(
         err instanceof Error ? err.message : 'Mesaj gönderilirken hata oluştu.',
@@ -479,8 +502,10 @@ export default function ChatBubble() {
       clearAttachments();
       void refetchStudentMessages();
     } catch (err) {
-      if (uploadedPaths.length > 0) {
+      if (uploadedPaths.length > 0 && isServerRejectionError(err)) {
         await cleanupSupportAttachments(uploadedPaths);
+        uploadedPaths = [];
+        clearAttachments();
       }
       setSendError(
         err instanceof Error ? err.message : 'Mesaj gönderilirken hata oluştu.',
@@ -534,7 +559,10 @@ export default function ChatBubble() {
           });
 
           if (!response.ok) {
-            throw new Error('Sesli mesaj gönderilemedi.');
+            throw new ServerResponseError(
+              'Sesli mesaj gönderilemedi.',
+              typeof response.status === 'number' ? response.status : 500,
+            );
           }
           uploadedPaths = [];
           await fetchAdminThread();
@@ -557,8 +585,9 @@ export default function ChatBubble() {
           void refetchStudentMessages();
         }
       } catch (err) {
-        if (uploadedPaths.length > 0) {
+        if (uploadedPaths.length > 0 && isServerRejectionError(err)) {
           await cleanupSupportAttachments(uploadedPaths);
+          uploadedPaths = [];
         }
         setSendError(
           err instanceof Error ? err.message : 'Sesli mesaj gönderilemedi.',

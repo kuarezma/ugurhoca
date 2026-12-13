@@ -31,9 +31,11 @@ type FakeNotificationRow = {
 };
 
 function createFakeAdminClient(initial: {
+  crashAfterNotificationUpdateOnCall?: number;
   documents: Record<string, { contentType: string; size: number }>;
-  notifications: FakeNotificationRow[];
+  failNotificationUpdateOnCall?: number;
   failUploadOnCall?: number;
+  notifications: FakeNotificationRow[];
 }) {
   const buckets: Record<string, Map<string, FakeBucketObject>> = {
     documents: new Map(
@@ -58,12 +60,14 @@ function createFakeAdminClient(initial: {
   );
 
   const uploadCalls: Array<{
+    blobType: string;
     contentType: string;
     path: string;
     upsert: boolean;
   }> = [];
   const removeCalls: Array<{ bucket: string; paths: string[] }> = [];
   let uploadAttempt = 0;
+  let notificationUpdateAttempt = 0;
 
   const client = {
     from(table: string) {
@@ -106,6 +110,16 @@ function createFakeAdminClient(initial: {
         update(updates: Partial<FakeNotificationRow>) {
           return {
             async eq(_col: string, id: string) {
+              notificationUpdateAttempt += 1;
+              if (
+                initial.failNotificationUpdateOnCall &&
+                notificationUpdateAttempt ===
+                  initial.failNotificationUpdateOnCall
+              ) {
+                throw new Error(
+                  'Simulated crash before notification DB update',
+                );
+              }
               const idx = notifications.findIndex((row) => row.id === id);
               if (idx < 0) {
                 return { error: { message: 'Not found' } };
@@ -123,6 +137,13 @@ function createFakeAdminClient(initial: {
                       : null
                     : notifications[idx].metadata,
               };
+              if (
+                initial.crashAfterNotificationUpdateOnCall &&
+                notificationUpdateAttempt ===
+                  initial.crashAfterNotificationUpdateOnCall
+              ) {
+                throw new Error('Simulated crash after notification DB update');
+              }
               return { error: null };
             },
           };
@@ -200,6 +221,7 @@ function createFakeAdminClient(initial: {
             const buf = new Uint8Array(await blob.arrayBuffer());
             const contentType = options.contentType || blob.type || '';
             uploadCalls.push({
+              blobType: blob.type,
               contentType,
               path: objectPath,
               upsert: Boolean(options.upsert),
@@ -255,6 +277,7 @@ describe('migrate-private-storage pure helpers', () => {
       parseMigrationFlags(['node', 'script'], { repoRoot: fakeRepoRoot }),
     ).toEqual({
       apply: false,
+      codeDeployed: false,
       deletePublic: false,
       dryRun: true,
       manifestPath: null,
@@ -270,16 +293,51 @@ describe('migrate-private-storage pure helpers', () => {
 
     expect(
       parseMigrationFlags(
-        ['node', 'script', '--apply', '--manifest', outsideManifest],
+        [
+          'node',
+          'script',
+          '--apply',
+          '--code-deployed',
+          '--manifest',
+          outsideManifest,
+        ],
         { repoRoot: fakeRepoRoot },
       ),
     ).toMatchObject({
       apply: true,
+      codeDeployed: true,
       deletePublic: false,
       dryRun: false,
       mode: 'apply',
       rollback: false,
     });
+
+    expect(() =>
+      parseMigrationFlags(
+        ['node', 'script', '--apply', '--manifest', outsideManifest],
+        { repoRoot: fakeRepoRoot },
+      ),
+    ).toThrow(/yeni kod yayında olmalı/);
+
+    expect(() =>
+      parseMigrationFlags(['node', 'script', '--dry-run', '--code-deployed'], {
+        repoRoot: fakeRepoRoot,
+      }),
+    ).toThrow(/--code-deployed yalnız --apply ile kullanılır/);
+
+    expect(() =>
+      parseMigrationFlags(
+        [
+          'node',
+          'script',
+          '--rollback',
+          '--code-deployed',
+          '--manifest',
+          outsideManifest,
+        ],
+        { repoRoot: fakeRepoRoot },
+      ),
+    ).toThrow(/--code-deployed yalnız --apply ile kullanılır/);
 
     expect(
       parseMigrationFlags(
@@ -357,7 +415,7 @@ describe('migrate-private-storage pure helpers', () => {
     ).toThrow(/Çelişen/);
 
     expect(() =>
-      parseMigrationFlags(['node', 'script', '--apply'], {
+      parseMigrationFlags(['node', 'script', '--apply', '--code-deployed'], {
         repoRoot: fakeRepoRoot,
       }),
     ).toThrow(/--manifest/);
@@ -376,7 +434,14 @@ describe('migrate-private-storage pure helpers', () => {
 
     expect(() =>
       parseMigrationFlags(
-        ['node', 'script', '--apply', '--manifest', insideManifest],
+        [
+          'node',
+          'script',
+          '--apply',
+          '--code-deployed',
+          '--manifest',
+          insideManifest,
+        ],
         { repoRoot: fakeRepoRoot },
       ),
     ).toThrow(/repo içine yazılamaz/);
@@ -529,7 +594,7 @@ describe('migrate-private-storage end-to-end flows', () => {
         'resmi_plan.pdf': { contentType: 'application/pdf', size: 100 },
         'support_1_a.png': { contentType: 'image/png', size: 256 },
         'support_2_ses.webm': {
-          contentType: 'video/webm;codecs=opus',
+          contentType: 'audio/webm;codecs=opus',
           size: 512,
         },
         'support_orphan.jpg': { contentType: 'image/jpg', size: 128 },
@@ -591,11 +656,21 @@ describe('migrate-private-storage end-to-end flows', () => {
 
     // 2. Yarıda kesilen --apply (2. yüklemede hata fırlatır)
     await expect(
-      runMigration(['node', 'script', '--apply', '--manifest', manifestPath], {
-        adminClient: fake.client,
-        logger,
-        repoRoot,
-      }),
+      runMigration(
+        [
+          'node',
+          'script',
+          '--apply',
+          '--code-deployed',
+          '--manifest',
+          manifestPath,
+        ],
+        {
+          adminClient: fake.client,
+          logger,
+          repoRoot,
+        },
+      ),
     ).rejects.toThrow(/Simulated crash/);
 
     const statAfterCrash = await fs.stat(manifestPath);
@@ -604,7 +679,14 @@ describe('migrate-private-storage end-to-end flows', () => {
 
     // 3. Yeniden --apply (kaldığı yerden devam, mevcut eşit boyutlu dosya tekrar kopyalanmaz)
     const applyStats = await runMigration(
-      ['node', 'script', '--apply', '--manifest', manifestPath],
+      [
+        'node',
+        'script',
+        '--apply',
+        '--code-deployed',
+        '--manifest',
+        manifestPath,
+      ],
       { adminClient: fake.client, logger, repoRoot },
     );
     expect(applyStats.skippedExistingCount).toBe(1);
@@ -614,12 +696,14 @@ describe('migrate-private-storage end-to-end flows', () => {
     expect(applyStats.rowsUpdatedCount).toBe(2);
     expect(applyStats.exitCode).toBe(2); // oversized nedeniyle kod 2
 
-    // video/webm;codecs=opus -> audio/webm, image/jpg -> image/jpeg olarak yüklendi
+    // audio/webm;codecs=opus -> Blob.type ve contentType olarak audio/webm (codecs parametresiz) yüklendi
     const sesUpload = fake.uploadCalls.find((c) => c.path.endsWith('.webm'));
+    expect(sesUpload?.blobType).toBe('audio/webm');
     expect(sesUpload?.contentType).toBe('audio/webm');
     const orphanUpload = fake.uploadCalls.find((c) =>
       c.path.startsWith('_unowned/'),
     );
+    expect(orphanUpload?.blobType).toBe('image/jpeg');
     expect(orphanUpload?.contentType).toBe('image/jpeg');
 
     const manifestAfterApply = JSON.parse(
@@ -651,6 +735,10 @@ describe('migrate-private-storage end-to-end flows', () => {
       ]),
     );
     expect(manifestAfterApply.notifications).toHaveLength(2);
+    expect(manifestAfterApply.notifications[0]).toMatchObject({
+      id: 'n-1',
+      status: 'done',
+    });
     expect(manifestAfterApply.notifications[0].originalMessage).toContain(
       'support_1_a.png',
     );
@@ -738,7 +826,14 @@ describe('migrate-private-storage end-to-end flows', () => {
     });
 
     const applyStats = await runMigration(
-      ['node', 'script', '--apply', '--manifest', manifestPath],
+      [
+        'node',
+        'script',
+        '--apply',
+        '--code-deployed',
+        '--manifest',
+        manifestPath,
+      ],
       { adminClient: fake.client, logger, repoRoot },
     );
     expect(applyStats.exitCode).toBe(0);
@@ -762,5 +857,221 @@ describe('migrate-private-storage end-to-end flows', () => {
     expect(finalRows.find((r) => r.id === 'n-11')?.message).toBe(
       'Sonradan değiştirilmiş metin',
     );
+  });
+
+  it('writes pending before DB update, resumes pending to done on re-apply, and rolls back both pending and done rows', async () => {
+    const tempDir = await makeTempDir();
+    const repoRoot = path.join(tempDir, 'fake-repo');
+    await fs.mkdir(repoRoot, { recursive: true });
+    const manifestA = path.join(tempDir, 'pending-resume.json');
+    const manifestB = path.join(tempDir, 'pending-rollback.json');
+    const logger = () => {};
+
+    const createRows = (): FakeNotificationRow[] => [
+      {
+        id: 'n-20',
+        type: 'message',
+        user_id: 'admin-uid',
+        message: JSON.stringify({
+          sender_id: 'student-a',
+          text: 'Soru 20',
+          attachments: [
+            {
+              kind: 'image',
+              name: 's20.png',
+              url: 'https://demo.supabase.co/storage/v1/object/public/documents/support_20_a.png',
+            },
+          ],
+        }),
+        metadata: null,
+      },
+      {
+        id: 'n-21',
+        type: 'admin-message',
+        user_id: 'student-b',
+        message: 'Yanıt 21',
+        metadata: {
+          image_url:
+            'https://demo.supabase.co/storage/v1/object/public/documents/support_21_b.jpg',
+        },
+      },
+      {
+        id: 'n-22',
+        type: 'sent-message',
+        user_id: 'student-a',
+        message: 'Soru 22',
+        metadata: {
+          image_url:
+            'https://demo.supabase.co/storage/v1/object/public/documents/support_22_a.png',
+        },
+      },
+    ];
+
+    // Senaryo A: 2. bildirim DB'de güncellendikten hemen sonra, manifest 'done' yapılmadan kesinti
+    const fakeA = createFakeAdminClient({
+      crashAfterNotificationUpdateOnCall: 2,
+      documents: {
+        'support_20_a.png': { contentType: 'image/png', size: 100 },
+        'support_21_b.jpg': { contentType: 'image/jpeg', size: 200 },
+        'support_22_a.png': { contentType: 'image/png', size: 150 },
+      },
+      notifications: createRows(),
+    });
+
+    await expect(
+      runMigration(
+        [
+          'node',
+          'script',
+          '--apply',
+          '--code-deployed',
+          '--manifest',
+          manifestA,
+        ],
+        { adminClient: fakeA.client, logger, repoRoot },
+      ),
+    ).rejects.toThrow(/Simulated crash after notification DB update/);
+
+    const manifestAfterPostUpdateCrash = JSON.parse(
+      await fs.readFile(manifestA, 'utf8'),
+    );
+    expect(manifestAfterPostUpdateCrash.notifications).toHaveLength(2);
+    expect(manifestAfterPostUpdateCrash.notifications[0].status).toBe('done');
+    expect(manifestAfterPostUpdateCrash.notifications[1]).toMatchObject({
+      id: 'n-21',
+      status: 'pending',
+    });
+    expect(
+      manifestAfterPostUpdateCrash.notifications[1].originalMetadata,
+    ).toEqual({
+      image_url:
+        'https://demo.supabase.co/storage/v1/object/public/documents/support_21_b.jpg',
+    });
+
+    // Yeniden --apply: pending olan n-21 satırını done'a tamamlamalı, n-22'yi güncelleyip done yapmalı
+    const resumeStats = await runMigration(
+      ['node', 'script', '--apply', '--code-deployed', '--manifest', manifestA],
+      { adminClient: fakeA.client, logger, repoRoot },
+    );
+    expect(resumeStats.exitCode).toBe(0);
+    expect(resumeStats.rowsUpdatedCount).toBe(1);
+
+    const manifestAfterResume = JSON.parse(
+      await fs.readFile(manifestA, 'utf8'),
+    );
+    expect(
+      manifestAfterResume.notifications.map(
+        (n: { id: string; status: string }) => [n.id, n.status],
+      ),
+    ).toEqual([
+      ['n-20', 'done'],
+      ['n-21', 'done'],
+      ['n-22', 'done'],
+    ]);
+
+    // Senaryo B: 1. satır done, 2. satır DB sonrası kesinti nedeniyle pending (DB yeni değerde) ->
+    // --rollback hem done (n-20) hem pending (n-21) satırlarının ikisini de geri alır.
+    const fakeB = createFakeAdminClient({
+      crashAfterNotificationUpdateOnCall: 2,
+      documents: {
+        'support_20_a.png': { contentType: 'image/png', size: 100 },
+        'support_21_b.jpg': { contentType: 'image/jpeg', size: 200 },
+        'support_22_a.png': { contentType: 'image/png', size: 150 },
+      },
+      notifications: createRows(),
+    });
+
+    await expect(
+      runMigration(
+        [
+          'node',
+          'script',
+          '--apply',
+          '--code-deployed',
+          '--manifest',
+          manifestB,
+        ],
+        { adminClient: fakeB.client, logger, repoRoot },
+      ),
+    ).rejects.toThrow(/Simulated crash after notification DB update/);
+
+    const manifestBeforeRollback = JSON.parse(
+      await fs.readFile(manifestB, 'utf8'),
+    );
+    expect(
+      manifestBeforeRollback.notifications.map(
+        (n: { id: string; status: string }) => [n.id, n.status],
+      ),
+    ).toEqual([
+      ['n-20', 'done'],
+      ['n-21', 'pending'],
+    ]);
+
+    const rollbackStats = await runMigration(
+      ['node', 'script', '--rollback', '--manifest', manifestB],
+      { adminClient: fakeB.client, logger, repoRoot },
+    );
+    expect(rollbackStats.exitCode).toBe(0);
+    expect(rollbackStats.rolledBackCount).toBe(2); // n-20 (done) + n-21 (pending)
+    expect(rollbackStats.rollbackSkippedCount).toBe(0);
+
+    const restoredRows = fakeB.getNotifications();
+    expect(restoredRows.find((r) => r.id === 'n-20')?.message).toContain(
+      'support_20_a.png',
+    );
+    expect(
+      (
+        restoredRows.find((r) => r.id === 'n-21')?.metadata as {
+          image_url: string;
+        }
+      ).image_url,
+    ).toContain('support_21_b.jpg');
+
+    // Senaryo C: DB güncellemesi ÖNCESİ kesintide pending kalan satır (DB hâlâ özgün değerde) ->
+    // --rollback done satırı geri alır, DB'si değişmemiş pending satırı atlar.
+    const manifestC = path.join(tempDir, 'pending-pre-db-rollback.json');
+    const fakeC = createFakeAdminClient({
+      documents: {
+        'support_20_a.png': { contentType: 'image/png', size: 100 },
+        'support_21_b.jpg': { contentType: 'image/jpeg', size: 200 },
+        'support_22_a.png': { contentType: 'image/png', size: 150 },
+      },
+      failNotificationUpdateOnCall: 2,
+      notifications: createRows(),
+    });
+
+    await expect(
+      runMigration(
+        [
+          'node',
+          'script',
+          '--apply',
+          '--code-deployed',
+          '--manifest',
+          manifestC,
+        ],
+        { adminClient: fakeC.client, logger, repoRoot },
+      ),
+    ).rejects.toThrow(/Simulated crash before notification DB update/);
+
+    const rollbackCStats = await runMigration(
+      ['node', 'script', '--rollback', '--manifest', manifestC],
+      { adminClient: fakeC.client, logger, repoRoot },
+    );
+    expect(rollbackCStats.exitCode).toBe(0);
+    expect(rollbackCStats.rolledBackCount).toBe(1);
+    expect(rollbackCStats.rollbackSkippedCount).toBe(1);
+
+    const restoredRowsC = fakeC.getNotifications();
+    expect(restoredRowsC.find((r) => r.id === 'n-20')?.message).toContain(
+      'support_20_a.png',
+    );
+    expect(
+      (
+        restoredRowsC.find((r) => r.id === 'n-21')?.metadata as {
+          image_url: string;
+        }
+      ).image_url,
+    ).toContain('support_21_b.jpg');
   });
 });

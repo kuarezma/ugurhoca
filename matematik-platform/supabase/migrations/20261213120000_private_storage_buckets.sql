@@ -60,7 +60,8 @@ WHERE id = 'submissions';
 
 -- 2b. Öğrencinin yalnız hiçbir notifications satırında geçmeyen (sahipsiz) destek ekini
 --     silebilmesi için RLS'yi aşarak admin gelen kutusu dahil tüm bildirimleri denetleyen yardımcı.
---     Başka kullanıcı klasörü sorgulandığında bilgi sızdırmamak için true (silinemez) döner.
+--     Başka kullanıcı klasörü, JSON parçası veya betiğin 32 hex'lik adı gibi UUID dışı biçimlerde
+--     aramaya geçmeden bilgi sızdırmamak için true (silinemez) döner.
 CREATE OR REPLACE FUNCTION public.is_support_attachment_referenced(p_object_name text)
 RETURNS boolean
 LANGUAGE plpgsql
@@ -68,13 +69,19 @@ STABLE
 SECURITY DEFINER
 SET search_path = ''
 AS $$
+DECLARE
+  v_uid text;
 BEGIN
   IF p_object_name IS NULL OR btrim(p_object_name) = '' THEN
     RETURN true;
   END IF;
 
-  IF NOT (SELECT public.is_admin_email())
-     AND split_part(p_object_name, '/', 1) IS DISTINCT FROM (SELECT auth.uid())::text THEN
+  v_uid := (SELECT auth.uid())::text;
+  IF v_uid IS NULL OR v_uid = '' THEN
+    RETURN true;
+  END IF;
+
+  IF p_object_name !~ ('^' || v_uid || '/[0-9a-f-]{36}\.[a-z0-9]{2,5}$') THEN
     RETURN true;
   END IF;
 

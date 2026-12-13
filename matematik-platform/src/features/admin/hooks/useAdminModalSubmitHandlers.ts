@@ -55,6 +55,8 @@ type UseAdminModalSubmitHandlersOptions = {
   resetModalState: () => void;
   selectedDoc: AdminDocument | null;
   selectedQuiz: AdminQuiz | null;
+  setAdminMsgImagePreview: Dispatch<SetStateAction<string | null>>;
+  setAdminMsgImageUrl: Dispatch<SetStateAction<string>>;
   setAnnouncements: Dispatch<SetStateAction<AdminAnnouncement[]>>;
   setAssignments: Dispatch<SetStateAction<AdminAssignment[]>>;
   setDocuments: Dispatch<SetStateAction<AdminDocument[]>>;
@@ -87,6 +89,8 @@ export function useAdminModalSubmitHandlers({
   resetModalState,
   selectedDoc,
   selectedQuiz,
+  setAdminMsgImagePreview,
+  setAdminMsgImageUrl,
   setAnnouncements,
   setAssignments,
   setDocuments,
@@ -446,6 +450,7 @@ export function useAdminModalSubmitHandlers({
     }
 
     setIsSubmitting(true);
+    let serverRejected = false;
 
     try {
       const session = await getClientSession();
@@ -472,14 +477,21 @@ export function useAdminModalSubmitHandlers({
         error?: string;
       } | null;
       if (!response.ok) {
+        serverRejected =
+          typeof response.status !== 'number' ||
+          (response.status >= 400 && response.status < 600);
         throw new Error(body?.error || 'Mesaj gönderilemedi.');
       }
 
       setIsSubmitting(false);
       scheduleModalSuccessReset();
     } catch (error) {
-      if (isSafeStorageObjectPath(adminMsgImageUrl)) {
-        await cleanupSupportAttachments([adminMsgImageUrl]);
+      if (serverRejected) {
+        if (isSafeStorageObjectPath(adminMsgImageUrl)) {
+          await cleanupSupportAttachments([adminMsgImageUrl]);
+        }
+        setAdminMsgImageUrl('');
+        setAdminMsgImagePreview(null);
       }
       setIsSubmitting(false);
       showToast('error', `Mesaj gönderilemedi: ${getErrorMessage(error)}`);
