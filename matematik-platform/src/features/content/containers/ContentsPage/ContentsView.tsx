@@ -90,8 +90,8 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
             className="flex items-center gap-2 mb-6"
           >
             <Filter className="w-5 h-5 text-secondary" aria-hidden="true" />
-            {props.loading ||
-            props.isFeedSwitching ||
+            {props.isFeedSwitching ||
+            (props.loading && props.documents.length === 0) ||
             props.worksheetLoading ||
             props.worksheetCatalogLoading ? (
               <span className="text-secondary">Yükleniyor...</span>

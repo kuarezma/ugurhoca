@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import {
@@ -52,6 +52,8 @@ export default function ContentPreviewModal({
   const { showToast } = useToast();
   const [copiedLink, setCopiedLink] = useState(false);
   const [isScratchpadOpen, setIsScratchpadOpen] = useState(false);
+  const [loadedEmbedKey, setLoadedEmbedKey] = useState<string | null>(null);
+  const embedFrameRef = useRef<HTMLIFrameElement | null>(null);
   // Geçmiş girdisini ContentsPage yönetiyor (`?id=` parametresi). Modal ikinci bir
   // girdi daha push ederse App Router'ın kendi geçmiş senkronizasyonu `popstate`
   // yayıyor, hook bunu "geri tuşuna basıldı" sanıp modalı kendiliğinden kapatıyor.
@@ -68,6 +70,29 @@ export default function ContentPreviewModal({
     : null;
   const driveId = previewDoc.file_url ? getDriveId(previewDoc.file_url) : null;
   const canEmbedPdf = isEmbeddablePdfUrl(previewDoc.file_url);
+  const embedKey =
+    previewDoc.type === 'ders-videolari' && previewVideoId
+      ? `yt:${previewDoc.id}:${previewVideoId}`
+      : canEmbedPdf && previewDoc.file_url
+        ? `pdf:${previewDoc.id}:${previewDoc.file_url}`
+        : driveId
+          ? `drive:${previewDoc.id}:${driveId}`
+          : previewDoc.video_url
+            ? `yt:${previewDoc.id}:${previewDoc.video_url}`
+            : null;
+  const isEmbedReady = !embedKey || loadedEmbedKey === embedKey;
+
+  useEffect(() => {
+    if (!embedKey) return;
+    const frame = embedFrameRef.current;
+    const markReady = () => setLoadedEmbedKey(embedKey);
+    frame?.addEventListener('load', markReady, { once: true });
+    const fallbackTimer = window.setTimeout(markReady, 2500);
+    return () => {
+      frame?.removeEventListener('load', markReady);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [embedKey]);
 
   const handleCopyLink = async () => {
     const url = `${window.location.origin}/icerikler/${buildDocumentSlug(previewDoc)}`;
@@ -99,13 +124,15 @@ export default function ContentPreviewModal({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 p-2.5 backdrop-blur-sm sm:p-6"
+        transition={{ duration: 0.14, ease: 'easeOut' }}
+        className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 p-2.5 sm:p-6"
         onClick={onClose}
       >
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.9, opacity: 0 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.16, ease: 'easeOut' }}
           onClick={(event) => event.stopPropagation()}
           ref={modalRef}
           role="dialog"
@@ -139,32 +166,59 @@ export default function ContentPreviewModal({
             </button>
           </div>
 
-          <div className="min-h-[34dvh] flex-1 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900 sm:min-h-[54vh]">
+          <div className="relative min-h-[34dvh] flex-1 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 sm:min-h-[54vh]">
+            {!isEmbedReady && (
+              <div
+                aria-live="polite"
+                className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-slate-100 dark:bg-slate-800"
+              >
+                <div className="h-7 w-7 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Önizleme hazırlanıyor...
+                </span>
+              </div>
+            )}
             {previewDoc.type === 'ders-videolari' && previewVideoId ? (
               <iframe
+                ref={embedFrameRef}
+                key={embedKey}
                 src={`https://www.youtube.com/embed/${previewVideoId}`}
-                className="h-full min-h-[34dvh] w-full sm:min-h-[54vh]"
+                className={`h-full min-h-[34dvh] w-full sm:min-h-[54vh] transition-opacity duration-200 ${
+                  isEmbedReady ? 'opacity-100' : 'opacity-0'
+                }`}
                 title={previewDoc.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
             ) : canEmbedPdf && previewDoc.file_url ? (
               <iframe
+                ref={embedFrameRef}
+                key={embedKey}
                 src={previewDoc.file_url}
-                className="h-full min-h-[34dvh] w-full sm:min-h-[54vh] border-0"
+                className={`h-full min-h-[34dvh] w-full sm:min-h-[54vh] border-0 transition-opacity duration-200 ${
+                  isEmbedReady ? 'opacity-100' : 'opacity-0'
+                }`}
                 title={previewDoc.title}
               />
             ) : driveId ? (
               <iframe
+                ref={embedFrameRef}
+                key={embedKey}
                 src={`https://drive.google.com/file/d/${driveId}/preview`}
-                className="h-full min-h-[34dvh] w-full sm:min-h-[54vh]"
+                className={`h-full min-h-[34dvh] w-full sm:min-h-[54vh] transition-opacity duration-200 ${
+                  isEmbedReady ? 'opacity-100' : 'opacity-0'
+                }`}
                 title={previewDoc.title}
                 allow="autoplay"
               />
             ) : previewDoc.video_url ? (
               <iframe
+                ref={embedFrameRef}
+                key={embedKey}
                 src={`https://www.youtube.com/embed/${getYouTubeId(previewDoc.video_url)}`}
-                className="h-full min-h-[34dvh] w-full sm:min-h-[54vh]"
+                className={`h-full min-h-[34dvh] w-full sm:min-h-[54vh] transition-opacity duration-200 ${
+                  isEmbedReady ? 'opacity-100' : 'opacity-0'
+                }`}
                 title={previewDoc.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

@@ -2,9 +2,8 @@ import type { ContentDocument } from '@/types';
 import type { Dispatch, SetStateAction } from 'react';
 import { AnimatePresence } from 'framer-motion';
 
+import ContentPreviewModal from '@/features/content/components/ContentPreviewModal';
 import { useContentCompletion } from '@/features/content/hooks/useContentCompletion';
-
-import { ContentPreviewModal } from './lazy';
 
 type ContentPreviewProps = {
   previewDoc: ContentDocument | null;
@@ -29,6 +28,7 @@ export function ContentPreview({
     <AnimatePresence>
       {previewDoc && (
         <ContentPreviewModal
+          key="content-preview-modal"
           isCompleted={isCompleted(previewDoc.id)}
           onClose={handleClosePreview}
           onDownload={handleDownloadDocument}

@@ -10,11 +10,6 @@ export const ContentEditModal = dynamic(
   { ssr: false },
 );
 
-export const ContentPreviewModal = dynamic(
-  () => import('@/features/content/components/ContentPreviewModal'),
-  { ssr: false },
-);
-
 export const ContentQuickAddModal = dynamic(
   () => import('@/features/content/components/ContentQuickAddModal'),
   { ssr: false },
