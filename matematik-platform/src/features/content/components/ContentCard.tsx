@@ -161,8 +161,29 @@ function ContentCard({
     }
   };
 
+  const documentDetails = (
+    <details className="break-words text-sm text-secondary">
+      <summary className="cursor-pointer py-2 font-semibold text-accent-fg">
+        İçerik ayrıntıları
+      </summary>
+      {outcomeLabel && (
+        <p>
+          <strong>Kazanım:</strong> {outcomeLabel}
+        </p>
+      )}
+      {visibleDescription && (
+        <p className="mt-1 leading-relaxed">{visibleDescription}</p>
+      )}
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+        <Users className="size-4" aria-hidden="true" />
+        {getContentAuthorLabel(content)}
+        <Calendar className="size-4" aria-hidden="true" />
+        {formatContentDate(content.created_at)}
+      </p>
+    </details>
+  );
   const actionButtons = (
-    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
+    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
       <motion.button
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
@@ -183,7 +204,7 @@ function ContentCard({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => onDownload(content)}
-          className="col-span-1 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all sm:w-auto sm:px-5 bg-gradient-to-r from-emerald-700 to-teal-800 hover:from-emerald-800 hover:to-teal-900 text-[var(--on-brand)] dark:text-slate-950 dark:from-emerald-400 dark:to-teal-400 dark:hover:from-emerald-300 dark:hover:to-teal-300 shadow-md shadow-emerald-600/25 hover:-translate-y-0.5 active:translate-y-0.5"
+          className="col-span-1 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all sm:w-auto sm:px-5 bg-action-primary-bg text-action-primary-fg hover:bg-action-primary-hover"
         >
           <Download className="shrink-0 w-4 h-4" /> İndir
         </motion.button>
@@ -215,7 +236,7 @@ function ContentCard({
 
   const statsBar = (
     <div
-      className={`flex flex-col gap-2.5 pt-3.5 border-t border-purple-200/80 dark:border-purple-800/40 ${
+      className={`flex flex-col gap-2.5 pt-3.5 border-t border-border-subtle ${
         viewMode === 'list'
           ? 'md:flex-row md:items-center md:justify-between'
           : 'mb-1'
@@ -225,9 +246,9 @@ function ContentCard({
         <button
           onClick={() => onPreview(content)}
           title="Görüntülenme sayısı"
-          className="flex items-center gap-1.5 transition-colors hover:text-purple-600 dark:hover:text-purple-400"
+          className="flex items-center gap-1.5 transition-colors hover:text-accent-fg"
         >
-          <Eye className="shrink-0 w-4 h-4 text-purple-600 dark:text-purple-400" />
+          <Eye className="shrink-0 w-4 h-4 text-accent-fg" />
           <span>{content.views || 0}</span>
         </button>
 
@@ -248,14 +269,14 @@ function ContentCard({
           <button
             onClick={() => onOpenComments(content)}
             title="Yorumlar"
-            className="flex items-center gap-1.5 transition-colors hover:text-purple-600 dark:hover:text-purple-400"
+            className="flex items-center gap-1.5 transition-colors hover:text-accent-fg"
           >
-            <MessageCircle className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+            <MessageCircle className="w-4 h-4 text-accent-fg" />
             <span>{content.comments_count || 0}</span>
           </button>
         ) : (
-          <div className="flex items-center gap-1.5 transition-colors hover:text-purple-600 dark:hover:text-purple-400">
-            <MessageCircle className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+          <div className="flex items-center gap-1.5 transition-colors hover:text-accent-fg">
+            <MessageCircle className="w-4 h-4 text-accent-fg" />
             <span>{content.comments_count || 0}</span>
           </div>
         )}
@@ -281,10 +302,10 @@ function ContentCard({
         <button
           onClick={() => onToggleFavorite(content.id)}
           title="Favori"
-          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-all duration-200 ${
+          className={`flex items-center gap-1.5 min-h-9 rounded-xl px-2 py-1 text-xs transition-colors ${
             isFavorite
               ? 'border-2 border-amber-700 bg-amber-500/25 text-amber-900 dark:text-amber-100 font-extrabold shadow-xs'
-              : 'border-2 border-amber-700 dark:border-amber-400 bg-surface-1/90 text-amber-900 dark:text-amber-200 font-bold hover:bg-amber-50 dark:hover:bg-amber-950/40 backdrop-blur-md'
+              : 'border border-border-default bg-surface-1 text-secondary font-bold hover:bg-accent-bg hover:text-accent-fg'
           }`}
         >
           <Star
@@ -301,10 +322,10 @@ function ContentCard({
                 ? 'Çözüldü işaretini kaldır'
                 : 'Çözüldü olarak işaretle'
             }
-            className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-all duration-200 ${
+            className={`flex items-center gap-1.5 min-h-9 rounded-xl px-2 py-1 text-xs transition-colors ${
               isCompleted
                 ? 'border-2 border-emerald-700 bg-emerald-500/25 text-emerald-900 dark:text-emerald-100 font-extrabold shadow-xs'
-                : 'border-2 border-emerald-700 dark:border-emerald-400 bg-surface-1/90 text-emerald-900 dark:text-emerald-200 font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 backdrop-blur-md'
+                : 'border border-border-default bg-surface-1 text-secondary font-bold hover:bg-accent-bg hover:text-accent-fg'
             }`}
           >
             <CheckCircle2
@@ -319,16 +340,16 @@ function ContentCard({
         <button
           onClick={handleCopyLink}
           title="Bağlantıyı Kopyala"
-          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-all duration-200 ${
+          className={`flex items-center gap-1.5 min-h-9 rounded-xl px-2 py-1 text-xs transition-colors ${
             copiedLink
               ? 'border-2 border-purple-700 bg-purple-500/25 text-purple-900 dark:text-purple-100 font-extrabold shadow-xs'
-              : 'border-2 border-purple-700 dark:border-purple-400 bg-surface-1/90 text-purple-900 dark:text-purple-200 font-bold hover:bg-purple-50 dark:hover:bg-purple-950/40 backdrop-blur-md'
+              : 'border border-border-default bg-surface-1 text-secondary font-bold hover:bg-accent-bg hover:text-accent-fg'
           }`}
         >
           {copiedLink ? (
             <Check className="shrink-0 w-3.5 h-3.5 text-purple-600 dark:text-purple-300" />
           ) : (
-            <Share2 className="shrink-0 w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+            <Share2 className="shrink-0 w-3.5 h-3.5 text-accent-fg" />
           )}
           <span className="text-xs">
             {copiedLink ? 'Kopyalandı!' : 'Paylaş'}
@@ -340,8 +361,7 @@ function ContentCard({
 
   if (viewMode === 'list') {
     return (
-      <div className="group relative overflow-hidden rounded-3xl border border-sky-200/80 dark:border-sky-400/20 bg-surface-1/95 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_-10px_rgba(14,165,233,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(2,6,23,0.5)] hover:border-sky-400/80 hover:shadow-xl transition-[transform,box-shadow,border-color] duration-200 ease-out">
-        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-200" />
+      <div className="study-panel group min-w-0 p-4">
         <div className="space-y-4">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="flex flex-1 items-start sm:items-center gap-3 sm:gap-4 min-w-0">
@@ -369,7 +389,7 @@ function ContentCard({
                 <AcademicSheetCover content={content} size="sm" />
               )}
               <div className="min-w-0 flex-1">
-                <h3 className="text-base sm:text-xl font-black leading-snug text-primary group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-2">
+                <h3 className="text-base sm:text-xl font-display font-bold leading-snug text-primary group-hover:text-accent-fg transition-colors line-clamp-2">
                   <Link
                     href={`/icerikler/${documentSlug}`}
                     className="hover:underline focus:outline-none focus-visible:underline"
@@ -408,33 +428,7 @@ function ContentCard({
             </div>
           </div>
 
-          {outcomeLabel && (
-            <div className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-sky-400/50 bg-sky-50/70 dark:bg-sky-950/50 px-3 py-1.5 text-[11px] font-bold text-sky-950 dark:text-sky-100 shadow-2xs backdrop-blur-md">
-              <span className="font-black text-sky-950 dark:text-sky-200 shrink-0">
-                🎯 Kazanım:
-              </span>
-              <span className="truncate">{outcomeLabel}</span>
-            </div>
-          )}
-
-          {visibleDescription ? (
-            <p className="text-secondary text-xs sm:text-sm font-semibold line-clamp-2 leading-relaxed">
-              {visibleDescription}
-            </p>
-          ) : null}
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-bold text-secondary">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Users className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
-              <span className="truncate">{getContentAuthorLabel(content)}</span>
-            </div>
-            <span className="text-tertiary font-black">•</span>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <Calendar className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
-              <span>{formatContentDate(content.created_at)}</span>
-            </div>
-          </div>
-
+          {documentDetails}
           {statsBar}
           {actionButtons}
         </div>
@@ -443,15 +437,8 @@ function ContentCard({
   }
 
   return (
-    <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-sky-200/80 dark:border-sky-400/20 bg-surface-1/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_32px_-10px_rgba(14,165,233,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_40px_-12px_rgba(2,6,23,0.5)] hover:border-sky-400/80 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-200 ease-out">
-      <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-200" />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-gradient-to-br from-sky-400/15 via-indigo-400/10 to-transparent blur-3xl group-hover:scale-125 transition-transform duration-500"
-      />
-
-      <div className="p-5 sm:p-6 flex flex-col h-full justify-between gap-4">
+    <div className="study-panel group flex min-w-0 flex-col justify-between transition-colors hover:border-accent-fg">
+      <div className="p-4 flex flex-col h-full justify-between gap-2">
         <div>
           <div className="flex items-start justify-between gap-3 mb-4">
             {showDriveThumbnail ? (
@@ -478,8 +465,8 @@ function ContentCard({
               <AcademicSheetCover content={content} size="md" />
             )}
 
-            <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-1.5">
-              <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-100 text-[11px] font-black border border-amber-400/40 shadow-xs backdrop-blur-md">
+            <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
+              <span className="px-2.5 py-1 rounded-full bg-surface-2 text-secondary text-xs font-semibold">
                 {getContentTypeLabel(content.type)}
               </span>
               {content.isNew && (
@@ -508,7 +495,7 @@ function ContentCard({
             </div>
           </div>
 
-          <h3 className="text-base sm:text-lg font-black leading-snug text-primary mb-2 line-clamp-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+          <h3 className="text-base sm:text-lg font-display font-bold leading-snug text-primary mb-2 line-clamp-2 group-hover:text-accent-fg transition-colors">
             <Link
               href={`/icerikler/${documentSlug}`}
               className="hover:underline focus:outline-none focus-visible:underline"
@@ -517,30 +504,7 @@ function ContentCard({
             </Link>
           </h3>
 
-          {outcomeLabel && (
-            <div className="mb-2.5 inline-flex max-w-full items-center gap-1.5 rounded-xl border border-sky-400/50 bg-sky-50/70 dark:bg-sky-950/50 px-3 py-1.5 text-[11px] font-bold text-sky-950 dark:text-sky-100 shadow-2xs backdrop-blur-md">
-              <span className="font-black text-sky-950 dark:text-sky-200 shrink-0">
-                🎯 Kazanım:
-              </span>
-              <span className="truncate">{outcomeLabel}</span>
-            </div>
-          )}
-
-          <p className="text-secondary text-xs sm:text-sm font-semibold line-clamp-2 leading-relaxed mb-4 min-h-[2.5rem]">
-            {visibleDescription || getContentTypeLabel(content.type)}
-          </p>
-
-          <div className="flex items-center gap-3 text-xs font-bold text-secondary pt-3 border-t border-sky-200/60 dark:border-sky-800/40">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Users className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
-              <span className="truncate">{getContentAuthorLabel(content)}</span>
-            </div>
-            <span className="text-tertiary font-black">•</span>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <Calendar className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
-              <span>{formatContentDate(content.created_at)}</span>
-            </div>
-          </div>
+          {documentDetails}
         </div>
 
         <div className="space-y-3">

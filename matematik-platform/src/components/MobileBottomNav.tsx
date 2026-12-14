@@ -7,7 +7,6 @@ import {
   Home,
   BookOpen,
   FileCheck,
-  Gamepad2,
   Ellipsis,
   MessageCircle,
 } from 'lucide-react';
@@ -17,9 +16,9 @@ const NAV_ITEMS = [
   { href: '/', label: 'Ana Sayfa', icon: Home },
   { href: '/icerikler', label: 'İçerikler', icon: BookOpen },
   { href: '/testler', label: 'Testler', icon: FileCheck },
-  { href: '/oyunlar', label: 'Oyunlar', icon: Gamepad2 },
 ];
 const MORE_ITEMS = [
+  { href: '/oyunlar', label: 'Oyunlar' },
   { href: '/araclar', label: 'Araçlar' },
   { href: '/programlar', label: 'Rehberlik' },
   { href: '/profil', label: 'Profil' },
@@ -79,6 +78,11 @@ export function MobileBottomNav() {
     moreButtonRef.current?.focus();
   };
 
+  const isMoreRouteActive = MORE_ITEMS.some((item) =>
+    pathname?.startsWith(item.href),
+  );
+  const isMoreActive = pendingHref ? false : isMoreRouteActive;
+
   // Yönetici, giriş/kayıt ve canlı ders odası ekranlarında gizle
   if (
     routerPathname &&
@@ -93,7 +97,7 @@ export function MobileBottomNav() {
       className="fixed bottom-0 left-0 right-0 z-40 block md:hidden pointer-events-none"
     >
       <div className="mx-auto max-w-md px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 pointer-events-auto">
-        <div className="flex items-center justify-around rounded-full border border-subtle crystal-nav-pill px-2 py-1.5 transition-all duration-300">
+        <div className="flex items-center justify-around rounded-full border border-border-subtle bg-surface-1 shadow-lg px-2 py-1.5 transition-all duration-300">
           {NAV_ITEMS.map((item) => {
             const isRouteActive =
               item.href === '/'
@@ -126,7 +130,7 @@ export function MobileBottomNav() {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3 -top-1 h-1 rounded-full bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]"
+                    className="absolute inset-x-3 -top-1 h-1 rounded-full bg-action-primary-bg"
                   />
                 )}
                 <Icon
@@ -149,15 +153,32 @@ export function MobileBottomNav() {
               aria-controls={moreOpen ? moreId : undefined}
               onClick={() => setMoreOpen((open) => !open)}
               onKeyDown={closeMoreWithEscape}
-              className="flex min-h-[46px] w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold text-secondary hover:text-primary aria-expanded:text-accent-fg"
+              className={`relative flex min-h-[46px] w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold transition-all duration-150 active:scale-95 select-none ${
+                isMoreActive
+                  ? 'text-accent-fg font-extrabold'
+                  : 'text-secondary hover:text-primary aria-expanded:text-accent-fg'
+              }`}
             >
-              <Ellipsis className="h-5 w-5" aria-hidden="true" />
-              <span className="mt-1 text-center leading-none">Daha fazla</span>
+              {isMoreActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-3 -top-1 h-1 rounded-full bg-action-primary-bg"
+                />
+              )}
+              <Ellipsis
+                className={`h-5 w-5 transition-transform duration-150 ${
+                  isMoreActive ? 'scale-110' : ''
+                }`}
+                aria-hidden="true"
+              />
+              <span className="mt-1 whitespace-nowrap text-center leading-none">
+                Menü
+              </span>
             </button>
             {moreOpen ? (
               <div
                 id={moreId}
-                className="absolute bottom-full right-0 mb-2 min-w-36 rounded-2xl border border-border-default bg-surface-1 p-1 shadow-lg"
+                className="absolute bottom-full right-0 mb-2 min-w-36 rounded-2xl border border-border-subtle bg-surface-1 p-1 shadow-lg"
               >
                 {MORE_ITEMS.map(({ href, label }) => (
                   <SafeLink

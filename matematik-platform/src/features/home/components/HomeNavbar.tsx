@@ -11,13 +11,7 @@ import { HomeNavbarMessagesButton } from '@/features/home/components/HomeNavbarM
 import { HomeNavbarNotificationBell } from '@/features/home/components/HomeNavbarNotificationBell';
 import type { AppUser } from '@/types';
 
-const PRIMARY_LINKS = [
-  { href: '/icerikler', label: 'İçerikler', icon: '📚' },
-  { href: '/testler', label: 'Testler', icon: '📝' },
-  { href: '/oyunlar', label: 'Oyunlar', icon: '🎮' },
-  { href: '/araclar', label: 'Araçlar', icon: '🧮' },
-  { href: '/programlar', label: 'Rehberlik', icon: '🧭' },
-];
+import { PRIMARY_LINKS } from '@/components/site-navigation-links';
 
 type HomeNavbarProps = {
   onLogout: () => void;
@@ -68,7 +62,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
       aria-label="Ana menü"
       className="fixed left-0 right-0 top-0 z-50 px-3 sm:px-5 pt-[max(0.6rem,env(safe-area-inset-top))] pointer-events-none font-sans"
     >
-      <div className="pointer-events-auto mx-auto max-w-7xl rounded-2xl lg:rounded-full border border-sky-200/70 dark:border-sky-400/20 bg-surface-1/80 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_12px_32px_-8px_rgba(14,165,233,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_16px_38px_-10px_rgba(2,6,23,0.65)] px-3.5 sm:px-4 xl:px-5 transition-all duration-300">
+      <div className="pointer-events-auto site-nav-panel">
         <div className="flex h-14 sm:h-16 w-full items-center justify-between gap-2">
           <SafeLink
             href="/"
@@ -138,7 +132,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               type="button"
               onClick={handleOpenCommandPalette}
               aria-label="Konu veya test ara"
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-strong bg-surface-2/80 px-2.5 py-1.5 text-xs font-semibold text-secondary transition-colors duration-150 hover:border-strong hover:bg-surface-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info"
+              className="inline-flex h-11 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-strong bg-surface-2/80 px-2.5 py-1.5 text-xs font-semibold text-secondary transition-colors duration-150 hover:border-strong hover:bg-surface-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info"
             >
               <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">Ara</span>
@@ -188,13 +182,13 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               <div className="flex items-center gap-1.5">
                 <SafeLink
                   href="/giris"
-                  className="inline-flex shrink-0 whitespace-nowrap min-h-9 items-center justify-center rounded-full border border-subtle bg-surface-1/90 px-3 text-xs xl:text-[13px] font-bold text-primary hover:bg-surface-2"
+                  className="inline-flex shrink-0 whitespace-nowrap min-h-11 items-center justify-center rounded-full border border-subtle bg-surface-1/90 px-3 text-xs xl:text-[13px] font-bold text-primary hover:bg-surface-2"
                 >
                   Giriş yap
                 </SafeLink>
                 <SafeLink
                   href="/kayit"
-                  className="inline-flex shrink-0 whitespace-nowrap min-h-9 items-center justify-center rounded-full border border-transparent bg-gradient-to-r from-sky-700 via-indigo-700 to-emerald-700 dark:from-sky-400 dark:via-cyan-300 dark:to-emerald-400 px-3 xl:px-3.5 text-xs xl:text-[13px] font-bold text-[var(--on-brand)] shadow-md shadow-sky-500/20 hover:opacity-95"
+                  className="inline-flex shrink-0 whitespace-nowrap min-h-11 items-center justify-center rounded-full border border-transparent bg-action-primary-bg text-action-primary-fg hover:bg-action-primary-hover px-3 xl:px-3.5 text-xs xl:text-[13px] font-bold"
                 >
                   Ücretsiz Katıl! 🌟
                 </SafeLink>
@@ -207,7 +201,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               type="button"
               onClick={handleOpenCommandPalette}
               aria-label="Konu veya test ara"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-strong bg-surface-2 transition-colors hover:bg-surface-3 text-secondary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-info"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-strong bg-surface-2 transition-colors hover:bg-surface-3 text-secondary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-info"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -352,7 +346,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                   <SafeLink
                     href="/kayit"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex min-h-10 items-center justify-center rounded-2xl border border-transparent bg-gradient-to-r from-sky-700 to-emerald-700 dark:from-sky-400 dark:to-emerald-400 px-4 text-sm font-bold text-[var(--on-brand)] hover:opacity-90"
+                    className="inline-flex min-h-10 items-center justify-center rounded-2xl border border-transparent bg-action-primary-bg text-action-primary-fg px-4 text-sm font-bold hover:opacity-90"
                   >
                     Ücretsiz Katıl! 🌟
                   </SafeLink>

@@ -264,37 +264,46 @@ export default function HomePage({
             onOpenSpeedDrill={() => setIsSpeedDrillOpen(true)}
           />
 
-          {weeklyCurriculumSlot ?? (
-            <HomeWeeklyCurriculumSection items={weeklyItems} />
-          )}
-
-          <section className="mx-auto my-6 max-w-6xl rounded-2xl border border-border-subtle bg-surface-1 px-4 py-3 sm:px-6">
-            <button
-              type="button"
-              aria-expanded={isGuideOpen}
-              aria-controls={guideId}
-              onClick={() => setIsGuideOpen((open) => !open)}
-              className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg text-left font-display text-lg font-bold text-primary"
-            >
-              Duyurular ve kullanım rehberi
-              <ChevronDown
-                aria-hidden="true"
-                className={`size-5 shrink-0 transition-transform ${isGuideOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-            <div id={guideId} hidden={!isGuideOpen}>
-              {isGuideOpen && (
-                <>
-                  <HomeHowItWorksSection
-                    activeQuizCount={activeQuizCount}
-                    activeQuizCountPromise={activeQuizCountPromise}
-                  />
-                  {announcementsSlot}
-                </>
+          <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+            <details className="study-panel group/topics px-4 sm:px-6">
+              <summary className="flex items-center justify-between gap-2 list-none cursor-pointer py-4 font-display text-lg font-bold text-primary">
+                Tüm sınıfların haftalık konuları{' '}
+                <ChevronDown
+                  aria-hidden="true"
+                  className="size-5 shrink-0 group-open/topics:rotate-180"
+                />
+              </summary>
+              {weeklyCurriculumSlot ?? (
+                <HomeWeeklyCurriculumSection items={weeklyItems} />
               )}
-            </div>
-          </section>
-
+            </details>
+            <section className="study-panel my-4 px-4 py-2 sm:px-6">
+              <button
+                type="button"
+                aria-expanded={isGuideOpen}
+                aria-controls={guideId}
+                onClick={() => setIsGuideOpen((open) => !open)}
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg text-left font-display text-lg font-bold text-primary"
+              >
+                Duyurular ve kullanım rehberi
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`size-5 shrink-0 transition-transform ${isGuideOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              <div id={guideId} hidden={!isGuideOpen}>
+                {isGuideOpen && (
+                  <>
+                    <HomeHowItWorksSection
+                      activeQuizCount={activeQuizCount}
+                      activeQuizCountPromise={activeQuizCountPromise}
+                    />
+                    {announcementsSlot}
+                  </>
+                )}
+              </div>
+            </section>
+          </div>
           {/* 3. LGS ve YKS Sayacı */}
           <HomeExamCountdownSection
             onOpenCalculator={(tab) =>
@@ -304,6 +313,7 @@ export default function HomePage({
                 tab: tab === 'yks' ? 'yks' : 'lgs',
               })
             }
+            middleSchoolOnly={!user}
             userGrade={user?.grade}
           />
 

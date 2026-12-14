@@ -25,7 +25,10 @@ export function ThemeSelectorDropdown({
   // Dışarı tıklama ve Escape tuşu ile kapatma
   useEffect(() => {
     function handleClickOutside(event: MouseEvent | TouchEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     }
@@ -49,7 +52,8 @@ export function ThemeSelectorDropdown({
     };
   }, [isOpen]);
 
-  const currentPalette = THEME_PALETTES.find((p) => p.id === palette) || THEME_PALETTES[0];
+  const currentPalette =
+    THEME_PALETTES.find((p) => p.id === palette) || THEME_PALETTES[0];
 
   return (
     <div ref={dropdownRef} className={`relative inline-block ${className}`}>
@@ -62,7 +66,7 @@ export function ThemeSelectorDropdown({
         aria-label="Tema ve Renk Paleti Seçimi"
         title="Tema ve Renk Paleti Seçimi"
         className={`inline-flex items-center justify-center gap-1.5 border border-strong bg-surface-2/85 ${
-          compact ? 'h-9 rounded-full px-2.5' : 'rounded-xl px-2.5 py-1.5'
+          compact ? 'h-11 rounded-full px-2.5' : 'rounded-xl px-2.5 py-1.5'
         } text-xs font-semibold text-primary shadow-xs transition-colors hover:bg-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info ${buttonClassName}`}
       >
         <Palette className="h-4 w-4 text-accent-fg shrink-0" />
@@ -71,7 +75,9 @@ export function ThemeSelectorDropdown({
           style={{ backgroundColor: currentPalette.previewColor }}
           aria-hidden="true"
         />
-        {!compact && <span className="hidden sm:inline">{currentPalette.name}</span>}
+        {!compact && (
+          <span className="hidden sm:inline">{currentPalette.name}</span>
+        )}
       </button>
 
       {/* Açılır Menü (Semantik Yüzey Paneli) */}
@@ -162,7 +168,9 @@ export function ThemeSelectorDropdown({
                         <span className="block font-semibold">{item.name}</span>
                         <span
                           className={`block text-[10px] ${
-                            isSelected ? 'text-tone-success-fg/90' : 'text-secondary'
+                            isSelected
+                              ? 'text-tone-success-fg/90'
+                              : 'text-secondary'
                           }`}
                         >
                           {item.description}

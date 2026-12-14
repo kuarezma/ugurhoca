@@ -93,7 +93,7 @@ const curriculumExamples: Record<Grade, CurriculumCardInput> = {
 };
 
 const rowClass =
-  'flex items-center justify-between gap-3 rounded-2xl border border-border-default bg-surface-1 px-4 py-3.5 transition-colors hover:bg-surface-2';
+  'flex items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-1 px-4 py-3.5 transition-colors hover:bg-surface-2';
 const secondaryLinkClass =
   'inline-flex min-h-11 items-center justify-center text-sm font-bold text-accent-fg hover:underline';
 
@@ -416,7 +416,7 @@ export function HomeHeroSection({
                       ? undefined
                       : illustrationKind
                   }
-                  className="h-auto w-[26%] max-w-24 shrink-0 sm:w-40 sm:max-w-none md:w-52"
+                  className="h-auto w-[34%] max-w-28 shrink-0 sm:w-40 sm:max-w-none md:w-52"
                 />
               </div>
               <div className="mt-5 flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5">
@@ -477,7 +477,7 @@ export function HomeHeroSection({
               </SafeLink>
             )}
             {returnedAssignment && (
-              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-default bg-surface-1 px-4 py-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-subtle bg-surface-1 px-4 py-2">
                 <p className="min-w-0 break-words text-sm text-secondary">
                   Öğretmen teslimini inceledi: {returnedAssignment.title}
                 </p>
@@ -490,7 +490,7 @@ export function HomeHeroSection({
               </div>
             )}
             {unreadCount > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-default bg-surface-1 px-4 py-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-subtle bg-surface-1 px-4 py-2">
                 <p className="text-sm text-secondary">
                   Uğur Hoca sana {unreadCount} yeni belge gönderdi
                 </p>
@@ -533,7 +533,7 @@ export function HomeHeroSection({
             <div className="grid grid-cols-2 gap-3.5">
               <SafeLink
                 href="/oyunlar"
-                className="card-notebook-play flex min-h-[144px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"
+                className="card-notebook-play flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"
               >
                 <span className="relative shrink-0" aria-hidden="true">
                   <Gamepad2
@@ -553,7 +553,7 @@ export function HomeHeroSection({
               </SafeLink>
               <SafeLink
                 href={user ? '/profil' : '/meydan-okuma'}
-                className="card-notebook-reward flex min-h-[144px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"
+                className="card-notebook-reward flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"
               >
                 <svg
                   viewBox="0 0 48 48"
@@ -604,7 +604,7 @@ export function HomeHeroSection({
       </div>
       <nav
         aria-label="Hızlı araçlar"
-        className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-secondary"
+        className="my-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-secondary"
       >
         <SafeLink href="/araclar" className={secondaryLinkClass}>
           Hızlı araçlar

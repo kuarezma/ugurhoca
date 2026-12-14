@@ -318,10 +318,10 @@ html[data-theme='light'] {
   --surface-1-rgb: 255 255 255;
   --surface-2-rgb: 236 244 254;
   --surface-3-rgb: 230 239 252;
-  --mesh-1: #e6fbff;
-  --mesh-2: #d8c5ff;
-  --mesh-3: #b9d8ff;
-  --text-primary: #091326;
+  --mesh-1: #eef5ff;
+  --mesh-2: #dceafe;
+  --mesh-3: #dceafe;
+  --text-primary: #14213d;
   --text-secondary: #283854;
   --text-tertiary: #465878;
   --border-subtle: rgba(148, 168, 204, 0.38);
@@ -363,7 +363,7 @@ html[data-theme='light'] {
   --bg-soft: rgba(255, 255, 255, 0.88);
   --bg-muted: #ebf3fd;
   --text: var(--text-primary);
-  --text-strong: #091326;
+  --text-strong: #14213d;
   --text-muted: var(--text-tertiary);
   --text-soft: #465878;
   --surface-4: #e0ebfa;
@@ -385,7 +385,7 @@ html[data-theme='light'] {
 
   /* Aksan ve Zemin Üstü Metin */
   --on-brand: #ffffff;
-  --on-tint: #091326;
+  --on-tint: #14213d;
   --on-tint-muted: #283854;
 
   /* 6 Semantik Rol: mürekkep 700 basamağında (≥ 4.5:1), zemin rafine pastel tonlarda */
@@ -816,7 +816,7 @@ html[data-theme='light'] {
   --action-primary-fg: #ffffff;
   --action-primary-edge: #123894;
   --study-hero-bg: #eaf2ff;
-  --study-hero-border: #607ca6;
+  --study-hero-border: #abc4eb;
   --study-hero-badge: #1746b8;
   --study-hero-grid: rgb(28 84 214 / 0.055);
   --tone-play-bg: #ede6ff;
@@ -938,7 +938,19 @@ html[data-theme='light'][data-palette='midnight'] {
   --study-hero-grid: rgb(67 56 202 / 0.055);
 }
 
+html[data-theme='light'] .site-background-container .aurora-orb {
+  opacity: 0.18;
+}
+
 @layer components {
+  .study-panel {
+    @apply rounded-2xl border border-border-subtle bg-surface-1 shadow-sm;
+  }
+
+  .site-nav-panel {
+    @apply mx-auto max-w-7xl rounded-2xl border border-border-subtle bg-surface-1 px-3 shadow-sm sm:px-4 lg:rounded-full;
+  }
+
   .surface-study-hero {
     position: relative;
     isolation: isolate;

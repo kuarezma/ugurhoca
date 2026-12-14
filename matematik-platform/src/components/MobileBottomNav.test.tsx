@@ -39,7 +39,10 @@ describe('MobileBottomNav', () => {
     currentPath = '/araclar/lgs-puan-hesaplama';
     render(<MobileBottomNav />);
 
-    const moreButton = screen.getByRole('button', { name: 'Daha fazla' });
+    expect(
+      screen.queryByRole('link', { name: 'Oyunlar' }),
+    ).not.toBeInTheDocument();
+    const moreButton = screen.getByRole('button', { name: 'Menü' });
     expect(moreButton).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(moreButton);
 

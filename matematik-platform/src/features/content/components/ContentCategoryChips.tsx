@@ -18,10 +18,10 @@ type GradeChipOption = { id: string; label: string; dot?: string };
 
 const PRIMARY_GRADE_OPTIONS: GradeChipOption[] = [
   { id: 'all', label: 'Tüm Sınıflar' },
-  { id: '5', label: '5. Sınıf', dot: 'bg-cyan-500' },
+  { id: '5', label: '5. Sınıf', dot: 'bg-blue-500' },
   { id: '6', label: '6. Sınıf', dot: 'bg-amber-500' },
-  { id: '7', label: '7. Sınıf', dot: 'bg-purple-500' },
-  { id: '8', label: '8. Sınıf (LGS)', dot: 'bg-rose-500' },
+  { id: '7', label: '7. Sınıf', dot: 'bg-violet-500' },
+  { id: '8', label: '8. Sınıf (LGS)', dot: 'bg-emerald-500' },
 ];
 
 const SECONDARY_GRADE_OPTIONS: GradeChipOption[] = [

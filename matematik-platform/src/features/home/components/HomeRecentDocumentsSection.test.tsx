@@ -118,9 +118,14 @@ describe('HomeRecentDocumentsSection', () => {
       screen.getByText('8. Sınıf LGS Çarpanlar ve Katlar Çözümlü Föy'),
     ).toBeInTheDocument();
 
-    // Kazanım etiketleri: 7 ve 8. sınıf için '🎯 Kazanım:' görünmeli
-    const kazanims = screen.getAllByText('🎯 Kazanım:');
-    expect(kazanims.length).toBeGreaterThanOrEqual(2);
+    const labels = screen.getAllByText('Kazanım:');
+    expect(labels).toHaveLength(2);
+    for (const label of labels) {
+      const details = label.closest('details')!;
+      expect(details.open).toBe(false);
+      fireEvent.click(details.querySelector('summary')!);
+      expect(details.open).toBe(true);
+    }
     expect(
       screen.getByText('M.7.1.1.1 Tam Sayılarla Toplama ve Çıkarma'),
     ).toBeInTheDocument();
@@ -335,7 +340,7 @@ describe('HomeRecentDocumentsSection', () => {
     });
   });
 
-  it('6 adetten fazla yeni içerik geldiğinde en fazla 6 içerik kartı gösterir', () => {
+  it('4 adetten fazla yeni içerik geldiğinde en fazla 4 içerik kartı gösterir', () => {
     const eightDocs: ContentDocument[] = Array.from(
       { length: 8 },
       (_, idx) => ({
@@ -347,10 +352,10 @@ describe('HomeRecentDocumentsSection', () => {
 
     render(<HomeRecentDocumentsSection documents={eightDocs} />);
 
-    for (let i = 1; i <= 6; i += 1) {
+    for (let i = 1; i <= 4; i += 1) {
       expect(screen.getByText(`Yeni İçerik Kartı #${i}`)).toBeInTheDocument();
     }
-    expect(screen.queryByText('Yeni İçerik Kartı #7')).not.toBeInTheDocument();
+    expect(screen.queryByText('Yeni İçerik Kartı #5')).not.toBeInTheDocument();
     expect(screen.queryByText('Yeni İçerik Kartı #8')).not.toBeInTheDocument();
   });
 });
@@ -366,7 +371,7 @@ describe('sınıfa özel içerik yükleme', () => {
       'true',
     );
     expect(await screen.findByText(mockDocs[0].title)).toBeInTheDocument();
-    expect(fetchHomeDocuments).toHaveBeenCalledWith(6, 5);
+    expect(fetchHomeDocuments).toHaveBeenCalledWith(4, 5);
   });
 
   it('başarılı sınıf sonucunu sekmeye dönünce tekrar sorgulamadan gösterir', async () => {
@@ -396,7 +401,7 @@ describe('sınıfa özel içerik yükleme', () => {
     render(<HomeRecentDocumentsSection documents={[mockDocs[3]]} />);
     fireEvent.click(screen.getByRole('tab', { name: '5. Sınıf' }));
     expect(await screen.findByText(mockDocs[0].title)).toBeInTheDocument();
-    expect(fetchHomeDocuments).toHaveBeenCalledWith(6, 5);
+    expect(fetchHomeDocuments).toHaveBeenCalledWith(4, 5);
   });
 
   it('geç gelen önceki sekme sonucunu seçili sekmede göstermez', async () => {

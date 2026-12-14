@@ -1,10 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import {
-  AppWindow,
-  BookOpen,
-  FileText,
-  Gamepad2
-} from 'lucide-react';
+import { AppWindow, BookOpen, FileText, Gamepad2 } from 'lucide-react';
 import type { ChipTone } from '@/components/ui/Chip';
 import type { ContentDocument } from '@/types';
 
@@ -49,7 +44,6 @@ export const CONTENT_SORT_OPTIONS = [
   { id: 'views', label: 'En Çok İncelenen' },
   { id: 'likes', label: 'En Çok Beğenilen' },
 ] as const;
-
 
 export const getContentTypeIcon = (type: string): LucideIcon => {
   switch (CONTENT_TYPE_MAPPING[type] || type) {
@@ -138,10 +132,10 @@ export const getContentKindLabel = (content: ContentDocument) => {
 };
 
 const CONTENT_PRIMARY_GRADE_BADGE_TONES: Record<string, ChipTone> = {
-  5: 'emerald',
-  6: 'blue',
-  7: 'yellow',
-  8: 'violet',
+  5: 'blue',
+  6: 'yellow',
+  7: 'violet',
+  8: 'emerald',
   9: 'rose',
   10: 'cyan',
   11: 'lime',

@@ -8,14 +8,9 @@ import { ThemeToggle } from './ThemeToggle';
 import { useClientPathname } from '@/hooks/useClientPathname';
 import { getClientSession } from '@/lib/auth-client';
 
-const sections = [
-  { href: '/icerikler', label: 'İçerikler' },
-  { href: '/testler', label: 'Testler' },
-  { href: '/oyunlar', label: 'Oyunlar' },
-  { href: '/araclar', label: 'Araçlar' },
-  { href: '/programlar', label: 'Rehberlik' },
-  { href: '/odak-pomodoro', label: 'Odak' },
-];
+import { PRIMARY_LINKS } from './site-navigation-links';
+
+const sections = [...PRIMARY_LINKS, { href: '/odak-pomodoro', label: 'Odak' }];
 
 export function SitePageNavigation({
   accountHref,
@@ -79,7 +74,7 @@ export function SitePageNavigation({
       aria-label="Site menüsü"
       className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.6rem,env(safe-area-inset-top))] sm:px-5"
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 rounded-2xl border border-border-subtle bg-surface-1 px-3 shadow-sm sm:h-16 lg:rounded-full">
+      <div className="site-nav-panel flex h-14 items-center justify-between gap-2 sm:h-16">
         <SafeLink
           href="/"
           onClick={() => setOpen(false)}
@@ -107,7 +102,7 @@ export function SitePageNavigation({
               key={href}
               href={href}
               aria-current={pathname?.startsWith(href) ? 'page' : undefined}
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-secondary hover:bg-surface-2 hover:text-primary aria-[current=page]:bg-accent-bg aria-[current=page]:text-accent-fg"
+              className="rounded-full px-2.5 py-2 text-[13px] font-bold text-secondary hover:bg-surface-2 hover:text-primary aria-[current=page]:bg-accent-bg aria-[current=page]:text-accent-fg"
             >
               {label}
             </SafeLink>

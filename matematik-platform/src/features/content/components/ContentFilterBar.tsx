@@ -60,7 +60,7 @@ export default function ContentFilterBar({
     <div className="space-y-4">
       {/* Search Input */}
       <div className="relative flex-1 group">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-secondary transition-colors group-focus-within:text-purple-500" />
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-secondary transition-colors group-focus-within:text-blue-600" />
         <input
           id="content-search-input"
           name="q"
@@ -69,7 +69,7 @@ export default function ContentFilterBar({
           placeholder={searchPlaceholder}
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full rounded-2xl border border-default dark:border-slate-400 bg-surface-2/60 py-3 pl-12 pr-10 text-sm sm:text-base text-primary placeholder:text-secondary backdrop-blur-md transition-all focus:border-purple-500/50 focus:bg-surface-1 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+          className="w-full rounded-2xl border border-default dark:border-slate-400 bg-surface-2/60 py-3 pl-12 pr-10 text-sm sm:text-base text-primary placeholder:text-secondary backdrop-blur-md transition-all focus:border-blue-600/50 focus:bg-surface-1 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
         />
         {searchTerm && (
           <button
@@ -113,7 +113,7 @@ export default function ContentFilterBar({
                   onSortChange(e.target.value as ContentSortOrder)
                 }
                 aria-label="Sıralama ölçütü"
-                className="w-full sm:w-auto appearance-none rounded-2xl border border-default dark:border-slate-400 bg-surface-2/60 py-3 pl-9 pr-8 text-xs sm:text-sm font-semibold text-primary backdrop-blur-md transition-all hover:bg-surface-3 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                className="w-full sm:w-auto appearance-none rounded-2xl border border-default dark:border-slate-400 bg-surface-2/60 py-3 pl-9 pr-8 text-xs sm:text-sm font-semibold text-primary backdrop-blur-md transition-all hover:bg-surface-3 focus:border-blue-600/50 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
               >
                 {CONTENT_SORT_OPTIONS.map((opt) => (
                   <option
@@ -135,7 +135,7 @@ export default function ContentFilterBar({
                 aria-pressed={viewMode === 'grid'}
                 className={`rounded-xl p-2 transition-all ${
                   viewMode === 'grid'
-                    ? 'shadow-md shadow-brand-primary/25 font-semibold bg-brand-primary text-slate-950 dark:text-slate-950'
+                    ? 'bg-action-primary-bg text-action-primary-fg'
                     : 'text-secondary hover:text-primary hover:bg-surface-3/50'
                 }`}
               >
@@ -147,7 +147,7 @@ export default function ContentFilterBar({
                 aria-pressed={viewMode === 'list'}
                 className={`rounded-xl p-2 transition-all ${
                   viewMode === 'list'
-                    ? 'shadow-md shadow-brand-primary/25 font-semibold bg-brand-primary text-slate-950 dark:text-slate-950'
+                    ? 'bg-action-primary-bg text-action-primary-fg'
                     : 'text-secondary hover:text-primary hover:bg-surface-3/50'
                 }`}
               >
@@ -159,7 +159,7 @@ export default function ContentFilterBar({
                 aria-pressed={viewMode === 'packs'}
                 className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all ${
                   viewMode === 'packs'
-                    ? 'shadow-md shadow-brand-primary/25 bg-brand-primary text-slate-950 dark:text-slate-950'
+                    ? 'bg-action-primary-bg text-action-primary-fg'
                     : 'text-secondary hover:text-primary hover:bg-surface-3/50'
                 }`}
               >
@@ -231,8 +231,10 @@ export default function ContentFilterBar({
             </div>
 
             <div className="flex items-center gap-1.5 rounded-full border border-default dark:border-white/[0.06] bg-surface-2/50 px-3 py-1 text-xs font-medium text-secondary">
-              <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
-              <span>{resultSummaryLabel ?? `${totalResults} içerik bulundu`}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+              <span>
+                {resultSummaryLabel ?? `${totalResults} içerik bulundu`}
+              </span>
             </div>
           </div>
         )}

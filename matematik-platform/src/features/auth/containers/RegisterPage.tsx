@@ -276,7 +276,7 @@ export default function RegisterPage() {
             Ana sayfa
           </Link>
 
-          <div className="glass rounded-3xl border border-default bg-surface-1 p-5 sm:p-8 shadow-brand-glow backdrop-blur-xl">
+          <div className="study-panel p-5 sm:p-8">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-brand-glow bg-brand-primary text-slate-950 dark:text-slate-950">
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
@@ -396,6 +396,7 @@ export default function RegisterPage() {
 
               <Button
                 type="submit"
+                variant="action"
                 size="lg"
                 fullWidth
                 loading={loading}
