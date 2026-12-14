@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { HomeNavigationLink } from '@/components/HomeNavigationLink';
 import { SafeLink } from '@/components/SafeLink';
 import { usePathname } from 'next/navigation';
 import {
@@ -78,6 +79,7 @@ export function MobileBottomNav() {
     moreButtonRef.current?.focus();
   };
 
+  const NavLink = pathname === '/' ? HomeNavigationLink : SafeLink;
   const isMoreRouteActive = MORE_ITEMS.some((item) =>
     pathname?.startsWith(item.href),
   );
@@ -94,10 +96,10 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobil alt menü"
-      className="fixed bottom-0 left-0 right-0 z-40 block md:hidden pointer-events-none"
+      className="fixed bottom-0 left-0 right-0 z-40 block md:hidden pointer-events-none isolate [contain:layout_style] transform-gpu"
     >
       <div className="mx-auto max-w-md px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 pointer-events-auto">
-        <div className="flex items-center justify-around rounded-full border border-border-subtle bg-surface-1 shadow-lg px-2 py-1.5 transition-all duration-300">
+        <div className="flex items-center justify-around rounded-full border border-border-subtle bg-surface-1 shadow-lg px-2 py-1.5">
           {NAV_ITEMS.map((item) => {
             const isRouteActive =
               item.href === '/'
@@ -109,7 +111,7 @@ export function MobileBottomNav() {
             const Icon = item.icon;
 
             return (
-              <SafeLink
+              <NavLink
                 key={item.href}
                 href={item.href}
                 aria-current={isRouteActive ? 'page' : undefined}
@@ -121,7 +123,7 @@ export function MobileBottomNav() {
                   }
                   setPendingHref(item.href);
                 }}
-                className={`relative flex min-h-[46px] min-w-11 flex-1 flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold transition-all duration-150 active:scale-95 select-none ${
+                className={`relative flex min-h-[46px] min-w-11 flex-1 flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold active:scale-95 select-none ${
                   isActive
                     ? 'text-sky-700 dark:text-sky-400 font-extrabold'
                     : 'text-secondary hover:text-primary'
@@ -134,15 +136,13 @@ export function MobileBottomNav() {
                   />
                 )}
                 <Icon
-                  className={`h-5 w-5 transition-transform duration-150 ${
-                    isActive ? 'scale-110' : ''
-                  }`}
+                  className={`h-5 w-5 ${isActive ? 'scale-110' : ''}`}
                   aria-hidden="true"
                 />
                 <span className="mt-1 text-center leading-none">
                   {item.label}
                 </span>
-              </SafeLink>
+              </NavLink>
             );
           })}
           <div className="relative flex min-w-11 flex-1">
@@ -153,7 +153,7 @@ export function MobileBottomNav() {
               aria-controls={moreOpen ? moreId : undefined}
               onClick={() => setMoreOpen((open) => !open)}
               onKeyDown={closeMoreWithEscape}
-              className={`relative flex min-h-[46px] w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold transition-all duration-150 active:scale-95 select-none ${
+              className={`relative flex min-h-[46px] w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 font-display text-[11px] font-bold active:scale-95 select-none ${
                 isMoreActive
                   ? 'text-accent-fg font-extrabold'
                   : 'text-secondary hover:text-primary aria-expanded:text-accent-fg'
@@ -166,9 +166,7 @@ export function MobileBottomNav() {
                 />
               )}
               <Ellipsis
-                className={`h-5 w-5 transition-transform duration-150 ${
-                  isMoreActive ? 'scale-110' : ''
-                }`}
+                className={`h-5 w-5 ${isMoreActive ? 'scale-110' : ''}`}
                 aria-hidden="true"
               />
               <span className="mt-1 whitespace-nowrap text-center leading-none">

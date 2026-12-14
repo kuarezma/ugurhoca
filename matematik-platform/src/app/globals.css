@@ -2249,6 +2249,11 @@ html[data-theme='light'] .ui-chip[data-tone='slate'] {
   -webkit-filter: blur(64px);
 }
 
+/* Dokunma geri bildirimi bırakma animasyonunu beklemesin. */
+:is(nav, .home-page) :is(button, a[href], summary):active {
+  transition-duration: 0ms !important;
+}
+
 a[data-pending='true'] {
   opacity: 0.82;
   transition: opacity 80ms ease-out;

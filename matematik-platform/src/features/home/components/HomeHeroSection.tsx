@@ -118,7 +118,7 @@ function GradeSelector({
           type="button"
           aria-pressed={selected === grade}
           onClick={() => onSelect(grade)}
-          className={`min-h-[44px] rounded-xl border px-1 text-sm font-bold transition-colors ${
+          className={`min-h-[44px] rounded-xl border px-1 text-sm font-bold active:scale-[0.98] ${
             selected === grade
               ? 'border-transparent bg-action-primary-bg text-action-primary-fg'
               : 'border-border-default bg-surface-1 text-primary hover:bg-surface-2'

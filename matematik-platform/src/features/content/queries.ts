@@ -6,6 +6,7 @@ import {
   matchesCurriculumDocument,
 } from './curriculum-coverage';
 import { loadCurriculumGradeDocuments } from './curriculum-queries';
+import { readContentPage } from './read-content-page';
 import { runContentRead } from './read-timeout';
 import type { ApiSuccessResponse } from '@/lib/api-response';
 import type { Comment, ContentDocument } from '@/types';
@@ -272,36 +273,7 @@ export const loadContentDocuments = async (
       return payload;
     }
 
-    let countQuery = supabase
-      .from('documents')
-      .select('*', { count: 'exact', head: true });
-
-    if (gradeFilter !== 'all') {
-      countQuery = countQuery.contains('grade', [
-        getContentDatabaseGrade(gradeFilter),
-      ]);
-    }
-
-    if (typeFilter !== 'all') {
-      countQuery =
-        queryTypes.length === 1
-          ? countQuery.eq('type', queryTypes[0])
-          : countQuery.in('type', queryTypes);
-    }
-
-    if (searchFilter) {
-      countQuery = countQuery.or(searchFilter);
-    }
-
-    if (options?.onlyVideo) {
-      countQuery = countQuery.not('video_url', 'is', null).neq('video_url', '');
-    }
-
-    if (options?.onlySolution) {
-      countQuery = countQuery.or('solution_url.neq.,answer_key_text.neq.');
-    }
-
-    let dataQuery = supabase.from('documents').select('*');
+    let dataQuery = supabase.from('documents').select('*', { count: 'exact' });
 
     if (gradeFilter !== 'all') {
       dataQuery = dataQuery.contains('grade', [
@@ -344,15 +316,11 @@ export const loadContentDocuments = async (
       dataQuery = dataQuery.order('created_at', { ascending: false });
     }
 
-    const [{ count, error: countError }, { data, error: dataError }] =
-      await runContentRead((signal) =>
-        Promise.all([
-          countQuery.abortSignal(signal),
-          dataQuery.abortSignal(signal).range(from, to),
-        ]),
-      );
+    const { count, data, error } = await runContentRead((signal) =>
+      readContentPage(dataQuery.abortSignal(signal), from, to),
+    );
 
-    if (countError || dataError) {
+    if (error || count == null) {
       throw new Error('İçerikler yüklenemedi. Yeniden deneyin.');
     }
 
@@ -363,7 +331,7 @@ export const loadContentDocuments = async (
         : docs;
 
     const payload = {
-      count: count || 0,
+      count,
       documents: sortedDocs,
     };
 

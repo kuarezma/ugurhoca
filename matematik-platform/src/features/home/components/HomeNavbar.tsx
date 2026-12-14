@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { LogOut, Menu, Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useClientPathname } from '@/hooks/useClientPathname';
+import { HomeNavigationLink } from '@/components/HomeNavigationLink';
 import { SafeLink } from '@/components/SafeLink';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ThemeSelectorDropdown } from '@/components/ThemeSelectorDropdown';
@@ -97,7 +98,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
           {/* Orta Menü Bağlantıları (Masaüstü - Kristal Kapsül Pilleri) */}
           <div className="hidden lg:flex items-center gap-0.5 shrink-0">
             {PRIMARY_LINKS.map(({ href, label, icon }) => (
-              <SafeLink
+              <HomeNavigationLink
                 key={href}
                 href={href}
                 aria-current={pathname?.startsWith(href) ? 'page' : undefined}
@@ -107,7 +108,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                   {icon}
                 </span>
                 {label}
-              </SafeLink>
+              </HomeNavigationLink>
             ))}
             <SafeLink
               href="/icerikler?type=yaprak-test"
@@ -265,7 +266,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               Uğur Hoca'ya yaz
             </button>
             {PRIMARY_LINKS.map(({ href, label, icon }) => (
-              <SafeLink
+              <HomeNavigationLink
                 key={href}
                 href={href}
                 aria-current={pathname?.startsWith(href) ? 'page' : undefined}
@@ -276,7 +277,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                   {icon}
                 </span>
                 {label}
-              </SafeLink>
+              </HomeNavigationLink>
             ))}
             <SafeLink
               href="/icerikler?type=yaprak-test"

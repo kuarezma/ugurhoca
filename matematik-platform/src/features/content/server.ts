@@ -14,6 +14,7 @@ import {
   sortContentDocumentsByNewest,
 } from '@/features/content/utils';
 import { createLogger } from '@/lib/logger';
+import { readContentPage } from './read-content-page';
 import { runContentRead } from './read-timeout';
 
 const log = createLogger('content:server');
@@ -40,51 +41,33 @@ export const loadInitialContentDocuments = async (
   const normalizedTypeFilter = CONTENT_TYPE_MAPPING[typeFilter] || typeFilter;
   const queryTypes = getContentTypeQueryTypes(normalizedTypeFilter);
   try {
-    let countQuery = serverSupabase
+    let query = serverSupabase
       .from('documents')
-      .select('*', { count: 'exact', head: true });
-
-    if (gradeFilter !== 'all') {
-      countQuery = countQuery.contains('grade', [
-        getContentDatabaseGrade(gradeFilter),
-      ]);
-    }
-
-    if (typeFilter !== 'all') {
-      countQuery =
-        queryTypes.length === 1
-          ? countQuery.eq('type', queryTypes[0])
-          : countQuery.in('type', queryTypes);
-    }
-
-    let dataQuery = serverSupabase
-      .from('documents')
-      .select('*')
+      .select('*', { count: 'exact' })
       .order('created_at', { ascending: false });
 
     if (gradeFilter !== 'all') {
-      dataQuery = dataQuery.contains('grade', [
-        getContentDatabaseGrade(gradeFilter),
-      ]);
+      query = query.contains('grade', [getContentDatabaseGrade(gradeFilter)]);
     }
 
     if (typeFilter !== 'all') {
-      dataQuery =
+      query =
         queryTypes.length === 1
-          ? dataQuery.eq('type', queryTypes[0])
-          : dataQuery.in('type', queryTypes);
+          ? query.eq('type', queryTypes[0])
+          : query.in('type', queryTypes);
     }
 
-    const [{ count, error: countError }, { data, error: dataError }] =
-      await Promise.all([countQuery, dataQuery.range(from, to)]);
+    const { count, data, error } = await readContentPage(query, from, to);
 
-    if (countError || dataError) {
-      log.warn('Supabase query error', { error: countError || dataError });
+    if (error || count == null) {
+      log.warn('Supabase query error', {
+        error: error ?? new Error('Missing content count'),
+      });
       return { count: 0, documents: [], isHydrated: false };
     }
 
     const payload = {
-      count: count || 0,
+      count,
       documents: sortContentDocumentsByNewest(
         (data || []) as ContentDocument[],
       ),
