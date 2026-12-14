@@ -34,7 +34,8 @@ export default function ContentQuickAddModal({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6"
+      transition={{ duration: 0.14, ease: 'easeOut' }}
+      className="fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-6"
       onClick={onClose}
     >
       <motion.div
@@ -43,9 +44,10 @@ export default function ContentQuickAddModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 8 }}
+        transition={{ duration: 0.16, ease: 'easeOut' }}
         onClick={(event) => event.stopPropagation()}
         className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl rounded-3xl p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto relative outline-none"
       >

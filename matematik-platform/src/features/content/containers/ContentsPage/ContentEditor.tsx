@@ -1,6 +1,5 @@
 import type { ContentDocument } from '@/types';
 import type { Dispatch, SetStateAction } from 'react';
-import { AnimatePresence } from 'framer-motion';
 
 import type { ContentFormState } from '@/features/content/types';
 
@@ -31,23 +30,21 @@ export function ContentEditor({
   handleEditFileUpload,
   handleEditSubmit,
 }: ContentEditorProps) {
+  if (!editDoc) return null;
+
   return (
-    <AnimatePresence>
-      {editDoc && (
-        <ContentEditModal
-          editDoc={editDoc}
-          editFormData={editFormData}
-          editSuccess={editSuccess}
-          isEditing={isEditing}
-          onChange={handleEditChange}
-          onClose={() => {
-            setEditDoc(null);
-            setEditSuccess(false);
-          }}
-          onFileUpload={handleEditFileUpload}
-          onSubmit={handleEditSubmit}
-        />
-      )}
-    </AnimatePresence>
+    <ContentEditModal
+      editDoc={editDoc}
+      editFormData={editFormData}
+      editSuccess={editSuccess}
+      isEditing={isEditing}
+      onChange={handleEditChange}
+      onClose={() => {
+        setEditDoc(null);
+        setEditSuccess(false);
+      }}
+      onFileUpload={handleEditFileUpload}
+      onSubmit={handleEditSubmit}
+    />
   );
 }

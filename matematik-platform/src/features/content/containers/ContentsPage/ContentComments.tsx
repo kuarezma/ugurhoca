@@ -1,6 +1,5 @@
 import type { AppUser, Comment } from '@/types';
 import type { Dispatch, SetStateAction } from 'react';
-import { AnimatePresence } from 'framer-motion';
 
 import { ContentCommentsModal } from './lazy';
 
@@ -25,18 +24,16 @@ export function ContentComments({
   handleCommentSubmit,
   user,
 }: ContentCommentsProps) {
+  if (!showComments) return null;
+
   return (
-    <AnimatePresence>
-      {showComments && (
-        <ContentCommentsModal
-          comments={comments}
-          newComment={newComment}
-          onClose={handleCloseComments}
-          onNewCommentChange={setNewComment}
-          onSubmit={handleCommentSubmit}
-          user={user}
-        />
-      )}
-    </AnimatePresence>
+    <ContentCommentsModal
+      comments={comments}
+      newComment={newComment}
+      onClose={handleCloseComments}
+      onNewCommentChange={setNewComment}
+      onSubmit={handleCommentSubmit}
+      user={user}
+    />
   );
 }

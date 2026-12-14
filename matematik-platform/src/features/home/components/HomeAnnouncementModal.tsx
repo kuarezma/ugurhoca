@@ -297,14 +297,16 @@ export function HomeAnnouncementModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          transition={{ duration: 0.14, ease: 'easeOut' }}
+          className="fixed inset-0 z-[110] bg-black/80 flex items-center justify-center p-4"
           onClick={onClose}
           role="presentation"
         >
           <motion.div
-            initial={{ scale: 0.95, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
             onClick={(event) => event.stopPropagation()}
             ref={modalRef}
             className="w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface-1 border border-default shadow-2xl"

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { EmbedPreviewFrame } from '@/components/EmbedPreviewFrame';
 import type { ScratchpadDocumentContext } from './types';
 
 type ScratchpadDocumentPanelProps = {
@@ -104,10 +105,11 @@ export function ScratchpadDocumentPanel({
         </p>
       )}
       {previewUrl ? (
-        <iframe
+        <EmbedPreviewFrame
           src={previewUrl}
           title={`${title} — PDF önizleme`}
-          className="min-h-0 w-full flex-1 border-0"
+          wrapperClassName="relative min-h-0 w-full flex-1 overflow-hidden bg-surface-2"
+          className="h-full w-full border-0"
           sandbox={
             drivePreview
               ? 'allow-scripts allow-same-origin allow-popups'

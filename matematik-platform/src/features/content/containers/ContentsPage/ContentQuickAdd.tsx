@@ -1,6 +1,5 @@
 import type { AppUser } from '@/types';
 import type { Dispatch, SetStateAction } from 'react';
-import { AnimatePresence } from 'framer-motion';
 
 import type { ContentFormState } from '@/features/content/types';
 
@@ -35,22 +34,20 @@ export function ContentQuickAdd({
   handleQuickAddSubmit,
   success,
 }: ContentQuickAddProps) {
+  if (!showModal || !user?.isAdmin) return null;
+
   return (
-    <AnimatePresence>
-      {showModal && user?.isAdmin && (
-        <ContentQuickAddModal
-          formData={formData}
-          isSubmitting={isSubmitting}
-          onChange={handleQuickAddChange}
-          onClose={() => {
-            setShowModal(false);
-            setSuccess(false);
-          }}
-          onFileUpload={handleQuickAddFileUpload}
-          onSubmit={handleQuickAddSubmit}
-          success={success}
-        />
-      )}
-    </AnimatePresence>
+    <ContentQuickAddModal
+      formData={formData}
+      isSubmitting={isSubmitting}
+      onChange={handleQuickAddChange}
+      onClose={() => {
+        setShowModal(false);
+        setSuccess(false);
+      }}
+      onFileUpload={handleQuickAddFileUpload}
+      onSubmit={handleQuickAddSubmit}
+      success={success}
+    />
   );
 }

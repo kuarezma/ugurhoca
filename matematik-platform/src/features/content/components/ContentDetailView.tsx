@@ -1,4 +1,5 @@
 import { SafeLink as Link } from '@/components/SafeLink';
+import { EmbedPreviewFrame } from '@/components/EmbedPreviewFrame';
 import { SitePageNavigation } from '@/components/SitePageNavigation';
 import { ContentScratchpadButton } from './ContentScratchpadButton';
 import {
@@ -280,25 +281,28 @@ export function ContentDetailView({
 
               <div className="min-h-[420px] sm:min-h-[540px] bg-surface-2/30 flex items-center justify-center">
                 {doc.type === 'ders-videolari' && youtubeId ? (
-                  <iframe
+                  <EmbedPreviewFrame
                     src={`https://www.youtube.com/embed/${youtubeId}`}
-                    className="h-full min-h-[420px] sm:min-h-[540px] w-full"
                     title={doc.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
+                    wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
+                    className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
                   />
                 ) : isPdf ? (
-                  <iframe
+                  <EmbedPreviewFrame
                     src={doc.file_url!}
-                    className="h-full min-h-[420px] sm:min-h-[540px] w-full border-0"
                     title={doc.title}
+                    wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
+                    className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
                   />
                 ) : driveId ? (
-                  <iframe
+                  <EmbedPreviewFrame
                     src={`https://drive.google.com/file/d/${driveId}/preview`}
-                    className="h-full min-h-[420px] sm:min-h-[540px] w-full border-0"
                     title={doc.title}
                     allow="autoplay"
+                    wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
+                    className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
                   />
                 ) : (
                   <div className="p-8 text-center">
