@@ -121,7 +121,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               aria-current={
                 pathname?.startsWith('/canli-ders') ? 'page' : undefined
               }
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs xl:text-[13px] font-bold text-tone-danger-fg bg-tone-danger-bg/50 border border-tone-danger-border transition-colors duration-150 hover:bg-tone-danger-bg"
+              className="inline-flex min-h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs xl:text-[13px] font-bold text-tone-danger-fg bg-tone-danger-bg/50 border border-tone-danger-border transition-colors duration-150 hover:bg-tone-danger-bg"
             >
               <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500 shrink-0" />
               <span>Canlı Ders</span>
@@ -189,9 +189,9 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                 </SafeLink>
                 <SafeLink
                   href="/kayit"
-                  className="inline-flex shrink-0 whitespace-nowrap min-h-11 items-center justify-center rounded-full border border-transparent bg-action-primary-bg text-action-primary-fg hover:bg-action-primary-hover px-3 xl:px-3.5 text-xs xl:text-[13px] font-bold"
+                  className="inline-flex shrink-0 whitespace-nowrap min-h-11 items-center justify-center rounded-full border border-transparent bg-action-primary-bg text-action-primary-fg hover:bg-action-primary-hover px-3.5 text-xs xl:text-[13px] font-bold"
                 >
-                  Ücretsiz Katıl! 🌟
+                  Ücretsiz Katıl
                 </SafeLink>
               </div>
             )}
@@ -347,9 +347,9 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                   <SafeLink
                     href="/kayit"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex min-h-10 items-center justify-center rounded-2xl border border-transparent bg-action-primary-bg text-action-primary-fg px-4 text-sm font-bold hover:opacity-90"
+                    className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-transparent bg-action-primary-bg text-action-primary-fg px-4 text-sm font-bold hover:opacity-90"
                   >
-                    Ücretsiz Katıl! 🌟
+                    Ücretsiz Katıl
                   </SafeLink>
                 </div>
               )}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { Menu, MessageCircle, Search, X } from 'lucide-react';
 import { SafeLink } from './SafeLink';
+import { ThemeSelectorDropdown } from './ThemeSelectorDropdown';
 import { ThemeToggle } from './ThemeToggle';
 import { useClientPathname } from '@/hooks/useClientPathname';
 import { getClientSession } from '@/lib/auth-client';
@@ -118,11 +119,14 @@ export function SitePageNavigation({
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
+          <div className="hidden min-[430px]:block">
+            <ThemeSelectorDropdown compact />
+          </div>
           <ThemeToggle compact />
           {!hideAccountLink ? (
             <SafeLink
               href={resolvedAccountHref}
-              className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-surface-2 lg:inline-flex"
+              className="hidden min-h-10 items-center justify-center rounded-full border border-subtle bg-surface-2/85 px-3.5 text-xs font-bold text-primary transition-colors hover:bg-surface-3 lg:inline-flex"
             >
               {resolvedAccountLabel}
             </SafeLink>
@@ -174,6 +178,10 @@ export function SitePageNavigation({
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Uğur Hoca'ya yaz
           </button>
+          <div className="mt-2 flex items-center justify-between gap-2 border-t border-border-subtle px-3 pt-3">
+            <span className="text-xs font-bold text-secondary">Görünüm</span>
+            <ThemeSelectorDropdown compact />
+          </div>
           {!hideAccountLink ? (
             <SafeLink
               href={resolvedAccountHref}

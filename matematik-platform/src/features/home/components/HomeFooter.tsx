@@ -84,8 +84,8 @@ export function HomeFooter({
             </button>
 
             <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-bg border border-sky-300/40 dark:border-sky-400/20 px-3.5 py-1 text-xs font-black text-accent-fg shadow-xs">
-              <Shield className="h-3.5 w-3.5" />
-              <span>💚 %100 Ücretsiz & Reklamsız</span>
+              <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>%100 Ücretsiz & Reklamsız</span>
             </div>
           </div>
 

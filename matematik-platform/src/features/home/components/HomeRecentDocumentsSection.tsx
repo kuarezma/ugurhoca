@@ -334,7 +334,7 @@ export function HomeRecentDocumentsSection({
           </p>
           <SafeLink
             href={allLibraryHref}
-            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-accent-bg text-accent-fg px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-subtle bg-accent-bg px-4 py-2 text-xs font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             <span>Tüm Kütüphaneyi Aç</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -471,10 +471,10 @@ export function HomeRecentDocumentsSection({
                       href={doc.file_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-action-primary-bg hover:bg-action-primary-hover min-h-11 px-2 sm:px-3 py-2 text-xs font-semibold text-action-primary-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-action-primary-bg hover:bg-action-primary-hover min-h-11 px-2.5 lg:px-3 py-2 text-xs font-semibold whitespace-nowrap text-action-primary-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
                       <FileText
-                        className="hidden sm:block h-4 w-4 shrink-0"
+                        className="hidden xl:block h-4 w-4 shrink-0"
                         aria-hidden="true"
                       />
                       <span>Öğrenci PDF</span>
@@ -486,10 +486,10 @@ export function HomeRecentDocumentsSection({
                       href={doc.solution_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface-1 hover:bg-accent-bg min-h-11 px-2 sm:px-3 py-2 text-xs font-semibold text-primary hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface-1 hover:bg-accent-bg min-h-11 px-2.5 lg:px-3 py-2 text-xs font-semibold whitespace-nowrap text-primary hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
                       <FileCheck2
-                        className="hidden sm:block h-4 w-4 shrink-0"
+                        className="hidden xl:block h-4 w-4 shrink-0"
                         aria-hidden="true"
                       />
                       <span>Çözüm PDF</span>
@@ -498,10 +498,10 @@ export function HomeRecentDocumentsSection({
 
                   <SafeLink
                     href={`/icerikler?id=${doc.id}`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface-1 hover:bg-accent-bg min-h-11 px-2 sm:px-3 py-2 text-xs font-semibold text-secondary hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface-1 hover:bg-accent-bg min-h-11 px-2.5 lg:px-3 py-2 text-xs font-semibold whitespace-nowrap text-secondary hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     <Eye
-                      className="hidden sm:block h-4 w-4 shrink-0"
+                      className="hidden xl:block h-4 w-4 shrink-0"
                       aria-hidden="true"
                     />
                     <span>İncele</span>
@@ -517,7 +517,7 @@ export function HomeRecentDocumentsSection({
       <div className="mt-5 pt-4 border-t border-border-subtle flex justify-end">
         <SafeLink
           href={allLibraryHref}
-          className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-accent-bg px-4 py-2 text-xs sm:text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-subtle bg-accent-bg px-4 py-2 text-xs sm:text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           <span>
             {selectedGrade === 'all'

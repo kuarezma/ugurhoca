@@ -58,7 +58,7 @@ export default function CookieBanner() {
             if (exiting && event.target === event.currentTarget)
               setVisible(false);
           }}
-          className={`${exiting ? styles.exit : styles.enter} fixed inset-x-3 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[1000] md:inset-x-auto md:right-4 md:bottom-4 md:max-w-md`}
+          className={`${exiting ? styles.exit : styles.enter} fixed inset-x-3 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[1000] md:inset-x-auto md:right-24 md:bottom-4 md:max-w-md`}
         >
           <div className="relative max-h-[60dvh] overflow-y-auto rounded-2xl border border-border-default bg-surface-1 p-3 shadow-2xl">
             <div className="flex items-center justify-between gap-2">

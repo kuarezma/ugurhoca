@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Clock, Clock3, Target } from 'lucide-react';
+import { BookOpen, Clock, Clock3, Hourglass, Target } from 'lucide-react';
 import type { FeaturedExam } from '@/lib/examDates';
 import {
   getSavedExamTrials,
@@ -222,12 +222,14 @@ export function ExamCountdown({
             </span>
             {remainingWeeks > 0 && (
               <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-700/60">
-                ⏳ {remainingWeeks} Hafta Kaldı
+                <Hourglass className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>{remainingWeeks} Hafta Kaldı</span>
               </span>
             )}
             {isTargetGradeExam && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 px-2 py-0.5 text-xs font-bold">
-                🎯 Hedef Kademem
+                <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Hedef Kademem</span>
               </span>
             )}
           </div>
@@ -394,7 +396,7 @@ export function ExamCountdown({
               {completedTrialsCount >= targetTrials
                 ? '🎯 Hedefe Ulaşıldı!'
                 : remainingWeeks > 0
-                  ? `Haftada ~${weeklyPace} deneme temposu`
+                  ? `Haftada ort. ${weeklyPace} deneme`
                   : 'Sınav vakti'}
             </span>
           </div>

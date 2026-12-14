@@ -1,7 +1,6 @@
 'use client';
 
 import { memo, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { useHydrated } from '@/hooks/useClientPathname';
 
@@ -70,33 +69,30 @@ function HomeDailyQuoteInner() {
   );
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px 0px' }}
-      transition={{ duration: 0.45 }}
+    <section
       aria-labelledby="daily-quote-heading"
-      className="mx-auto mt-8 w-full max-w-6xl px-4 sm:mt-10"
+      className="mx-auto mt-6 w-full max-w-[1120px] px-4 sm:mt-8 sm:px-6"
     >
-      <div className="flex items-start justify-center gap-3 px-3">
-        <Quote
-          className="mt-1 size-5 shrink-0 text-accent-fg"
-          aria-hidden="true"
-        />
-        <div>
+      <div className="study-panel flex items-start gap-3.5 px-5 py-4 sm:items-center sm:px-6">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-bg text-accent-fg">
+          <Quote className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
           <span
             id="daily-quote-heading"
-            className="text-xs font-bold text-accent-fg"
+            className="text-xs font-extrabold uppercase tracking-wider text-accent-fg"
           >
             Günün Sözü
           </span>
-          <p className="font-display text-lg font-bold leading-snug text-primary">
+          <p className="mt-0.5 font-display text-base font-bold leading-snug text-primary sm:text-lg">
             “{quote.text}”
           </p>
-          <p className="mt-1 text-sm text-secondary">— {quote.author}</p>
+          <p className="mt-1 text-xs font-semibold text-secondary sm:text-sm">
+            — {quote.author}
+          </p>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 

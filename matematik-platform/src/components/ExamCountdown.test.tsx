@@ -33,7 +33,7 @@ describe('ExamCountdown', () => {
 
     expect(screen.getByText("LGS'ye Kalan Süre")).toBeInTheDocument();
     expect(screen.getByText('MEB')).toBeInTheDocument();
-    expect(screen.getByText('🎯 Hedef Kademem')).toBeInTheDocument();
+    expect(screen.getByText('Hedef Kademem')).toBeInTheDocument();
   });
 
   it('allows opening target net editor and selecting a target', () => {

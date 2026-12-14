@@ -32,6 +32,9 @@ vi.mock('@/components/Toast', () => ({
   useToast: () => ({ showToast: vi.fn() }),
 }));
 vi.mock('@/components/ThemeToggle', () => ({ ThemeToggle: () => null }));
+vi.mock('@/components/ThemeSelectorDropdown', () => ({
+  ThemeSelectorDropdown: () => null,
+}));
 vi.mock('@/features/content/queries', () => ({
   resolveContentUser: vi.fn(),
   loadContentDocuments: vi.fn(),
