@@ -25,6 +25,85 @@ const renderCard = (ui: React.ReactElement) =>
   render(ui, { wrapper: ToastProvider });
 
 describe('ContentCard', () => {
+  it.each(['grid', 'list'] as const)(
+    'uses a local cover and keeps preview available on mobile in %s view',
+    (viewMode) => {
+      const content = {
+        ...mockContent,
+        file_url: 'https://drive.google.com/file/d/public-test-id/view',
+      };
+      const onPreview = vi.fn();
+
+      renderCard(
+        <ContentCard
+          content={content}
+          index={0}
+          viewMode={viewMode}
+          isFavorite={false}
+          isLiked={false}
+          onPreview={onPreview}
+          onDownload={vi.fn()}
+          onToggleFavorite={vi.fn()}
+          onToggleLike={vi.fn()}
+          onDelete={vi.fn()}
+          onEdit={vi.fn()}
+          onOpenComments={vi.fn()}
+          user={null}
+        />,
+      );
+
+      expect(
+        screen.getByLabelText(`${content.title} akademik föy kapağı`),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole('img', { name: content.title }),
+      ).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /Önizle/i }));
+      expect(onPreview).toHaveBeenCalledWith(content);
+    },
+  );
+
+  it('keeps the Drive thumbnail on desktop', () => {
+    const originalMatchMedia = window.matchMedia.bind(window);
+    const matchMedia = vi
+      .spyOn(window, 'matchMedia')
+      .mockImplementation((query) => ({
+        ...originalMatchMedia(query),
+        matches: query === '(min-width: 640px)',
+      }));
+    const content = {
+      ...mockContent,
+      file_url: 'https://drive.google.com/file/d/public-test-id/view',
+    };
+
+    try {
+      renderCard(
+        <ContentCard
+          content={content}
+          index={0}
+          viewMode="grid"
+          isFavorite={false}
+          isLiked={false}
+          onPreview={vi.fn()}
+          onDownload={vi.fn()}
+          onToggleFavorite={vi.fn()}
+          onToggleLike={vi.fn()}
+          onDelete={vi.fn()}
+          onEdit={vi.fn()}
+          onOpenComments={vi.fn()}
+          user={null}
+        />,
+      );
+
+      expect(screen.getByRole('img', { name: content.title })).toHaveAttribute(
+        'src',
+        'https://drive.google.com/thumbnail?id=public-test-id&sz=w400',
+      );
+    } finally {
+      matchMedia.mockRestore();
+    }
+  });
+
   it('renders grid view correctly with title, metadata, stats, and action buttons', () => {
     const onPreview = vi.fn();
     const onDownload = vi.fn();
