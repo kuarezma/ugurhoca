@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { SafeLink as Link } from '@/components/SafeLink';
-import { createElement, memo, useState } from 'react';
+import { createElement, memo, useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import {
   Calendar,
@@ -105,6 +105,24 @@ const AcademicSheetCover = ({
   );
 };
 
+// Match Tailwind's sm breakpoint. Start with the local cover during SSR;
+// hiding an already-mounted image with CSS would still let it download.
+const DRIVE_THUMBNAIL_MEDIA_QUERY = '(min-width: 640px)';
+
+function subscribeToDesktopThumbnails(onChange: () => void) {
+  const mediaQuery = window.matchMedia(DRIVE_THUMBNAIL_MEDIA_QUERY);
+  mediaQuery.addEventListener('change', onChange);
+  return () => mediaQuery.removeEventListener('change', onChange);
+}
+
+function desktopThumbnailsEnabled() {
+  return window.matchMedia(DRIVE_THUMBNAIL_MEDIA_QUERY).matches;
+}
+
+function serverThumbnailsEnabled() {
+  return false;
+}
+
 function ContentCard({
   content,
   index: _index,
@@ -127,11 +145,16 @@ function ContentCard({
   const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const visibleDescription = getWorksheetVisibleDescription(content);
+  const desktopThumbnails = useSyncExternalStore(
+    subscribeToDesktopThumbnails,
+    desktopThumbnailsEnabled,
+    serverThumbnailsEnabled,
+  );
   const isDriveImage =
     typeof content.file_url === 'string' &&
     /drive\.google\.com/i.test(content.file_url);
   const driveThumbnailSrc =
-    isDriveImage && content.file_url
+    desktopThumbnails && isDriveImage && content.file_url
       ? getGoogleDriveThumbnailUrl(content.file_url, 'w400')
       : null;
   const showDriveThumbnail = Boolean(driveThumbnailSrc) && !thumbnailFailed;
