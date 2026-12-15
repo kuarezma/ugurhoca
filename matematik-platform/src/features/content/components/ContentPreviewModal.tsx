@@ -184,7 +184,8 @@ export default function ContentPreviewModal({
                   Dosya Önizlemesi
                 </p>
                 <p className="mb-5 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
-                  Bu dosya harici kaynakta barındırıldığı için tarayıcı güvenliği gereği yeni sekmede açılır.
+                  Bu dosya harici kaynakta barındırıldığı için tarayıcı
+                  güvenliği gereği yeni sekmede açılır.
                 </p>
                 <div className="flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
                   <a
@@ -259,7 +260,9 @@ export default function ContentPreviewModal({
                   }`}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-accent-success-ink sm:h-4 sm:w-4" />
-                  <span className="truncate">{isCompleted ? 'Çözüldü' : 'Tamamla'}</span>
+                  <span className="truncate">
+                    {isCompleted ? 'Çözüldü' : 'Tamamla'}
+                  </span>
                 </button>
               )}
               <button
@@ -275,7 +278,9 @@ export default function ContentPreviewModal({
                 ) : (
                   <Share2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 )}
-                <span className="truncate">{copiedLink ? 'Kopyalandı!' : 'Paylaş'}</span>
+                <span className="truncate">
+                  {copiedLink ? 'Kopyalandı!' : 'Paylaş'}
+                </span>
               </button>
               <button
                 type="button"
