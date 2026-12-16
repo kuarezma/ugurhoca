@@ -57,6 +57,13 @@ export function ContentDetailView({
   const driveId = doc.file_url ? getDriveId(doc.file_url) : null;
   const youtubeId = doc.video_url ? getYouTubeId(doc.video_url) : null;
   const isPdf = isEmbeddablePdfUrl(doc.file_url);
+  const hasSeparateSolution = doc.type === 'yaprak-test' && !!doc.solution_url;
+  const documentLinkLabel = hasSeparateSolution
+    ? "Öğrenci PDF'ini Aç"
+    : driveId
+      ? "PDF'yi Aç"
+      : 'Dokümanı İndir (PDF)';
+  const DocumentLinkIcon = hasSeparateSolution || driveId ? Eye : Download;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -234,8 +241,8 @@ export function ContentDetailView({
                     rel="noopener noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-brand px-4 py-3 text-xs sm:text-sm font-bold text-on-brand transition-all hover:opacity-95 shadow-md shadow-accent/10 hover:-translate-y-0.5 active:translate-y-0.5"
                   >
-                    <Download className="h-4 w-4" />
-                    Dokümanı İndir (PDF)
+                    <DocumentLinkIcon className="h-4 w-4" aria-hidden="true" />
+                    {documentLinkLabel}
                   </a>
                 )}
                 {doc.solution_url && (
@@ -341,8 +348,8 @@ export function ContentDetailView({
                     rel="noopener noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-brand px-4 py-3 text-xs sm:text-sm font-bold text-on-brand transition-all hover:opacity-95 shadow-md shadow-accent/10 hover:-translate-y-0.5 active:translate-y-0.5"
                   >
-                    <Download className="h-4 w-4" />
-                    Dokümanı İndir (PDF)
+                    <DocumentLinkIcon className="h-4 w-4" aria-hidden="true" />
+                    {documentLinkLabel}
                   </a>
                 )}
 
