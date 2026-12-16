@@ -110,7 +110,7 @@ describe('ContentDetailPage', () => {
     );
   });
 
-  it('renders page content with Schema.org JSON-LD, badges, and download link', async () => {
+  it('renders page content with Schema.org JSON-LD, badges, and distinct student and solution links', async () => {
     const mockSelect = vi.fn().mockImplementation((_query: string) => ({
       eq: vi.fn().mockImplementation((column: string, val: unknown) => {
         if (column === 'id' && val === sampleUuid) {
@@ -165,12 +165,22 @@ describe('ContentDetailPage', () => {
       screen.getByText('Tam sayilarin pozitif kuvvetleri'),
     ).toBeInTheDocument();
 
-    // Download action
-    const downloadBtns = screen.getAllByRole('link', {
-      name: /Dokümanı İndir \(PDF\)/i,
+    // Both mobile and desktop actions identify the file and keep its original URL.
+    const studentLinks = screen.getAllByRole('link', {
+      name: "Öğrenci PDF'ini Aç",
     });
-    expect(downloadBtns.length).toBeGreaterThanOrEqual(1);
-    expect(downloadBtns[0]).toHaveAttribute('href', sampleDoc.file_url);
+    const solutionLinks = screen.getAllByRole('link', {
+      name: "Çözüm PDF'ini Aç",
+    });
+    expect(studentLinks).toHaveLength(2);
+    expect(solutionLinks).toHaveLength(2);
+    for (const link of studentLinks) {
+      expect(link).toHaveAttribute('href', sampleDoc.file_url);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
+    for (const link of solutionLinks) {
+      expect(link).toHaveAttribute('href', sampleDoc.solution_url);
+    }
 
     // Interactive library link
     const libraryBtn = screen.getByRole('link', {
