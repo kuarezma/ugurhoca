@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 108" width="360" height="108">
+  <defs>
+    <marker id="arrRoad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="348" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Toplam Parkur Başlığı -->
+  <rect x="95" y="12" width="170" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="180" y="25.5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#3730A3">TOPLAM PARKUR: 420 km</text>
+
+  <!-- Durak noktaları (yatay rota y=58) -->
+  <path d="M 38 58 L 120 58" stroke="#0F766E" stroke-width="2.4" fill="none" marker-end="url(#arrRoad)"/>
+  <path d="M 140 58 L 222 58" stroke="#D97706" stroke-width="2.4" stroke-dasharray="5,3" fill="none" marker-end="url(#arrRoad)"/>
+  <path d="M 242 58 L 320 58" stroke="#7E22CE" stroke-width="2.4" fill="none" marker-end="url(#arrRoad)"/>
+
+  <!-- 4 Daire Durak -->
+  <circle cx="30" cy="58" r="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8"/>
+  <circle cx="130" cy="58" r="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <circle cx="232" cy="58" r="8" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.8"/>
+  <circle cx="330" cy="58" r="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+
+  <!-- Durak İsimleri (alt) -->
+  <text x="34" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="9" font-weight="800" fill="#0F766E">Başlangıç</text>
+  <text x="130" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="9" font-weight="800" fill="#B45309">1. Durak</text>
+  <text x="232" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="9" font-weight="800" fill="#7E22CE">2. Durak</text>
+  <text x="330" y="80" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="9" font-weight="800" fill="#15803D">Bitiş</text>
+
+  <!-- Etap etiketleri (üst) -->
+  <rect x="52" y="36" width="56" height="16" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+  <text x="80" y="47.5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="9.5" font-weight="800" fill="#115E59">135 km</text>
+
+  <rect x="155" y="36" width="52" height="16" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+  <text x="181" y="47.5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="9.5" font-weight="800" fill="#92400E">? km</text>
+
+  <rect x="247" y="36" width="70" height="16" rx="4" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1"/>
+  <text x="282" y="47.5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="8.5" font-weight="800" fill="#6B21A8">3. Etap</text>
+
+  <!-- Alt bilgi notu -->
+  <text x="180" y="95" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="#475569">3. Etap, 1. etaptan 27 km daha kısadır.</text>
+</svg>

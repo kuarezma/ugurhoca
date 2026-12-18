@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 104" width="100%" height="100%">
+  <!-- Üst Toplam Uzunluk Ölçü Çizgisi (Etiket kutusunda bölünmüş) -->
+  <line x1="22" y1="16" x2="128" y2="16" stroke="#3730A3" stroke-width="1.3"/>
+  <line x1="192" y1="16" x2="298" y2="16" stroke="#3730A3" stroke-width="1.3"/>
+  <line x1="22" y1="12" x2="22" y2="21" stroke="#3730A3" stroke-width="1.3"/>
+  <line x1="298" y1="12" x2="298" y2="21" stroke="#3730A3" stroke-width="1.3"/>
+  <rect x="132" y="8" width="56" height="16" rx="4" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="160" y="19.5" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9.5" fill="#3730A3" text-anchor="middle">1,25 m</text>
+
+  <!-- Kitaplık Rafı Dış Çerçeve -->
+  <rect x="16" y="28" width="288" height="44" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+  <!-- Raf İç Boşluğu -->
+  <rect x="22" y="33" width="276" height="34" rx="2" fill="#FFFFFF" stroke="#D97706" stroke-width="1"/>
+
+  <!-- 18 Ansiklopedi Bloğu (x=22..130, 108px genişlik -> 18 kitap x 6px) -->
+  <g stroke="#312E81" stroke-width="0.65">
+    <rect x="22" y="36" width="6" height="31" fill="#C7D2FE"/>
+    <rect x="28" y="36" width="6" height="31" fill="#A5B4FC"/>
+    <rect x="34" y="36" width="6" height="31" fill="#BAE6FD"/>
+    <rect x="40" y="36" width="6" height="31" fill="#C7D2FE"/>
+    <rect x="46" y="36" width="6" height="31" fill="#A5B4FC"/>
+    <rect x="52" y="36" width="6" height="31" fill="#BAE6FD"/>
+    <rect x="58" y="36" width="6" height="31" fill="#C7D2FE"/>
+    <rect x="64" y="36" width="6" height="31" fill="#A5B4FC"/>
+    <rect x="70" y="36" width="6" height="31" fill="#BAE6FD"/>
+    <rect x="76" y="36" width="6" height="31" fill="#C7D2FE"/>
+    <rect x="82" y="36" width="6" height="31" fill="#A5B4FC"/>
+    <rect x="88" y="36" width="6" height="31" fill="#BAE6FD"/>
+    <rect x="94" y="36" width="6" height="31" fill="#C7D2FE"/>
+    <rect x="100" y="36" width="6" height="31" fill="#A5B4FC"/>
+    <rect x="106" y="36" width="6" height="31" fill="#BAE6FD"/>
+    <rect x="112" y="36" width="6" height="31" fill="#C7D2FE"/>
+    <rect x="118" y="36" width="6" height="31" fill="#A5B4FC"/>
+    <rect x="124" y="36" width="6" height="31" fill="#BAE6FD"/>
+  </g>
+
+  <!-- Kalan Boş Alan Vurgusu -->
+  <rect x="132" y="35" width="164" height="30" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="214" y="54" font-family="Baloo 2, sans-serif" font-weight="800" font-size="11.5" fill="#B91C1C" text-anchor="middle">? cm</text>
+
+  <!-- Alt Ölçü İşaretleri -->
+  <line x1="22" y1="79" x2="130" y2="79" stroke="#3730A3" stroke-width="1.1"/>
+  <line x1="22" y1="76" x2="22" y2="82" stroke="#3730A3" stroke-width="1.1"/>
+  <line x1="130" y1="76" x2="130" y2="82" stroke="#3730A3" stroke-width="1.1"/>
+  <text x="76" y="94" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#1E1B4B" text-anchor="middle">18 kitap • 25 mm</text>
+
+  <line x1="134" y1="79" x2="298" y2="79" stroke="#DC2626" stroke-width="1.1"/>
+  <line x1="134" y1="76" x2="134" y2="82" stroke="#DC2626" stroke-width="1.1"/>
+  <line x1="298" y1="76" x2="298" y2="82" stroke="#DC2626" stroke-width="1.1"/>
+  <text x="216" y="94" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#B91C1C" text-anchor="middle">Kalan Boşluk</text>
+</svg>

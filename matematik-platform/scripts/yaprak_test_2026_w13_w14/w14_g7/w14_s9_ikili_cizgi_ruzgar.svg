@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" width="340" height="120">
+  <defs>
+    <style>
+      .title { font-family: "Baloo 2", sans-serif; font-weight: 800; fill: #1E1B4B; }
+      .num   { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+      .lbl   { font-family: "Quicksand", sans-serif; font-weight: 700; fill: #334155; }
+      .ax    { font-family: "Quicksand", sans-serif; font-weight: 700; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="328" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="16" y="19" class="title" font-size="9.5">Hız (saatte km)</text>
+  <line x1="162" y1="16" x2="180" y2="16" stroke="#3730A3" stroke-width="2.2"/>
+  <circle cx="171" cy="16" r="3" fill="#3730A3"/>
+  <text x="184" y="19" class="lbl" font-size="9" fill="#3730A3">Yayla</text>
+  <line x1="238" y1="16" x2="256" y2="16" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="4,2"/>
+  <rect x="244" y="13" width="6" height="6" fill="#0D9488"/>
+  <text x="260" y="19" class="lbl" font-size="9" fill="#0F766E">Vadi</text>
+  <line x1="44" y1="94.00" x2="322" y2="94.00" stroke="#64748B" stroke-width="1.2"/>
+  <text x="38" y="97.20" text-anchor="end" class="ax" font-size="9">10</text>
+  <line x1="44" y1="74.00" x2="322" y2="74.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="38" y="77.20" text-anchor="end" class="ax" font-size="9">18</text>
+  <line x1="44" y1="54.00" x2="322" y2="54.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="38" y="57.20" text-anchor="end" class="ax" font-size="9">26</text>
+  <line x1="44" y1="34.00" x2="322" y2="34.00" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="38" y="37.20" text-anchor="end" class="ax" font-size="9">34</text>
+  <line x1="44" y1="30" x2="44" y2="94" stroke="#64748B" stroke-width="1.2"/>
+  <polyline points="68,64.00 126,49.00 184,44.00 242,54.00 300,59.00" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="68,79.00 126,76.50 184,71.50 242,74.00 300,69.00" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,2.5" stroke-linejoin="round"/>
+  <line x1="68" y1="94" x2="68" y2="97" stroke="#64748B" stroke-width="1"/>
+  <text x="68" y="108" text-anchor="middle" class="lbl" font-size="9.5">Pzt</text>
+  <circle cx="68" cy="64.00" r="3.4" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="68" y="52.50" text-anchor="middle" class="num" font-size="9.0" fill="#3730A3">22</text>
+  <rect x="65" y="76.00" width="6" height="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <text x="68" y="91.00" text-anchor="middle" class="num" font-size="9.0" fill="#0F766E">16</text>
+  <line x1="126" y1="94" x2="126" y2="97" stroke="#64748B" stroke-width="1"/>
+  <text x="126" y="108" text-anchor="middle" class="lbl" font-size="9.5">Sal</text>
+  <circle cx="126" cy="49.00" r="3.4" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="126" y="42.50" text-anchor="middle" class="num" font-size="9.0" fill="#3730A3">28</text>
+  <rect x="123" y="73.50" width="6" height="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <text x="126" y="89.50" text-anchor="middle" class="num" font-size="9.0" fill="#0F766E">17</text>
+  <line x1="184" y1="94" x2="184" y2="97" stroke="#64748B" stroke-width="1"/>
+  <text x="184" y="108" text-anchor="middle" class="lbl" font-size="9.5">Çar</text>
+  <circle cx="184" cy="44.00" r="3.4" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="184" y="32.50" text-anchor="middle" class="num" font-size="9.0" fill="#3730A3">30</text>
+  <rect x="181" y="68.50" width="6" height="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <text x="184" y="85.00" text-anchor="middle" class="num" font-size="9.0" fill="#0F766E">19</text>
+  <line x1="242" y1="94" x2="242" y2="97" stroke="#64748B" stroke-width="1"/>
+  <text x="242" y="108" text-anchor="middle" class="lbl" font-size="9.5">Per</text>
+  <circle cx="242" cy="54.00" r="3.4" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="242" y="47.50" text-anchor="middle" class="num" font-size="9.0" fill="#3730A3">26</text>
+  <rect x="239" y="71.00" width="6" height="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <text x="242" y="87.00" text-anchor="middle" class="num" font-size="9.0" fill="#0F766E">18</text>
+  <line x1="300" y1="94" x2="300" y2="97" stroke="#64748B" stroke-width="1"/>
+  <text x="300" y="108" text-anchor="middle" class="lbl" font-size="9.5">Cum</text>
+  <circle cx="300" cy="59.00" r="3.4" fill="#FFFFFF" stroke="#3730A3" stroke-width="2"/>
+  <text x="300" y="51.50" text-anchor="middle" class="num" font-size="9.0" fill="#3730A3">24</text>
+  <rect x="297" y="66.00" width="6" height="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <text x="300" y="83.50" text-anchor="middle" class="num" font-size="9.0" fill="#0F766E">20</text>
+</svg>

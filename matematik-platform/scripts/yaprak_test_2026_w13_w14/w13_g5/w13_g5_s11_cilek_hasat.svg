@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" width="360" height="112">
+  <rect x="6" y="6" width="348" height="100" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Grafik Başlığı -->
+  <text x="180" y="21" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="10.5" font-weight="800" fill="#3730A3">SERADA TOPLANAN ÇİLEK KASALARI (4 GÜN)</text>
+
+  <!-- Yatay kılavuz çizgileri (y=84 taban, 20 kasa = 50px -> 1 kasa = 2.5px) -->
+  <line x1="56" y1="84" x2="338" y2="84" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="56" y1="59" x2="338" y2="59" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="56" y1="34" x2="338" y2="34" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,3"/>
+
+  <!-- Dikey eksen -->
+  <line x1="56" y1="30" x2="56" y2="84" stroke="#64748B" stroke-width="1.2"/>
+
+  <!-- Y-ekseni sayıları -->
+  <text x="48" y="87" text-anchor="end" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="#475569">0</text>
+  <text x="48" y="62" text-anchor="end" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="#475569">10</text>
+  <text x="48" y="37" text-anchor="end" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="#475569">20</text>
+
+  <!-- Sütun 1: Pazartesi = 14 (h = 35, y = 49) -->
+  <rect x="78" y="49" width="42" height="35" rx="4" fill="#C7D2FE" stroke="#3730A3" stroke-width="1.3"/>
+  <text x="99" y="74" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#1E1B4B">14</text>
+  <text x="99" y="98" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" font-weight="700" fill="#334155">Pazartesi</text>
+
+  <!-- Sütun 2: Salı = 18 (h = 45, y = 39) -->
+  <rect x="148" y="39" width="42" height="45" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1.3"/>
+  <text x="169" y="74" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#78350F">18</text>
+  <text x="169" y="98" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" font-weight="700" fill="#334155">Salı</text>
+
+  <!-- Sütun 3: Çarşamba = 12 (h = 30, y = 54) -->
+  <rect x="218" y="54" width="42" height="30" rx="4" fill="#99F6E4" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="239" y="74" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#134E4A">12</text>
+  <text x="239" y="98" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" font-weight="700" fill="#334155">Çarşamba</text>
+
+  <!-- Sütun 4: Perşembe = 16 (h = 40, y = 44) -->
+  <rect x="288" y="44" width="42" height="40" rx="4" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.3"/>
+  <text x="309" y="74" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#831843">16</text>
+  <text x="309" y="98" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" font-weight="700" fill="#334155">Perşembe</text>
+</svg>

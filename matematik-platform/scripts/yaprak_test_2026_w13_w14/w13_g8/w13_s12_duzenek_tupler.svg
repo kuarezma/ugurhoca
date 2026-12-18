@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 114" width="296" height="114">
+  <rect x="4" y="4" width="288" height="106" rx="8" fill="#FAFCFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="11" y="12" width="65" height="90" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+  <rect x="11" y="12" width="65" height="18" rx="6" fill="#EEF2FF" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="43.5" y="24" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#1E1B4B">K Düzeneği</text>
+  <rect x="17" y="36" width="53" height="16" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="0.7"/>
+  <text x="22" y="47.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Mavi</text>
+  <text x="65" y="47.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1D4ED8">4</text>
+  <rect x="17" y="57" width="53" height="16" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.7"/>
+  <text x="22" y="68.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Sarı</text>
+  <text x="65" y="68.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#B45309">3</text>
+  <rect x="17" y="78" width="53" height="16" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="0.7"/>
+  <text x="22" y="89.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Yeşil</text>
+  <text x="65" y="89.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#15803D">5</text>
+  <rect x="83" y="12" width="65" height="90" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+  <rect x="83" y="12" width="65" height="18" rx="6" fill="#EEF2FF" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="115.5" y="24" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#1E1B4B">L Düzeneği</text>
+  <rect x="89" y="36" width="53" height="16" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="0.7"/>
+  <text x="94" y="47.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Mavi</text>
+  <text x="137" y="47.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1D4ED8">5</text>
+  <rect x="89" y="57" width="53" height="16" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.7"/>
+  <text x="94" y="68.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Sarı</text>
+  <text x="137" y="68.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#B45309">5</text>
+  <rect x="89" y="78" width="53" height="16" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="0.7"/>
+  <text x="94" y="89.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Yeşil</text>
+  <text x="137" y="89.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#15803D">2</text>
+  <rect x="155" y="12" width="65" height="90" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+  <rect x="155" y="12" width="65" height="18" rx="6" fill="#EEF2FF" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="187.5" y="24" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#1E1B4B">M Düzeneği</text>
+  <rect x="161" y="36" width="53" height="16" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="0.7"/>
+  <text x="166" y="47.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Mavi</text>
+  <text x="209" y="47.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1D4ED8">3</text>
+  <rect x="161" y="57" width="53" height="16" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.7"/>
+  <text x="166" y="68.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Sarı</text>
+  <text x="209" y="68.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#B45309">6</text>
+  <rect x="161" y="78" width="53" height="16" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="0.7"/>
+  <text x="166" y="89.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Yeşil</text>
+  <text x="209" y="89.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#15803D">3</text>
+  <rect x="227" y="12" width="65" height="90" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+  <rect x="227" y="12" width="65" height="18" rx="6" fill="#EEF2FF" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="259.5" y="24" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#1E1B4B">N Düzeneği</text>
+  <rect x="233" y="36" width="53" height="16" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="0.7"/>
+  <text x="238" y="47.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Mavi</text>
+  <text x="281" y="47.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1D4ED8">6</text>
+  <rect x="233" y="57" width="53" height="16" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.7"/>
+  <text x="238" y="68.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Sarı</text>
+  <text x="281" y="68.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#B45309">4</text>
+  <rect x="233" y="78" width="53" height="16" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="0.7"/>
+  <text x="238" y="89.0" text-anchor="start" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Yeşil</text>
+  <text x="281" y="89.0" text-anchor="end" font-family="Quicksand, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#15803D">2</text>
+</svg>

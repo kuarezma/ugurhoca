@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 116" width="100%" height="100%">
+  <!-- Başlık -->
+  <text x="165" y="14" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9.5" fill="#3730A3" text-anchor="middle">6. Sınıf Öğrencilerinin Okula Ulaşım Tercihleri</text>
+
+  <!-- Yatay Hiza Çizgileri (0:89, 20:66, 40:43, 60:20; ölçek 1.15px/kişi) -->
+  <g stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3 2">
+    <line x1="40" y1="66" x2="294" y2="66"/>
+    <line x1="40" y1="43" x2="294" y2="43"/>
+    <line x1="40" y1="20" x2="294" y2="20"/>
+  </g>
+
+  <!-- Eksenler -->
+  <line x1="40" y1="18" x2="40" y2="89" stroke="#334155" stroke-width="1.5"/>
+  <line x1="40" y1="89" x2="296" y2="89" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Y Eksen Değerleri -->
+  <text x="34" y="92" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569" text-anchor="end">0</text>
+  <text x="34" y="69" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569" text-anchor="end">20</text>
+  <text x="34" y="46" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569" text-anchor="end">40</text>
+  <text x="34" y="23" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#475569" text-anchor="end">60</text>
+
+  <!-- Sütunlar -->
+  <!-- Yürüyerek: 42 -> h = 48.3, y = 40.7 -->
+  <rect x="60" y="40.7" width="38" height="48.3" rx="3" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="79" y="37" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9" fill="#15803D" text-anchor="middle">42</text>
+
+  <!-- Servis: 50 -> h = 57.5, y = 31.5 -->
+  <rect x="122" y="31.5" width="38" height="57.5" rx="3" fill="#C7D2FE" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="141" y="28" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9" fill="#3730A3" text-anchor="middle">50</text>
+
+  <!-- Otobüs: 28 -> h = 32.2, y = 56.8 -->
+  <rect x="184" y="56.8" width="38" height="32.2" rx="3" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="203" y="53" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9" fill="#0369A1" text-anchor="middle">28</text>
+
+  <!-- Özel Araç: 20 -> h = 23.0, y = 66.0 -->
+  <rect x="246" y="66.0" width="38" height="23.0" rx="3" fill="#FDE68A" stroke="#D97706" stroke-width="1.2"/>
+  <text x="265" y="62" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9" fill="#B45309" text-anchor="middle">20</text>
+
+  <!-- Kategori Etiketleri -->
+  <text x="79" y="103" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#0F172A" text-anchor="middle">Yürüyerek</text>
+  <text x="141" y="103" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#0F172A" text-anchor="middle">Servis</text>
+  <text x="203" y="103" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#0F172A" text-anchor="middle">Otobüs</text>
+  <text x="265" y="103" font-family="Quicksand, sans-serif" font-weight="700" font-size="8.2" fill="#0F172A" text-anchor="middle">Özel Araç</text>
+</svg>
