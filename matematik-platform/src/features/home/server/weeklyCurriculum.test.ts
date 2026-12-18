@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
+import { buildWeeklyCurriculumHref } from '../components/HomeWeeklyCurriculumSection';
+
 import { resolveWeeklyCurriculumForDate } from './weeklyCurriculum';
 
 describe('resolveWeeklyCurriculumForDate', () => {
@@ -47,5 +49,41 @@ describe('resolveWeeklyCurriculumForDate', () => {
     expect(grade6?.shortDateLabel).toBe('14–18 Aralık');
     expect(grade6?.periodBadgeLabel).toBe('SIRADAKİ HAFTA · 14–18 ARALIK');
     expect(grade6?.weekLabel).toBe('14 Aralık – 18 Aralık 2026');
+  });
+  it.each([
+    ['2026-12-25T20:59:00Z', '21–25 Aralık', 'current'],
+    ['2026-12-25T21:00:00Z', '28–31 Aralık', 'upcoming'],
+    ['2026-12-28T08:00:00Z', '28–31 Aralık', 'current'],
+    ['2027-01-04T08:00:00Z', '4–8 Ocak', 'current'],
+    ['2027-01-11T08:00:00Z', '11–15 Ocak', 'current'],
+    ['2027-01-18T08:00:00Z', '18–22 Ocak', 'current'],
+  ])('uses discrete data for Grade 6 on %s', (date, shortDateLabel, period) => {
+    const { items } = resolveWeeklyCurriculumForDate(new Date(date));
+    const grade6 = items.find((item) => item.grade === 6)!;
+    expect(grade6).toMatchObject({
+      topic: 'Kategorik ve Nicel (Kesikli) Veri Dağılımları',
+      outcomeCode: 'MAT.6.5.1',
+      shortDateLabel,
+      period,
+    });
+    const url = new URL(
+      buildWeeklyCurriculumHref(grade6),
+      'https://example.com',
+    );
+    expect(url.pathname).toBe('/icerikler');
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      type: 'yaprak-test',
+      grade: '6',
+      q: 'Kesikli Veri Dağılımları',
+    });
+  });
+
+  it('keeps continuous data for Grade 7 in the December rollover', () => {
+    const { items } = resolveWeeklyCurriculumForDate(
+      new Date('2026-12-25T21:00:00Z'),
+    );
+    expect(items.find((item) => item.grade === 7)?.topic).toBe(
+      'Kategorik ve Nicel (Sürekli) Veri Dağılımları',
+    );
   });
 });

@@ -62,10 +62,15 @@ const gradeVisualMeta: Record<5 | 6 | 7 | 8, GradeVisualMeta> = {
 };
 
 export function buildWeeklyCurriculumHref(input: CurriculumCardInput): string {
+  // For this outcome, the worksheet title contains only the shorter topic.
+  const query =
+    input.grade === 6 && input.outcomeCode === 'MAT.6.5.1'
+      ? 'Kesikli Veri Dağılımları'
+      : input.topic;
   const params = new URLSearchParams({
     type: 'yaprak-test',
     grade: String(input.grade),
-    q: input.topic,
+    q: query,
   });
   return `/icerikler?${params.toString()}`;
 }
