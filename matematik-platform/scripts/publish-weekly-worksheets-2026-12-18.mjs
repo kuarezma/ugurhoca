@@ -87,7 +87,9 @@ function buildWorksheetDescription({ order, outcome, cleanDescription }) {
 
 async function main() {
   const { dryRun } = resolveWriteMode(process.argv);
-  console.log('=== 13. HAFTA (EK) + 14. HAFTA YAPRAK TEST YAYINLAMA HATTI (8 TEST / 16 PDF) ===');
+  console.log(
+    '=== 13. HAFTA (EK) + 14. HAFTA YAPRAK TEST YAYINLAMA HATTI (8 TEST / 16 PDF) ===',
+  );
   console.log(`Mod: ${dryRun ? 'DRY-RUN' : 'CANLI (--confirm)'}\n`);
 
   if (!fs.existsSync(MANIFEST_PATH)) {
@@ -136,7 +138,9 @@ async function main() {
       .maybeSingle();
 
     if (searchError) {
-      throw new Error(`Supabase sorgu hatası (${item.title}): ${searchError.message}`);
+      throw new Error(
+        `Supabase sorgu hatası (${item.title}): ${searchError.message}`,
+      );
     }
 
     if (dryRun) {
@@ -194,7 +198,9 @@ async function main() {
         .single();
 
       if (updateError) {
-        throw new Error(`Supabase güncelleme hatası (${item.title}): ${updateError.message}`);
+        throw new Error(
+          `Supabase güncelleme hatası (${item.title}): ${updateError.message}`,
+        );
       }
       results.push({
         action: 'UPDATED',
@@ -219,7 +225,9 @@ async function main() {
         .single();
 
       if (insertError) {
-        throw new Error(`Supabase ekleme hatası (${item.title}): ${insertError.message}`);
+        throw new Error(
+          `Supabase ekleme hatası (${item.title}): ${insertError.message}`,
+        );
       }
       results.push({
         action: 'INSERTED',
