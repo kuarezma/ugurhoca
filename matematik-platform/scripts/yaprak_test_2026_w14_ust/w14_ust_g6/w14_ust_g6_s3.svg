@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 90" width="236" height="90">
+  <rect x="4" y="4" width="228" height="82" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <!-- Başlık şeridi -->
+  <rect x="4" y="4" width="228" height="20" rx="7" fill="#EEF2FF" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="4" y="16" width="228" height="8" fill="#EEF2FF" stroke="none"/>
+  <line x1="4" y1="24" x2="232" y2="24" stroke="#64748B" stroke-width="0.9"/>
+  <text x="118" y="17.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#3730A3">Satranç Kulübü Yıllık Galibiyet Sayıları</text>
+
+  <!-- Sütun başlıkları -->
+  <rect x="14" y="30" width="44" height="14" rx="3" fill="#E0E7FF" stroke="#6366F1" stroke-width="0.7"/>
+  <text x="36" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#312E81">Kök</text>
+  <rect x="64" y="30" width="96" height="14" rx="3" fill="#E0E7FF" stroke="#6366F1" stroke-width="0.7"/>
+  <text x="112" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#312E81">Yaprak</text>
+
+  <!-- Ayırıcı dikey çizgi -->
+  <line x1="60" y1="45" x2="60" y2="80" stroke="#3730A3" stroke-width="1.3"/>
+  <!-- Satır çizgileri (hafif) -->
+  <line x1="16" y1="57" x2="158" y2="57" stroke="#CBD5E1" stroke-width="0.6" stroke-dasharray="2,2"/>
+  <line x1="16" y1="69" x2="158" y2="69" stroke="#CBD5E1" stroke-width="0.6" stroke-dasharray="2,2"/>
+
+  <!-- Satır 1: 1 | 2 4 4 7 -->
+  <text x="36" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#312E81">1</text>
+  <text x="72" y="54" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#334155">2   4   4   7</text>
+
+  <!-- Satır 2: 2 | 0 3 5 5 5 8 -->
+  <text x="36" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#312E81">2</text>
+  <text x="72" y="66" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#334155">0   3   5   5   5   8</text>
+
+  <!-- Satır 3: 3 | 0 1 -->
+  <text x="36" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#312E81">3</text>
+  <text x="72" y="78" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#334155">0   1</text>
+
+  <!-- Gösterim anahtarı -->
+  <rect x="166" y="34" width="58" height="42" rx="5" fill="#FEFCE8" stroke="#D97706" stroke-width="0.8"/>
+  <text x="195" y="47" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="bold" fill="#92400E">Anahtar</text>
+  <line x1="172" y1="51" x2="218" y2="51" stroke="#F59E0B" stroke-width="0.6"/>
+  <text x="195" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="bold" fill="#78350F">1 | 2 = 12</text>
+  <text x="195" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#92400E">galibiyet</text>
+</svg>

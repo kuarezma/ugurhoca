@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 90" width="264" height="90">
+  <rect x="0" y="0" width="264" height="90" rx="6" fill="#FFFFFF"/>
+
+  <!-- Panel 1: Düzgün dört yüzlü -->
+  <rect x="3" y="4" width="61" height="82" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="33.5" y="15" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.6" font-weight="700" fill="#3730A3">1. Düzenek</text>
+  <!-- Tetrahedron (üçgen piramit) -->
+  <polygon points="33.5,22 14,55 37,61" fill="#DBEAFE" stroke="#334155" stroke-width="1.1"/>
+  <polygon points="33.5,22 37,61 53,51" fill="#BFDBFE" stroke="#334155" stroke-width="1.1"/>
+  <line x1="14" y1="55" x2="53" y2="51" stroke="#64748B" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="27" y="47" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="41" y="45" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1E3A8A">2</text>
+  <text x="33.5" y="72" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">Düzgün</text>
+  <text x="33.5" y="80" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">dört yüzlü</text>
+
+  <!-- Panel 2: Kare prizma (uzun) -->
+  <rect x="68.5" y="4" width="61" height="82" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="99" y="15" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.6" font-weight="700" fill="#3730A3">2. Düzenek</text>
+  <!-- Tall square prism -->
+  <polygon points="88,25 103,25 110,20 95,20" fill="#FEF3C7" stroke="#334155" stroke-width="1.0"/>
+  <rect x="88" y="25" width="15" height="36" fill="#FDE68A" stroke="#334155" stroke-width="1.0"/>
+  <polygon points="103,25 110,20 110,56 103,61" fill="#FCD34D" stroke="#334155" stroke-width="1.0"/>
+  <text x="99" y="72" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">Uzun kare</text>
+  <text x="99" y="80" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">prizma (6 yüz)</text>
+
+  <!-- Panel 3: 3 eş dilimli çark (120°) -->
+  <rect x="134" y="4" width="61" height="82" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="164.5" y="15" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.6" font-weight="700" fill="#3730A3">3. Düzenek</text>
+  <!-- Merkez (164.5, 42), r=20 -->
+  <!-- -90..30: (164.5,22) .. (181.82, 52) -->
+  <path d="M164.5,42 L164.5,22 A20,20 0 0,1 181.82,52 Z" fill="#DCFCE7" stroke="#334155" stroke-width="1.0"/>
+  <!-- 30..150: (181.82,52) .. (147.18, 52) -->
+  <path d="M164.5,42 L181.82,52 A20,20 0 0,1 147.18,52 Z" fill="#E0F2FE" stroke="#334155" stroke-width="1.0"/>
+  <!-- 150..270: (147.18,52) .. (164.5, 22) -->
+  <path d="M164.5,42 L147.18,52 A20,20 0 0,1 164.5,22 Z" fill="#FFE4E6" stroke="#334155" stroke-width="1.0"/>
+  <text x="173" y="38.5" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="5.8" font-weight="700" fill="#166534">120°</text>
+  <text x="164.5" y="55.5" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="5.8" font-weight="700" fill="#075985">120°</text>
+  <text x="156" y="38.5" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="5.8" font-weight="700" fill="#9F1239">120°</text>
+  <text x="164.5" y="72" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">3 eş dilimli</text>
+  <text x="164.5" y="80" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">daire çarkı</text>
+
+  <!-- Panel 4: Metal şişe kapağı -->
+  <rect x="199.5" y="4" width="61" height="82" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="230" y="15" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.6" font-weight="700" fill="#3730A3">4. Düzenek</text>
+  <!-- Gazoz kapağı yandan görünüm -->
+  <path d="M214,39 L246,39 L249,47 L211,47 Z" fill="#E9D5FF" stroke="#334155" stroke-width="1.1"/>
+  <ellipse cx="230" cy="39" rx="16" ry="4.5" fill="#F3E8FF" stroke="#334155" stroke-width="1.1"/>
+  <ellipse cx="230" cy="49" rx="19" ry="4.2" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="230" y="30" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="5.7" font-weight="700" fill="#6B21A8">Düz yüz</text>
+  <text x="230" y="61" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="5.7" font-weight="700" fill="#6B21A8">Kıvrımlı yüz</text>
+  <text x="230" y="72" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">Metal şişe</text>
+  <text x="230" y="80" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#334155">kapağı</text>
+</svg>

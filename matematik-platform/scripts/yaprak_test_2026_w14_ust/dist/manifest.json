@@ -1,0 +1,42 @@
+[
+  {
+    "grade": 5,
+    "order": 2,
+    "title": "5. Sınıf Matematik - Dört İşlem Problemleri ve Dikdörtgenin Çevre Uzunluğu - Yaprak Test 02",
+    "outcome": "MAT.5.4.1. Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
+    "studentFile": "5_Sinif_Dort_Islem_ve_Dikdortgenin_Cevre_Uzunlugu_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_Dort_Islem_ve_Dikdortgenin_Cevre_Uzunlugu_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Doğal Sayılarla Dört İşlem Problemleri (MAT.5.1.2) ve Dikdörtgenin Çevre Uzunluğu (MAT.5.4.1) — Çok adımlı problemler, 25 ve 99 ile zihinden çarpma stratejisi, yuvarlama tahmini, ters işlem akışı, doğal sayı kenar çiftleri, eş çevreli farklı dikdörtgenler ve parça çıkarılan/birleştirilen şekillerde çevre yorumu 21–25 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-A, 3-C, 4-D, 5-B, 6-C, 7-B, 8-C, 9-D, 10-A, 11-D, 12-A"
+  },
+  {
+    "grade": 6,
+    "order": 2,
+    "title": "6. Sınıf Matematik - Kategorik ve Nicel (Kesikli) Veri Dağılımları - Yaprak Test 02",
+    "outcome": "MAT.6.5.1. Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+    "studentFile": "6_Sinif_Kategorik_ve_Nicel_Kesikli_Veri_Dagilimlari_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_Kategorik_ve_Nicel_Kesikli_Veri_Dagilimlari_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "İstatistiksel Araştırma Süreci — Kategorik ve Nicel (Kesikli) Veri Dağılımları (MAT.6.5.1) — Araştırma sorusu ve taraflı örneklem düzeltme, kök-yaprak gösterimi, nokta ve sütun grafiği, birleşik ortalama, iki grubu çift nokta grafiğiyle karşılaştırma, eksik veri ve ortanca ters problemi, uç değer analizi ve çoklu ölçütlü karar verme 21–25 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-D, 6-B, 7-A, 8-C, 9-B, 10-D, 11-C, 12-A"
+  },
+  {
+    "grade": 7,
+    "order": 4,
+    "title": "7. Sınıf Matematik - Kategorik ve Nicel (Sürekli) Veri Dağılımları - Yaprak Test 04",
+    "outcome": "MAT.7.6.1. Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+    "studentFile": "7_Sinif_Kategorik_ve_Nicel_Surekli_Veri_Dagilimlari_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_Kategorik_ve_Nicel_Surekli_Veri_Dagilimlari_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Sürekli Veri Analizi, OMS ve Karar Verme (MAT.7.6.1) — Sürekli/kesikli/kategorik ayrımı, araştırma planını düzeltme, nokta ve ikili çizgi grafiği, kırık eksenli yanıltıcı grafik yorumu, eksik ölçüm ve ortalama mutlak sapma (OMS), iki grubun tutarlılık karşılaştırması, uç değer ve hedef ortalama-OMS sağlayan yeni ikili veri analizi 21–25 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-D, 6-B, 7-A, 8-C, 9-B, 10-D, 11-C, 12-A"
+  },
+  {
+    "grade": 8,
+    "order": 2,
+    "title": "8. Sınıf Matematik - Eşit Şansa Sahip Olaylar ve Olasılık Değeri - Yaprak Test 02",
+    "outcome": "M.8.5.1.3. Eşit şansa sahip olan olaylarda her bir çıktının olasılık değerinin eşit olduğunu ve bu değerin 1/n olduğunu açıklar.",
+    "studentFile": "8_Sinif_Esit_Sansa_Sahip_Olaylar_ve_Olasilik_Degeri_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "8_Sinif_Esit_Sansa_Sahip_Olaylar_ve_Olasilik_Degeri_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Basit Olayların Olma Olasılığı (M.8.5.1.3) — Eşit şansa sahip olan ve olmayan deneyleri ayırt etme, çark merkez açısı ve eş alanlı geometrik bölge analizi, en az çıkarma ile eşit şans sağlama, birim olasılık sıralaması, açık aralıkta koşullu çıktı sayısı ve cebirsel eşit şans tasarımı LGS tadında 21–25 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-D, 6-B, 7-A, 8-C, 9-B, 10-D, 11-C, 12-A"
+  }
+]
