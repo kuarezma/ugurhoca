@@ -54,6 +54,38 @@ describe('GuestTrialLobby (/deneme-salonu)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Doğru sonuca');
   });
 
+  it.each([
+    { grade: 5, answer: '224 kitap', correct: true },
+    { grade: 5, answer: '224 kg', correct: false },
+    { grade: 5, answer: '225 kitap', correct: false },
+    { grade: 6, answer: '36 cm', correct: true },
+    { grade: 6, answer: '36 m', correct: false },
+    { grade: 7, answer: '30 öğrenci', correct: true },
+    { grade: 8, answer: '40√3 cm', correct: true },
+    { grade: 8, answer: '40 kök 3 cm', correct: true },
+    { grade: 8, answer: '40√3 m', correct: false },
+  ])(
+    'evaluates grade $grade answer "$answer" with its unit',
+    ({ grade, answer, correct }) => {
+      const question = GUEST_QUESTIONS[grade]!.find(
+        (item) => item.question_type !== 'multiple_choice',
+      )!;
+      render(<GuestQuestionCard question={question} index={2} />);
+
+      fireEvent.change(screen.getByLabelText('Cevabın'), {
+        target: { value: answer },
+      });
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Cevabı Kontrol Et' }),
+      );
+
+      expect(screen.getByRole('status')).toHaveTextContent(
+        correct ? 'Doğru sonuca' : 'Farklı bir sonuç bulundu',
+      );
+      expect(screen.getByText('Uğur Hoca Adım Adım Çözümü:')).toBeVisible();
+    },
+  );
+
   it('announces the chosen answer and prevents changing it after seeing the solution', () => {
     const question = GUEST_QUESTIONS[5]!.find(
       (item) => item.question_type === 'multiple_choice',
