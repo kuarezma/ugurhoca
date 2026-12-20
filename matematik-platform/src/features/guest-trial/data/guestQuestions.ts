@@ -50,7 +50,7 @@ export const GUEST_QUESTIONS: Record<number, GuestQuestion[]> = {
       options: [],
       correct_index: 0,
       question_type: 'short_answer',
-      expected_answer: '224',
+      expected_answer: '224|224 kitap',
       rubric: [
         'Payda eşitleyip fen ve edebiyat kitaplarının oranını 5/8 bulma (30 puan)',
         'Geriye kalan matematik kitaplarının oranını 3/8 olarak belirleme (30 puan)',
@@ -137,7 +137,7 @@ export const GUEST_QUESTIONS: Record<number, GuestQuestion[]> = {
       options: [],
       correct_index: 0,
       question_type: 'short_answer',
-      expected_answer: '30',
+      expected_answer: '30|30 öğrenci',
       rubric: [
         'Bilinmeyen belirleyip kız ve erkek sayılarını cebirsel yazma: 3x ve 2x (30 puan)',
         'Durum değişimini denklemleştirme: 3x - 4 = 2x + 2 (35 puan)',
@@ -186,7 +186,7 @@ export const GUEST_QUESTIONS: Record<number, GuestQuestion[]> = {
       options: [],
       correct_index: 0,
       question_type: 'short_answer',
-      expected_answer: '40√3|40\\sqrt{3}|40 kök 3|40 kok 3',
+      expected_answer: '40√3|40\\sqrt{3}|40 kök 3|40 kok 3|40√3 cm',
       rubric: [
         'Kısa kenarı kök dışına çıkararak 2√3 cm bulma (25 puan)',
         'Alanı kısa kenara bölüp uzun kenarı 18√3 cm hesaplama (40 puan)',
