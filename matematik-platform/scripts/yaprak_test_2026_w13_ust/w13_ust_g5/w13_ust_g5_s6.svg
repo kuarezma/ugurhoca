@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96">
+  <rect x="6" y="6" width="308" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Başlık şeridi -->
+  <rect x="14" y="13" width="292" height="20" rx="4" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="64" y="26.5" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#0369A1">İSKELE</text>
+  <text x="164" y="26.5" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#0369A1">İNEN YOLCU</text>
+  <text x="256" y="26.5" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#0369A1">BİNEN YOLCU</text>
+
+  <!-- Dikey çizgiler -->
+  <line x1="116" y1="13" x2="116" y2="83" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="212" y1="13" x2="212" y2="83" stroke="#CBD5E1" stroke-width="0.9"/>
+
+  <!-- Satır B -->
+  <rect x="14" y="34" width="292" height="16.5" fill="#FFFFFF"/>
+  <text x="64" y="45.5" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#334155">B İskelesi</text>
+  <text x="164" y="45.5" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#BE123C">78</text>
+  <text x="256" y="45.5" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">114</text>
+  <line x1="14" y1="50.5" x2="306" y2="50.5" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Satır C -->
+  <rect x="14" y="50.5" width="292" height="16.5" fill="#F1F5F9"/>
+  <text x="64" y="62" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#334155">C İskelesi</text>
+  <text x="164" y="62" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#BE123C">95</text>
+  <text x="256" y="62" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">63</text>
+  <line x1="14" y1="67" x2="306" y2="67" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Satır D -->
+  <rect x="14" y="67" width="292" height="16" fill="#FFFFFF"/>
+  <text x="64" y="78.2" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#334155">D İskelesi</text>
+  <text x="164" y="78.2" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#BE123C">86</text>
+  <rect x="242" y="69.2" width="28" height="12" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+  <text x="256" y="78.2" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#B45309">?</text>
+
+  <!-- Dış tablo çerçevesi -->
+  <rect x="14" y="13" width="292" height="70" rx="4" fill="none" stroke="#94A3B8" stroke-width="0.9"/>
+  <line x1="116" y1="13" x2="116" y2="83" stroke="#94A3B8" stroke-width="0.9"/>
+  <line x1="212" y1="13" x2="212" y2="83" stroke="#94A3B8" stroke-width="0.9"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 96" width="280" height="96">
+  <rect x="6" y="6" width="268" height="84" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Scale axis -->
+  <line x1="60" y1="74" x2="262" y2="74" stroke="#64748B" stroke-width="1"/>
+  <!-- 0 m, 1 m, 2 m ticks (scale: 1 m = 86 px -> 0m=60, 1m=146, 2m=232) -->
+  <line x1="60" y1="71" x2="60" y2="77" stroke="#64748B" stroke-width="1"/>
+  <text x="60" y="86" font-family="Quicksand, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#475569" text-anchor="middle">0 m</text>
+  <line x1="146" y1="71" x2="146" y2="77" stroke="#64748B" stroke-width="1"/>
+  <text x="146" y="86" font-family="Quicksand, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#475569" text-anchor="middle">1 m</text>
+  <!-- 2 m benchmark dashed line -->
+  <line x1="232" y1="14" x2="232" y2="77" stroke="#3730A3" stroke-width="1.2" stroke-dasharray="3.5,2.5"/>
+  <text x="232" y="86" font-family="Quicksand, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#3730A3" text-anchor="middle">2 m</text>
+
+  <!-- Sarı: 0,018 hm = 1,8 m (154.8 px) -->
+  <text x="53" y="25" font-family="Quicksand, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#334155" text-anchor="end">Sarı</text>
+  <rect x="60" y="16" width="155" height="11" rx="2.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+  <text x="137" y="24.3" font-family="Quicksand, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#92400E" text-anchor="middle">0,018 hm</text>
+
+  <!-- Mavi: 205 cm = 2,05 m (176.3 px) -->
+  <text x="53" y="40" font-family="Quicksand, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#334155" text-anchor="end">Mavi</text>
+  <rect x="60" y="31" width="176" height="11" rx="2.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
+  <text x="148" y="39.3" font-family="Quicksand, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#075985" text-anchor="middle">205 cm</text>
+
+  <!-- Yeşil: 1,95 m (167.7 px) -->
+  <text x="53" y="55" font-family="Quicksand, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#334155" text-anchor="end">Yeşil</text>
+  <rect x="60" y="46" width="168" height="11" rx="2.5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>
+  <text x="144" y="54.3" font-family="Quicksand, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#166534" text-anchor="middle">1,95 m</text>
+
+  <!-- Turuncu: 0,21 dam = 2,1 m (180.6 px) -->
+  <text x="53" y="69.5" font-family="Quicksand, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#334155" text-anchor="end">Turuncu</text>
+  <rect x="60" y="60.5" width="181" height="11" rx="2.5" fill="#FFEDD5" stroke="#EA580C" stroke-width="1"/>
+  <text x="150" y="68.8" font-family="Quicksand, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#9A3412" text-anchor="middle">0,21 dam</text>
+</svg>

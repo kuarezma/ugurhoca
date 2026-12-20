@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="260" height="80">
+  <rect x="6" y="6" width="248" height="68" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="12" y="11" width="236" height="16" rx="4" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="0.8"/>
+  <text x="58" y="22.3" font-family="Quicksand, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#3730A3" text-anchor="middle">Kök</text>
+  <line x1="94" y1="11" x2="94" y2="59" stroke="#6366F1" stroke-width="1.3"/>
+  <text x="171" y="22.3" font-family="Quicksand, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#3730A3" text-anchor="middle">Yaprak</text>
+
+  <!-- Row separators -->
+  <line x1="18" y1="38" x2="242" y2="38" stroke="#E2E8F0" stroke-width="0.8"/>
+  <line x1="18" y1="49" x2="242" y2="49" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Data rows -->
+  <g font-family="Quicksand, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#334155" text-anchor="middle">
+    <text x="58" y="35.5" fill="#3730A3">1</text>
+    <text x="118" y="35.5">2</text>
+    <text x="148" y="35.5">5</text>
+    <text x="178" y="35.5">5</text>
+    <text x="208" y="35.5">8</text>
+
+    <text x="58" y="46.5" fill="#3730A3">2</text>
+    <text x="118" y="46.5">0</text>
+    <text x="148" y="46.5">2</text>
+    <text x="178" y="46.5">4</text>
+    <text x="208" y="46.5">6</text>
+
+    <text x="58" y="57.5" fill="#3730A3">3</text>
+    <text x="118" y="57.5">1</text>
+    <text x="148" y="57.5">7</text>
+  </g>
+
+  <!-- Key / Legend -->
+  <rect x="64" y="61" width="132" height="10.5" rx="3" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.7"/>
+  <text x="130" y="68.8" font-family="Quicksand, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#166534" text-anchor="middle">Anahtar: 1 | 2 = 12 prova</text>
+</svg>

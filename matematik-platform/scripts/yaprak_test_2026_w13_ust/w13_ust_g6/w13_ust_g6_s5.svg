@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 76" width="280" height="76">
+  <rect x="6" y="6" width="268" height="64" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Running track lane -->
+  <rect x="16" y="42" width="248" height="8" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="0.9"/>
+
+  <!-- 10 flags evenly spaced: x = 22 + i*26 (i=0..9 -> 22..256) -->
+  <!-- Flags 1..10 -->
+  <g stroke="#334155" stroke-width="1.1">
+    <line x1="22" y1="20" x2="22" y2="46"/>
+    <line x1="48" y1="20" x2="48" y2="46"/>
+    <line x1="74" y1="20" x2="74" y2="46"/>
+    <line x1="100" y1="20" x2="100" y2="46"/>
+    <line x1="126" y1="20" x2="126" y2="46"/>
+    <line x1="152" y1="20" x2="152" y2="46"/>
+    <line x1="178" y1="20" x2="178" y2="46"/>
+    <line x1="204" y1="20" x2="204" y2="46"/>
+    <line x1="230" y1="20" x2="230" y2="46"/>
+    <line x1="256" y1="20" x2="256" y2="46"/>
+  </g>
+  <!-- Pennants (highlight 3rd, 5th, 8th softly) -->
+  <polygon points="22,20 33,23.5 22,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+  <polygon points="48,20 59,23.5 48,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+  <polygon points="74,20 85,23.5 74,27" fill="#DCFCE7" stroke="#15803D" stroke-width="0.9"/>
+  <polygon points="100,20 111,23.5 100,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+  <polygon points="126,20 137,23.5 126,27" fill="#FEF3C7" stroke="#B45309" stroke-width="0.9"/>
+  <polygon points="152,20 163,23.5 152,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+  <polygon points="178,20 189,23.5 178,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+  <polygon points="204,20 215,23.5 204,27" fill="#FFE4E6" stroke="#BE123C" stroke-width="0.9"/>
+  <polygon points="230,20 241,23.5 230,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+  <polygon points="256,20 266,23.5 256,27" fill="#E0E7FF" stroke="#3730A3" stroke-width="0.8"/>
+
+  <!-- Flag numbers -->
+  <g font-family="Quicksand, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">
+    <text x="22" y="17">1.</text>
+    <text x="48" y="17">2.</text>
+    <text x="74" y="17" fill="#15803D">3.</text>
+    <text x="100" y="17">4.</text>
+    <text x="126" y="17" fill="#B45309">5.</text>
+    <text x="152" y="17">6.</text>
+    <text x="178" y="17">7.</text>
+    <text x="204" y="17" fill="#BE123C">8.</text>
+    <text x="230" y="17">9.</text>
+    <text x="256" y="17">10.</text>
+  </g>
+
+  <!-- Total distance dimension line -->
+  <line x1="22" y1="58" x2="256" y2="58" stroke="#3730A3" stroke-width="1"/>
+  <line x1="22" y1="54" x2="22" y2="62" stroke="#3730A3" stroke-width="1"/>
+  <line x1="256" y1="54" x2="256" y2="62" stroke="#3730A3" stroke-width="1"/>
+  <rect x="108" y="52" width="64" height="12" rx="3" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="0.7"/>
+  <text x="140" y="60.8" font-family="Quicksand, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#3730A3" text-anchor="middle">0,108 km</text>
+</svg>

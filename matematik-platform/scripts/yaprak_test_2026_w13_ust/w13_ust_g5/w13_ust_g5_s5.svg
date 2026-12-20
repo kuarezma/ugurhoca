@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 84" width="320" height="84">
+  <rect x="6" y="6" width="308" height="72" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="160" y="21" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#7E22CE">ARDA'NIN 15 İLE ÇARPMA KISA YOLU (ÖRNEK: 36 × 15)</text>
+
+  <!-- 1. Adım -->
+  <rect x="16" y="29" width="86" height="39" rx="6" fill="#EEF2FF" stroke="#818CF8" stroke-width="1"/>
+  <text x="59" y="42" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#3730A3">1. ADIM (× 10)</text>
+  <text x="59" y="57" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#334155">36 × 10 = 360</text>
+
+  <!-- Ok 1 -->
+  <line x1="104" y1="48.5" x2="112" y2="48.5" stroke="#7E22CE" stroke-width="1.5"/>
+  <polygon points="112,45 117.5,48.5 112,52" fill="#7E22CE"/>
+
+  <!-- 2. Adım -->
+  <rect x="119" y="29" width="84" height="39" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="161" y="42" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#B45309">2. ADIM (YARISI)</text>
+  <text x="161" y="57" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#334155">360 ÷ 2 = 180</text>
+
+  <!-- Ok 2 -->
+  <line x1="205" y1="48.5" x2="213" y2="48.5" stroke="#7E22CE" stroke-width="1.5"/>
+  <polygon points="213,45 218.5,48.5 213,52" fill="#7E22CE"/>
+
+  <!-- 3. Adım -->
+  <rect x="220" y="29" width="84" height="39" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1"/>
+  <text x="262" y="42" text-anchor="middle" font-family="Baloo 2, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#15803D">3. ADIM (TOPLA)</text>
+  <text x="262" y="57" text-anchor="middle" font-family="Quicksand, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#14532D">360 + 180 = 540</text>
+</svg>

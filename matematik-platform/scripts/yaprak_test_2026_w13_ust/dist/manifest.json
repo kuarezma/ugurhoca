@@ -1,0 +1,42 @@
+[
+  {
+    "grade": 5,
+    "order": 4,
+    "title": "5. Sınıf Matematik - Doğal Sayılarla Dört İşlem Problemleri - Yaprak Test 04",
+    "outcome": "MAT.5.1.2. Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+    "studentFile": "5_Sinif_Dogal_Sayilarla_Dort_Islem_Problemleri_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_Dogal_Sayilarla_Dort_Islem_Problemleri_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme (MAT.5.1.2) — Çok adımlı problemler, kat-fark şerit diyagramı, fire ve sandıklama, 15 ile zihinden çarpma kısa yolu, yolcu tablosu, yuvarlama tahmini hatası, ters işlem, kalanlı bölmede uç değerler, kargo ve taksit planı karşılaştırması ile grafik yorumlama 14–18 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-C, 6-D, 7-A, 8-B, 9-D, 10-C, 11-A, 12-B"
+  },
+  {
+    "grade": 6,
+    "order": 3,
+    "title": "6. Sınıf Matematik - Uzunluk Ölçme ve Kesikli Veri Dağılımları - Yaprak Test 03",
+    "outcome": "MAT.6.1.8. Karşılaştığı günlük hayat ya da matematiksel durumlarda standart uzunluk ölçme birimlerini değerlendirebilme",
+    "studentFile": "6_Sinif_Uzunluk_Olcme_ve_Kesikli_Veri_Dagilimlari_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_Uzunluk_Olcme_ve_Kesikli_Veri_Dagilimlari_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Uzunluk Ölçme ve Kategorik / Nicel (Kesikli) Veri Dağılımları (MAT.6.1.8 & MAT.6.5.1) — Gerçekçi birim değerlendirmesi, metreyi ölçüt alarak karşılaştırma, km-hm-dam-m-dm-cm-mm dönüşümleri, bindirme ve kesim payı problemleri, kök-yaprak ve nokta grafiği, uç değer etkisi ve birim dönüşümlü karar verme 14–18 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-B, 6-C, 7-D, 8-A, 9-C, 10-D, 11-B, 12-A"
+  },
+  {
+    "grade": 7,
+    "order": 5,
+    "title": "7. Sınıf Matematik - Kategorik ve Nicel (Sürekli) Veri Dağılımları - Yaprak Test 05",
+    "outcome": "MAT.7.6.1. Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+    "studentFile": "7_Sinif_Kategorik_ve_Nicel_Surekli_Veri_Dagilimlari_Test5_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_Kategorik_ve_Nicel_Surekli_Veri_Dagilimlari_Test5_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Sürekli Veri Analizi, OMS ve Karar Verme (MAT.7.6.1) — Yönlendirici anket sorusu düzeltme, uygun grafik seçimi, ondalıklı sürekli veride ortalama/ortanca/OMS hesabı, çift çizgi grafiğiyle tutarlılık karşılaştırması, eksik veri ve uç değer etkisi, kesik eksenli yanıltıcı grafik analizi ve hedef ortalama-OMS sağlayan veri değişimi 14–18 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-A, 2-C, 3-B, 4-D, 5-A, 6-B, 7-C, 8-D, 9-B, 10-A, 11-D, 12-C"
+  },
+  {
+    "grade": 8,
+    "order": 3,
+    "title": "8. Sınıf Matematik - Grafik Dönüşümleri ve Olası Durumlar - Yaprak Test 03",
+    "outcome": "M.8.4.1.2. Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",
+    "studentFile": "8_Sinif_Grafik_Donusumleri_ve_Olasi_Durumlar_Orta_Ust_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "8_Sinif_Grafik_Donusumleri_ve_Olasi_Durumlar_Orta_Ust_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Veri Analizi ve Olası Durumlar (M.8.4.1.2, M.8.5.1.1 & M.8.5.1.2) — Grafik türlerinin üstün ve sınırlı yönleri, sütun-daire ve çizgi-daire dönüşümleri, farklı toplamlı iki daire grafiği karşılaştırması, kısıtlı tek olay olası durum sayısı (asal çarpan, üslü ifade, kareköklü yakınlık) ve daha fazla / eşit / daha az olasılıklı olaylar LGS tadında 14–18 Aralık haftası orta-üst düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-D, 3-B, 4-A, 5-D, 6-C, 7-A, 8-B, 9-A, 10-D, 11-C, 12-B"
+  }
+]
