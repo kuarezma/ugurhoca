@@ -336,7 +336,10 @@ export default function RegisterPage() {
                   placeholder="En az 6 karakter"
                   value={formData.password}
                   onChange={(e) =>
-                    setFormData((form) => ({ ...form, password: e.target.value }))
+                    setFormData((form) => ({
+                      ...form,
+                      password: e.target.value,
+                    }))
                   }
                   error={fieldErrors.password}
                   required
@@ -379,7 +382,10 @@ export default function RegisterPage() {
                 placeholder="Şifreni tekrar yaz"
                 value={formData.confirmPassword}
                 onChange={(e) =>
-                  setFormData((form) => ({ ...form, confirmPassword: e.target.value }))
+                  setFormData((form) => ({
+                    ...form,
+                    confirmPassword: e.target.value,
+                  }))
                 }
                 error={fieldErrors.confirmPassword}
                 required

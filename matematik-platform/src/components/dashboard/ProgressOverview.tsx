@@ -94,7 +94,9 @@ export default function ProgressOverview({
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
               {item.label}
             </p>
-            <p className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{item.value}</p>
+            <p className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+              {item.value}
+            </p>
           </div>
         ))}
       </div>

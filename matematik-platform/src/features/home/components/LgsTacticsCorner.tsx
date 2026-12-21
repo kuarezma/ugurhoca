@@ -33,7 +33,8 @@ export const LGS_TACTICS: LgsTactic[] = [
     category: 'Yeni Nesil Soru',
     title: 'Önce Soru Kökünü Oku',
     tip: 'Uzun metinli ve şekilli sorularda doğrudan metne dalma. Önce koyu renkli soru kökünü ("buna göre hangisi olamaz?", "en az kaçtır?") oku; zihnin neyi arayacağını bilerek metni süzsün.',
-    example: 'Örnek: "En az" soruluyorsa EBOB veya en küçük ortak kat ihtimallerine odaklan.',
+    example:
+      'Örnek: "En az" soruluyorsa EBOB veya en küçük ortak kat ihtimallerine odaklan.',
   },
   {
     id: 2,
@@ -53,7 +54,8 @@ export const LGS_TACTICS: LgsTactic[] = [
     category: 'Sayılar & İşlem',
     title: 'Kareköklü Sayılarda Yaklaşık Değer',
     tip: 'Kareköklü bir sayının hangi tam sayılar arasında olduğunu bulurken en yakın tam kareleri sınır al. Virgüllü tahmin yaparken aradaki farkın hangi tarafa daha yakın olduğuna bak.',
-    example: '√40 sayısı √36(6) ile √49(7) arasındadır. 36\'ya daha yakın olduğu için yaklaşık 6,3\'tür.',
+    example:
+      "√40 sayısı √36(6) ile √49(7) arasındadır. 36'ya daha yakın olduğu için yaklaşık 6,3'tür.",
   },
   {
     id: 5,
@@ -66,7 +68,8 @@ export const LGS_TACTICS: LgsTactic[] = [
     category: 'Geometri & Şekil',
     title: 'Pisagor Özel Üçgenlerini Ezberinde Tut',
     tip: 'LGS geometri sorularında hipotenüs hesaplarken zaman kaybetmemek için 3-4-5, 5-12-13, 8-15-17 ve 7-24-25 üçgenlerini ve bunların katlarını (örneğin 6-8-10) mutlaka ezbere bil.',
-    example: 'Kat kuralı: 3-4-5\'in iki katı olan 6-8-10 soruların çoğunda doğrudan çıkar.',
+    example:
+      "Kat kuralı: 3-4-5'in iki katı olan 6-8-10 soruların çoğunda doğrudan çıkar.",
   },
   {
     id: 7,
@@ -90,7 +93,7 @@ export const LGS_TACTICS: LgsTactic[] = [
     id: 10,
     category: 'Geometri & Şekil',
     title: 'Dönüşüm Geometrisinde Koordinat İşaretleri',
-    tip: 'x eksenine göre yansımada y\'nin işareti değişir; y eksenine göre yansımada x\'in işareti değişir. Orijine göre yansımada ise her iki koordinatın da işareti tersine döner.',
+    tip: "x eksenine göre yansımada y'nin işareti değişir; y eksenine göre yansımada x'in işareti değişir. Orijine göre yansımada ise her iki koordinatın da işareti tersine döner.",
   },
 ];
 
@@ -266,7 +269,9 @@ export function LgsTacticsCorner({ isLight = false }: { isLight?: boolean }) {
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>
-              {isCurrentApplied ? 'Uygulandı & Not Alındı' : 'Bu Taktiği Not Al'}
+              {isCurrentApplied
+                ? 'Uygulandı & Not Alındı'
+                : 'Bu Taktiği Not Al'}
             </span>
           </button>
 
@@ -276,7 +281,9 @@ export function LgsTacticsCorner({ isLight = false }: { isLight?: boolean }) {
               onClick={() => {
                 if (typeof window !== 'undefined') {
                   window.dispatchEvent(
-                    new CustomEvent('ugurhoca:open-tool', { detail: { tool: 'topic-weights' } })
+                    new CustomEvent('ugurhoca:open-tool', {
+                      detail: { tool: 'topic-weights' },
+                    }),
                   );
                 }
               }}

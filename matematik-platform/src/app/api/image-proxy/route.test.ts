@@ -7,7 +7,9 @@ describe('GET /api/image-proxy', () => {
 
   it('returns 400 when hostname is not allowlisted', async () => {
     const response = await GET(
-      new Request('http://localhost/api/image-proxy?url=https%3A%2F%2Fexample.com%2Fa.jpg'),
+      new Request(
+        'http://localhost/api/image-proxy?url=https%3A%2F%2Fexample.com%2Fa.jpg',
+      ),
     );
 
     expect(response.status).toBe(400);
@@ -61,10 +63,13 @@ describe('GET /api/image-proxy', () => {
     'does not serve %s from the site origin',
     async (contentType) => {
       vi.spyOn(global, 'fetch').mockResolvedValue(
-        new Response('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>', {
-          status: 200,
-          headers: { 'content-type': contentType },
-        }),
+        new Response(
+          '<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>',
+          {
+            status: 200,
+            headers: { 'content-type': contentType },
+          },
+        ),
       );
 
       const response = await GET(

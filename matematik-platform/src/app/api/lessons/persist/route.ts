@@ -26,9 +26,14 @@ type Body = {
 };
 
 export async function POST(request: Request) {
-  const token = verifyPersistToken(readBearerToken(request.headers.get('authorization')));
+  const token = verifyPersistToken(
+    readBearerToken(request.headers.get('authorization')),
+  );
   if (!token) {
-    return NextResponse.json({ error: 'Geçersiz kayıt tokeni.' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Geçersiz kayıt tokeni.' },
+      { status: 401 },
+    );
   }
 
   // Kişi başına sınır: oda başına sınırda tek bir öğrenci bütün sınıfın
@@ -46,8 +51,16 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => null)) as Body | null;
-  if (!body || !isValidRoomId(body.roomId) || body.roomId !== token.roomId || !body.event) {
-    return NextResponse.json({ error: 'Geçersiz olay verisi.' }, { status: 400 });
+  if (
+    !body ||
+    !isValidRoomId(body.roomId) ||
+    body.roomId !== token.roomId ||
+    !body.event
+  ) {
+    return NextResponse.json(
+      { error: 'Geçersiz olay verisi.' },
+      { status: 400 },
+    );
   }
   if (!ALLOWED_EVENTS_BY_ROLE[token.role].includes(body.event)) {
     return NextResponse.json(
@@ -56,7 +69,10 @@ export async function POST(request: Request) {
     );
   }
   if (JSON.stringify(body.payload ?? {}).length > MAX_PAYLOAD_CHARS) {
-    return NextResponse.json({ error: 'Olay verisi çok büyük.' }, { status: 413 });
+    return NextResponse.json(
+      { error: 'Olay verisi çok büyük.' },
+      { status: 413 },
+    );
   }
 
   const supabase = createServiceRoleClient();

@@ -48,7 +48,8 @@ export default function ExamTrendChart({
       loadTrials();
       const handler = () => loadTrials();
       window.addEventListener('ugurhoca:exam-trials-updated', handler);
-      return () => window.removeEventListener('ugurhoca:exam-trials-updated', handler);
+      return () =>
+        window.removeEventListener('ugurhoca:exam-trials-updated', handler);
     }
   }, [propTrials, loadTrials]);
 
@@ -115,7 +116,7 @@ export default function ExamTrendChart({
     const maxVal = Math.max(
       ...sortedTrials.map((t) => Math.max(t.mathNet, t.totalNet)),
       targetNet || 0,
-      10
+      10,
     );
     return Math.ceil(maxVal / 10) * 10;
   }, [sortedTrials, targetNet]);
@@ -125,8 +126,10 @@ export default function ExamTrendChart({
 
     return sortedTrials.map((trial, idx) => {
       const x = padLeft + (idx / (sortedTrials.length - 1)) * plotWidth;
-      const mathY = padTop + plotHeight - (Math.max(0, trial.mathNet) / yMax) * plotHeight;
-      const totalY = padTop + plotHeight - (Math.max(0, trial.totalNet) / yMax) * plotHeight;
+      const mathY =
+        padTop + plotHeight - (Math.max(0, trial.mathNet) / yMax) * plotHeight;
+      const totalY =
+        padTop + plotHeight - (Math.max(0, trial.totalNet) / yMax) * plotHeight;
       return {
         trial,
         idx,
@@ -139,11 +142,15 @@ export default function ExamTrendChart({
 
   // Çizgi Polylines
   const mathPolyline = useMemo(() => {
-    return points.map((p) => `${p.x.toFixed(1)},${p.mathY.toFixed(1)}`).join(' ');
+    return points
+      .map((p) => `${p.x.toFixed(1)},${p.mathY.toFixed(1)}`)
+      .join(' ');
   }, [points]);
 
   const totalPolyline = useMemo(() => {
-    return points.map((p) => `${p.x.toFixed(1)},${p.totalY.toFixed(1)}`).join(' ');
+    return points
+      .map((p) => `${p.x.toFixed(1)},${p.totalY.toFixed(1)}`)
+      .join(' ');
   }, [points]);
 
   const totalAreaPath = useMemo(() => {
@@ -154,7 +161,10 @@ export default function ExamTrendChart({
     return `M ${firstX},${bottomY} L ${totalPolyline.replace(/ /g, ' L ')} L ${lastX},${bottomY} Z`;
   }, [points, totalPolyline, padTop, plotHeight]);
 
-  const activeTrialId = hoveredTrialId || selectedTrialId || (sortedTrials.length > 0 ? sortedTrials[sortedTrials.length - 1].id : null);
+  const activeTrialId =
+    hoveredTrialId ||
+    selectedTrialId ||
+    (sortedTrials.length > 0 ? sortedTrials[sortedTrials.length - 1].id : null);
   const activePoint = points.find((p) => p.trial.id === activeTrialId);
 
   // Y Eksen basamakları
@@ -273,7 +283,9 @@ export default function ExamTrendChart({
           {/* İstatistik Göstergeleri */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
             <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40 p-3">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Son Mat Neti</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Son Mat Neti
+              </span>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <span className="text-lg font-bold text-accent-success-ink dark:text-emerald-400 font-mono">
                   {stats.latestMath}
@@ -287,14 +299,18 @@ export default function ExamTrendChart({
                         : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
                     }`}
                   >
-                    {stats.mathGrowth > 0 ? `+${stats.mathGrowth}` : stats.mathGrowth}
+                    {stats.mathGrowth > 0
+                      ? `+${stats.mathGrowth}`
+                      : stats.mathGrowth}
                   </span>
                 )}
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40 p-3">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Zirve Mat Neti</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Zirve Mat Neti
+              </span>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <span className="text-lg font-bold text-amber-500 font-mono">
                   {stats.peakMath}
@@ -305,7 +321,9 @@ export default function ExamTrendChart({
             </div>
 
             <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40 p-3">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Son Toplam Net</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Son Toplam Net
+              </span>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <span className="text-lg font-bold text-purple-600 dark:text-purple-400 font-mono">
                   {stats.latestTotal}
@@ -319,14 +337,18 @@ export default function ExamTrendChart({
                         : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
                     }`}
                   >
-                    {stats.totalGrowth > 0 ? `+${stats.totalGrowth}` : stats.totalGrowth}
+                    {stats.totalGrowth > 0
+                      ? `+${stats.totalGrowth}`
+                      : stats.totalGrowth}
                   </span>
                 )}
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40 p-3">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ort. Matematik</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Ort. Matematik
+              </span>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <span className="text-lg font-bold text-cyan-600 dark:text-cyan-400 font-mono">
                   {stats.avgMath}
@@ -387,7 +409,8 @@ export default function ExamTrendChart({
               {targetNet && targetNet <= yMax && (
                 <g>
                   {(() => {
-                    const targetY = padTop + plotHeight - (targetNet / yMax) * plotHeight;
+                    const targetY =
+                      padTop + plotHeight - (targetNet / yMax) * plotHeight;
                     return (
                       <>
                         <line
@@ -468,7 +491,15 @@ export default function ExamTrendChart({
                       y={padTop + plotHeight + 18}
                       textAnchor="middle"
                       fontSize="9"
-                      fill={isSelected ? isLight ? '#0f172a' : '#ffffff' : isLight ? '#64748b' : '#94a3b8'}
+                      fill={
+                        isSelected
+                          ? isLight
+                            ? '#0f172a'
+                            : '#ffffff'
+                          : isLight
+                            ? '#64748b'
+                            : '#94a3b8'
+                      }
                       fontWeight={isSelected ? 'bold' : 'normal'}
                       className="font-mono select-none"
                     >
@@ -548,19 +579,32 @@ export default function ExamTrendChart({
                     {activePoint.trial.date}
                   </span>
                   <span>•</span>
-                  <span>Skor: {' '}<strong className="text-slate-800 dark:text-slate-200">{activePoint.trial.score.toFixed(1)} Puan</strong></span>
+                  <span>
+                    Skor:{' '}
+                    <strong className="text-slate-800 dark:text-slate-200">
+                      {activePoint.trial.score.toFixed(1)} Puan
+                    </strong>
+                  </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 bg-white dark:bg-slate-900 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 shadow-sm">
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Matematik Neti</span>
-                  <strong className="text-accent-success-ink text-sm font-mono">{activePoint.trial.mathNet} Net</strong>
+                  <span className="text-[10px] text-slate-400 block">
+                    Matematik Neti
+                  </span>
+                  <strong className="text-accent-success-ink text-sm font-mono">
+                    {activePoint.trial.mathNet} Net
+                  </strong>
                 </div>
                 <div className="h-7 w-px bg-slate-200 dark:bg-white/10" />
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Toplam Net</span>
-                  <strong className="text-purple-500 text-sm font-mono">{activePoint.trial.totalNet} Net</strong>
+                  <span className="text-[10px] text-slate-400 block">
+                    Toplam Net
+                  </span>
+                  <strong className="text-purple-500 text-sm font-mono">
+                    {activePoint.trial.totalNet} Net
+                  </strong>
                 </div>
               </div>
             </div>

@@ -117,7 +117,10 @@ describe('POST /api/user/delete-account', () => {
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'anon-key');
     vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'service-key');
-    mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null });
+    mockGetUser.mockResolvedValue({
+      data: { user: { id: 'user-1' } },
+      error: null,
+    });
     mockDeleteUser.mockResolvedValue({ error: null });
   });
 
@@ -128,7 +131,9 @@ describe('POST /api/user/delete-account', () => {
     expect(calls.at(-2)).toBe('profiles');
     expect(calls.at(-1)).toBe('auth.users');
     expect(calls.indexOf('profiles')).toBe(calls.length - 2);
-    expect(calls).toEqual(expect.arrayContaining(['user_mistakes', 'student_group_members']));
+    expect(calls).toEqual(
+      expect.arrayContaining(['user_mistakes', 'student_group_members']),
+    );
   });
 
   it('hesap silinince adı veya mesajı geride kalacak satırları da siler', async () => {
@@ -202,7 +207,9 @@ describe('POST /api/user/delete-account', () => {
 
   it('token yoksa hiçbir şey silmeden 401 döner', async () => {
     const res = await POST(
-      new Request('https://ugurhoca.com/api/user/delete-account', { method: 'POST' }),
+      new Request('https://ugurhoca.com/api/user/delete-account', {
+        method: 'POST',
+      }),
     );
 
     expect(res.status).toBe(401);

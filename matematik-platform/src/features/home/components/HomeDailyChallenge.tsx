@@ -13,7 +13,10 @@ import {
 } from 'lucide-react';
 import MathText from '@/components/MathText';
 import { fireConfetti } from '@/components/ConfettiBurst';
-import { incrementQuestionsSolved, markDailyQuest } from '@/lib/dailyGoalStorage';
+import {
+  incrementQuestionsSolved,
+  markDailyQuest,
+} from '@/lib/dailyGoalStorage';
 
 type Challenge = {
   id: string;
@@ -29,28 +32,34 @@ const DAILY_CHALLENGES: Challenge[] = [
   {
     id: 'dc-1',
     gradeTag: 'Mantık & Cebir',
-    question: 'Bir sayının 3 katının 5 fazlası, aynı sayının 5 katının 7 eksiğine eşittir. Bu sayı kaçtır?',
+    question:
+      'Bir sayının 3 katının 5 fazlası, aynı sayının 5 katının 7 eksiğine eşittir. Bu sayı kaçtır?',
     options: ['4', '5', '6', '7'],
     correctIndex: 2,
-    explanation: 'Denklem: $$3x + 5 = 5x - 7 \\implies 5 + 7 = 5x - 3x \\implies 12 = 2x \\implies x = 6$$',
+    explanation:
+      'Denklem: $$3x + 5 = 5x - 7 \\implies 5 + 7 = 5x - 3x \\implies 12 = 2x \\implies x = 6$$',
     tip: 'Bilinmeyenleri bir tarafa, bilinen sayıları diğer tarafa toplayarak çözebilirsin.',
   },
   {
     id: 'dc-2',
     gradeTag: 'Geometri Pratiği',
-    question: 'Bir dik üçgenin dik kenarları 6 cm ve 8 cm ise hipotenüs uzunluğu kaç cm\'dir?',
+    question:
+      "Bir dik üçgenin dik kenarları 6 cm ve 8 cm ise hipotenüs uzunluğu kaç cm'dir?",
     options: ['9 cm', '10 cm', '12 cm', '14 cm'],
     correctIndex: 1,
-    explanation: 'Pisagor Bağıntısı: $$a^2 + b^2 = c^2 \\implies 6^2 + 8^2 = 36 + 64 = 100 \\implies c = \\sqrt{100} = 10$$ cm (3-4-5 üçgeninin 2 katı).',
+    explanation:
+      'Pisagor Bağıntısı: $$a^2 + b^2 = c^2 \\implies 6^2 + 8^2 = 36 + 64 = 100 \\implies c = \\sqrt{100} = 10$$ cm (3-4-5 üçgeninin 2 katı).',
     tip: '3-4-5 özel üçgeninin katları (6-8-10, 9-12-15) işlem hızını 5 kat artırır!',
   },
   {
     id: 'dc-3',
     gradeTag: 'Üslü Sayı Pratiği',
-    question: '$$2^{10} \\cdot 5^8$$ çarpımının sonucu kaç basamaklı bir sayıdır?',
+    question:
+      '$$2^{10} \\cdot 5^8$$ çarpımının sonucu kaç basamaklı bir sayıdır?',
     options: ['8 basamaklı', '9 basamaklı', '10 basamaklı', '11 basamaklı'],
     correctIndex: 1,
-    explanation: '$$2^{10} \\cdot 5^8 = 2^2 \\cdot (2^8 \\cdot 5^8) = 4 \\cdot (2 \\cdot 5)^8 = 4 \\cdot 10^8$$. Bu sayı 4\'ün yanına 8 sıfır eklenerek yazılır, yani toplam 9 basamaklıdır.',
+    explanation:
+      "$$2^{10} \\cdot 5^8 = 2^2 \\cdot (2^8 \\cdot 5^8) = 4 \\cdot (2 \\cdot 5)^8 = 4 \\cdot 10^8$$. Bu sayı 4'ün yanına 8 sıfır eklenerek yazılır, yani toplam 9 basamaklıdır.",
     tip: 'Basamak sayısı sorularında tabanları 2 ve 5 yaparak 10 tabanına dönüştür!',
   },
 ];
@@ -121,11 +130,13 @@ export function HomeDailyChallenge({ isLight }: { isLight: boolean }) {
                     >
                       Günün Matematik Meydan Okuması
                     </h2>
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                      isLight
-                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                    }`}>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        isLight
+                          ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                          : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                      }`}
+                    >
                       {challenge.gradeTag}
                     </span>
                   </div>
@@ -134,17 +145,20 @@ export function HomeDailyChallenge({ isLight }: { isLight: boolean }) {
                       isLight ? 'text-slate-500' : 'text-slate-400'
                     }`}
                   >
-                    Her gün yeni bir beyin jimnastiği ile matematiğini formda tut!
+                    Her gün yeni bir beyin jimnastiği ile matematiğini formda
+                    tut!
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold shadow-sm ${
-                  isLight
-                    ? 'border-amber-200 bg-amber-50 text-amber-800'
-                    : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-                }`}>
+                <div
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold shadow-sm ${
+                    isLight
+                      ? 'border-amber-200 bg-amber-50 text-amber-800'
+                      : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                  }`}
+                >
                   <Flame className="h-4 w-4 fill-amber-500 text-amber-500 animate-pulse" />
                   <span>{streakCount} Günlük Seri</span>
                 </div>
@@ -218,8 +232,8 @@ export function HomeDailyChallenge({ isLight }: { isLight: boolean }) {
                           isSelected
                             ? 'bg-brand-primary text-slate-950 dark:text-slate-950'
                             : isLight
-                            ? 'bg-slate-100 text-slate-700'
-                            : 'bg-white/10 text-slate-300'
+                              ? 'bg-slate-100 text-slate-700'
+                              : 'bg-white/10 text-slate-300'
                         }`}
                       >
                         {String.fromCharCode(65 + optIdx)}
@@ -261,12 +275,16 @@ export function HomeDailyChallenge({ isLight }: { isLight: boolean }) {
                           <span>Tebrikler! Doğru Cevap.</span>
                         </div>
                       ) : (
-                        <div className={`flex items-center gap-2 font-bold text-sm ${
-                          isLight ? 'text-rose-600' : 'text-rose-400'
-                        }`}>
+                        <div
+                          className={`flex items-center gap-2 font-bold text-sm ${
+                            isLight ? 'text-rose-600' : 'text-rose-400'
+                          }`}
+                        >
                           <XCircle className="h-5 w-5" />
-                          <span>İpuçlarına dikkat! Doğru seçenek {' '}
-                            {String.fromCharCode(65 + challenge.correctIndex)}.</span>
+                          <span>
+                            İpuçlarına dikkat! Doğru seçenek{' '}
+                            {String.fromCharCode(65 + challenge.correctIndex)}.
+                          </span>
                         </div>
                       )}
                     </div>
@@ -280,24 +298,36 @@ export function HomeDailyChallenge({ isLight }: { isLight: boolean }) {
                     </button>
                   </div>
 
-                  <div className={`text-xs leading-relaxed border-t pt-3 ${
-                    isLight ? 'text-slate-700 border-slate-200' : 'text-slate-300 border-white/10'
-                  }`}>
-                    <span className={`font-bold block mb-1 ${
-                      isLight ? 'text-slate-900' : 'text-white'
-                    }`}>Ayrıntılı Çözüm:</span>
+                  <div
+                    className={`text-xs leading-relaxed border-t pt-3 ${
+                      isLight
+                        ? 'text-slate-700 border-slate-200'
+                        : 'text-slate-300 border-white/10'
+                    }`}
+                  >
+                    <span
+                      className={`font-bold block mb-1 ${
+                        isLight ? 'text-slate-900' : 'text-white'
+                      }`}
+                    >
+                      Ayrıntılı Çözüm:
+                    </span>
                     <MathText>{challenge.explanation}</MathText>
                   </div>
 
                   {challenge.tip && (
-                    <div className={`flex items-start gap-2 rounded-xl border p-2.5 text-xs ${
-                      isLight
-                        ? 'bg-amber-50 border-amber-200 text-amber-900'
-                        : 'bg-amber-500/10 border-amber-500/20 text-amber-200'
-                    }`}>
-                      <Lightbulb className={`h-4 w-4 shrink-0 mt-0.5 ${
-                        isLight ? 'text-amber-600' : 'text-amber-400'
-                      }`} />
+                    <div
+                      className={`flex items-start gap-2 rounded-xl border p-2.5 text-xs ${
+                        isLight
+                          ? 'bg-amber-50 border-amber-200 text-amber-900'
+                          : 'bg-amber-500/10 border-amber-500/20 text-amber-200'
+                      }`}
+                    >
+                      <Lightbulb
+                        className={`h-4 w-4 shrink-0 mt-0.5 ${
+                          isLight ? 'text-amber-600' : 'text-amber-400'
+                        }`}
+                      />
                       <span>{challenge.tip}</span>
                     </div>
                   )}

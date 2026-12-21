@@ -85,8 +85,14 @@ function resolvePackTopicName(doc: ContentDocument): string {
     .map((s) => s.trim())
     .filter(Boolean);
   if (titleSegments.length >= 2) {
-    const candidate = titleSegments[1].replace(/\s*\(Test-\d+\)\s*$/i, '').trim();
-    if (candidate && candidate.length <= 68 && !/^yaprak test/i.test(candidate)) {
+    const candidate = titleSegments[1]
+      .replace(/\s*\(Test-\d+\)\s*$/i, '')
+      .trim();
+    if (
+      candidate &&
+      candidate.length <= 68 &&
+      !/^yaprak test/i.test(candidate)
+    ) {
       return candidate;
     }
   }
@@ -192,7 +198,9 @@ export default function ContentTopicPacks({
     return (
       <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 p-12 text-center backdrop-blur-md">
         <FolderTree className="mx-auto h-12 w-12 text-slate-500 mb-3" />
-        <p className="text-slate-700 dark:text-slate-300 font-semibold">Bu filtrelere uygun konu seti bulunamadı.</p>
+        <p className="text-slate-700 dark:text-slate-300 font-semibold">
+          Bu filtrelere uygun konu seti bulunamadı.
+        </p>
       </div>
     );
   }
@@ -200,9 +208,13 @@ export default function ContentTopicPacks({
   return (
     <div className="space-y-6">
       {topicGroups.map((group, groupIdx) => {
-        const isExpanded = expandedTopics.has(group.topicName) || groupIdx === 0;
+        const isExpanded =
+          expandedTopics.has(group.topicName) || groupIdx === 0;
         const totalDocs = group.documents.length;
-        const progressPercent = totalDocs > 0 ? Math.round((group.completedCount / totalDocs) * 100) : 0;
+        const progressPercent =
+          totalDocs > 0
+            ? Math.round((group.completedCount / totalDocs) * 100)
+            : 0;
 
         return (
           <div

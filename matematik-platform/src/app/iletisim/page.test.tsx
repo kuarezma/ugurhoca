@@ -10,7 +10,9 @@ describe('IletisimPage (/iletisim)', () => {
   it('renders contact title and teacher credentials correctly', () => {
     render(<IletisimPage />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('İletişim');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'İletişim',
+    );
     expect(screen.getByText('Uğur YAŞAYAN')).toBeInTheDocument();
     expect(screen.getByText('Matematik Öğretmeni')).toBeInTheDocument();
   });
@@ -19,7 +21,9 @@ describe('IletisimPage (/iletisim)', () => {
     render(<IletisimPage />);
 
     expect(screen.getAllByText(/destek sohbeti/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/doğrudan soru, görsel ve mesaj/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/doğrudan soru, görsel ve mesaj/i),
+    ).toBeInTheDocument();
   });
 
   it('does not contain prohibited terms like okul müdürü or özel ders', () => {

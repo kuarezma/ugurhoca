@@ -5,7 +5,8 @@ import { SITE_URL } from '@/lib/site-metadata';
 const log = createLogger('email');
 
 const DEFAULT_FROM_ADDRESS =
-  process.env.RESEND_FROM_EMAIL || 'Uğur Hoca Platformu <onboarding@resend.dev>';
+  process.env.RESEND_FROM_EMAIL ||
+  'Uğur Hoca Platformu <onboarding@resend.dev>';
 
 export function escapeEmailHtml(value: string): string {
   return value
@@ -39,14 +40,21 @@ export async function sendEmailNotification(
     .filter(Boolean);
 
   if (recipients.length === 0) {
-    return { delivered: false, skipped: true, error: 'Alıcı e-posta adresi belirtilmedi.' };
+    return {
+      delivered: false,
+      skipped: true,
+      error: 'Alıcı e-posta adresi belirtilmedi.',
+    };
   }
 
   if (!apiKey) {
-    log.info('RESEND_API_KEY tanımlı olmadığı için e-posta gönderimi atlandı.', {
-      subject: input.subject,
-      recipientCount: recipients.length,
-    });
+    log.info(
+      'RESEND_API_KEY tanımlı olmadığı için e-posta gönderimi atlandı.',
+      {
+        subject: input.subject,
+        recipientCount: recipients.length,
+      },
+    );
     return { delivered: false, skipped: true };
   }
 
@@ -145,9 +153,7 @@ export function buildLiveLessonReminderEmail(
   const safeStudent = escapeEmailHtml(input.studentName || 'Öğrencimiz');
   const safeTitle = escapeEmailHtml(input.lessonTitle);
   const safeScheduledAt = escapeEmailHtml(input.scheduledAt);
-  const targetUrl = escapeEmailHtml(
-    input.roomUrl || `${SITE_URL}/canli-ders`,
-  );
+  const targetUrl = escapeEmailHtml(input.roomUrl || `${SITE_URL}/canli-ders`);
 
   return {
     subject: `Canlı Ders Hatırlatması: ${input.lessonTitle}`,

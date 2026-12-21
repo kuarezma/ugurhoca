@@ -20,21 +20,21 @@ type DivisionStep = {
 
 const EBOB_FAQS: FaqItem[] = [
   {
-    q: "EBOB ve EKOK nedir?",
-    a: "EBOB (En Büyük Ortak Bölen), iki veya daha fazla sayıyı kalansız bölen en büyük pozitif tam sayıdır. EKOK (En Küçük Ortak Kat) ise bu sayıların katı olan en küçük ortak pozitif tam sayıdır."
+    q: 'EBOB ve EKOK nedir?',
+    a: 'EBOB (En Büyük Ortak Bölen), iki veya daha fazla sayıyı kalansız bölen en büyük pozitif tam sayıdır. EKOK (En Küçük Ortak Kat) ise bu sayıların katı olan en küçük ortak pozitif tam sayıdır.',
   },
   {
-    q: "EBOB ve EKOK arasındaki temel bağıntı nedir?",
-    a: "İki doğal sayının çarpımı, bu iki sayının EBOB'u ile EKOK'unun çarpımına daima eşittir: a × b = EBOB(a, b) × EKOK(a, b)."
+    q: 'EBOB ve EKOK arasındaki temel bağıntı nedir?',
+    a: "İki doğal sayının çarpımı, bu iki sayının EBOB'u ile EKOK'unun çarpımına daima eşittir: a × b = EBOB(a, b) × EKOK(a, b).",
   },
   {
     q: "Aralarında asal sayıların EBOB ve EKOK'u kaçtır?",
-    a: "Aralarında asal iki sayının 1'den başka pozitif ortak böleni yoktur. Bu nedenle EBOB'ları 1, EKOK'ları ise sayıların doğrudan çarpımıdır: EKOK(a, b) = a × b."
+    a: "Aralarında asal iki sayının 1'den başka pozitif ortak böleni yoktur. Bu nedenle EBOB'ları 1, EKOK'ları ise sayıların doğrudan çarpımıdır: EKOK(a, b) = a × b.",
   },
   {
     q: "LGS'de EBOB ve EKOK problemleri nasıl ayırt edilir?",
-    a: "Büyük bir bütünü (tarla, çuval, kumaş) eşit parçalara bölme veya şişeleme soruları EBOB problemidir. Küçük parçalardan (ziller, nöbetler, fayanslar) büyük bir periyot oluşturma soruları ise EKOK problemidir."
-  }
+    a: 'Büyük bir bütünü (tarla, çuval, kumaş) eşit parçalara bölme veya şişeleme soruları EBOB problemidir. Küçük parçalardan (ziller, nöbetler, fayanslar) büyük bir periyot oluşturma soruları ise EKOK problemidir.',
+  },
 ];
 
 // Bölen listesi deneme yoluyla kurulur; sınırsız büyük bir asal sayı sekmeyi kilitler.
@@ -99,12 +99,17 @@ export function EbobEkokCalculatorContainer() {
 
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex items-center gap-2 text-xs font-semibold text-secondary">
-          <Link href="/araclar" className="hover:text-primary transition flex items-center gap-1 py-1.5">
+          <Link
+            href="/araclar"
+            className="hover:text-primary transition flex items-center gap-1 py-1.5"
+          >
             <ArrowLeft className="h-3.5 w-3.5" />
             Tüm Araçlar
           </Link>
           <span>/</span>
-          <span className="text-emerald-800 dark:text-emerald-300 font-bold">EBOB - EKOK Hesaplayıcı</span>
+          <span className="text-emerald-800 dark:text-emerald-300 font-bold">
+            EBOB - EKOK Hesaplayıcı
+          </span>
         </div>
 
         <div className="rounded-3xl border border-default bg-surface-1 p-6 sm:p-8 backdrop-blur-md shadow-2xl mb-8">
@@ -118,7 +123,8 @@ export function EbobEkokCalculatorContainer() {
                   Adım Adım EBOB - EKOK Hesaplayıcı
                 </h1>
                 <p className="text-xs sm:text-sm text-secondary mt-1">
-                  Bölen listesi algoritmasını adım adım gör, ortak asal çarpanları keşfet.
+                  Bölen listesi algoritmasını adım adım gör, ortak asal
+                  çarpanları keşfet.
                 </p>
               </div>
             </div>
@@ -195,23 +201,35 @@ export function EbobEkokCalculatorContainer() {
 
             <div className="rounded-3xl border border-default bg-surface-1 p-5 shadow-2xl backdrop-blur-md space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-secondary">EBOB({num1}, {num2})</span>
-                <span className="text-2xl font-black font-mono text-accent-success-ink dark:text-emerald-400">{ebob}</span>
+                <span className="text-xs font-bold text-secondary">
+                  EBOB({num1}, {num2})
+                </span>
+                <span className="text-2xl font-black font-mono text-accent-success-ink dark:text-emerald-400">
+                  {ebob}
+                </span>
               </div>
               <div className="flex items-center justify-between border-t border-default pt-2">
-                <span className="text-xs font-bold text-secondary">EKOK({num1}, {num2})</span>
-                <span className="text-2xl font-black font-mono text-teal-600 dark:text-teal-300">{ekok}</span>
+                <span className="text-xs font-bold text-secondary">
+                  EKOK({num1}, {num2})
+                </span>
+                <span className="text-2xl font-black font-mono text-teal-600 dark:text-teal-300">
+                  {ekok}
+                </span>
               </div>
 
               {areCoprime && (
                 <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1.5 mt-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-500 dark:text-amber-400" />
-                  <span>{num1} ve {num2} sayıları <strong>aralarında asaldır</strong>.</span>
+                  <span>
+                    {num1} ve {num2} sayıları{' '}
+                    <strong>aralarında asaldır</strong>.
+                  </span>
                 </div>
               )}
 
               <div className="border-t border-default pt-2 text-[11px] font-mono text-secondary">
-                Doğrulama: EBOB × EKOK = {ebob} × {ekok} = {ebob * ekok} (a × b = {num1 * num2})
+                Doğrulama: EBOB × EKOK = {ebob} × {ekok} = {ebob * ekok} (a × b
+                = {num1 * num2})
               </div>
             </div>
           </div>
@@ -245,18 +263,34 @@ export function EbobEkokCalculatorContainer() {
                           step.dividesAll ? 'bg-emerald-500/10 font-bold' : ''
                         }`}
                       >
-                        <td className="py-2 px-3 text-primary">{step.nums[0]}</td>
-                        <td className="py-2 px-3 text-primary">{step.nums[1]}</td>
+                        <td className="py-2 px-3 text-primary">
+                          {step.nums[0]}
+                        </td>
+                        <td className="py-2 px-3 text-primary">
+                          {step.nums[1]}
+                        </td>
                         <td className="py-2 px-3 text-right flex items-center justify-end gap-1.5 font-bold">
-                          <span className={step.dividesAll ? 'text-emerald-800 dark:text-emerald-300' : 'text-secondary'}>
+                          <span
+                            className={
+                              step.dividesAll
+                                ? 'text-emerald-800 dark:text-emerald-300'
+                                : 'text-secondary'
+                            }
+                          >
                             {step.prime}
                           </span>
                           {step.dividesAll ? (
-                            <span className="text-xs text-amber-700 dark:text-amber-300" title="Her iki sayıyı böldü">
+                            <span
+                              className="text-xs text-amber-700 dark:text-amber-300"
+                              title="Her iki sayıyı böldü"
+                            >
                               ★
                             </span>
                           ) : (
-                            <span className="inline-block w-3" aria-hidden="true" />
+                            <span
+                              className="inline-block w-3"
+                              aria-hidden="true"
+                            />
                           )}
                         </td>
                       </tr>
@@ -272,14 +306,22 @@ export function EbobEkokCalculatorContainer() {
 
               <div className="rounded-2xl border border-default bg-surface-2 p-3.5 text-xs text-secondary space-y-1.5">
                 <div>
-                  <span className="font-bold text-emerald-800 dark:text-emerald-300">EBOB Hesabı: </span>
+                  <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                    EBOB Hesabı:{' '}
+                  </span>
                   Yalnızca yıldızlı (★) bölenlerin çarpımıdır ={' '}
                   <span className="font-mono font-bold text-primary">
-                    {steps.filter((s) => s.dividesAll).map((s) => s.prime).join(' × ') || '1'} = {ebob}
+                    {steps
+                      .filter((s) => s.dividesAll)
+                      .map((s) => s.prime)
+                      .join(' × ') || '1'}{' '}
+                    = {ebob}
                   </span>
                 </div>
                 <div>
-                  <span className="font-bold text-teal-800 dark:text-teal-300">EKOK Hesabı: </span>
+                  <span className="font-bold text-teal-800 dark:text-teal-300">
+                    EKOK Hesabı:{' '}
+                  </span>
                   Sağ taraftaki tüm asal bölenlerin çarpımıdır ={' '}
                   <span className="font-mono font-bold text-primary">
                     {steps.map((s) => s.prime).join(' × ')} = {ekok}

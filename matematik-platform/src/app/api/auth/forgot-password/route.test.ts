@@ -64,7 +64,9 @@ describe('POST /api/auth/forgot-password', () => {
       JSON.stringify({ error: 'Çok fazla istek.' }),
       { status: 429, headers: { 'content-type': 'application/json' } },
     );
-    vi.mocked(enforceRateLimit).mockResolvedValueOnce(rateLimitResponse as never);
+    vi.mocked(enforceRateLimit).mockResolvedValueOnce(
+      rateLimitResponse as never,
+    );
 
     const req = new Request('http://localhost/api/auth/forgot-password', {
       method: 'POST',

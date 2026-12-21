@@ -57,13 +57,19 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Invalid url' }, { status: 400 });
   }
   if (!['http:', 'https:'].includes(parsed.protocol)) {
-    return NextResponse.json({ error: 'Invalid url protocol' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Invalid url protocol' },
+      { status: 400 },
+    );
   }
   if (isPrivateOrLocalHost(parsed.hostname)) {
     return NextResponse.json({ error: 'Blocked hostname' }, { status: 400 });
   }
   if (!isAllowedRemoteHost(parsed.hostname, getAllowedImageProxyHosts())) {
-    return NextResponse.json({ error: 'Hostname is not allowlisted' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Hostname is not allowlisted' },
+      { status: 400 },
+    );
   }
 
   let fetchUrl = parsed.toString();
@@ -84,24 +90,38 @@ export async function GET(request: Request) {
         signal: AbortSignal.timeout(IMAGE_FETCH_TIMEOUT_MS),
         headers: {
           'User-Agent': 'Mozilla/5.0',
-          'Accept': 'image/*,*/*;q=0.8',
+          Accept: 'image/*,*/*;q=0.8',
         },
       });
 
       if ([301, 302, 303, 307, 308].includes(res.status)) {
         const location = res.headers.get('location');
         if (!location) {
-          return NextResponse.json({ error: 'Redirect without location' }, { status: 400 });
+          return NextResponse.json(
+            { error: 'Redirect without location' },
+            { status: 400 },
+          );
         }
         const nextUrl = new URL(location, currentUrl);
         if (!['http:', 'https:'].includes(nextUrl.protocol)) {
-          return NextResponse.json({ error: 'Invalid redirect protocol' }, { status: 400 });
+          return NextResponse.json(
+            { error: 'Invalid redirect protocol' },
+            { status: 400 },
+          );
         }
         if (isPrivateOrLocalHost(nextUrl.hostname)) {
-          return NextResponse.json({ error: 'Blocked redirect hostname' }, { status: 400 });
+          return NextResponse.json(
+            { error: 'Blocked redirect hostname' },
+            { status: 400 },
+          );
         }
-        if (!isAllowedRemoteHost(nextUrl.hostname, getAllowedImageProxyHosts())) {
-          return NextResponse.json({ error: 'Redirect hostname is not allowlisted' }, { status: 400 });
+        if (
+          !isAllowedRemoteHost(nextUrl.hostname, getAllowedImageProxyHosts())
+        ) {
+          return NextResponse.json(
+            { error: 'Redirect hostname is not allowlisted' },
+            { status: 400 },
+          );
         }
         currentUrl = nextUrl.toString();
         continue;
@@ -111,7 +131,10 @@ export async function GET(request: Request) {
     }
 
     if (!res || !res.ok) {
-      return NextResponse.json({ error: 'Failed to fetch image' }, { status: res?.status ?? 500 });
+      return NextResponse.json(
+        { error: 'Failed to fetch image' },
+        { status: res?.status ?? 500 },
+      );
     }
 
     const contentType = (res.headers.get('content-type') || 'image/jpeg')
@@ -188,7 +211,11 @@ const isPrivateOrLocalHost = (host: string) => {
     );
   }
   if (ipKind === 6) {
-    return lowerHost === '::1' || lowerHost.startsWith('fc') || lowerHost.startsWith('fd');
+    return (
+      lowerHost === '::1' ||
+      lowerHost.startsWith('fc') ||
+      lowerHost.startsWith('fd')
+    );
   }
   return false;
 };

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useId, useState } from "react";
-import { Key, Eye, EyeOff, CheckCircle2, AlertCircle } from "lucide-react";
-import { supabase } from "@/lib/supabase/client";
+import { useId, useState } from 'react';
+import { Key, Eye, EyeOff, CheckCircle2, AlertCircle } from 'lucide-react';
+import { supabase } from '@/lib/supabase/client';
 
 type ChangePasswordFormProps = {
   isLight?: boolean;
@@ -14,12 +14,12 @@ export default function ChangePasswordForm({
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [sending, setSending] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const baseId = useId();
   const currentPasswordId = `${baseId}-current`;
   const newPasswordId = `${baseId}-new`;
@@ -27,23 +27,23 @@ export default function ChangePasswordForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
+    setError('');
     setSuccess(false);
 
     if (!currentPassword) {
-      setError("Mevcut şifrenizi girin.");
+      setError('Mevcut şifrenizi girin.');
       return;
     }
     if (newPassword.length < 6) {
-      setError("Yeni şifre en az 6 karakter olmalı.");
+      setError('Yeni şifre en az 6 karakter olmalı.');
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError("Yeni şifreler eşleşmiyor.");
+      setError('Yeni şifreler eşleşmiyor.');
       return;
     }
     if (currentPassword === newPassword) {
-      setError("Yeni şifre mevcut şifreden farklı olmalı.");
+      setError('Yeni şifre mevcut şifreden farklı olmalı.');
       return;
     }
 
@@ -52,32 +52,32 @@ export default function ChangePasswordForm({
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user?.email) throw new Error("Kullanıcı bulunamadı.");
+      if (!user?.email) throw new Error('Kullanıcı bulunamadı.');
 
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: user.email,
         password: currentPassword,
       });
       if (signInError) {
-        throw new Error("Mevcut şifre yanlış.");
+        throw new Error('Mevcut şifre yanlış.');
       }
 
       const { error: updateError } = await supabase.auth.updateUser({
         password: newPassword,
       });
       if (updateError)
-        throw new Error(updateError.message || "Şifre güncellenemedi.");
+        throw new Error(updateError.message || 'Şifre güncellenemedi.');
 
-      setCurrentPassword("");
-      setNewPassword("");
-      setConfirmPassword("");
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch (err: unknown) {
       const msg =
         err instanceof Error
           ? err.message
-          : "Şifre güncellenemedi. Lütfen tekrar dene.";
+          : 'Şifre güncellenemedi. Lütfen tekrar dene.';
       setError(msg);
     } finally {
       setSending(false);
@@ -86,22 +86,22 @@ export default function ChangePasswordForm({
 
   const inputClass = `w-full rounded-xl border px-4 py-2.5 pr-10 text-sm focus:outline-none focus:border-indigo-500 transition-colors ${
     isLight
-      ? "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400"
-      : "bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-400"
+      ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400'
+      : 'bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-400'
   }`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="flex items-center gap-3 mb-2">
         <div
-          className={`w-10 h-10 rounded-xl flex items-center justify-center ${isLight ? "bg-indigo-100" : "bg-indigo-500/20"}`}
+          className={`w-10 h-10 rounded-xl flex items-center justify-center ${isLight ? 'bg-indigo-100' : 'bg-indigo-500/20'}`}
         >
           <Key
-            className={`w-5 h-5 ${isLight ? "text-indigo-600" : "text-indigo-400"}`}
+            className={`w-5 h-5 ${isLight ? 'text-indigo-600' : 'text-indigo-400'}`}
           />
         </div>
         <h3
-          className={`font-display text-lg font-bold ${isLight ? "text-slate-900" : "text-white"}`}
+          className={`font-display text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
         >
           Şifre Değiştir
         </h3>
@@ -109,7 +109,7 @@ export default function ChangePasswordForm({
 
       {success && (
         <div
-          className={`flex items-center gap-2 rounded-xl border p-3 text-sm ${isLight ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"}`}
+          className={`flex items-center gap-2 rounded-xl border p-3 text-sm ${isLight ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'}`}
         >
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           Şifren başarıyla güncellendi.
@@ -118,7 +118,7 @@ export default function ChangePasswordForm({
 
       {error && (
         <div
-          className={`flex items-center gap-2 rounded-xl border p-3 text-sm ${isLight ? "bg-rose-50 border-rose-200 text-rose-700" : "bg-rose-500/10 border-rose-500/30 text-rose-300"}`}
+          className={`flex items-center gap-2 rounded-xl border p-3 text-sm ${isLight ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-300'}`}
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           {error}
@@ -128,14 +128,14 @@ export default function ChangePasswordForm({
       <div>
         <label
           htmlFor={currentPasswordId}
-          className={`block mb-1.5 text-sm font-semibold ${isLight ? "text-slate-700" : "text-slate-300"}`}
+          className={`block mb-1.5 text-sm font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}
         >
           Mevcut Şifre
         </label>
         <div className="relative">
           <input
             id={currentPasswordId}
-            type={showCurrent ? "text" : "password"}
+            type={showCurrent ? 'text' : 'password'}
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             placeholder="Mevcut şifreniz"
@@ -145,7 +145,9 @@ export default function ChangePasswordForm({
           <button
             type="button"
             onClick={() => setShowCurrent(!showCurrent)}
-            aria-label={showCurrent ? "Mevcut şifreyi gizle" : "Mevcut şifreyi göster"}
+            aria-label={
+              showCurrent ? 'Mevcut şifreyi gizle' : 'Mevcut şifreyi göster'
+            }
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
           >
             {showCurrent ? (
@@ -160,14 +162,14 @@ export default function ChangePasswordForm({
       <div>
         <label
           htmlFor={newPasswordId}
-          className={`block mb-1.5 text-sm font-semibold ${isLight ? "text-slate-700" : "text-slate-300"}`}
+          className={`block mb-1.5 text-sm font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}
         >
           Yeni Şifre
         </label>
         <div className="relative">
           <input
             id={newPasswordId}
-            type={showNew ? "text" : "password"}
+            type={showNew ? 'text' : 'password'}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="En az 6 karakter"
@@ -177,7 +179,7 @@ export default function ChangePasswordForm({
           <button
             type="button"
             onClick={() => setShowNew(!showNew)}
-            className={`absolute right-3 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-400" : "text-slate-400"}`}
+            className={`absolute right-3 top-1/2 -translate-y-1/2 ${isLight ? 'text-slate-400' : 'text-slate-400'}`}
           >
             {showNew ? (
               <EyeOff className="w-4 h-4" />
@@ -191,14 +193,14 @@ export default function ChangePasswordForm({
       <div>
         <label
           htmlFor={confirmPasswordId}
-          className={`block mb-1.5 text-sm font-semibold ${isLight ? "text-slate-700" : "text-slate-300"}`}
+          className={`block mb-1.5 text-sm font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}
         >
           Yeni Şifre Tekrar
         </label>
         <div className="relative">
           <input
             id={confirmPasswordId}
-            type={showConfirm ? "text" : "password"}
+            type={showConfirm ? 'text' : 'password'}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Yeni şifreyi tekrar gir"
@@ -208,7 +210,7 @@ export default function ChangePasswordForm({
           <button
             type="button"
             onClick={() => setShowConfirm(!showConfirm)}
-            className={`absolute right-3 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-400" : "text-slate-400"}`}
+            className={`absolute right-3 top-1/2 -translate-y-1/2 ${isLight ? 'text-slate-400' : 'text-slate-400'}`}
           >
             {showConfirm ? (
               <EyeOff className="w-4 h-4" />
@@ -226,11 +228,11 @@ export default function ChangePasswordForm({
         }
         className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all text-slate-950 dark:text-slate-950 ${
           sending || !currentPassword || !newPassword || !confirmPassword
-            ? "bg-slate-500/40 cursor-not-allowed"
+            ? 'bg-slate-500/40 cursor-not-allowed'
             : 'bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none'
         }`}
       >
-        {sending ? "Güncelleniyor..." : "Şifreyi Güncelle"}
+        {sending ? 'Güncelleniyor...' : 'Şifreyi Güncelle'}
       </button>
     </form>
   );

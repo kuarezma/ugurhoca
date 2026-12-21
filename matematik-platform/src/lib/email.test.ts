@@ -68,7 +68,9 @@ describe('email notification service', () => {
 
   it('delivers email via Resend API when RESEND_API_KEY is configured', async () => {
     getResendApiKeyMock.mockReturnValue('re_test_key');
-    const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
 
     const result = await sendEmailNotification({

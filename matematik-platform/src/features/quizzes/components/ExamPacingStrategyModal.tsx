@@ -52,7 +52,10 @@ const DEFAULT_TYT: TytPacingState = {
 
 const STORAGE_KEY = 'ugurhoca_exam_pacing_strategy_v1';
 
-export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyModalProps) {
+export function ExamPacingStrategyModal({
+  isOpen,
+  onClose,
+}: ExamPacingStrategyModalProps) {
   const [activeTab, setActiveTab] = useState<ExamPacingType>('lgs');
   const [lgsPacing, setLgsPacing] = useState<LgsPacingState>(DEFAULT_LGS);
   const [tytPacing, setTytPacing] = useState<TytPacingState>(DEFAULT_TYT);
@@ -82,7 +85,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ lgs: lgsPacing, tyt: tytPacing })
+        JSON.stringify({ lgs: lgsPacing, tyt: tytPacing }),
       );
       setSavedNotice(true);
       setTimeout(() => setSavedNotice(false), 2500);
@@ -173,14 +176,21 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
               <Timer className="h-5 w-5" />
             </div>
             <div>
-              <h2 id={titleId} className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2
+                id={titleId}
+                className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2"
+              >
                 <span>Sınav Bölüm Süresi & Zaman Yönetimi</span>
                 <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
                   Simülatör
                 </span>
               </h2>
-              <p id={descId} className="text-xs text-slate-500 dark:text-slate-400">
-                Sınavda panik yaşamamak için ders bazlı dakika dağılımını ve turlama payını planla
+              <p
+                id={descId}
+                className="text-xs text-slate-500 dark:text-slate-400"
+              >
+                Sınavda panik yaşamamak için ders bazlı dakika dağılımını ve
+                turlama payını planla
               </p>
             </div>
           </div>
@@ -247,8 +257,8 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                     remainingTime < 0
                       ? 'text-rose-500 dark:text-rose-400'
                       : remainingTime === 0
-                      ? 'text-accent-success-ink dark:text-emerald-400'
-                      : 'text-amber-600 dark:text-amber-400'
+                        ? 'text-accent-success-ink dark:text-emerald-400'
+                        : 'text-amber-600 dark:text-amber-400'
                   }`}
                 >
                   {currentTotal} / {maxOfficialTime} Dk
@@ -260,15 +270,15 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   remainingTime < 0
                     ? 'bg-rose-500/10 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/30'
                     : remainingTime === 0
-                    ? 'bg-emerald-500/10 dark:bg-emerald-500/20 text-accent-success-ink dark:text-emerald-300 border border-emerald-500/30'
-                    : 'bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30'
+                      ? 'bg-emerald-500/10 dark:bg-emerald-500/20 text-accent-success-ink dark:text-emerald-300 border border-emerald-500/30'
+                      : 'bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30'
                 }`}
               >
                 {remainingTime < 0
                   ? `${Math.abs(remainingTime)} Dk Süre Aşımı!`
                   : remainingTime === 0
-                  ? 'Süre Tam Dengelendi ✓'
-                  : `${remainingTime} Dk Boş Rezerv Var`}
+                    ? 'Süre Tam Dengelendi ✓'
+                    : `${remainingTime} Dk Boş Rezerv Var`}
               </span>
             </div>
 
@@ -277,17 +287,23 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
               {activeTab === 'lgs' ? (
                 <>
                   <div
-                    style={{ width: `${(lgsPacing.matematik / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(lgsPacing.matematik / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-emerald-500 transition-all duration-300"
                     title={`Matematik: ${lgsPacing.matematik} Dk`}
                   />
                   <div
-                    style={{ width: `${(lgsPacing.fen / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(lgsPacing.fen / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-cyan-500 transition-all duration-300"
                     title={`Fen Bilimleri: ${lgsPacing.fen} Dk`}
                   />
                   <div
-                    style={{ width: `${(lgsPacing.turlama / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(lgsPacing.turlama / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-amber-500 transition-all duration-300"
                     title={`Turlama Payı: ${lgsPacing.turlama} Dk`}
                   />
@@ -295,27 +311,37 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
               ) : (
                 <>
                   <div
-                    style={{ width: `${(tytPacing.turkce / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(tytPacing.turkce / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-blue-500 transition-all duration-300"
                     title={`Türkçe: ${tytPacing.turkce} Dk`}
                   />
                   <div
-                    style={{ width: `${(tytPacing.matematik / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(tytPacing.matematik / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-emerald-500 transition-all duration-300"
                     title={`Matematik: ${tytPacing.matematik} Dk`}
                   />
                   <div
-                    style={{ width: `${(tytPacing.fen / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(tytPacing.fen / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-cyan-500 transition-all duration-300"
                     title={`Fen: ${tytPacing.fen} Dk`}
                   />
                   <div
-                    style={{ width: `${(tytPacing.sosyal / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(tytPacing.sosyal / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-orange-500 transition-all duration-300"
                     title={`Sosyal: ${tytPacing.sosyal} Dk`}
                   />
                   <div
-                    style={{ width: `${(tytPacing.turlama / maxOfficialTime) * 100}%` }}
+                    style={{
+                      width: `${(tytPacing.turlama / maxOfficialTime) * 100}%`,
+                    }}
                     className="bg-amber-500 transition-all duration-300"
                     title={`Turlama Payı: ${tytPacing.turlama} Dk`}
                   />
@@ -350,14 +376,19 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   step="1"
                   value={lgsPacing.matematik}
                   onChange={(e) =>
-                    setLgsPacing((p) => ({ ...p, matematik: Number(e.target.value) }))
+                    setLgsPacing((p) => ({
+                      ...p,
+                      matematik: Number(e.target.value),
+                    }))
                   }
                   className="w-full accent-emerald-700 dark:accent-emerald-400 cursor-pointer"
                   aria-label="LGS Matematik süresi (dakika)"
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
                   <span>Minimum 25 dk (75 sn/soru)</span>
-                  <span className="text-emerald-700 dark:text-emerald-300 font-semibold">Önerilen: 45 dk (135 sn/soru)</span>
+                  <span className="text-emerald-700 dark:text-emerald-300 font-semibold">
+                    Önerilen: 45 dk (135 sn/soru)
+                  </span>
                   <span>Maksimum 60 dk (180 sn/soru)</span>
                 </div>
               </div>
@@ -392,7 +423,9 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
                   <span>Minimum 15 dk (45 sn/soru)</span>
-                  <span className="text-cyan-700 dark:text-cyan-300 font-semibold">Önerilen: 25 dk (75 sn/soru)</span>
+                  <span className="text-cyan-700 dark:text-cyan-300 font-semibold">
+                    Önerilen: 25 dk (75 sn/soru)
+                  </span>
                   <span>Maksimum 45 dk (135 sn/soru)</span>
                 </div>
               </div>
@@ -415,13 +448,18 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   step="1"
                   value={lgsPacing.turlama}
                   onChange={(e) =>
-                    setLgsPacing((p) => ({ ...p, turlama: Number(e.target.value) }))
+                    setLgsPacing((p) => ({
+                      ...p,
+                      turlama: Number(e.target.value),
+                    }))
                   }
                   className="w-full accent-amber-700 dark:accent-amber-400 cursor-pointer"
                   aria-label="LGS Turlama süresi (dakika)"
                 />
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                  İlk turda boş bıraktığın zor sorulara dönmek ve optik işaretlemeleri son kez kontrol etmek için ayrılan altın rezerv süredir.
+                  İlk turda boş bıraktığın zor sorulara dönmek ve optik
+                  işaretlemeleri son kez kontrol etmek için ayrılan altın rezerv
+                  süredir.
                 </p>
               </div>
             </div>
@@ -453,7 +491,10 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   step="1"
                   value={tytPacing.turkce}
                   onChange={(e) =>
-                    setTytPacing((p) => ({ ...p, turkce: Number(e.target.value) }))
+                    setTytPacing((p) => ({
+                      ...p,
+                      turkce: Number(e.target.value),
+                    }))
                   }
                   className="w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
                   aria-label="TYT Türkçe süresi (dakika)"
@@ -483,7 +524,10 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   step="1"
                   value={tytPacing.matematik}
                   onChange={(e) =>
-                    setTytPacing((p) => ({ ...p, matematik: Number(e.target.value) }))
+                    setTytPacing((p) => ({
+                      ...p,
+                      matematik: Number(e.target.value),
+                    }))
                   }
                   className="w-full accent-emerald-700 dark:accent-emerald-400 cursor-pointer"
                   aria-label="TYT Matematik süresi (dakika)"
@@ -543,7 +587,10 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   step="1"
                   value={tytPacing.sosyal}
                   onChange={(e) =>
-                    setTytPacing((p) => ({ ...p, sosyal: Number(e.target.value) }))
+                    setTytPacing((p) => ({
+                      ...p,
+                      sosyal: Number(e.target.value),
+                    }))
                   }
                   className="w-full accent-orange-500 cursor-pointer"
                   aria-label="TYT Sosyal Bilimler süresi (dakika)"
@@ -568,7 +615,10 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   step="1"
                   value={tytPacing.turlama}
                   onChange={(e) =>
-                    setTytPacing((p) => ({ ...p, turlama: Number(e.target.value) }))
+                    setTytPacing((p) => ({
+                      ...p,
+                      turlama: Number(e.target.value),
+                    }))
                   }
                   className="w-full accent-amber-700 dark:accent-amber-400 cursor-pointer"
                   aria-label="TYT Turlama süresi (dakika)"
@@ -581,10 +631,14 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
           <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40 p-3.5 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
             <Info className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
             <div className="space-y-1 text-[11px]">
-              <strong className="text-slate-900 dark:text-white block font-medium">Uğur Hoca Pedagojik Zaman Kuralı:</strong>
+              <strong className="text-slate-900 dark:text-white block font-medium">
+                Uğur Hoca Pedagojik Zaman Kuralı:
+              </strong>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                Bir soruda 2. dakikayı aştığında çözüme yaklaşamadıysan hemen yanına işaret koyup sonraki soruya geçmelisin.
-                Turlama payı (10-15 dk), sınavın sonunda zihnin açılmışken o soruları çok daha hızlı çözmeni sağlar.
+                Bir soruda 2. dakikayı aştığında çözüme yaklaşamadıysan hemen
+                yanına işaret koyup sonraki soruya geçmelisin. Turlama payı
+                (10-15 dk), sınavın sonunda zihnin açılmışken o soruları çok
+                daha hızlı çözmeni sağlar.
               </p>
             </div>
           </div>
@@ -611,8 +665,14 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   : 'bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none'
               }`}
             >
-              {savedNotice ? (<Check className="h-4 w-4" /> ): (<BookmarkCheck className="h-4 w-4" />)}
-              <span>{savedNotice ? 'Strateji Kaydedildi!' : 'Stratejimi Kaydet'}</span>
+              {savedNotice ? (
+                <Check className="h-4 w-4" />
+              ) : (
+                <BookmarkCheck className="h-4 w-4" />
+              )}
+              <span>
+                {savedNotice ? 'Strateji Kaydedildi!' : 'Stratejimi Kaydet'}
+              </span>
             </button>
             <button
               type="button"

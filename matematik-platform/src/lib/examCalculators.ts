@@ -1,10 +1,5 @@
 export type LgsSubjectKey =
-  | 'turkce'
-  | 'matematik'
-  | 'fen'
-  | 'inkilap'
-  | 'din'
-  | 'ingilizce';
+  'turkce' | 'matematik' | 'fen' | 'inkilap' | 'din' | 'ingilizce';
 
 export type LgsSubjectInput = {
   correct: number;

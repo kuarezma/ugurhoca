@@ -207,12 +207,10 @@ describe('POST /api/lessons/persist', () => {
         return {
           select: vi.fn().mockReturnValue({
             eq: vi.fn().mockReturnValue({
-              single: vi
-                .fn()
-                .mockResolvedValue({
-                  data: { id: 'lesson-uuid-42' },
-                  error: null,
-                }),
+              single: vi.fn().mockResolvedValue({
+                data: { id: 'lesson-uuid-42' },
+                error: null,
+              }),
             }),
           }),
         };

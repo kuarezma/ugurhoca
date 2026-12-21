@@ -9,7 +9,10 @@ interface ThemeSelectorProps {
   showModeToggle?: boolean;
 }
 
-export function ThemeSelector({ className = '', showModeToggle = true }: ThemeSelectorProps) {
+export function ThemeSelector({
+  className = '',
+  showModeToggle = true,
+}: ThemeSelectorProps) {
   const { theme, setTheme, palette, setPalette } = useTheme();
 
   return (
@@ -26,7 +29,8 @@ export function ThemeSelector({ className = '', showModeToggle = true }: ThemeSe
             Çalışma Ortamını Özelleştir
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Gözünü yormayan, ders çalışırken odaklanmanı kolaylaştıran favori renk paletini seç.
+            Gözünü yormayan, ders çalışırken odaklanmanı kolaylaştıran favori
+            renk paletini seç.
           </p>
         </div>
 
@@ -116,7 +120,11 @@ export function ThemeSelector({ className = '', showModeToggle = true }: ThemeSe
 
               <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  {item.id === 'paper' ? 'Editöryal' : item.id === 'midnight' ? 'AMOLED' : 'Palet'}
+                  {item.id === 'paper'
+                    ? 'Editöryal'
+                    : item.id === 'midnight'
+                      ? 'AMOLED'
+                      : 'Palet'}
                 </span>
                 <span
                   className="h-2 w-12 rounded-full"
