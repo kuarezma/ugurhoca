@@ -152,7 +152,7 @@ export function ToolsHubContainer() {
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div
-                      className={`flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br ${tool.gradient} text-[var(--on-brand)] shadow-lg group-hover:scale-105 transition-transform`}
+                      className={`flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br ${tool.gradient} text-white dark:text-white shadow-lg group-hover:scale-105 transition-transform`}
                     >
                       <Icon className="h-6 w-6" />
                     </div>
@@ -163,7 +163,7 @@ export function ToolsHubContainer() {
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-bold text-primary group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <h2 className="font-display text-xl font-bold text-primary group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     {tool.title}
                   </h2>
 

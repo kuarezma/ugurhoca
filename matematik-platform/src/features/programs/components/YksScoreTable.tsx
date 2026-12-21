@@ -2,6 +2,7 @@
 
 import {
   formatRank,
+  yksScoreTypeLabels,
   type YksScoreRow,
   type YksScoreType,
 } from '@/lib/examCalculators';
@@ -13,13 +14,6 @@ type YksScoreTableProps = {
   onScoreTypeChange: (scoreType: YksScoreType) => void;
 };
 
-const scoreTypeLabels: Record<YksScoreType, string> = {
-  TYT: 'TYT',
-  SAY: 'SAY',
-  EA: 'EA',
-  SOZ: 'SÖZ',
-};
-
 export function YksScoreTable({
   activeScoreType,
   isLight: _isLight,
@@ -29,9 +23,12 @@ export function YksScoreTable({
   return (
     <div className="overflow-hidden rounded-3xl border border-default bg-surface-1 shadow-sm">
       <div className="border-b border-default px-4 py-3">
-        <h2 className="text-base font-black text-primary">
+        <h2 className="font-display text-base font-black text-primary">
           Puan ve Sıralama Sonuçları
         </h2>
+        <p className="mt-1 text-xs text-secondary md:hidden">
+          Tüm sütunları görmek için tabloyu yana kaydır.
+        </p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[700px] border-collapse text-left text-sm tabular-nums">
@@ -40,7 +37,7 @@ export function YksScoreTable({
               <th className="px-4 py-3 text-xs font-black uppercase tracking-[0.14em]">
                 Puan Türü
               </th>
-              <th className="px-4 py-3 text-xs font-black uppercase tracking-[0.14em]">
+              <th className="px-4 py-3 text-right text-xs font-black uppercase tracking-[0.14em]">
                 Ham Puan
               </th>
               <th className="px-4 py-3 text-right text-xs font-black uppercase tracking-[0.14em]">
@@ -69,7 +66,7 @@ export function YksScoreTable({
                   }`}
                 >
                   <td className="px-4 py-3 font-black text-primary">
-                    {scoreTypeLabels[row.scoreType]}
+                    {yksScoreTypeLabels[row.scoreType]}
                   </td>
                   <td className="px-4 py-3 text-right text-secondary">
                     {row.rawScore.toFixed(2)}

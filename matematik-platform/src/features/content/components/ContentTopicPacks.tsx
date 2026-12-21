@@ -221,7 +221,7 @@ export default function ContentTopicPacks({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
-                    <h3 className="min-w-0 break-words line-clamp-2 text-base sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300">
+                    <h3 className="font-display min-w-0 break-words line-clamp-2 text-base sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300">
                       {group.topicName}
                     </h3>
                     <span className="shrink-0 rounded-full border border-purple-400/30 bg-purple-50 text-purple-700 dark:bg-purple-500/15 dark:text-purple-200 px-2.5 py-0.5 text-xs font-semibold">

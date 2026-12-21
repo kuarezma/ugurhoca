@@ -21,6 +21,13 @@ import { ContentComments } from './ContentComments';
 import type { ContentsViewProps } from './view-types';
 
 export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
+  const isLoadingResults =
+    props.isFeedSwitching ||
+    (props.loading && props.documents.length === 0) ||
+    props.worksheetLoading ||
+    props.worksheetCatalogLoading;
+  const isCounterInFilterBar = !isLoadingResults && props.viewMode !== 'packs';
+
   return (
     <main className="page-surface icerikler-page min-h-screen gradient-bg pb-12 sm:pb-16 relative">
       <Suspense fallback={null}>
@@ -84,16 +91,17 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
             />
           )}
 
+          <h2 className="sr-only">Sonuçlar</h2>
+          {/* Masaüstünde aynı sayı filtre çubuğunda görünür; burada yalnız duyurulur. */}
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2 mb-6"
+            className={`mb-6 flex items-center gap-2 ${
+              isCounterInFilterBar ? 'md:sr-only' : ''
+            }`}
           >
             <Filter className="w-5 h-5 text-secondary" aria-hidden="true" />
-            {props.isFeedSwitching ||
-            (props.loading && props.documents.length === 0) ||
-            props.worksheetLoading ||
-            props.worksheetCatalogLoading ? (
+            {isLoadingResults ? (
               <span className="text-secondary">Yükleniyor...</span>
             ) : (
               <span className="text-secondary">{props.resultLabel}</span>
@@ -137,7 +145,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                           >
                             <Layers3 className="h-7 w-7 text-primary dark:text-primary" />
                           </div>
-                          <h3 className="text-lg font-bold text-primary">
+                          <h3 className="font-display text-lg font-bold text-primary">
                             {grade === 'Mezun' ? grade : `${grade}. Sınıf`}
                           </h3>
                         </button>
@@ -195,7 +203,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                               >
                                 <Layers3 className="h-7 w-7 text-primary dark:text-primary" />
                               </div>
-                              <h3 className="text-lg font-bold text-primary">
+                              <h3 className="font-display text-lg font-bold text-primary">
                                 {grade === 'Mezun' ? grade : `${grade}. Sınıf`}
                               </h3>
                             </button>

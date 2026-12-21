@@ -39,7 +39,7 @@ export default function DashboardSettings() {
               <Database className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Çalışma Verilerini Yedekle & Taşı</h2>
+              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">Çalışma Verilerini Yedekle & Taşı</h2>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 Günlük seri (streak), çözülen soru sayıları ve hata defterini tek tıkla dışa aktar veya yeni cihaza yükle.
               </p>
@@ -69,7 +69,7 @@ export default function DashboardSettings() {
             <Settings className="h-5 w-5 text-slate-700 dark:text-slate-300" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Şifre Değişikliği</h2>
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Şifre Değişikliği</h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Hesap şifreni buradan güvenle güncelleyebilirsin.
             </p>
@@ -92,7 +92,7 @@ export default function DashboardSettings() {
               <AlertTriangle className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Hesap ve Verileri Sil (KVKK)</h2>
+              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">Hesap ve Verileri Sil (KVKK)</h2>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 Tüm sınav geçmişin, çözülen sorular, rozetler ve kişisel verilerin kalıcı olarak silinir.
               </p>

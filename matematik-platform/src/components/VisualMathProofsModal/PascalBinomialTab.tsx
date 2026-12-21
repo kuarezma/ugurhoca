@@ -82,7 +82,7 @@ export function PascalBinomialTab() {
                 max="5"
                 value={binomialPower}
                 onChange={(e) => setBinomialPower(parseInt(e.target.value))}
-                className="w-full accent-amber-500"
+                className="w-full accent-amber-700 dark:accent-amber-400"
               />
             </div>
 

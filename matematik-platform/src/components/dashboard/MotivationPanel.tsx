@@ -96,7 +96,9 @@ export default function MotivationPanel({
             <Sparkles className="h-3.5 w-3.5" />
             Motivasyon
           </div>
-          <h2 className="text-2xl font-bold text-primary">Ritmini koru</h2>
+          <h2 className="font-display text-2xl font-bold text-primary">
+            Ritmini koru
+          </h2>
           <p className="mt-1 text-sm leading-relaxed text-secondary">
             {message}
           </p>

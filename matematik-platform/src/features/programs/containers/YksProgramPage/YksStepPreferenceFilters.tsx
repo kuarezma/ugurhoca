@@ -74,7 +74,7 @@ export function YksStepPreferenceFilters({
       <div className="rounded-3xl border border-default bg-surface-1 p-5 shadow-sm">
         <div className="mb-4 flex items-center gap-2">
           <Filter className="h-5 w-5 text-accent-fg" />
-          <h2 className="text-lg font-bold text-primary">
+          <h2 className="font-display text-lg font-bold text-primary">
             Üniversite Tercih Filtreleri
           </h2>
         </div>

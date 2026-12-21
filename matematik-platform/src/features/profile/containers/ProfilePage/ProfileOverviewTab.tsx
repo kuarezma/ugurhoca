@@ -118,7 +118,7 @@ export function ProfileOverviewTab({
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-primary">
+              <h3 className="font-display text-sm sm:text-base font-bold text-primary">
                 Akıllı Hata Defteri: {pendingMistakesCount} Soru Pekiştirilmeyi
                 Bekliyor
               </h3>

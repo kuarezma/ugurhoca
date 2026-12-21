@@ -12,6 +12,8 @@ type HomeFooterProps = {
   activeQuizCountPromise?: Promise<number | null>;
 };
 
+const footerLinkClass = 'inline-block py-1.5 transition hover:text-primary';
+
 function FooterTestsLink({
   activeQuizCount,
 }: {
@@ -21,11 +23,11 @@ function FooterTestsLink({
   return (
     <SafeLink
       href={hasNoActiveQuizzes ? '/icerikler?type=yaprak-test' : '/testler'}
-      className="hover:text-primary transition"
+      className={footerLinkClass}
     >
       {hasNoActiveQuizzes
         ? 'Çevrim İçi Testler (Yakında)'
-        : 'İnteraktif Testler'}
+        : 'Çevrim İçi Testler'}
     </SafeLink>
   );
 }
@@ -48,7 +50,7 @@ export function HomeFooter({
       {/* Üst Prizmatik Işık Kırılım Çizgisi */}
       <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-sky-400/50 via-indigo-400/50 to-emerald-400/50" />
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1072px]">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-8 border-b border-subtle">
           {/* Marka & Misyon */}
           <div className="space-y-3 lg:col-span-2">
@@ -73,33 +75,32 @@ export function HomeFooter({
               ortamı sunar.
             </p>
 
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(new Event('open-chat-bubble'))
-              }
-              className="inline-flex min-h-11 items-center rounded-xl border border-border-default px-4 text-sm font-semibold text-primary hover:bg-surface-2"
-            >
-              Uğur Hoca'ya yaz
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new Event('open-chat-bubble'))
+                }
+                className="inline-flex min-h-11 items-center rounded-xl border border-border-default px-4 text-sm font-semibold text-primary hover:bg-surface-2"
+              >
+                Uğur Hoca'ya yaz
+              </button>
 
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-bg border border-sky-300/40 dark:border-sky-400/20 px-3.5 py-1 text-xs font-black text-accent-fg shadow-xs">
-              <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>%100 Ücretsiz & Reklamsız</span>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-bg border border-sky-300/40 dark:border-sky-400/20 px-3.5 py-1 text-xs font-black text-accent-fg shadow-xs">
+                <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>%100 Ücretsiz & Reklamsız</span>
+              </div>
             </div>
           </div>
 
           {/* Hızlı Erişim */}
           <div className="space-y-2.5">
-            <h4 className="font-display text-xs font-bold uppercase tracking-wider text-primary">
+            <h2 className="font-display text-xs font-bold uppercase tracking-wider text-primary">
               Eğitim Modülleri
-            </h4>
-            <ul className="space-y-1.5 text-xs text-secondary">
+            </h2>
+            <ul className="text-sm text-secondary">
               <li>
-                <SafeLink
-                  href="/icerikler"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/icerikler" className={footerLinkClass}>
                   Ders Notları & PDF'ler
                 </SafeLink>
               </li>
@@ -121,42 +122,27 @@ export function HomeFooter({
                 )}
               </li>
               <li>
-                <SafeLink
-                  href="/deneme-salonu"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/deneme-salonu" className={footerLinkClass}>
                   Örnek Deneme & Test Salonu
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/programlar"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/programlar" className={footerLinkClass}>
                   LGS & YKS Rehberliği
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/araclar"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/araclar" className={footerLinkClass}>
                   Matematik & Sınav Araçları
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/oyunlar"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/oyunlar" className={footerLinkClass}>
                   Matematik Oyunları
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/canli-ders"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/canli-ders" className={footerLinkClass}>
                   Canlı Ders Salonu
                 </SafeLink>
               </li>
@@ -165,46 +151,34 @@ export function HomeFooter({
 
           {/* Yasal & İletişim */}
           <div className="space-y-2.5">
-            <h4 className="font-display text-xs font-bold uppercase tracking-wider text-primary">
+            <h2 className="font-display text-xs font-bold uppercase tracking-wider text-primary">
               Kurumsal & Destek
-            </h4>
-            <ul className="space-y-1.5 text-xs text-secondary">
+            </h2>
+            <ul className="text-sm text-secondary">
               <li>
-                <SafeLink
-                  href="/gizlilik"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/gizlilik" className={footerLinkClass}>
                   Gizlilik Politikası
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/kvkk"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/kvkk" className={footerLinkClass}>
                   KVKK Aydınlatma Metni
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/cerez"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/cerez" className={footerLinkClass}>
                   Çerez Politikası
                 </SafeLink>
               </li>
               <li>
-                <SafeLink
-                  href="/iletisim"
-                  className="hover:text-primary transition"
-                >
+                <SafeLink href="/iletisim" className={footerLinkClass}>
                   İletişim
                 </SafeLink>
               </li>
               <li>
                 <a
                   href="mailto:yasayanugur@gmail.com"
-                  className="hover:text-primary transition"
+                  className={footerLinkClass}
                 >
                   Doğrudan İletişim (E-Posta)
                 </a>

@@ -294,7 +294,9 @@ export function ExitTicketStudentPad({
         });
       } else if (seq === submitSeq.current) {
         setSession((prev) =>
-          prev ? withOwnAnswer(prev, studentName, qIndex, previousChoice) : prev,
+          prev
+            ? withOwnAnswer(prev, studentName, qIndex, previousChoice)
+            : prev,
         );
         setSubmitError(
           'Cevabın gönderilemedi. Bağlantını kontrol edip şıkkına yeniden dokun.',
@@ -313,7 +315,7 @@ export function ExitTicketStudentPad({
               <Sparkles className="w-8 h-8 text-amber-500 dark:text-amber-400" />
             </div>
           </div>
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+          <h2 className="font-display text-2xl font-black text-slate-900 dark:text-white">
             Çıkış Bileti Öğrenci Girişi
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -417,7 +419,7 @@ export function ExitTicketStudentPad({
         <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
           Bilet Tamamlandı!
         </span>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+        <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
           Harika Katılım, {studentName}!
         </h2>
         <p className="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-sm mx-auto">
@@ -618,7 +620,7 @@ export function ExitTicketStudentPad({
                     <AlertCircle className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
+                    <h4 className="font-display font-bold text-rose-800 dark:text-rose-300 text-sm flex items-center gap-2">
                       💡 Kavram Yanılgısı Teşhisi: Neden{' '}
                       {OPTION_LETTERS[studentResponse.selectedIndex]} Şıkkını
                       Seçtin?

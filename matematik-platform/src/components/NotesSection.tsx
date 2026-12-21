@@ -287,7 +287,7 @@ export default function NotesSection({ userId }: NotesSectionProps) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <StickyNote className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
             Notlarım
           </h2>
           <span className="px-2 py-0.5 bg-purple-500/20 text-purple-700 dark:text-purple-300 text-sm rounded-full">
@@ -373,7 +373,7 @@ export default function NotesSection({ userId }: NotesSectionProps) {
               className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-purple-500/40 dark:hover:bg-white/10 shadow-sm dark:shadow-none transition-all group"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
-                <h3 className="min-w-0 text-slate-900 dark:text-white font-semibold truncate flex-1">
+                <h3 className="font-display min-w-0 text-slate-900 dark:text-white font-semibold truncate flex-1">
                   {note.title || 'Başlıksız Not'}
                 </h3>
                 {pendingDeleteId === note.id ? (
@@ -487,7 +487,7 @@ export default function NotesSection({ userId }: NotesSectionProps) {
               <div className="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 p-4 flex items-center justify-between">
                 <h3
                   id="notes-modal-title"
-                  className="text-xl font-bold text-slate-900 dark:text-white"
+                  className="font-display text-xl font-bold text-slate-900 dark:text-white"
                 >
                   {editingNote ? 'Notu Düzenle' : 'Yeni Not'}
                 </h3>

@@ -489,7 +489,7 @@ export function FocusPomodoroPageContainer() {
                     <Flame className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                       Tamamlanan Seanslar
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Bugünkü odak blokların</p>
@@ -513,7 +513,7 @@ export function FocusPomodoroPageContainer() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Headphones className="h-4 w-4 text-indigo-500" />
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                     Arka Plan Ambiyans Sesi
                   </h3>
                 </div>
@@ -588,7 +588,7 @@ export function FocusPomodoroPageContainer() {
             >
               <div className="flex items-center gap-2 mb-3">
                 <BookOpen className="h-4 w-4 text-accent-success-ink" />
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                   Matematik Çalışma Taktikleri
                 </h3>
               </div>

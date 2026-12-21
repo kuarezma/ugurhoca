@@ -28,7 +28,7 @@ export function ProgramWizardHeader({
           <Sparkles className="h-3.5 w-3.5" />
           {badgeLabel}
         </div>
-        <h1 className="text-2xl font-black text-primary sm:text-4xl">
+        <h1 className="font-display text-2xl font-black text-primary sm:text-4xl">
           {title}
         </h1>
         <p className="mt-3 max-w-3xl text-sm sm:text-base text-secondary">

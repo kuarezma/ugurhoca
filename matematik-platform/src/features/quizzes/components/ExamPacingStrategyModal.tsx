@@ -352,7 +352,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setLgsPacing((p) => ({ ...p, matematik: Number(e.target.value) }))
                   }
-                  className="w-full accent-emerald-500 cursor-pointer"
+                  className="w-full accent-emerald-700 dark:accent-emerald-400 cursor-pointer"
                   aria-label="LGS Matematik süresi (dakika)"
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
@@ -387,7 +387,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setLgsPacing((p) => ({ ...p, fen: Number(e.target.value) }))
                   }
-                  className="w-full accent-cyan-500 cursor-pointer"
+                  className="w-full accent-cyan-700 dark:accent-cyan-400 cursor-pointer"
                   aria-label="LGS Fen Bilimleri süresi (dakika)"
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
@@ -417,7 +417,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setLgsPacing((p) => ({ ...p, turlama: Number(e.target.value) }))
                   }
-                  className="w-full accent-amber-500 cursor-pointer"
+                  className="w-full accent-amber-700 dark:accent-amber-400 cursor-pointer"
                   aria-label="LGS Turlama süresi (dakika)"
                 />
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -455,7 +455,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setTytPacing((p) => ({ ...p, turkce: Number(e.target.value) }))
                   }
-                  className="w-full accent-blue-500 cursor-pointer"
+                  className="w-full accent-blue-700 dark:accent-blue-400 cursor-pointer"
                   aria-label="TYT Türkçe süresi (dakika)"
                 />
               </div>
@@ -485,7 +485,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setTytPacing((p) => ({ ...p, matematik: Number(e.target.value) }))
                   }
-                  className="w-full accent-emerald-500 cursor-pointer"
+                  className="w-full accent-emerald-700 dark:accent-emerald-400 cursor-pointer"
                   aria-label="TYT Matematik süresi (dakika)"
                 />
               </div>
@@ -515,7 +515,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setTytPacing((p) => ({ ...p, fen: Number(e.target.value) }))
                   }
-                  className="w-full accent-cyan-500 cursor-pointer"
+                  className="w-full accent-cyan-700 dark:accent-cyan-400 cursor-pointer"
                   aria-label="TYT Fen Bilimleri süresi (dakika)"
                 />
               </div>
@@ -570,7 +570,7 @@ export function ExamPacingStrategyModal({ isOpen, onClose }: ExamPacingStrategyM
                   onChange={(e) =>
                     setTytPacing((p) => ({ ...p, turlama: Number(e.target.value) }))
                   }
-                  className="w-full accent-amber-500 cursor-pointer"
+                  className="w-full accent-amber-700 dark:accent-amber-400 cursor-pointer"
                   aria-label="TYT Turlama süresi (dakika)"
                 />
               </div>

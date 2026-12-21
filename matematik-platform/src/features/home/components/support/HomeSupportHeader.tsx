@@ -16,7 +16,7 @@ export function HomeSupportHeader({ user }: HomeSupportHeaderProps) {
           Uğur Hoca'ya Yaz
         </div>
         <h2
-          className="text-2xl sm:text-3xl font-bold mb-2 light:text-slate-900 dark:text-white"
+          className="font-display text-2xl sm:text-3xl font-bold mb-2 light:text-slate-900 dark:text-white"
         >
           Sorunu yaz, belge veya resim ekle
         </h2>

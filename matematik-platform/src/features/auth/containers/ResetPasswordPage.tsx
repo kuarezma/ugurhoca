@@ -191,7 +191,7 @@ export default function ResetPasswordPage() {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-tone-success-fg mt-0.5" />
                     <div>
-                      <h3 className="font-bold text-sm text-primary mb-1">
+                      <h3 className="font-display font-bold text-sm text-primary mb-1">
                         Şifreniz Başarıyla Değiştirildi!
                       </h3>
                       <p className="text-xs leading-relaxed text-secondary">

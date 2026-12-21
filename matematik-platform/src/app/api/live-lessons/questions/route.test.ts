@@ -144,7 +144,9 @@ describe('/api/live-lessons/questions Rotaları', () => {
   });
 
   describe('POST /api/live-lessons/questions', () => {
-    it('öğrenci soru gönderdiğinde başarıyla eklenir', async () => {
+    const insert = vi.fn();
+
+    const mockStudent = (profileName: string | null) => {
       vi.mocked(getBearerOrCookieAccessToken).mockResolvedValue(
         'student-token',
       );
@@ -156,48 +158,87 @@ describe('/api/live-lessons/questions Rotaları', () => {
           }),
         },
       } as unknown as ServerSupabase);
-
-      const mockInserted = {
-        id: 'q-new',
-        student_id: 'student-uuid-1',
-        student_name: 'Ali Can',
-        topic: 'Çarpanlar',
-        difficulty: 'Orta',
-        question_text: 'EBOB ve EKOK formülleri nelerdir?',
-        status: 'pending',
-      };
-
-      vi.mocked(createServiceRoleClient).mockReturnValue({
-        from: vi.fn().mockReturnValue({
-          insert: vi.fn().mockReturnValue({
-            select: vi.fn().mockReturnValue({
-              single: vi
-                .fn()
-                .mockResolvedValue({ data: mockInserted, error: null }),
-            }),
-          }),
+      insert.mockImplementation((row: Record<string, unknown>) => ({
+        select: () => ({
+          single: async () => ({ data: { id: 'q-new', ...row }, error: null }),
         }),
+      }));
+      vi.mocked(createServiceRoleClient).mockReturnValue({
+        from: (table: string) =>
+          table === 'profiles'
+            ? {
+                select: () => ({
+                  eq: () => ({
+                    maybeSingle: async () => ({
+                      data: profileName ? { name: profileName } : null,
+                      error: null,
+                    }),
+                  }),
+                }),
+              }
+            : { insert },
       } as unknown as ServiceRole);
+    };
 
-      const req = new Request(
-        'http://localhost:3000/api/live-lessons/questions',
-        {
+    const postQuestion = (extra: Record<string, unknown> = {}) =>
+      POST(
+        new Request('http://localhost:3000/api/live-lessons/questions', {
           method: 'POST',
           body: JSON.stringify({
             student_name: 'Ali Can',
             topic: 'Çarpanlar',
             difficulty: 'Orta',
             question_text: 'EBOB ve EKOK formülleri nelerdir?',
+            ...extra,
           }),
-        },
+        }),
       );
 
-      const res = await POST(req);
+    it('öğrenci soru gönderdiğinde başarıyla eklenir', async () => {
+      mockStudent('Ali Can');
+
+      const res = await postQuestion();
       const json = await res.json();
 
       expect(res.status).toBe(201);
       expect(json.question.id).toBe('q-new');
       expect(json.question.student_id).toBe('student-uuid-1');
+    });
+
+    it('başka bir öğrencinin adıyla soru göndermeye izin vermez', async () => {
+      mockStudent('Ali Can');
+
+      await postQuestion({ student_name: 'Zeynep Kaya' });
+
+      expect(insert.mock.calls[0][0].student_name).toBe('Ali Can');
+    });
+
+    it('profilde ad yoksa öğrencinin yazdığı adı kullanır', async () => {
+      mockStudent(null);
+
+      await postQuestion();
+
+      expect(insert.mock.calls[0][0].student_name).toBe('Ali Can');
+    });
+
+    it.each(['javascript:alert(1)', 'http://ornek.com/a.png', 'resim.png'])(
+      'geçersiz görsel adresini reddeder: %s',
+      async (image_url) => {
+        mockStudent('Ali Can');
+
+        const res = await postQuestion({ image_url });
+
+        expect(res.status).toBe(400);
+        expect(insert).not.toHaveBeenCalled();
+      },
+    );
+
+    it('https görsel adresini kaydeder', async () => {
+      mockStudent('Ali Can');
+
+      await postQuestion({ image_url: 'https://ornek.com/a.png' });
+
+      expect(insert.mock.calls[0][0].image_url).toBe('https://ornek.com/a.png');
     });
   });
 

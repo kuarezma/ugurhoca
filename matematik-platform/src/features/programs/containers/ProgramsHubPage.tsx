@@ -137,7 +137,7 @@ export default function ProgramsHubPage() {
       icon: GraduationCap,
       gradient: 'from-brand-pink to-brand-pink',
       bullets: [
-        'TYT / SAY / EA / SOZ puan tahmini',
+        'TYT / SAY / EA / SÖZ puan tahmini',
         'Başarı sırası odaklı filtreleme',
         'Gerçek veritabanından program önerileri',
       ],
@@ -342,7 +342,7 @@ export default function ProgramsHubPage() {
                     <Target className="h-5 w-5 text-secondary" />
                   </div>
 
-                  <h2 className="text-lg font-bold sm:text-xl text-primary group-hover:text-accent-fg transition-colors">
+                  <h2 className="font-display text-lg font-bold sm:text-xl text-primary group-hover:text-accent-fg transition-colors">
                     {tool.title}
                   </h2>
                   <p className="mt-2 text-sm text-secondary">{tool.subtitle}</p>

@@ -148,8 +148,18 @@ describe('ExitTicketStudentPad', () => {
 
   describe('öğrencinin kendi cihazı (bulut oturumu)', () => {
     const hiddenQuestions = [
-      { id: 'q1', orderIndex: 0, prompt: 'Birinci', options: ['1', '2', '3', '4'] },
-      { id: 'q2', orderIndex: 1, prompt: 'İkinci', options: ['5', '6', '7', '8'] },
+      {
+        id: 'q1',
+        orderIndex: 0,
+        prompt: 'Birinci',
+        options: ['1', '2', '3', '4'],
+      },
+      {
+        id: 'q2',
+        orderIndex: 1,
+        prompt: 'İkinci',
+        options: ['5', '6', '7', '8'],
+      },
     ];
     let cloud: Record<string, unknown>;
     let respondOk: boolean;

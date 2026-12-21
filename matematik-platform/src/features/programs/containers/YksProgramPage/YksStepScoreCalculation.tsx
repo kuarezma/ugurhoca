@@ -133,7 +133,7 @@ export function YksStepScoreCalculation({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-black text-primary">
+          <h2 className="font-display text-base font-black text-primary">
             TYT Puan Hesaplama
           </h2>
           <span className="rounded-full px-3 py-1 text-xs font-bold border border-cyan-200 dark:border-cyan-300/20 bg-cyan-50 dark:bg-cyan-300/10 text-cyan-800 dark:text-cyan-100">
@@ -172,7 +172,7 @@ export function YksStepScoreCalculation({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-black text-primary">
+          <h2 className="font-display text-base font-black text-primary">
             AYT Puan Hesaplama
           </h2>
           <span className="rounded-full px-3 py-1 text-xs font-bold border border-purple-200 dark:border-purple-300/20 bg-purple-50 dark:bg-purple-300/10 text-purple-800 dark:text-purple-100">

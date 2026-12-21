@@ -130,7 +130,7 @@ export function PythagorasLabTab({ isLight }: PythagorasLabTabProps) {
               step={1}
               value={sideA}
               onChange={(e) => setSideA(Number(e.target.value))}
-              className="w-full accent-indigo-500 cursor-pointer"
+              className="w-full accent-indigo-700 dark:accent-indigo-400 cursor-pointer"
               aria-label="Yatay Kenar a"
             />
           </div>
@@ -149,7 +149,7 @@ export function PythagorasLabTab({ isLight }: PythagorasLabTabProps) {
               step={1}
               value={sideB}
               onChange={(e) => setSideB(Number(e.target.value))}
-              className="w-full accent-indigo-500 cursor-pointer"
+              className="w-full accent-indigo-700 dark:accent-indigo-400 cursor-pointer"
               aria-label="Düşey Kenar b"
             />
           </div>

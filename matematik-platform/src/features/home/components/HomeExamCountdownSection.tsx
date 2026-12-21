@@ -36,7 +36,9 @@ export function HomeExamCountdownSection({
 
   return (
     <section className="defer-section px-4 pt-2 pb-3 sm:py-6">
-      <div className={`mx-auto ${hasSingleExam ? 'max-w-xl' : 'max-w-6xl'}`}>
+      <div
+        className={`mx-auto ${hasSingleExam ? 'max-w-xl' : 'max-w-[1072px]'}`}
+      >
         <div className="sm:hidden">
           <button
             type="button"

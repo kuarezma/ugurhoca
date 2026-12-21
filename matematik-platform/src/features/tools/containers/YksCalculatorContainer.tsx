@@ -15,6 +15,7 @@ import {
   createInitialYksInputs,
   tytSubjectKeys,
   aytSubjectKeys,
+  yksScoreTypeLabels,
   yksSubjects,
   type YksInputs,
   type YksSubjectKey,
@@ -96,7 +97,7 @@ export function YksCalculatorContainer() {
         <div className="mb-6 flex items-center gap-2 text-xs font-semibold text-secondary">
           <Link
             href="/araclar"
-            className="hover:text-primary transition flex items-center gap-1"
+            className="hover:text-primary transition flex items-center gap-1 py-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Tüm Araçlar
@@ -109,11 +110,11 @@ export function YksCalculatorContainer() {
 
         <div className="rounded-3xl border border-default bg-surface-1 dark:bg-slate-900/80 p-6 sm:p-8 backdrop-blur-md shadow-2xl mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg bg-brand-secondary text-slate-950 dark:text-slate-950">
+            <div className="flex flex-[1_1_18rem] items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white dark:text-white shadow-lg">
                 <GraduationCap className="h-6 w-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h1 className="text-xl sm:text-3xl font-black text-primary font-display">
                   2026/2027 ÖSYM YKS (TYT-AYT) Puan & Sıralama Hesaplayıcı
                 </h1>
@@ -151,7 +152,7 @@ export function YksCalculatorContainer() {
                 step={0.5}
                 value={obp}
                 onChange={(e) => setObp(parseFloat(e.target.value))}
-                className="w-full accent-purple-500 cursor-pointer"
+                className="w-full accent-purple-700 dark:accent-purple-400 cursor-pointer"
                 aria-label="Diploma Notu"
               />
               <span className="text-[10px] text-secondary">
@@ -161,12 +162,12 @@ export function YksCalculatorContainer() {
             </div>
 
             <div className="sm:col-span-4 flex items-center justify-end">
-              <label className="flex items-center gap-2 text-xs font-semibold text-secondary cursor-pointer">
+              <label className="flex min-h-11 items-center gap-2 text-xs font-semibold text-secondary cursor-pointer">
                 <input
                   type="checkbox"
                   checked={prevYearPlaced}
                   onChange={(e) => setPrevYearPlaced(e.target.checked)}
-                  className="rounded border-default bg-surface-2 text-purple-600 focus:ring-purple-500"
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-purple-700 dark:accent-purple-400"
                 />
                 <span>Önceki yıl yerleştim (Kırık OBP)</span>
               </label>
@@ -296,7 +297,7 @@ export function YksCalculatorContainer() {
                       <span className="font-bold text-accent-fg">
                         {type === 'TYT'
                           ? 'Temel Yeterlilik (TYT)'
-                          : `${type} Puanı`}
+                          : `${yksScoreTypeLabels[type]} Puanı`}
                       </span>
                       <span className="text-[11px] text-secondary">
                         Ham: {row.rawScore.toFixed(2)}

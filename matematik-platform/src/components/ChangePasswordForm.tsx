@@ -101,7 +101,7 @@ export default function ChangePasswordForm({
           />
         </div>
         <h3
-          className={`text-lg font-bold ${isLight ? "text-slate-900" : "text-white"}`}
+          className={`font-display text-lg font-bold ${isLight ? "text-slate-900" : "text-white"}`}
         >
           Şifre Değiştir
         </h3>

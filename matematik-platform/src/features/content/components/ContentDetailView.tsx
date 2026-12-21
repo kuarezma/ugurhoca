@@ -382,7 +382,7 @@ export function ContentDetailView({
 
               {primaryGrade && (
                 <div className="mt-6 pt-5 border-t border-subtle">
-                  <h3 className="text-xs font-bold text-primary mb-3">
+                  <h3 className="font-display text-xs font-bold text-primary mb-3">
                     {gradeLabel} Koleksiyonu
                   </h3>
                   <Link
@@ -408,7 +408,7 @@ export function ContentDetailView({
                       href={`/icerikler/${buildDocumentSlug(item)}`}
                       className="block rounded-2xl border border-subtle bg-surface-2/40 p-3 transition-all hover:border-default hover:bg-surface-2"
                     >
-                      <h3 className="text-xs font-bold text-primary truncate mb-1">
+                      <h3 className="font-display text-xs font-bold text-primary truncate mb-1">
                         {item.title}
                       </h3>
                       <div className="flex items-center gap-2 text-[10px] text-tertiary font-medium">

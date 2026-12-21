@@ -374,7 +374,7 @@ export default function LgsWizardPage() {
               <div className="rounded-3xl border border-default bg-surface-1 p-5 shadow-sm">
                 <div className="mb-4 flex items-center gap-2">
                   <Filter className="h-5 w-5 text-accent-fg" />
-                  <h2 className="text-lg font-bold text-primary">
+                  <h2 className="font-display text-lg font-bold text-primary">
                     Lise Tercih Filtreleri
                   </h2>
                 </div>
@@ -617,7 +617,7 @@ export default function LgsWizardPage() {
                   return (
                     <section key={level} className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-primary">
+                        <h2 className="font-display text-lg font-bold text-primary">
                           {levelSectionLabels[level]}
                         </h2>
                         <span
@@ -641,7 +641,7 @@ export default function LgsWizardPage() {
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                  <h3 className="text-sm font-black text-primary sm:text-base">
+                                  <h3 className="font-display text-sm font-black text-primary sm:text-base">
                                     {school.school_name}
                                   </h3>
                                   <p className="mt-1 inline-flex items-center gap-1 text-xs text-secondary">

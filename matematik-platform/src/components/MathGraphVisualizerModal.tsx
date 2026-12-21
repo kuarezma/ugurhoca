@@ -454,7 +454,7 @@ export function MathGraphVisualizerModal({
                         value={m}
                         aria-label="Eğim (m)"
                         onChange={(e) => setM(parseFloat(e.target.value))}
-                        className="w-full accent-indigo-500 cursor-pointer"
+                        className="w-full accent-indigo-700 dark:accent-indigo-400 cursor-pointer"
                       />
                     </div>
                     <div>
@@ -470,7 +470,7 @@ export function MathGraphVisualizerModal({
                         value={b}
                         aria-label="y-Keseni (b)"
                         onChange={(e) => setB(parseInt(e.target.value))}
-                        className="w-full accent-pink-500 cursor-pointer"
+                        className="w-full accent-pink-700 dark:accent-pink-400 cursor-pointer"
                       />
                     </div>
                   </>
@@ -494,7 +494,7 @@ export function MathGraphVisualizerModal({
                           const val = parseFloat(e.target.value);
                           setA(val === 0 ? 0.25 : val);
                         }}
-                        className="w-full accent-purple-500 cursor-pointer"
+                        className="w-full accent-purple-700 dark:accent-purple-400 cursor-pointer"
                       />
                     </div>
                     <div>
@@ -510,7 +510,7 @@ export function MathGraphVisualizerModal({
                         value={quadB}
                         aria-label="x Katsayısı (b)"
                         onChange={(e) => setQuadB(parseFloat(e.target.value))}
-                        className="w-full accent-amber-500 cursor-pointer"
+                        className="w-full accent-amber-700 dark:accent-amber-400 cursor-pointer"
                       />
                     </div>
                     <div>
@@ -526,7 +526,7 @@ export function MathGraphVisualizerModal({
                         value={c}
                         aria-label="Sabit Terim (c)"
                         onChange={(e) => setC(parseInt(e.target.value))}
-                        className="w-full accent-emerald-500 cursor-pointer"
+                        className="w-full accent-emerald-700 dark:accent-emerald-400 cursor-pointer"
                       />
                     </div>
                   </>
@@ -546,7 +546,7 @@ export function MathGraphVisualizerModal({
                       value={angleDeg}
                       aria-label="Açı (θ)"
                       onChange={(e) => setAngleDeg(parseInt(e.target.value))}
-                      className="w-full accent-pink-500 cursor-pointer"
+                      className="w-full accent-pink-700 dark:accent-pink-400 cursor-pointer"
                     />
                   </div>
                 )}

@@ -128,7 +128,7 @@ export function ParabolaLabTab({ isLight }: ParabolaLabTabProps) {
                 const val = Number(e.target.value);
                 setParamA(val === 0 ? 0.5 : val);
               }}
-              className="w-full accent-purple-500 cursor-pointer"
+              className="w-full accent-purple-700 dark:accent-purple-400 cursor-pointer"
               aria-label="a Katsayısı"
             />
           </div>
@@ -145,7 +145,7 @@ export function ParabolaLabTab({ isLight }: ParabolaLabTabProps) {
               step={1}
               value={paramB}
               onChange={(e) => setParamB(Number(e.target.value))}
-              className="w-full accent-purple-500 cursor-pointer"
+              className="w-full accent-purple-700 dark:accent-purple-400 cursor-pointer"
               aria-label="b Katsayısı"
             />
           </div>
@@ -162,7 +162,7 @@ export function ParabolaLabTab({ isLight }: ParabolaLabTabProps) {
               step={1}
               value={paramC}
               onChange={(e) => setParamC(Number(e.target.value))}
-              className="w-full accent-purple-500 cursor-pointer"
+              className="w-full accent-purple-700 dark:accent-purple-400 cursor-pointer"
               aria-label="c Katsayısı"
             />
           </div>

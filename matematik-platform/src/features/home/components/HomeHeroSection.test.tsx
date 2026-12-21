@@ -121,18 +121,20 @@ describe('HomeHeroSection', () => {
     ).toBeInTheDocument();
   });
 
-  it.each([{ summaryStatus: 'loading' as const }, { hasAuthHint: true }])(
-    'profil beklenirken misafir seçicisi yerine nötr iskeleti gösterir (%o)',
-    (props) => {
-      render(<HomeHeroSection user={null} {...props} />);
-      expect(screen.getByRole('status')).toHaveTextContent(
-        'Çalışma ekranı hazırlanıyor',
-      );
-      expect(
-        screen.queryByRole('group', { name: 'Sınıfını seç' }),
-      ).not.toBeInTheDocument();
-    },
-  );
+  it('oturum ipucu varken misafir seçicisi yerine nötr iskeleti gösterir', () => {
+    render(<HomeHeroSection user={null} hasAuthHint summaryStatus="loading" />);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Çalışma ekranı hazırlanıyor',
+    );
+    expect(
+      screen.queryByRole('group', { name: 'Sınıfını seç' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('oturum ipucu olmayan ziyaretçide yükleme sırasında kartı gizlemez', () => {
+    render(<HomeHeroSection user={null} summaryStatus="loading" />);
+    expect(screen.getByRole('group', { name: 'Sınıfını seç' })).toBeVisible();
+  });
 
   it('ödevli öğrencide ödevi öne alır ve haftalık konuyu altta ayrı bağlantıda sunar', () => {
     render(

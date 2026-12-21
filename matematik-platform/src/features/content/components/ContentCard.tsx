@@ -65,7 +65,6 @@ const AcademicSheetCover = ({
   size?: 'sm' | 'md';
 }) => {
   const gradeLabel = getContentPrimaryGradeLabel(content);
-  const typeLabel = getContentTypeLabel(content.type);
   const isSm = size === 'sm';
 
   return (
@@ -96,10 +95,6 @@ const AcademicSheetCover = ({
           className:
             'h-4 w-4 sm:h-5 sm:w-5 text-amber-800 dark:text-amber-300 shrink-0',
         })}
-      </div>
-
-      <div className="truncate text-center text-[8px] font-bold text-stone-700 dark:text-stone-300 leading-tight z-10">
-        {typeLabel}
       </div>
     </div>
   );
@@ -269,7 +264,7 @@ function ContentCard({
         <button
           onClick={() => onPreview(content)}
           title="Görüntülenme sayısı"
-          className="flex items-center gap-1.5 transition-colors hover:text-accent-fg"
+          className="flex min-h-9 min-w-9 items-center gap-1.5 transition-colors hover:text-accent-fg"
         >
           <Eye className="shrink-0 w-4 h-4 text-accent-fg" />
           <span>{content.views || 0}</span>
@@ -278,7 +273,7 @@ function ContentCard({
         <button
           onClick={() => onToggleLike(content)}
           title="Beğen"
-          className={`flex items-center gap-1.5 transition-colors ${
+          className={`flex min-h-9 min-w-9 items-center gap-1.5 transition-colors ${
             isLiked ? 'text-rose-500 font-extrabold' : 'hover:text-rose-500'
           }`}
         >
@@ -292,7 +287,7 @@ function ContentCard({
           <button
             onClick={() => onOpenComments(content)}
             title="Yorumlar"
-            className="flex items-center gap-1.5 transition-colors hover:text-accent-fg"
+            className="flex min-h-9 min-w-9 items-center gap-1.5 transition-colors hover:text-accent-fg"
           >
             <MessageCircle className="w-4 h-4 text-accent-fg" />
             <span>{content.comments_count || 0}</span>
@@ -308,7 +303,7 @@ function ContentCard({
           <button
             onClick={() => onDownload(content)}
             title="İndirme sayısı"
-            className="flex items-center gap-1.5 transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+            className="flex min-h-9 min-w-9 items-center gap-1.5 transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
           >
             <Download className="shrink-0 w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{content.downloads || 0}</span>
@@ -398,7 +393,7 @@ function ContentCard({
                     alt={content.title}
                     fill
                     sizes="(max-width: 640px) 48px, 56px"
-                    className={`object-cover transition-opacity duration-200 ${
+                    className={`object-cover object-top transition-opacity duration-200 ${
                       thumbnailLoaded
                         ? 'opacity-100'
                         : 'opacity-0 pointer-events-none absolute inset-0'
@@ -474,7 +469,7 @@ function ContentCard({
                   alt={content.title}
                   fill
                   sizes="(max-width: 640px) 52px, 56px"
-                  className={`object-cover transition-opacity duration-200 ${
+                  className={`object-cover object-top transition-opacity duration-200 ${
                     thumbnailLoaded
                       ? 'opacity-100'
                       : 'opacity-0 pointer-events-none absolute inset-0'

@@ -170,7 +170,7 @@ export function CircleSectorTab() {
                 max="10"
                 value={circleRadius}
                 onChange={(e) => setCircleRadius(Number(e.target.value))}
-                className="w-full accent-amber-500"
+                className="w-full accent-amber-700 dark:accent-amber-400"
               />
             </div>
 
@@ -191,7 +191,7 @@ export function CircleSectorTab() {
                 step="5"
                 value={circleAngle}
                 onChange={(e) => setCircleAngle(Number(e.target.value))}
-                className="w-full accent-pink-500"
+                className="w-full accent-pink-700 dark:accent-pink-400"
               />
             </div>
           </div>

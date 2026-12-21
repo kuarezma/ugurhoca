@@ -89,7 +89,7 @@ export function HomeDailyChallenge({ isLight }: { isLight: boolean }) {
 
   return (
     <section className="relative px-4 py-8 sm:py-10">
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-[1072px]">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

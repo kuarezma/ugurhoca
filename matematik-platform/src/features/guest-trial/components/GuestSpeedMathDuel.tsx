@@ -141,7 +141,7 @@ export function GuestSpeedMathDuel() {
         <div>
           <div className="flex items-center gap-2">
             <Zap className="w-5 h-5 text-accent-fg" />
-            <h3 className="text-lg font-bold text-primary">
+            <h3 className="font-display text-lg font-bold text-primary">
               60 Saniye Zihin Matematiği Düellosu
             </h3>
           </div>
@@ -181,7 +181,7 @@ export function GuestSpeedMathDuel() {
             onClick={startNewGame}
             disabled={!ready}
             aria-busy={!ready}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-accent-bg text-accent-fg font-bold text-sm shadow-md hover:opacity-90 transition"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-action-primary-bg text-action-primary-fg font-bold text-sm shadow-md hover:bg-action-primary-hover transition"
           >
             <Play className="w-4 h-4" />
             <span>
@@ -231,7 +231,9 @@ export function GuestSpeedMathDuel() {
           <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-tone-success-bg border border-tone-success-border text-tone-success-fg mb-2">
             <Trophy className="w-8 h-8" />
           </div>
-          <h4 className="text-xl font-black text-primary">Süre Doldu!</h4>
+          <h4 className="font-display text-xl font-black text-primary">
+            Süre Doldu!
+          </h4>
           <p className="text-sm text-secondary">
             Toplam Skor: <strong className="text-primary">{score}</strong> • En
             Uzun Seri: <strong className="text-accent-fg">{maxCombo}x</strong>
@@ -247,7 +249,7 @@ export function GuestSpeedMathDuel() {
             </button>
             <Link
               href="/kayit"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-accent-bg text-accent-fg text-xs font-bold shadow-xs hover:opacity-90 transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-action-primary-bg text-action-primary-fg text-xs font-bold shadow-xs hover:bg-action-primary-hover transition"
             >
               <span>Liderlik Tablosuna Adını Yazdır</span>
               <ArrowRight className="w-3.5 h-3.5" />

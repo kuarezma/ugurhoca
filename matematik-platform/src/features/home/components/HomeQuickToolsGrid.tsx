@@ -206,7 +206,7 @@ export function HomeQuickToolsGrid({
 
   return (
     <section className="relative px-4 py-8 sm:py-10">
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-[1072px]">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-100 dark:border-indigo-500/20 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">

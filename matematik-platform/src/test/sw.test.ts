@@ -20,6 +20,10 @@ type ServiceWorkerModule = {
     request: { destination?: string },
     pathname: string,
   ) => boolean;
+  trimCache: (
+    cache: Pick<Cache, 'keys' | 'delete'>,
+    maxEntries?: number,
+  ) => Promise<void>;
 };
 
 const swPath = path.resolve(__dirname, '../../public/sw.js');
@@ -383,5 +387,38 @@ describe('Service Worker (public/sw.js) Birim ve Entegrasyon Testleri', () => {
 
       expect(mockCacheInstance.put).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('trimCache', () => {
+  const createCache = (count: number) => {
+    const entries = Array.from(
+      { length: count },
+      (_, index) => new Request(`https://ornek.com/${index}.js`),
+    );
+    const remove = vi.fn().mockResolvedValue(true);
+    return {
+      entries,
+      remove,
+      cache: { keys: async () => entries, delete: remove },
+    };
+  };
+
+  it('sınırı aşan en eski kayıtları siler', async () => {
+    const { cache, entries, remove } = createCache(5);
+
+    await swModule.trimCache(cache, 3);
+
+    expect(remove.mock.calls.map(([request]) => request)).toEqual(
+      entries.slice(0, 2),
+    );
+  });
+
+  it('sınırın altındaki önbelleğe dokunmaz', async () => {
+    const { cache, remove } = createCache(3);
+
+    await swModule.trimCache(cache, 3);
+
+    expect(remove).not.toHaveBeenCalled();
   });
 });

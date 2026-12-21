@@ -39,7 +39,7 @@ export default function QuickActionGrid({ items }: QuickActionGridProps) {
               <item.icon className="h-5 w-5 text-slate-800 dark:text-white" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-emerald-300 transition-colors">
+              <h2 className="font-display text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-emerald-300 transition-colors">
                 {item.title}
               </h2>
               <div className="flex items-center gap-2 mt-0.5">

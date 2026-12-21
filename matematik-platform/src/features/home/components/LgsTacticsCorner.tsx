@@ -158,7 +158,7 @@ export function LgsTacticsCorner({ isLight = false }: { isLight?: boolean }) {
   const isCurrentApplied = appliedTactics.has(currentTactic.id);
 
   return (
-    <section className="px-4 py-4 max-w-6xl mx-auto">
+    <section className="mx-auto max-w-[1120px] px-4 py-4 sm:px-6">
       <div
         className={`rounded-3xl p-5 sm:p-7 border shadow-xl transition-all relative overflow-hidden ${
           isLight
@@ -177,7 +177,7 @@ export function LgsTacticsCorner({ isLight = false }: { isLight?: boolean }) {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5">
+                <h3 className="font-display text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5">
                   LGS Matematik Taktik Köşesi
                   <Sparkles className="w-4 h-4 text-amber-500 inline" />
                 </h3>
@@ -237,7 +237,7 @@ export function LgsTacticsCorner({ isLight = false }: { isLight?: boolean }) {
               transition={{ duration: 0.2 }}
               className="space-y-3"
             >
-              <h4 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <h4 className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
                 {currentTactic.title}
               </h4>
               <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">

@@ -50,7 +50,7 @@ export function GuestTrialLobby() {
                 aria-pressed={isSelected}
                 className={`justify-center whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-accent-bg text-accent-fg ring-2 ring-accent-fg/30 scale-105'
+                    ? 'bg-accent-bg text-accent-fg border border-accent-fg'
                     : 'bg-surface-1 hover:bg-surface-2 text-secondary border border-border-default'
                 }`}
               >
@@ -64,7 +64,7 @@ export function GuestTrialLobby() {
         {/* Sorular Listesi */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs font-bold text-tertiary px-1">
-            <span>{selectedGrade}. SINIF MEB KAZANIMLI 3 ÖZEL ÖRNEK</span>
+            <h2>{selectedGrade}. SINIF MEB KAZANIMLI 3 ÖZEL ÖRNEK</h2>
             <span>2 Çoktan Seçmeli + 1 MEB Ortak Yazılı Tipi</span>
           </div>
 
@@ -80,7 +80,7 @@ export function GuestTrialLobby() {
       <section className="space-y-4">
         <div className="flex items-center gap-2 text-primary font-bold text-sm px-1">
           <Gamepad2 className="w-4 h-4 text-accent-fg" />
-          <span>Etkileşimli Zihin Matematiği Laboratuvarı</span>
+          <h2>Etkileşimli Zihin Matematiği Laboratuvarı</h2>
         </div>
         <GuestSpeedMathDuel />
       </section>
@@ -95,7 +95,7 @@ export function GuestTrialLobby() {
             <ShieldCheck className="w-4 h-4" />
             <span>Tamamen Ücretsiz Matematik Platformu</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-primary tracking-tight">
+          <h2 className="font-display text-2xl sm:text-3xl font-black text-primary tracking-tight">
             Tüm Testlere, Canlı Derslere ve Oyunlara Katıl
           </h2>
           <p className="text-xs sm:text-sm text-secondary leading-relaxed">
@@ -123,7 +123,7 @@ export function GuestTrialLobby() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/kayit"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-accent-bg text-accent-fg font-bold text-sm shadow-md hover:opacity-90 transition"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-action-primary-bg text-action-primary-fg font-bold text-sm shadow-md hover:bg-action-primary-hover transition"
           >
             <span>Hemen Ücretsiz Kayıt Ol</span>
             <ArrowRight className="w-4 h-4" />

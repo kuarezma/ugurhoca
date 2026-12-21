@@ -136,7 +136,7 @@ export function DifferenceOfSquaresTab() {
                 max="8"
                 value={diffA}
                 onChange={(e) => setDiffA(parseInt(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-indigo-700 dark:accent-indigo-400"
               />
             </div>
 
@@ -155,7 +155,7 @@ export function DifferenceOfSquaresTab() {
                 max={diffA - 1}
                 value={safeDiffB}
                 onChange={(e) => setDiffB(parseInt(e.target.value))}
-                className="w-full accent-rose-500"
+                className="w-full accent-rose-700 dark:accent-rose-400"
               />
             </div>
 
@@ -171,7 +171,7 @@ export function DifferenceOfSquaresTab() {
                 max="100"
                 value={diffStep}
                 onChange={(e) => setDiffStep(parseInt(e.target.value))}
-                className="w-full accent-pink-500"
+                className="w-full accent-pink-700 dark:accent-pink-400"
               />
             </div>
           </div>

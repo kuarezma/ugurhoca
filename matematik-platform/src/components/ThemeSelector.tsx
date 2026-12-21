@@ -22,7 +22,7 @@ export function ThemeSelector({ className = '', showModeToggle = true }: ThemeSe
             <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
             Tema & Görünüm
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
             Çalışma Ortamını Özelleştir
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

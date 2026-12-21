@@ -10,6 +10,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { FaqAccordion, type FaqItem } from '../components/FaqAccordion';
+import { NumberField } from '../components/NumberField';
 
 type DivisionStep = {
   nums: number[];
@@ -35,6 +36,9 @@ const EBOB_FAQS: FaqItem[] = [
     a: "Büyük bir bütünü (tarla, çuval, kumaş) eşit parçalara bölme veya şişeleme soruları EBOB problemidir. Küçük parçalardan (ziller, nöbetler, fayanslar) büyük bir periyot oluşturma soruları ise EKOK problemidir."
   }
 ];
+
+// Bölen listesi deneme yoluyla kurulur; sınırsız büyük bir asal sayı sekmeyi kilitler.
+const MAX_NUMBER = 99999;
 
 export function EbobEkokCalculatorContainer() {
   const [num1, setNum1] = useState<number>(36);
@@ -95,7 +99,7 @@ export function EbobEkokCalculatorContainer() {
 
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex items-center gap-2 text-xs font-semibold text-secondary">
-          <Link href="/araclar" className="hover:text-primary transition flex items-center gap-1">
+          <Link href="/araclar" className="hover:text-primary transition flex items-center gap-1 py-1.5">
             <ArrowLeft className="h-3.5 w-3.5" />
             Tüm Araçlar
           </Link>
@@ -105,11 +109,11 @@ export function EbobEkokCalculatorContainer() {
 
         <div className="rounded-3xl border border-default bg-surface-1 p-6 sm:p-8 backdrop-blur-md shadow-2xl mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 dark:text-slate-950 shadow-lg">
+            <div className="flex flex-[1_1_18rem] items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white dark:text-white shadow-lg">
                 <Layers className="h-6 w-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h1 className="text-xl sm:text-3xl font-black text-primary font-display">
                   Adım Adım EBOB - EKOK Hesaplayıcı
                 </h1>
@@ -140,35 +144,31 @@ export function EbobEkokCalculatorContainer() {
                 Sayıları Giriniz
               </h2>
 
-              <div>
-                <label htmlFor="num1-input" className="text-xs font-semibold text-secondary block mb-1.5">
-                  1. Sayı (a)
-                </label>
-                <input
-                  id="num1-input"
-                  type="number"
-                  min={1}
-                  max={99999}
-                  value={num1}
-                  onChange={(e) => setNum1(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full h-11 rounded-xl border border-default bg-surface-2 px-4 font-mono text-base font-bold text-primary focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
+              <NumberField
+                id="num1-input"
+                label="1. Sayı (a)"
+                value={num1}
+                onValueChange={setNum1}
+                min={1}
+                max={MAX_NUMBER}
+                integer
+                focusRingClass="focus:ring-emerald-500"
+              />
 
-              <div>
-                <label htmlFor="num2-input" className="text-xs font-semibold text-secondary block mb-1.5">
-                  2. Sayı (b)
-                </label>
-                <input
-                  id="num2-input"
-                  type="number"
-                  min={1}
-                  max={99999}
-                  value={num2}
-                  onChange={(e) => setNum2(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full h-11 rounded-xl border border-default bg-surface-2 px-4 font-mono text-base font-bold text-primary focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
+              <NumberField
+                id="num2-input"
+                label="2. Sayı (b)"
+                value={num2}
+                onValueChange={setNum2}
+                min={1}
+                max={MAX_NUMBER}
+                integer
+                focusRingClass="focus:ring-emerald-500"
+              />
+
+              <p className="text-xs text-secondary">
+                1 ile 99.999 arasında tam sayı yazabilirsin.
+              </p>
 
               <div className="flex flex-wrap gap-2 pt-1">
                 {[

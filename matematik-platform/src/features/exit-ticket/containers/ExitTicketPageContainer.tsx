@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, startTransition } from 'react';
+import { SitePageNavigation } from '@/components/SitePageNavigation';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -80,7 +81,15 @@ export function ExitTicketPageContainer() {
   };
 
   return (
-    <div className="page-surface w-full min-h-[calc(100dvh-80px)] pt-[max(1.5rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.5rem))] px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col gap-8">
+    <div
+      className={`page-surface w-full min-h-[calc(100dvh-80px)] ${
+        currentSession
+          ? 'pt-[max(1.5rem,calc(env(safe-area-inset-top)+1rem))]'
+          : 'pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-24'
+      } pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.5rem))] px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col gap-8`}
+    >
+      {/* Tahtaya yansıtılan oturumda menü ekranı daraltmasın */}
+      {!currentSession && <SitePageNavigation />}
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors -mb-4 w-fit"
@@ -96,7 +105,7 @@ export function ExitTicketPageContainer() {
             <span className="text-xs font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300">
               Sınıf İçi Anlık Değerlendirme
             </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-primary mt-1">
+            <h1 className="font-display text-2xl sm:text-3xl font-black text-primary mt-1">
               Ders Sonu Çıkış Bileti (Exit Ticket)
             </h1>
             <p className="text-secondary text-sm mt-1">
@@ -167,7 +176,7 @@ export function ExitTicketPageContainer() {
                     <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-500/10 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 border border-violet-500/30">
                       Sınıf Sunumu Modu
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">
+                    <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">
                       Akıllı Tahtada Çıkış Bileti Başlatın
                     </h2>
                     <p className="text-slate-600 dark:text-slate-300 text-sm mt-2 max-w-lg leading-relaxed">
@@ -205,9 +214,9 @@ export function ExitTicketPageContainer() {
                     <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold mb-2">
                       1
                     </div>
-                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
                       10 Saniyede Katılım
-                    </h4>
+                    </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       Kayıt yok, şifre yok. 6 haneli PIN ile her cihazdan
                       doğrudan bağlantı.
@@ -218,9 +227,9 @@ export function ExitTicketPageContainer() {
                     <div className="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold mb-2">
                       2
                     </div>
-                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
                       Canlı Dağılım
-                    </h4>
+                    </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       Tüm sınıfın A, B, C, D dağılımını yüzde ve adet olarak
                       tahtada gösterin.
@@ -231,9 +240,9 @@ export function ExitTicketPageContainer() {
                     <div className="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold mb-2">
                       3
                     </div>
-                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
                       Yanılgı Teşhisi
-                    </h4>
+                    </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       Öğrenci neden B şıkkına gitti? Çeldiriciye özel pedagojik
                       uyarı anında devrede.
@@ -273,9 +282,9 @@ export function ExitTicketPageContainer() {
                               {s.responses.length} Cevap
                             </span>
                           </div>
-                          <h4 className="font-semibold text-sm text-slate-900 dark:text-white mt-1 group-hover:text-violet-600 dark:group-hover:text-violet-300 transition line-clamp-1">
+                          <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-white mt-1 group-hover:text-violet-600 dark:group-hover:text-violet-300 transition line-clamp-1">
                             {s.title}
-                          </h4>
+                          </h3>
                         </div>
                         <ArrowRight className="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white transition" />
                       </button>

@@ -67,7 +67,7 @@ export default function ProgressOverview({
             <BarChart3 className="h-3.5 w-3.5" />
             Haftalık İlerleme
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
             Hedefini küçük adımlarla kapat
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

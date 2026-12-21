@@ -37,7 +37,7 @@ describe('Public /araclar pages', () => {
     render(<PisagorCalculatorPage />);
     expect(screen.getByText(/Pisagor Bağıntısı & Hipotenüs Hesaplayıcı/i)).toBeInTheDocument();
     expect(screen.getByText(/3 - 4 - 5 Özel Üçgeni/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/≈ 5.00/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('= 5')).toBeInTheDocument();
   });
 
   it('renders YksCalculatorPage with TYT and AYT tabs', () => {

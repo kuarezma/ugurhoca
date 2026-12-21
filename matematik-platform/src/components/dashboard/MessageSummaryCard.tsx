@@ -84,7 +84,7 @@ export default function MessageSummaryCard({
             <MessageSquareText className="h-3.5 w-3.5" />
             Bildirim Akışı
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
             {unreadCount > 0
               ? `${unreadCount} okunmamış bildirim var`
               : 'Bildirimlerin güncel'}

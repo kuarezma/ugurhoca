@@ -1,6 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import IletisimPage from './page';
+
+vi.mock('@/components/SitePageNavigation', () => ({
+  SitePageNavigation: () => null,
+}));
 
 describe('IletisimPage (/iletisim)', () => {
   it('renders contact title and teacher credentials correctly', () => {

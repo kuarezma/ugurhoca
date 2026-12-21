@@ -4,7 +4,7 @@ import { SafeLink } from '@/components/SafeLink';
 export function HomeMoreLinksSection() {
   return (
     <section className="defer-section px-4 pb-12">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1072px]">
         <h2 className="font-display mb-4 text-2xl font-black text-primary">
           Daha Fazlası
         </h2>

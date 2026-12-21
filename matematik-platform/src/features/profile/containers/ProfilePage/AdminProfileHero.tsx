@@ -22,7 +22,9 @@ export function AdminProfileHero({ name, email }: AdminProfileHeroProps) {
             {name?.[0] || '?'}
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-primary">{name}</h1>
+            <h1 className="font-display text-2xl font-bold text-primary">
+              {name}
+            </h1>
             <p className="mt-1 text-sm text-secondary">{email}</p>
             <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-hairline bg-accent-warning-tint px-4 py-1.5">
               <Shield className="h-4 w-4 text-accent-warning-ink" />

@@ -127,7 +127,7 @@ type HomePageProps = {
   activeQuizCountPromise?: Promise<number | null>;
   /** Duyurular kendi Suspense sınırında stream edilir; hero bu sorguyu beklemez. */
   announcementsSlot?: ReactNode;
-  /** Son eklenen içerikler kendi Suspense sınırında stream edilir; hero bu sorguyu beklemez. */
+  /** Son eklenen içerikler; düzen kaymasın diye sayfayla birlikte gelir. */
   recentDocumentsSlot?: ReactNode;
   /** Resmi 2026-2027 yıllık planından sunucuda çözümlenen haftalık müfredat kartları. */
   weeklyCurriculumSlot?: ReactNode;

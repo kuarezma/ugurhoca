@@ -309,7 +309,7 @@ export default function TargetSchoolGapCard({
             <Target className="h-6 w-6" />
           </div>
           <h4
-            className={`text-sm font-bold ${isLight ? 'text-slate-800' : 'text-slate-200'}`}
+            className={`font-display text-sm font-bold ${isLight ? 'text-slate-800' : 'text-slate-200'}`}
           >
             Henüz Kayıtlı {examType === 'lgs' ? 'LGS' : 'YKS'} Denemen
             Bulunmuyor

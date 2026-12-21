@@ -246,7 +246,7 @@ export default function ExamTrendChart({
             <BarChart2 className="h-6 w-6" />
           </div>
           <div className="max-w-md mx-auto space-y-1">
-            <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+            <h4 className="font-display text-sm font-bold text-slate-800 dark:text-slate-200">
               {sortedTrials.length === 0
                 ? 'Henüz Kayıtlı Deneme Sınavı Yok'
                 : 'Net Eğrisi İçin En Az 2 Deneme Gerekiyor'}

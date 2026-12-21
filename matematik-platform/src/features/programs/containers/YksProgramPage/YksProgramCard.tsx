@@ -28,7 +28,7 @@ export function YksProgramCard({ program, isLight }: YksProgramCardProps) {
     <article className={`rounded-2xl border p-4 ${tone.card}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-black text-primary sm:text-base">
+          <h3 className="font-display text-sm font-black text-primary sm:text-base">
             {program.university_name}
           </h3>
           <p className="mt-1 text-sm font-semibold text-secondary">

@@ -173,7 +173,7 @@ export function SmartTopicDiagnostic({
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h3
-            className={`font-bold text-base ${isLight ? 'text-slate-800' : 'text-white'}`}
+            className={`font-display font-bold text-base ${isLight ? 'text-slate-800' : 'text-white'}`}
           >
             Harika! Şu Anda Bekleyen Bir Eksik Teşhisi Yok
           </h3>
@@ -267,7 +267,7 @@ export function SmartTopicDiagnostic({
                   Adım 1: Teori & Formül
                 </span>
                 <h4
-                  className={`text-xs font-bold mt-1 ${isLight ? 'text-slate-800' : 'text-white'}`}
+                  className={`font-display text-xs font-bold mt-1 ${isLight ? 'text-slate-800' : 'text-white'}`}
                 >
                   {diagnosticResult.recommendationTitle}
                 </h4>
@@ -301,7 +301,7 @@ export function SmartTopicDiagnostic({
                   Adım 2: Yanlış Defteri
                 </span>
                 <h4
-                  className={`text-xs font-bold mt-1 ${isLight ? 'text-slate-800' : 'text-white'}`}
+                  className={`font-display text-xs font-bold mt-1 ${isLight ? 'text-slate-800' : 'text-white'}`}
                 >
                   {diagnosticResult.maxTopicCount} Soru Bu Konuda Bekliyor
                 </h4>
@@ -336,7 +336,7 @@ export function SmartTopicDiagnostic({
                   Adım 3: İlerleme
                 </span>
                 <h4
-                  className={`text-xs font-bold mt-1 ${isLight ? 'text-slate-800' : 'text-white'}`}
+                  className={`font-display text-xs font-bold mt-1 ${isLight ? 'text-slate-800' : 'text-white'}`}
                 >
                   Gelişim Radarında Takip
                 </h4>

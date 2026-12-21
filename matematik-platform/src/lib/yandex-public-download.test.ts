@@ -93,4 +93,24 @@ describe('yandex-public-download', () => {
     const resolved = await resolveYandexPublicDownloadUrl(yandexUrl);
     expect(resolved).toBe(yandexUrl);
   });
+
+  it('önbellek sınırı aşılınca en eski bağlantıyı düşürür', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        ({ json: async () => ({ href: 'https://ornek.com/a' }), ok: true }) as Response,
+    );
+    const link = (index: number) =>
+      `https://disk.yandex.com.tr/d/sinir-testi-${index}`;
+
+    for (let index = 0; index <= 500; index += 1) {
+      await resolveYandexPublicDownloadUrl(link(index));
+    }
+    fetchMock.mockClear();
+
+    await resolveYandexPublicDownloadUrl(link(500));
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await resolveYandexPublicDownloadUrl(link(0));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });

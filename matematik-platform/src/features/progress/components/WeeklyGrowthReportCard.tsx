@@ -90,7 +90,7 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
               </span>
             )}
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Harika Gidiyorsun, {studentName}! 🚀
           </h3>
           <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 max-w-lg leading-relaxed">

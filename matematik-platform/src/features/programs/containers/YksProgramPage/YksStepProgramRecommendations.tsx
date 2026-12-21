@@ -88,7 +88,7 @@ export function YksStepProgramRecommendations({
           return (
             <section key={targetLevel} className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-primary">
+                <h2 className="font-display text-lg font-bold text-primary">
                   {levelSectionLabels[targetLevel]}
                 </h2>
                 <span

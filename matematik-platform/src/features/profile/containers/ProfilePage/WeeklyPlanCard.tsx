@@ -52,7 +52,7 @@ export function WeeklyPlanCard({ plan, onToggleItem }: WeeklyPlanCardProps) {
             <CalendarClock className="h-3.5 w-3.5" />
             Bu Haftaki Plan
           </div>
-          <h2 className="text-2xl font-bold text-primary">
+          <h2 className="font-display text-2xl font-bold text-primary">
             {plan?.title || 'Bu Haftaki Plan'}
           </h2>
           <p className="mt-1 text-sm text-secondary">

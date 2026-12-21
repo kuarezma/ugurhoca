@@ -13,7 +13,9 @@ export function ContentNavigation({
   return (
     <SitePageNavigation
       accountHref={user ? profileHref : '/giris'}
-      accountLabel={user?.isAdmin ? 'Admin Panel' : user ? 'Profil' : 'Giriş'}
+      accountLabel={
+        user?.isAdmin ? 'Admin Panel' : user ? 'Profil' : 'Giriş yap'
+      }
     />
   );
 }

@@ -26,7 +26,7 @@ export default function TodayPlanCard({
             <ListTodo className="h-3.5 w-3.5" />
             Bugünkü Plan
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
             Bugün ne yapmalıyım?
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -77,7 +77,7 @@ export default function TodayPlanCard({
                         {task.meta}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-primary dark:text-white">
+                    <h3 className="font-display text-lg font-bold text-primary dark:text-white">
                       {task.title}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-secondary dark:text-slate-200">
