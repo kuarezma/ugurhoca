@@ -180,6 +180,17 @@ export function ExitTicketTeacherPresenter({
         </div>
       </div>
 
+      {!session.isCloudSession && (
+        <p className="flex items-start gap-2 rounded-2xl border border-tone-warn-border bg-tone-warn-bg px-4 py-3 text-sm text-tone-warn-fg">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            Bu oturum yalnızca bu cihazda açık. Öğrencilerin kendi
+            telefonlarından katılabilmesi için öğretmen hesabıyla giriş yapıp
+            oturumu yeniden aç.
+          </span>
+        </p>
+      )}
+
       {/* Soru Sekmeleri ve Durum */}
       <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1">
         <div className="flex gap-2">

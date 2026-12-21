@@ -106,6 +106,72 @@ describe('/api/exit-ticket Rotaları', () => {
       expect(responseStr).not.toContain('studentName');
     });
 
+    const studentView = async (session: Record<string, unknown>) => {
+      vi.mocked(requireAdmin).mockResolvedValue({
+        error: new Response(null, { status: 401 }),
+      } as unknown as RequireAdminResult);
+      vi.mocked(createServiceRoleClient).mockReturnValue({
+        from: () => ({
+          select: () => ({
+            eq: (field: string) =>
+              field === 'code'
+                ? { single: async () => ({ data: session, error: null }) }
+                : Promise.resolve({ data: [], error: null }),
+          }),
+        }),
+      } as unknown as ServiceRoleClient);
+      const res = await GET(
+        new Request('http://localhost:3000/api/exit-ticket?code=123456'),
+      );
+      return res.json();
+    };
+
+    const question = (id: string) => ({
+      id,
+      prompt: `Soru ${id}`,
+      options: ['A', 'B', 'C', 'D'],
+      correctIndex: 1,
+      explanation: 'Çözüm',
+      distractorExplanations: { 0: 'Yanılgı' },
+    });
+    const openSession = {
+      id: 'sess-1',
+      code: '123456',
+      title: 'Bilet',
+      grade: 8,
+      status: 'in_progress',
+      current_question_index: 0,
+      show_distribution: false,
+      questions: [question('q1'), question('q2')],
+    };
+
+    it('sonuç açılmadan doğru şık ve açıklama öğrenciye gitmez', async () => {
+      const json = await studentView(openSession);
+
+      for (const item of json.questions) {
+        expect(Object.keys(item).sort()).toEqual(['id', 'options', 'prompt']);
+      }
+    });
+
+    it('sonuç açılınca yalnızca o anki sorunun cevabı gider', async () => {
+      const json = await studentView({
+        ...openSession,
+        show_distribution: true,
+      });
+
+      expect(json.questions[0].correctIndex).toBe(1);
+      expect(json.questions[0].explanation).toBe('Çözüm');
+      expect(json.questions[1]).not.toHaveProperty('correctIndex');
+    });
+
+    it('oturum bitince bütün cevaplar gider', async () => {
+      const json = await studentView({ ...openSession, status: 'completed' });
+
+      expect(
+        json.questions.map((q: { correctIndex: number }) => q.correctIndex),
+      ).toEqual([1, 1]);
+    });
+
     it('öğretmen/admin isteğinde oturum ve tüm öğrenci yanıtları döner', async () => {
       const mockSession = {
         id: 'sess-123',
@@ -242,6 +308,10 @@ describe('/api/exit-ticket Rotaları', () => {
       const json = await res!.json();
 
       expect(res!.status).toBe(200);
+      // `lobby` ile açılırsa yanıt ucu bütün öğrenci cevaplarını reddeder.
+      expect(mockFrom.mock.results[1].value.insert).toHaveBeenCalledWith(
+        expect.objectContaining({ status: 'in_progress' }),
+      );
       expect(json.session.code).toBe('654321');
       expect(json.session.title).toBe('Üslü İfadeler');
     });
@@ -253,7 +323,12 @@ describe('/api/exit-ticket Rotaları', () => {
         select: vi.fn().mockReturnValue({
           eq: vi.fn().mockReturnValue({
             single: vi.fn().mockResolvedValue({
-              data: { id: 'sess-123', status: 'in_progress' },
+              data: {
+                id: 'sess-123',
+                status: 'in_progress',
+                current_question_index: 0,
+                show_distribution: false,
+              },
               error: null,
             }),
           }),

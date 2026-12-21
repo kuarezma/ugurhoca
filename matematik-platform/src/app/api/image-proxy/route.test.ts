@@ -57,6 +57,46 @@ describe('GET /api/image-proxy', () => {
     expect(response.headers.get('content-type')).toBe('image/jpeg');
   });
 
+  it.each(['image/svg+xml', 'image/svg+xml; charset=utf-8', 'text/html'])(
+    'does not serve %s from the site origin',
+    async (contentType) => {
+      vi.spyOn(global, 'fetch').mockResolvedValue(
+        new Response('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>', {
+          status: 200,
+          headers: { 'content-type': contentType },
+        }),
+      );
+
+      const response = await GET(
+        new Request(
+          'http://localhost/api/image-proxy?url=https%3A%2F%2Fx.supabase.co%2Fa.svg',
+        ),
+      );
+
+      expect(response.status).toBe(415);
+      expect(await response.text()).not.toContain('<svg');
+    },
+  );
+
+  it('normalizes the content type and disables sniffing', async () => {
+    vi.spyOn(global, 'fetch').mockResolvedValue(
+      new Response(new Uint8Array([1, 2, 3]).buffer, {
+        status: 200,
+        headers: { 'content-type': 'Image/PNG; charset=binary' },
+      }),
+    );
+
+    const response = await GET(
+      new Request(
+        'http://localhost/api/image-proxy?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-test',
+      ),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('image/png');
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+  });
+
   it('blocks redirect to private or unapproved hosts (SSRF mitigation)', async () => {
     vi.spyOn(global, 'fetch').mockResolvedValue(
       new Response(null, {

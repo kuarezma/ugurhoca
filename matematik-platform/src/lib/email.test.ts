@@ -35,13 +35,12 @@ describe('email notification service', () => {
       assignmentTitle: 'Çarpanlar & Katlar',
       dueDate: '2026-10-20',
       description: 'Sayfa 12-15 arası çözülecek.',
-      platformUrl: 'https://www.ugurhoca.org',
     });
 
     expect(email.subject).toBe('Yeni Ödev Atandı: Çarpanlar & Katlar');
     expect(email.html).toContain('Ali &lt;Admin&gt;');
     expect(email.html).toContain('Çarpanlar &amp; Katlar');
-    expect(email.html).toContain('https://www.ugurhoca.org/odevler');
+    expect(email.html).toContain('https://www.ugurhoca.com/odevler');
   });
 
   it('builds live lesson reminder email', () => {

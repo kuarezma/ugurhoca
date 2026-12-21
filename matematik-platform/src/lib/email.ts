@@ -1,12 +1,11 @@
 import { getResendApiKey } from '@/lib/env.server';
 import { createLogger } from '@/lib/logger';
+import { SITE_URL } from '@/lib/site-metadata';
 
 const log = createLogger('email');
 
 const DEFAULT_FROM_ADDRESS =
   process.env.RESEND_FROM_EMAIL || 'Uğur Hoca Platformu <onboarding@resend.dev>';
-const DEFAULT_PLATFORM_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ugurhoca.org';
 
 export function escapeEmailHtml(value: string): string {
   return value
@@ -107,7 +106,7 @@ export function buildAssignmentNotificationEmail(
     : null;
   const safeDueDate = input.dueDate ? escapeEmailHtml(input.dueDate) : null;
   const targetUrl = escapeEmailHtml(
-    `${(input.platformUrl || DEFAULT_PLATFORM_URL).replace(/\/$/, '')}/odevler`,
+    `${(input.platformUrl || SITE_URL).replace(/\/$/, '')}/odevler`,
   );
 
   return {
@@ -147,7 +146,7 @@ export function buildLiveLessonReminderEmail(
   const safeTitle = escapeEmailHtml(input.lessonTitle);
   const safeScheduledAt = escapeEmailHtml(input.scheduledAt);
   const targetUrl = escapeEmailHtml(
-    input.roomUrl || `${DEFAULT_PLATFORM_URL.replace(/\/$/, '')}/canli-ders`,
+    input.roomUrl || `${SITE_URL}/canli-ders`,
   );
 
   return {

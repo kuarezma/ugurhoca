@@ -5,7 +5,8 @@ import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
 export async function POST(request: Request) {
   const ip = getClientIp(request);
   const rateLimit = await enforceRateLimit('exit-ticket-respond', ip, {
-    limit: 60,
+    // Bütün sınıf okulun tek IP'sinden cevap gönderir.
+    limit: 240,
     windowSeconds: 60,
   });
   if (rateLimit) return rateLimit;
@@ -82,7 +83,7 @@ export async function POST(request: Request) {
 
   const { data: session, error: sessionErr } = await supabase
     .from('exit_ticket_sessions')
-    .select('id, status')
+    .select('id, status, current_question_index, show_distribution')
     .eq('code', code)
     .single();
 
@@ -92,6 +93,16 @@ export async function POST(request: Request) {
 
   if (session.status !== 'active' && session.status !== 'in_progress') {
     return NextResponse.json({ error: 'Oturum aktif değil.' }, { status: 400 });
+  }
+
+  if (
+    session.current_question_index !== questionIndex ||
+    session.show_distribution
+  ) {
+    return NextResponse.json(
+      { error: 'Bu soru için yanıt süresi kapandı.' },
+      { status: 409 },
+    );
   }
 
   const { error: upsertErr } = await supabase

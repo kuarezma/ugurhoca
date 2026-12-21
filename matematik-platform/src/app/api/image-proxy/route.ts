@@ -5,6 +5,19 @@ import { isIP } from 'node:net';
 
 const IMAGE_FETCH_TIMEOUT_MS = 7_000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+// SVG bilinçli olarak yok: bu yanıt sitenin kendi origin'inden sunulur ve
+// doğrudan açılan bir SVG içindeki script ugurhoca.com yetkisiyle çalışırdı.
+const ALLOWED_IMAGE_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+  'image/bmp',
+  'image/x-icon',
+  'image/vnd.microsoft.icon',
+]);
 const DEFAULT_IMAGE_PROXY_ALLOWED_HOSTS = [
   'drive.google.com',
   '.googleusercontent.com',
@@ -101,15 +114,18 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Failed to fetch image' }, { status: res?.status ?? 500 });
     }
 
-    const contentType = res.headers.get('content-type') || 'image/jpeg';
+    const contentType = (res.headers.get('content-type') || 'image/jpeg')
+      .split(';')[0]
+      .trim()
+      .toLowerCase();
     const contentLength = Number(res.headers.get('content-length') ?? '0');
     if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES) {
       return NextResponse.json({ error: 'Image too large' }, { status: 413 });
     }
 
-    if (!contentType.startsWith('image/')) {
+    if (!ALLOWED_IMAGE_TYPES.has(contentType)) {
       return NextResponse.json(
-        { error: 'Fetched resource is not an image' },
+        { error: 'Fetched resource is not a supported image' },
         { status: 415 },
       );
     }
@@ -122,6 +138,7 @@ export async function GET(request: Request) {
     return new NextResponse(buffer, {
       headers: {
         'Content-Type': contentType,
+        'X-Content-Type-Options': 'nosniff',
         'Cache-Control':
           'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
       },

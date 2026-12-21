@@ -1,6 +1,12 @@
 'use client';
 
-import { useState, useEffect, useCallback, startTransition } from 'react';
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  startTransition,
+} from 'react';
 import {
   CheckCircle2,
   XCircle,
@@ -20,6 +26,9 @@ import {
   submitExitTicketResponse,
   fetchStudentCloudSession,
   submitCloudExitTicketResponse,
+  readOwnCloudAnswers,
+  saveOwnCloudAnswers,
+  type StudentCloudSessionData,
 } from '../lib/exitTicketStorage';
 
 const MathText = dynamic(() => import('@/components/MathText'));
@@ -61,6 +70,51 @@ const OPTION_THEMES = [
   },
 ];
 
+const CLOUD_POLL_INTERVAL_MS = 4000;
+
+const toCloudSession = (data: StudentCloudSessionData): ExitTicketSession => ({
+  id: data.id,
+  code: data.code,
+  title: data.title,
+  grade: data.grade,
+  status: data.status,
+  currentQuestionIndex: data.currentQuestionIndex,
+  showDistribution: data.showDistribution,
+  questions: data.questions,
+  responses: [],
+  createdAt: new Date().toISOString(),
+  isCloudSession: true,
+});
+
+const withOwnAnswer = (
+  session: ExitTicketSession,
+  studentName: string,
+  questionIndex: number,
+  selectedIndex: number | undefined,
+): ExitTicketSession => {
+  const name = studentName.trim();
+  const others = session.responses.filter(
+    (r) =>
+      r.questionIndex !== questionIndex ||
+      r.studentName.toLowerCase() !== name.toLowerCase(),
+  );
+  if (selectedIndex === undefined) return { ...session, responses: others };
+  return {
+    ...session,
+    responses: [
+      ...others,
+      {
+        id: `own_${questionIndex}`,
+        sessionId: session.id,
+        questionIndex,
+        studentName: name,
+        selectedIndex,
+        submittedAt: new Date().toISOString(),
+      },
+    ],
+  };
+};
+
 export function ExitTicketStudentPad({
   initialCode = '',
   onExit,
@@ -70,6 +124,8 @@ export function ExitTicketStudentPad({
   const [isJoined, setIsJoined] = useState(false);
   const [session, setSession] = useState<ExitTicketSession | null>(null);
   const [joinError, setJoinError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const submitSeq = useRef(0);
 
   // Tablar arası veya aynı sekmede local storage değişikliklerini anlık algılama
   const refreshSession = useCallback(() => {
@@ -101,7 +157,7 @@ export function ExitTicketStudentPad({
     };
   }, [isJoined, session, refreshSession]);
 
-  // Bulut oturumu için 2.5 saniyede bir polling
+  // Bulut oturumunu düzenli aralıkla yokla
   useEffect(() => {
     if (!isJoined || !session?.isCloudSession) return;
     let isCancelled = false;
@@ -121,6 +177,8 @@ export function ExitTicketStudentPad({
               currentQuestionIndex: cloudData.currentQuestionIndex,
               showDistribution: cloudData.showDistribution,
               status: cloudData.status,
+              // Doğru şık ve açıklama yalnızca sonuç açılınca gelir.
+              questions: cloudData.questions,
             };
           }
           return prev;
@@ -128,7 +186,7 @@ export function ExitTicketStudentPad({
       }
     };
 
-    const cloudInterval = setInterval(pollCloud, 2500);
+    const cloudInterval = setInterval(pollCloud, CLOUD_POLL_INTERVAL_MS);
     return () => {
       isCancelled = true;
       clearInterval(cloudInterval);
@@ -143,21 +201,7 @@ export function ExitTicketStudentPad({
         setSession(found);
       } else {
         void fetchStudentCloudSession(initialCode).then((cloudData) => {
-          if (cloudData) {
-            setSession({
-              id: cloudData.id,
-              code: cloudData.code,
-              title: cloudData.title,
-              grade: cloudData.grade,
-              status: cloudData.status,
-              currentQuestionIndex: cloudData.currentQuestionIndex,
-              showDistribution: cloudData.showDistribution,
-              questions: cloudData.questions,
-              responses: [],
-              createdAt: new Date().toISOString(),
-              isCloudSession: true,
-            });
-          }
+          if (cloudData) setSession(toCloudSession(cloudData));
         });
       }
     }
@@ -183,19 +227,11 @@ export function ExitTicketStudentPad({
     if (!found) {
       const cloudData = await fetchStudentCloudSession(cleanCode);
       if (cloudData) {
-        found = {
-          id: cloudData.id,
-          code: cloudData.code,
-          title: cloudData.title,
-          grade: cloudData.grade,
-          status: cloudData.status,
-          currentQuestionIndex: cloudData.currentQuestionIndex,
-          showDistribution: cloudData.showDistribution,
-          questions: cloudData.questions,
-          responses: [],
-          createdAt: new Date().toISOString(),
-          isCloudSession: true,
-        };
+        found = Object.entries(readOwnCloudAnswers(cleanCode)).reduce(
+          (acc, [qIndex, selected]) =>
+            withOwnAnswer(acc, cleanName, Number(qIndex), selected),
+          toCloudSession(cloudData),
+        );
       }
     }
 
@@ -210,9 +246,10 @@ export function ExitTicketStudentPad({
     startTransition(() => setIsJoined(true));
   };
 
-  const handleSelectOption = (optionIndex: number) => {
+  const handleSelectOption = async (optionIndex: number) => {
     if (!session) return;
     const qIndex = session.currentQuestionIndex;
+    setSubmitError(null);
 
     const updated = submitExitTicketResponse(
       session.id,
@@ -220,8 +257,16 @@ export function ExitTicketStudentPad({
       studentName,
       optionIndex,
     );
+    const previousChoice = session.responses.find(
+      (r) =>
+        r.questionIndex === qIndex &&
+        r.studentName.toLowerCase() === studentName.trim().toLowerCase(),
+    )?.selectedIndex;
     if (updated) {
       setSession({ ...updated, isCloudSession: session.isCloudSession });
+    } else {
+      // Öğrencinin kendi cihazında oturum yerel depoda yoktur.
+      setSession(withOwnAnswer(session, studentName, qIndex, optionIndex));
     }
 
     if (session.isCloudSession) {
@@ -234,13 +279,27 @@ export function ExitTicketStudentPad({
           localStorage.setItem('ugurhoca_exit_ticket_student_key', studentKey);
         }
       }
-      void submitCloudExitTicketResponse(
+      const seq = ++submitSeq.current;
+      const saved = await submitCloudExitTicketResponse(
         session.code,
         studentKey || `st_${Date.now()}`,
         studentName,
         qIndex,
         optionIndex,
       );
+      if (saved) {
+        saveOwnCloudAnswers(session.code, {
+          ...readOwnCloudAnswers(session.code),
+          [qIndex]: optionIndex,
+        });
+      } else if (seq === submitSeq.current) {
+        setSession((prev) =>
+          prev ? withOwnAnswer(prev, studentName, qIndex, previousChoice) : prev,
+        );
+        setSubmitError(
+          'Cevabın gönderilemedi. Bağlantını kontrol edip şıkkına yeniden dokun.',
+        );
+      }
     }
   };
 
@@ -320,7 +379,7 @@ export function ExitTicketStudentPad({
 
         <div className="mt-6 text-center">
           <span className="inline-block rounded-md bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-            Bu veriler yalnızca bu cihazda (tarayıcıda) saklanır.
+            Adın ve cevapların yalnızca dersi yöneten öğretmene iletilir.
           </span>
         </div>
       </div>
@@ -476,7 +535,7 @@ export function ExitTicketStudentPad({
               <button
                 key={idx}
                 type="button"
-                onClick={() => handleSelectOption(idx)}
+                onClick={() => void handleSelectOption(idx)}
                 disabled={isRevealed}
                 className={`p-4 rounded-2xl border transition-all text-left flex items-start gap-3.5 relative overflow-hidden group ${buttonStyle}`}
               >
@@ -516,6 +575,16 @@ export function ExitTicketStudentPad({
             );
           })}
         </div>
+
+        {submitError && !isRevealed && (
+          <div
+            role="alert"
+            className="rounded-2xl bg-tone-danger-bg border border-tone-danger-border p-4 flex items-center gap-3 text-tone-danger-fg text-sm font-medium"
+          >
+            <AlertCircle className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
+            <span>{submitError}</span>
+          </div>
+        )}
 
         {/* Cevap Verildi Bilgilendirmesi (Sonuçlar henüz açılmadıysa) */}
         {hasAnswered && !isRevealed && (

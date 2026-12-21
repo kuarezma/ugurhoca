@@ -21,6 +21,13 @@ const validBody = {
   selectedIndex: 2,
 };
 
+const activeSession = {
+  id: 'session-1',
+  status: 'active',
+  current_question_index: 0,
+  show_distribution: false,
+};
+
 function makeRequest(body: Record<string, unknown> = validBody) {
   return new Request('http://localhost/api/exit-ticket/respond', {
     method: 'POST',
@@ -41,7 +48,7 @@ describe('POST /api/exit-ticket/respond', () => {
     vi.mocked(getClientIp).mockReturnValue('127.0.0.1');
     vi.mocked(enforceRateLimit).mockResolvedValue(null);
     single.mockResolvedValue({
-      data: { id: 'session-1', status: 'active' },
+      data: activeSession,
       error: null,
     });
     eq.mockReturnValue({ single });
@@ -62,7 +69,9 @@ describe('POST /api/exit-ticket/respond', () => {
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
-    expect(select).toHaveBeenCalledWith('id, status');
+    expect(select).toHaveBeenCalledWith(
+      'id, status, current_question_index, show_distribution',
+    );
     expect(eq).toHaveBeenCalledWith('code', validBody.code);
     expect(upsert).toHaveBeenCalledExactlyOnceWith(
       {
@@ -138,7 +147,7 @@ describe('POST /api/exit-ticket/respond', () => {
     '%j durumundaki aktif oturum için yanıtı başarıyla kaydeder',
     async (status) => {
       single.mockResolvedValue({
-        data: { id: 'session-1', status },
+        data: { ...activeSession, status },
         error: null,
       });
 
@@ -168,6 +177,21 @@ describe('POST /api/exit-ticket/respond', () => {
     },
   );
 
+  it.each([
+    ['başka soruya geçilmişse', { current_question_index: 1 }],
+    ['sonuç açılmışsa', { show_distribution: true }],
+  ])('%s yanıtı kaydetmeden 409 döndürür', async (_label, change) => {
+    single.mockResolvedValue({
+      data: { ...activeSession, ...change },
+      error: null,
+    });
+
+    const response = await POST(makeRequest());
+
+    expect(response.status).toBe(409);
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
   it('hız sınırı yanıtını gövdeyi okumadan ve veritabanına erişmeden döndürür', async () => {
     const limited = new NextResponse(null, { status: 429 });
     vi.mocked(enforceRateLimit).mockResolvedValue(limited);
@@ -180,7 +204,7 @@ describe('POST /api/exit-ticket/respond', () => {
       'exit-ticket-respond',
       '127.0.0.1',
       {
-        limit: 60,
+        limit: 240,
         windowSeconds: 60,
       },
     );

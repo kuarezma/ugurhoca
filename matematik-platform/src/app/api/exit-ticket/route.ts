@@ -3,18 +3,37 @@ import { requireAdmin } from '@/lib/api-auth';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
 
+type StoredQuestion = {
+  correctIndex?: number;
+  explanation?: string;
+  distractorExplanations?: Record<number, string>;
+  [key: string]: unknown;
+};
+
+/** Öğretmen sonucu açana kadar öğrenciye doğru şık ve açıklama gönderilmez. */
+function hideUnrevealedAnswers(
+  questions: unknown,
+  isRevealed: (index: number) => boolean,
+): unknown[] {
+  if (!Array.isArray(questions)) return [];
+  return (questions as StoredQuestion[]).map((question, index) => {
+    if (isRevealed(index)) return question;
+    const {
+      correctIndex: _correctIndex,
+      explanation: _explanation,
+      distractorExplanations: _distractorExplanations,
+      ...visible
+    } = question;
+    return visible;
+  });
+}
+
 function generateTicketCode(): string {
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
 
 export async function GET(request: Request) {
   const ip = getClientIp(request);
-  const rateLimit = await enforceRateLimit('exit-ticket-get', ip, {
-    limit: 120,
-    windowSeconds: 60,
-  });
-  if (rateLimit) return rateLimit;
-
   const url = new URL(request.url);
   const code = url.searchParams.get('code')?.trim();
 
@@ -24,6 +43,15 @@ export async function GET(request: Request) {
       { status: 400 },
     );
   }
+
+  // Bütün sınıf okulun tek IP'sinden yoklama yapar; sınır bu yüzden oturum
+  // koduyla birlikte ve bir sınıfa yetecek genişlikte tutulur. Kod tahminini
+  // aşağıdaki `exit-ticket-miss` sınırı frenler.
+  const rateLimit = await enforceRateLimit('exit-ticket-get', `${ip}:${code}`, {
+    limit: 900,
+    windowSeconds: 60,
+  });
+  if (rateLimit) return rateLimit;
 
   // İstek sahibi admin mi kontrol et
   const adminCheck = await requireAdmin(request);
@@ -85,6 +113,11 @@ export async function GET(request: Request) {
     .single();
 
   if (sessionErr || !session) {
+    const missLimit = await enforceRateLimit('exit-ticket-miss', ip, {
+      limit: 60,
+      windowSeconds: 60,
+    });
+    if (missLimit) return missLimit;
     return NextResponse.json({ error: 'Oturum bulunamadı.' }, { status: 404 });
   }
 
@@ -118,7 +151,12 @@ export async function GET(request: Request) {
     status: session.status,
     currentQuestionIndex: session.current_question_index,
     showDistribution: session.show_distribution,
-    questions: session.questions,
+    questions: hideUnrevealedAnswers(
+      session.questions,
+      (index) =>
+        session.status === 'completed' ||
+        (session.show_distribution && index === currentQIndex),
+    ),
     totalResponses,
     optionCounts,
     isAdmin: false,
@@ -180,7 +218,9 @@ export async function POST(request: Request) {
       code,
       title,
       grade,
-      status: 'lobby',
+      // Sunum ilk soruyla birlikte açılır; ayrı bir bekleme ekranı yoktur.
+      // `lobby` ile açılan oturumda yanıt ucu bütün cevapları reddeder.
+      status: 'in_progress',
       current_question_index: 0,
       show_distribution: false,
       questions,

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
+import { escapeEmailHtml } from '@/lib/email';
 import { getResendApiKey } from '@/lib/env.server';
 import { isSafeStorageObjectPath } from '@/lib/storage/private-files';
 import type { SupportAttachment } from '@/types';
@@ -196,6 +197,12 @@ export const sendSupportEmail = async (
       : '');
   const truncatedText =
     emailText.length > 200 ? `${emailText.slice(0, 200)}...` : emailText;
+  const safeName = escapeEmailHtml(body.sender_name || 'İsimsiz');
+  const safeEmail = body.sender_email ? escapeEmailHtml(body.sender_email) : '';
+  const safeText = escapeEmailHtml(truncatedText).replace(/\n/g, '<br/>');
+  const safeAttachmentNames = escapeEmailHtml(
+    body.attachments.map((attachment) => attachment.name).join(', '),
+  );
 
   await resend.emails.send({
     from: 'Uğur Hoca Matematik <noreply@resend.dev>',
@@ -205,12 +212,12 @@ export const sendSupportEmail = async (
           <h1 style="color: white; margin: 0; font-size: 20px;">📩 Yeni Mesaj Aldınız</h1>
         </div>
         <div style="background: #f8fafc; padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
-          <p style="margin: 0 0 8px; color: #64748b; font-size: 14px;"><strong>Öğrenci:</strong> ${body.sender_name || 'İsimsiz'}</p>
-          ${body.sender_email ? `<p style="margin: 0 0 16px; color: #64748b; font-size: 14px;"><strong>E-posta:</strong> ${body.sender_email}</p>` : '<br/>'}
+          <p style="margin: 0 0 8px; color: #64748b; font-size: 14px;"><strong>Öğrenci:</strong> ${safeName}</p>
+          ${safeEmail ? `<p style="margin: 0 0 16px; color: #64748b; font-size: 14px;"><strong>E-posta:</strong> ${safeEmail}</p>` : '<br/>'}
           <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
-            <p style="margin: 0; color: #1e293b; font-size: 15px; line-height: 1.6;">${truncatedText.replace(/\n/g, '<br/>')}</p>
+            <p style="margin: 0; color: #1e293b; font-size: 15px; line-height: 1.6;">${safeText}</p>
           </div>
-          ${body.attachments.length > 0 ? `<p style="color: #64748b; font-size: 13px; margin-bottom: 16px;"><strong>Ekler:</strong> ${body.attachments.map((attachment) => attachment.name).join(', ')}</p>` : ''}
+          ${body.attachments.length > 0 ? `<p style="color: #64748b; font-size: 13px; margin-bottom: 16px;"><strong>Ekler:</strong> ${safeAttachmentNames}</p>` : ''}
           <a href="${adminUrl}" style="display: inline-block; background: #667eea; color: white; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: bold;">Admin Panele Git</a>
         </div>
       </div>

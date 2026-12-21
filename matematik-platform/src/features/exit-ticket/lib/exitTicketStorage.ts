@@ -238,11 +238,46 @@ export async function fetchStudentCloudSession(
     if (!res.ok) return null;
     const json = await res.json();
     if (json.code) {
-      return json as StudentCloudSessionData;
+      const data = json as Omit<StudentCloudSessionData, 'questions'> & {
+        questions?: Array<
+          Omit<ExitTicketQuestion, 'correctIndex'> & { correctIndex?: number }
+        >;
+      };
+      return {
+        ...data,
+        // Sonuç açılmadan sunucu doğru şıkkı göndermez; -1 hiçbir şıkla eşleşmez.
+        questions: (data.questions ?? []).map((question) => ({
+          ...question,
+          correctIndex: question.correctIndex ?? -1,
+        })),
+      };
     }
     return null;
   } catch {
     return null;
+  }
+}
+
+const ownAnswersKey = (code: string) => `ugurhoca_exit_ticket_answers_${code}`;
+
+/** Öğrencinin bulut oturumunda bu sekmede verdiği cevaplar (soru → şık). */
+export function readOwnCloudAnswers(code: string): Record<number, number> {
+  try {
+    const raw = sessionStorage.getItem(ownAnswersKey(code));
+    return raw ? (JSON.parse(raw) as Record<number, number>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveOwnCloudAnswers(
+  code: string,
+  answers: Record<number, number>,
+): void {
+  try {
+    sessionStorage.setItem(ownAnswersKey(code), JSON.stringify(answers));
+  } catch {
+    // Depolama kapalıysa cevaplar yalnızca açık sayfada tutulur.
   }
 }
 

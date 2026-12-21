@@ -1,5 +1,11 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import {
+  act,
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from '@testing-library/react';
 import { ExitTicketStudentPad } from './ExitTicketStudentPad';
 import {
   createExitTicketSession,
@@ -11,9 +17,10 @@ import { EXIT_TICKET_TEMPLATES } from '../lib/exitTicketTemplates';
 describe('ExitTicketStudentPad', () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
   });
 
-  it('renders PIN and name inputs initially with local storage notice and no demo PIN hint', () => {
+  it('renders PIN and name inputs initially with an honest data notice and no demo PIN hint', () => {
     render(<ExitTicketStudentPad />);
 
     expect(screen.getByText('Çıkış Bileti Öğrenci Girişi')).toBeInTheDocument();
@@ -24,7 +31,7 @@ describe('ExitTicketStudentPad', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Bu veriler yalnızca bu cihazda \(tarayıcıda\) saklanır\./i,
+        /Adın ve cevapların yalnızca dersi yöneten öğretmene iletilir\./i,
       ),
     ).toBeInTheDocument();
     expect(
@@ -137,5 +144,87 @@ describe('ExitTicketStudentPad', () => {
     // Mehmet yanlış şık olan A şıkkını seçmiş olarak başlasın ya da simüle edilsin
     // Soru ekranında dağılım açık olduğu için doğru cevap yeşil görünür
     expect(screen.getByText(/Çözüm Adımı/i)).toBeInTheDocument();
+  });
+
+  describe('öğrencinin kendi cihazı (bulut oturumu)', () => {
+    const hiddenQuestions = [
+      { id: 'q1', orderIndex: 0, prompt: 'Birinci', options: ['1', '2', '3', '4'] },
+      { id: 'q2', orderIndex: 1, prompt: 'İkinci', options: ['5', '6', '7', '8'] },
+    ];
+    let cloud: Record<string, unknown>;
+    let respondOk: boolean;
+
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      respondOk = true;
+      cloud = {
+        id: 'cloud-1',
+        code: '482913',
+        title: 'Bulut Bileti',
+        grade: 6,
+        status: 'in_progress',
+        currentQuestionIndex: 0,
+        showDistribution: false,
+        questions: hiddenQuestions,
+        totalResponses: 0,
+      };
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (url: string) =>
+          url.includes('/respond')
+            ? new Response('{}', { status: respondOk ? 200 : 503 })
+            : new Response(JSON.stringify(cloud), { status: 200 }),
+        ),
+      );
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
+
+    const join = async () => {
+      render(<ExitTicketStudentPad />);
+      fireEvent.change(screen.getByLabelText(/Katılım Kodu/i), {
+        target: { value: '482913' },
+      });
+      fireEvent.change(screen.getByLabelText(/Adınız/i), {
+        target: { value: 'Deniz' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: /Derse Bağlan/i }));
+      expect(await screen.findByText(/Soru 1 \/ 2/i)).toBeInTheDocument();
+    };
+
+    it('cevabı gösterir ve oturum bitince gerçek puanı hesaplar', async () => {
+      await join();
+      fireEvent.click(screen.getAllByRole('button')[1]);
+      expect(
+        await screen.findByText(/Cevabın Alındı: B Şıkkı/i),
+      ).toBeInTheDocument();
+
+      cloud = {
+        ...cloud,
+        status: 'completed',
+        showDistribution: true,
+        questions: hiddenQuestions.map((q) => ({ ...q, correctIndex: 1 })),
+      };
+      await act(() => vi.advanceTimersByTimeAsync(4_100));
+
+      expect(await screen.findByText('Bilet Tamamlandı!')).toBeInTheDocument();
+      expect(screen.getByText(/%\s*50/)).toBeInTheDocument();
+    });
+
+    it('gönderim başarısızsa cevabı alınmış göstermez ve öğrenciyi uyarır', async () => {
+      respondOk = false;
+      await join();
+      fireEvent.click(screen.getAllByRole('button')[1]);
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        /Cevabın gönderilemedi/i,
+      );
+      await waitFor(() =>
+        expect(screen.queryByText(/Cevabın Alındı/i)).not.toBeInTheDocument(),
+      );
+    });
   });
 });
