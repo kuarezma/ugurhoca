@@ -278,10 +278,10 @@ export function HomeHeroSection({
   const topicsHref = `/icerikler?grade=${activeGrade}`;
 
   const isError = Boolean(user && summaryStatus === 'error');
+  // Yalnız oturum ipucu varken beklenir; aksi hâlde her ziyaretçide kart bir an
+  // iskelete dönüp geri geliyor ve sayfa zıplıyordu.
   const waitingForUser =
-    !user &&
-    summaryStatus !== 'error' &&
-    (summaryStatus === 'loading' || hasAuthHint === true);
+    !user && summaryStatus !== 'error' && hasAuthHint === true;
   const assignment = isError ? null : studentSummary?.primaryAssignment;
   const pendingCount = studentSummary?.activePendingCount ?? 0;
   const returnedAssignment = studentSummary?.returnedAssignment;
@@ -352,7 +352,7 @@ export function HomeHeroSection({
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,720px)_376px] lg:gap-6">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,720px)_376px] lg:items-stretch lg:gap-6">
           <div className="min-w-0 space-y-3.5">
             {!user && (
               <div className="space-y-2">
@@ -501,7 +501,7 @@ export function HomeHeroSection({
             )}
           </div>
 
-          <div className="space-y-3.5">
+          <div className="flex flex-col gap-3.5">
             <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
               <AccessLink
                 title="Konu anlatımları"
@@ -530,7 +530,7 @@ export function HomeHeroSection({
                 />
               )}
             </div>
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-2 gap-3.5 lg:max-h-72 lg:flex-1">
               <SafeLink
                 href="/oyunlar"
                 className="card-notebook-play flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center sm:min-h-[96px] sm:max-lg:flex-row sm:max-lg:gap-3 sm:max-lg:text-left lg:min-h-[176px]"

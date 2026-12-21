@@ -1,10 +1,5 @@
 export type LgsSubjectKey =
-  | 'turkce'
-  | 'matematik'
-  | 'fen'
-  | 'inkilap'
-  | 'din'
-  | 'ingilizce';
+  'turkce' | 'matematik' | 'fen' | 'inkilap' | 'din' | 'ingilizce';
 
 export type LgsSubjectInput = {
   correct: number;
@@ -54,6 +49,13 @@ export type YksScoreRow = {
 };
 
 export const yksScoreTypes: YksScoreType[] = ['TYT', 'SAY', 'EA', 'SOZ'];
+
+export const yksScoreTypeLabels: Record<YksScoreType, string> = {
+  TYT: 'TYT',
+  SAY: 'SAY',
+  EA: 'EA',
+  SOZ: 'SÖZ',
+};
 
 export const lgsSubjects: LgsSubjectMeta[] = [
   { key: 'turkce', label: 'Türkçe', questions: 20, coefficient: 4 },

@@ -471,7 +471,7 @@ export default function OdevlerPage({
       <div className="max-w-5xl mx-auto px-4 pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-24 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold mb-2 text-primary">
+            <h1 className="font-display text-3xl font-bold mb-2 text-primary">
               Önemli Ödevlerin
             </h1>
             <p className="text-secondary">

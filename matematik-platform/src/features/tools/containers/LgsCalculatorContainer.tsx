@@ -22,6 +22,7 @@ import {
 import { LGS_TARGET_PRESETS } from '@/components/ExamScoreCalculatorModal';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { LGS_CALCULATOR_TITLE, LGS_FAQS } from '../lgs-content';
+import { HydratedInput } from '@/components/ui/HydratedInput';
 
 export function LgsCalculatorContainer() {
   const [inputs, setInputs] = useState<LgsInputs>(createInitialLgsInputs());
@@ -51,7 +52,7 @@ export function LgsCalculatorContainer() {
         <div className="mb-6 flex items-center gap-2 text-xs font-semibold text-secondary">
           <Link
             href="/araclar"
-            className="hover:text-primary transition flex items-center gap-1"
+            className="hover:text-primary transition flex items-center gap-1 py-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Tüm Araçlar
@@ -65,11 +66,11 @@ export function LgsCalculatorContainer() {
         {/* Header Hero */}
         <div className="rounded-3xl border border-default bg-surface-1 dark:bg-slate-900/80 p-6 sm:p-8 backdrop-blur-md shadow-2xl mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white dark:text-white shadow-lg">
+            <div className="flex flex-[1_1_18rem] items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white dark:text-white shadow-lg">
                 <School className="h-6 w-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h1 className="text-xl sm:text-3xl font-black text-primary font-display">
                   {LGS_CALCULATOR_TITLE}
                 </h1>
@@ -136,7 +137,7 @@ export function LgsCalculatorContainer() {
                           <span className="mb-1 block text-xs font-semibold text-secondary min-[400px]:hidden">
                             Doğru
                           </span>
-                          <input
+                          <HydratedInput
                             type="number"
                             min={0}
                             max={sub.questions}
@@ -159,7 +160,7 @@ export function LgsCalculatorContainer() {
                           <span className="mb-1 block text-xs font-semibold text-secondary min-[400px]:hidden">
                             Yanlış
                           </span>
-                          <input
+                          <HydratedInput
                             type="number"
                             min={0}
                             max={sub.questions}
@@ -238,10 +239,10 @@ export function LgsCalculatorContainer() {
 
             {/* Target Presets Card */}
             <div className="rounded-3xl border border-default bg-surface-1 p-5 backdrop-blur-md">
-              <h3 className="text-xs font-bold text-primary mb-3 flex items-center gap-1.5">
+              <h2 className="font-display text-xs font-bold text-primary mb-3 flex items-center gap-1.5">
                 <Award className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
                 Örnek Lise Hedef Karşılaştırması
-              </h3>
+              </h2>
               <div className="space-y-2 text-xs">
                 {LGS_TARGET_PRESETS.slice(0, 4).map((preset) => {
                   const diff = result.estimatedScore - preset.score;

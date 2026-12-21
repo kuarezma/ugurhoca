@@ -27,7 +27,7 @@ export function ProgramStepTabs({
           }`}
         >
           <div className="text-xs font-bold uppercase tracking-[0.2em]">
-            Adim {item.id}
+            Adım {item.id}
           </div>
           <div className="mt-1 text-sm font-semibold">{item.title}</div>
         </button>

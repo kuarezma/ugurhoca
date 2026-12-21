@@ -181,12 +181,6 @@ export default function RootLayout({
             />
           </>
         ) : null}
-        <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
-        <link
-          rel="preconnect"
-          href="https://vitals.vercel-insights.com"
-          crossOrigin="anonymous"
-        />
       </head>
       <body>
         <a href="#ana-icerik" className="skip-link">

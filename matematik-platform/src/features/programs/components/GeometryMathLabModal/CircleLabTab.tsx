@@ -151,7 +151,7 @@ export function CircleLabTab({ isLight }: CircleLabTabProps) {
             step={1}
             value={angleDeg}
             onChange={(e) => setAngleDeg(Number(e.target.value))}
-            className="w-full accent-sky-500 cursor-pointer"
+            className="w-full accent-sky-700 dark:accent-sky-400 cursor-pointer"
             aria-label="Açı Derecesi"
           />
           <div className="flex flex-wrap gap-1.5 pt-2">

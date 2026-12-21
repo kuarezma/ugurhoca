@@ -95,7 +95,12 @@ function ContentsPageInner({
     useState<ContentDocument[]>(initialDocuments);
   const [searchTerm, setSearchTerm] = useState(searchFromUrl);
   const [debouncedSearch, setDebouncedSearch] = useState(searchFromUrl);
+  const appliedSearchRef = useRef(searchFromUrl);
   useEffect(() => {
+    // Yalnız adres değişince uygulanır; ilk açılışta çalışırsa sayfa hazır olur
+    // olmaz yazılan metni siler.
+    if (appliedSearchRef.current === searchFromUrl) return;
+    appliedSearchRef.current = searchFromUrl;
     // URL'den gelen q geciktirilmez; 300 ms fark boş durum düğmesini söküp ilk tıklamayı yutar.
     setSearchTerm(searchFromUrl);
     setDebouncedSearch(searchFromUrl);

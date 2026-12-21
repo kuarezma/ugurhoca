@@ -52,7 +52,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'cheatSheet',
       title: 'Hızlı Formül Cep Notu (LGS & YKS)',
-      description: 'Sınav öncesi 1 dakikalık son tekrar, tüm kritik MEB & ÖSYM formülleri ve yazdırılabilir A4 özeti.',
+      description:
+        'Sınav öncesi 1 dakikalık son tekrar, tüm kritik MEB & ÖSYM formülleri ve yazdırılabilir A4 özeti.',
       icon: BookMarked,
       gradient: 'from-brand-accent to-brand-accent',
       actionType: onOpenCheatSheet ? 'modal' : 'link',
@@ -64,7 +65,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'visualProofs',
       title: 'İnteraktif Görsel Formül İspatları',
-      description: 'Pisagor, iki kare farkı, sin²θ+cos²θ=1 ve Pascal üçgenini gözlerinle keşfet.',
+      description:
+        'Pisagor, iki kare farkı, sin²θ+cos²θ=1 ve Pascal üçgenini gözlerinle keşfet.',
       icon: Compass,
       gradient: 'from-brand-pink to-brand-pink',
       actionType: onOpenProofs ? 'modal' : 'link',
@@ -76,7 +78,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'graphVisualizer',
       title: 'Fonksiyon & Grafik Laboratuvarı',
-      description: 'Doğrusal fonksiyon, parabol ve birim çemberi anlık canlı grafik ve slider ile keşfet.',
+      description:
+        'Doğrusal fonksiyon, parabol ve birim çemberi anlık canlı grafik ve slider ile keşfet.',
       icon: Activity,
       gradient: 'from-brand-secondary to-brand-secondary',
       actionType: onOpenGraph ? 'modal' : 'link',
@@ -88,7 +91,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'flashcards',
       title: 'Formül & Bilgi Kartları',
-      description: 'LGS ve YKS için 3D çevrilebilir KaTeX formül kartlarıyla anında pratik yap.',
+      description:
+        'LGS ve YKS için 3D çevrilebilir KaTeX formül kartlarıyla anında pratik yap.',
       icon: BookOpen,
       gradient: 'from-brand-secondary to-brand-secondary',
       actionType: 'modal',
@@ -99,7 +103,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'speedDrill',
       title: '60 Saniye Formül Eşleştirme',
-      description: 'Zamana karşı kural ve KaTeX formüllerini aktif hatırlamayla eşleştir, serilik kazan.',
+      description:
+        'Zamana karşı kural ve KaTeX formüllerini aktif hatırlamayla eşleştir, serilik kazan.',
       icon: Zap,
       gradient: 'from-brand-accent to-brand-accent',
       actionType: onOpenSpeedDrill ? 'modal' : 'link',
@@ -111,7 +116,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'scratchpad',
       title: 'Karalama & İşlem Tahtası',
-      description: 'Serbest çizim ve hesaplama yapabileceğin dijital beyaz tahta.',
+      description:
+        'Serbest çizim ve hesaplama yapabileceğin dijital beyaz tahta.',
       icon: PenTool,
       gradient: 'from-brand-accent to-brand-accent',
       actionType: 'modal',
@@ -122,7 +128,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'pomodoro',
       title: 'Matematik Odak & Pomodoro',
-      description: '25/50 dk odaklanma zamanlayıcısı ile soru çözerken dikkatini en üst seviyede tut.',
+      description:
+        '25/50 dk odaklanma zamanlayıcısı ile soru çözerken dikkatini en üst seviyede tut.',
       icon: Sparkles,
       gradient: 'from-brand-danger to-brand-danger',
       actionType: onOpenPomodoro ? 'modal' : 'link',
@@ -134,7 +141,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'glossary',
       title: 'Matematik Kavram Sözlüğü',
-      description: 'Asal sayılardan türeve tüm LGS & YKS terimleri, KaTeX formülleri ve kritik tuzak uyarıları.',
+      description:
+        'Asal sayılardan türeve tüm LGS & YKS terimleri, KaTeX formülleri ve kritik tuzak uyarıları.',
       icon: BookOpen,
       gradient: 'from-brand-secondary to-brand-secondary',
       actionType: onOpenGlossary ? 'modal' : 'link',
@@ -146,7 +154,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'topicWeights',
       title: 'LGS & YKS Çıkmış Soru Dağılım Matrisi',
-      description: 'Son 5 yılın MEB & ÖSYM soru adetleri, konu ağırlıkları ve yüksek getirili kritik kazanımlar.',
+      description:
+        'Son 5 yılın MEB & ÖSYM soru adetleri, konu ağırlıkları ve yüksek getirili kritik kazanımlar.',
       icon: TrendingUp,
       gradient: 'from-brand-accent to-brand-accent',
       actionType: onOpenTopicWeights ? 'modal' : 'link',
@@ -158,7 +167,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'weeklyPlanner',
       title: 'A4 Masabaşı Haftalık Çalışma Çizelgesi',
-      description: 'Kişiselleştirilebilir gün gün soru hedefi, Pomodoro blokları ve mürekkep tasarruflu A4 çıktısı.',
+      description:
+        'Kişiselleştirilebilir gün gün soru hedefi, Pomodoro blokları ve mürekkep tasarruflu A4 çıktısı.',
       icon: Calendar,
       gradient: 'from-brand-primary to-brand-primary',
       actionType: onOpenWeeklyPlanner ? 'modal' : 'link',
@@ -170,7 +180,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'checklist',
       title: 'MEB Konu Takip Çizelgesi',
-      description: '5. sınıftan YKS\'ye tüm matematik kazanımlarını checklist ile adım adım takip et.',
+      description:
+        "5. sınıftan YKS'ye tüm matematik kazanımlarını checklist ile adım adım takip et.",
       icon: Target,
       gradient: 'from-brand-primary to-brand-primary',
       actionType: onOpenChecklist ? 'modal' : 'link',
@@ -182,7 +193,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'calculators',
       title: 'LGS & YKS Puan/Net Hesaplayıcı',
-      description: 'Doğru ve yanlışlarını gir, MEB/ÖSYM formülüyle anında net ve puanını öğren.',
+      description:
+        'Doğru ve yanlışlarını gir, MEB/ÖSYM formülüyle anında net ve puanını öğren.',
       icon: Target,
       gradient: 'from-brand-secondary to-brand-secondary',
       actionType: onOpenCalculator ? 'modal' : 'link',
@@ -194,7 +206,8 @@ export function HomeQuickToolsGrid({
     {
       id: 'games',
       title: 'Matematik Oyunları',
-      description: 'Hızlı işlem, aritmetik yarışlar ve refleks geliştirici mini oyunlar.',
+      description:
+        'Hızlı işlem, aritmetik yarışlar ve refleks geliştirici mini oyunlar.',
       icon: Gamepad2,
       gradient: 'from-brand-primary to-brand-primary',
       actionType: 'link',
@@ -206,7 +219,7 @@ export function HomeQuickToolsGrid({
 
   return (
     <section className="relative px-4 py-8 sm:py-10">
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-[1072px]">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-100 dark:border-indigo-500/20 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">
@@ -226,7 +239,8 @@ export function HomeQuickToolsGrid({
               isLight ? 'text-slate-600' : 'text-slate-400'
             }`}
           >
-            Formül ezberinden karalama tahtasına, tercih sihirbazlarından oyunlara kadar ihtiyacın olan her şey elinin altında.
+            Formül ezberinden karalama tahtasına, tercih sihirbazlarından
+            oyunlara kadar ihtiyacın olan her şey elinin altında.
           </p>
         </div>
 
@@ -288,14 +302,16 @@ export function HomeQuickToolsGrid({
                   <button
                     type="button"
                     onClick={tool.action}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none">
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                  >
                     <span>{tool.buttonLabel}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 ) : (
                   <SafeLink
                     href={tool.href || '/'}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none">
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                  >
                     <span>{tool.buttonLabel}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </SafeLink>

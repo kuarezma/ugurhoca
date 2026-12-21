@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { escapeEmailHtml } from '@/lib/email';
 import { createLogger } from '@/lib/logger';
 import { forgotPasswordSchema } from '@/lib/route-schemas';
 import { enforceRateLimit } from '@/lib/rate-limit';
@@ -122,7 +123,6 @@ export async function POST(request: Request) {
         // logdan görür; öğrenciye yine jenerik yanıt döner (hesap sızdırmama).
         log.warn(
           'RESEND_API_KEY tanımsız: şifre talebi admin e-postasına iletilemedi',
-          { studentName },
         );
       }
       if (resendApiKey) {
@@ -136,8 +136,8 @@ export async function POST(request: Request) {
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
                 <h2 style="color: #4f46e5; margin-top: 0;">Şifre Sıfırlama Talebi</h2>
-                <p><strong>Öğrenci:</strong> ${studentName}</p>
-                <p><strong>Sistem E-postası:</strong> ${targetEmail}</p>
+                <p><strong>Öğrenci:</strong> ${escapeEmailHtml(studentName)}</p>
+                <p><strong>Sistem E-postası:</strong> ${escapeEmailHtml(targetEmail)}</p>
                 ${studentId ? `<p><strong>Öğrenci ID:</strong> ${studentId}</p>` : ''}
                 <p>Öğrenciniz giriş şifresini unuttuğunu bildirdi. Admin panelinden tek tıkla öğrencinin şifresini sıfırlayabilirsiniz.</p>
                 <div style="margin-top: 24px;">
@@ -146,10 +146,7 @@ export async function POST(request: Request) {
               </div>
             `,
           });
-          log.info('Admin notified via Resend for password reset', {
-            studentName,
-            targetEmail,
-          });
+          log.info('Admin notified via Resend for password reset');
         } catch (mailErr) {
           log.warn('Resend notification failed', { error: String(mailErr) });
         }

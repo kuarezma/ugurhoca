@@ -135,7 +135,7 @@ export function ExamCountdownCard({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base sm:text-lg font-bold">
+              <h3 className="font-display text-base sm:text-lg font-bold">
                 {timeLeft.isCompleted
                   ? `${currentExam.title.replace("'ye Kalan Süre", '')} tamamlandı`
                   : currentExam.title}

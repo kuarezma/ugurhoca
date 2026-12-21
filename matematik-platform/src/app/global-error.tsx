@@ -29,7 +29,7 @@ export default function GlobalError({
       <body className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 antialiased">
         <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-4 text-center">
           <div className="max-w-md space-y-3">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
               Kritik bir hata oluştu
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400">

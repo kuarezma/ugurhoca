@@ -138,7 +138,7 @@ export function HomeWeeklyCurriculumSection({
 
   return (
     <section aria-labelledby="weekly-curriculum-heading" className="pb-5">
-      <div className="mx-auto max-w-6xl space-y-6">
+      <div className="mx-auto max-w-[1072px] space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-2 px-3 py-1 text-xs font-bold text-accent-fg">
@@ -165,7 +165,7 @@ export function HomeWeeklyCurriculumSection({
 
           <SafeLink
             href="/icerikler"
-            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-xs font-bold text-accent-fg transition-colors hover:text-primary sm:text-sm"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 py-1.5 text-xs font-bold text-accent-fg transition-colors hover:text-primary sm:text-sm"
           >
             <span>Tüm Müfredatı İncele</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4" />

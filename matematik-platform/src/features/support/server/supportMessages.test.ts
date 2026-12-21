@@ -1,6 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
+
+const { sendMock } = vi.hoisted(() => ({ sendMock: vi.fn() }));
+
+vi.mock('@/lib/env.server', () => ({ getResendApiKey: () => 're_test' }));
+vi.mock('resend', () => ({
+  Resend: class {
+    emails = { send: sendMock };
+  },
+}));
+
 import {
   recordSelfCopyForStudent,
+  sendSupportEmail,
   validateSupportAttachmentsOwnership,
 } from '@/features/support/server/supportMessages';
 
@@ -85,6 +96,24 @@ describe('supportMessages server helpers', () => {
           { isAdmin: true },
         ),
       ).toEqual({ ok: true });
+    });
+  });
+
+  describe('sendSupportEmail', () => {
+    it('escapes every student-controlled field in the teacher e-mail', async () => {
+      const link = '<a href="https://kotu.example">Admin paneli</a>';
+      await sendSupportEmail({
+        attachments: [{ kind: 'image', name: link, path: 'student-a/x.png' }],
+        sender_email: link,
+        sender_id: 'student-a',
+        sender_name: link,
+        text: `${link}\nikinci satır`,
+      });
+
+      const { html } = sendMock.mock.calls[0][0] as { html: string };
+      expect(html).not.toContain('kotu.example">');
+      expect(html.match(/&lt;a href=/g)).toHaveLength(4);
+      expect(html).toContain('<br/>ikinci satır');
     });
   });
 

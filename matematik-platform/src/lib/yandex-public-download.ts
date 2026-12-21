@@ -20,6 +20,7 @@ const CACHE_TTL_MS = 30 * 60 * 1000;
 
 type CacheEntry = { href: string; expiresAt: number };
 
+const MAX_CACHE_ENTRIES = 500;
 const resolvedUrlCache = new Map<string, CacheEntry>();
 const inFlightResolutions = new Map<string, Promise<string>>();
 
@@ -56,7 +57,13 @@ export async function resolveYandexPublicDownloadUrl(
   const resolution = (async () => {
     try {
       const href = await fetchResolvedUrl(url);
+      // Map ekleme sırasını korur; yeniden eklenen kayıt sona geçer, en eski düşer.
+      resolvedUrlCache.delete(url);
       resolvedUrlCache.set(url, { expiresAt: Date.now() + CACHE_TTL_MS, href });
+      if (resolvedUrlCache.size > MAX_CACHE_ENTRIES) {
+        const oldest = resolvedUrlCache.keys().next().value;
+        if (oldest !== undefined) resolvedUrlCache.delete(oldest);
+      }
       return href;
     } catch {
       // Süre doldu veya Yandex hata verdi: bayat bir önbellek girdisi varsa

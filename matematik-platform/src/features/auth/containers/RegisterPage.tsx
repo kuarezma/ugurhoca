@@ -298,7 +298,7 @@ export default function RegisterPage() {
                 placeholder="Örn: Ahmet Yılmaz"
                 value={formData.name}
                 onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
+                  setFormData((form) => ({ ...form, name: e.target.value }))
                 }
                 error={fieldErrors.name}
                 hint="Büyük/küçük harf fark etmez. Giriş için aynı ad soyadı kullanacaksın."
@@ -309,7 +309,7 @@ export default function RegisterPage() {
                 label="Sınıf düzeyi"
                 value={formData.grade}
                 onChange={(e) =>
-                  setFormData({ ...formData, grade: e.target.value })
+                  setFormData((form) => ({ ...form, grade: e.target.value }))
                 }
                 error={fieldErrors.grade}
                 leadingIcon={
@@ -336,7 +336,10 @@ export default function RegisterPage() {
                   placeholder="En az 6 karakter"
                   value={formData.password}
                   onChange={(e) =>
-                    setFormData({ ...formData, password: e.target.value })
+                    setFormData((form) => ({
+                      ...form,
+                      password: e.target.value,
+                    }))
                   }
                   error={fieldErrors.password}
                   required
@@ -379,7 +382,10 @@ export default function RegisterPage() {
                 placeholder="Şifreni tekrar yaz"
                 value={formData.confirmPassword}
                 onChange={(e) =>
-                  setFormData({ ...formData, confirmPassword: e.target.value })
+                  setFormData((form) => ({
+                    ...form,
+                    confirmPassword: e.target.value,
+                  }))
                 }
                 error={fieldErrors.confirmPassword}
                 required

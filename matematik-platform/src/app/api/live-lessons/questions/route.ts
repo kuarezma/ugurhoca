@@ -19,6 +19,15 @@ async function getAuthenticatedUser(request: Request) {
   return user;
 }
 
+function isHttpsUrl(value: string) {
+  if (value.length > 2048) return false;
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export async function GET(request: Request) {
   const ip = getClientIp(request);
   const rateLimit = await enforceRateLimit('live-questions-get', ip, {
@@ -113,7 +122,6 @@ export async function POST(request: Request) {
   const topic = body.topic?.trim();
   const questionText = body.question_text?.trim();
   const difficulty = body.difficulty?.trim() || 'Orta';
-  const studentName = body.student_name?.trim() || 'Öğrenci';
   const lessonId = body.lesson_id?.trim() || null;
   const imageUrl = body.image_url?.trim() || null;
 
@@ -131,12 +139,31 @@ export async function POST(request: Request) {
     );
   }
 
+  if (imageUrl && !isHttpsUrl(imageUrl)) {
+    return NextResponse.json(
+      {
+        error: 'Görsel bağlantısı https ile başlayan geçerli bir adres olmalı.',
+      },
+      { status: 400 },
+    );
+  }
+
   const allowedDifficulties = ['Kolay', 'Orta', 'Zor'];
   const finalDifficulty = allowedDifficulties.includes(difficulty)
     ? difficulty
     : 'Orta';
 
   const supabase = createServiceRoleClient();
+
+  // Ad istekten değil profilden okunur; aksi hâlde bir öğrenci, öğretmen
+  // ekranında başka bir öğrencinin adıyla görünebilir.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('name')
+    .eq('id', user.id)
+    .maybeSingle();
+  const studentName =
+    profile?.name?.trim() || body.student_name?.trim() || 'Öğrenci';
 
   const { data: inserted, error } = await supabase
     .from('live_lesson_questions')

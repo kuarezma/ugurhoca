@@ -55,7 +55,7 @@ export function ProgressChartsInner({
             className={`h-5 w-5 ${isLight ? 'text-blue-500' : 'text-blue-400'}`}
           />
           <h2
-            className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
+            className={`font-display text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
           >
             Haftalık Analiz
           </h2>
@@ -124,7 +124,7 @@ export function ProgressChartsInner({
             className={`h-5 w-5 ${isLight ? 'text-purple-500' : 'text-purple-400'}`}
           />
           <h2
-            className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
+            className={`font-display text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
           >
             Matematik Becerisi Ağı
           </h2>
@@ -198,7 +198,7 @@ export function ProgressChartsInner({
           <div className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-accent-success-ink" />
             <h2
-              className={`text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
+              className={`font-display text-lg font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}
             >
               Haftalık Çalışma Eğrisi
             </h2>

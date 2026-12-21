@@ -113,7 +113,7 @@ export default function ContentPreviewModal({
 
   const handlePrint = () => {
     if (previewDoc.file_url) {
-      window.open(previewDoc.file_url, '_blank');
+      window.open(previewDoc.file_url, '_blank', 'noopener');
     } else {
       window.print();
     }

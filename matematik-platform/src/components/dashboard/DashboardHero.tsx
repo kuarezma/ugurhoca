@@ -166,7 +166,7 @@ export default function DashboardHero({
                 <Sparkles className="h-4 w-4 text-accent-warning-ink" />
                 Öğrenci Günlük Merkez
               </div>
-              <h1 className="text-3xl font-black text-primary sm:text-4xl">
+              <h1 className="font-display text-3xl font-black text-primary sm:text-4xl">
                 Hoş geldin, {user.name?.split(' ')[0] || 'Öğrenci'}
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-secondary sm:text-base">
@@ -244,7 +244,7 @@ export default function DashboardHero({
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-tertiary">
                 {primaryTask.badge} • {primaryTask.meta}
               </p>
-              <h2 className="mt-3 text-2xl font-bold text-primary">
+              <h2 className="font-display mt-3 text-2xl font-bold text-primary">
                 {primaryTask.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-secondary">
@@ -261,7 +261,7 @@ export default function DashboardHero({
             </>
           ) : (
             <>
-              <h2 className="mt-3 text-2xl font-bold text-primary">
+              <h2 className="font-display mt-3 text-2xl font-bold text-primary">
                 Bugünü dengede götürüyorsun
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-secondary">

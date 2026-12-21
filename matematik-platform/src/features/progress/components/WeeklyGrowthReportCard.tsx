@@ -46,7 +46,10 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
 
     const totalMinutes = weekSessions.reduce((sum, s) => sum + s.duration, 0);
     const targetMinutes = goal?.target_duration || 180;
-    const progressPercent = Math.min(100, Math.round((totalMinutes / targetMinutes) * 100));
+    const progressPercent = Math.min(
+      100,
+      Math.round((totalMinutes / targetMinutes) * 100),
+    );
 
     return {
       totalMinutes,
@@ -90,7 +93,7 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
               </span>
             )}
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Harika Gidiyorsun, {studentName}! 🚀
           </h3>
           <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 max-w-lg leading-relaxed">
@@ -126,7 +129,10 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
             <Clock className="w-4 h-4 text-violet-500 dark:text-violet-400" />
           </div>
           <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-            {weekStats.totalMinutes} {' '}<span className="text-xs text-slate-500 dark:text-slate-400 font-normal">dk</span>
+            {weekStats.totalMinutes}{' '}
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+              dk
+            </span>
           </div>
           <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
@@ -136,7 +142,9 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 flex justify-between">
             <span>Hedef: {weekStats.targetMinutes} dk</span>
-            <span className="font-bold text-violet-700 dark:text-violet-300">%{weekStats.progressPercent}</span>
+            <span className="font-bold text-violet-700 dark:text-violet-300">
+              %{weekStats.progressPercent}
+            </span>
           </div>
         </div>
 
@@ -161,7 +169,10 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
             <Target className="w-4 h-4 text-amber-500 dark:text-amber-400" />
           </div>
           <div className="text-xl sm:text-2xl font-black text-amber-700 dark:text-amber-300">
-            {liveLessonsCount} {' '}<span className="text-xs text-slate-500 dark:text-slate-400 font-normal">oturum</span>
+            {liveLessonsCount}{' '}
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+              oturum
+            </span>
           </div>
           <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
             Katılınan canlı ders sayısı
@@ -175,7 +186,12 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
             <TrendingUp className="w-4 h-4 text-accent-success-ink dark:text-emerald-400" />
           </div>
           <div className="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-300">
-            {Math.round(weekStats.progressPercent * 0.7 + Math.min(30, streak * 5))}{' '} <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">XP</span>
+            {Math.round(
+              weekStats.progressPercent * 0.7 + Math.min(30, streak * 5),
+            )}{' '}
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+              XP
+            </span>
           </div>
           <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
             Haftalık düzenli çalışma puanı

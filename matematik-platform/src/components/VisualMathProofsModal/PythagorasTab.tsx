@@ -148,7 +148,7 @@ export function PythagorasTab() {
                 max="6"
                 value={pythA}
                 onChange={(e) => setPythA(parseInt(e.target.value))}
-                className="w-full accent-blue-500"
+                className="w-full accent-blue-700 dark:accent-blue-400"
               />
             </div>
 
@@ -165,7 +165,7 @@ export function PythagorasTab() {
                 max="6"
                 value={pythB}
                 onChange={(e) => setPythB(parseInt(e.target.value))}
-                className="w-full accent-emerald-500"
+                className="w-full accent-emerald-700 dark:accent-emerald-400"
               />
             </div>
 
@@ -181,7 +181,7 @@ export function PythagorasTab() {
                 max="100"
                 value={pythProgress}
                 onChange={(e) => setPythProgress(parseInt(e.target.value))}
-                className="w-full accent-amber-500"
+                className="w-full accent-amber-700 dark:accent-amber-400"
               />
             </div>
           </div>

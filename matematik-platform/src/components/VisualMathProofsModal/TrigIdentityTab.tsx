@@ -135,7 +135,7 @@ export function TrigIdentityTab() {
                 max="360"
                 value={trigAngle}
                 onChange={(e) => setTrigAngle(parseInt(e.target.value))}
-                className="w-full accent-cyan-400"
+                className="w-full accent-cyan-700 dark:accent-cyan-400"
               />
             </div>
 

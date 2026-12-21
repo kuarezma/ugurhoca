@@ -148,7 +148,7 @@ export function SlopeLabTab({ isLight }: SlopeLabTabProps) {
                 step={1}
                 value={x1}
                 onChange={(e) => setX1(Number(e.target.value))}
-                className="w-full accent-blue-500"
+                className="w-full accent-blue-700 dark:accent-blue-400"
                 aria-label="A noktası x"
               />
             </div>
@@ -161,7 +161,7 @@ export function SlopeLabTab({ isLight }: SlopeLabTabProps) {
                 step={1}
                 value={y1}
                 onChange={(e) => setY1(Number(e.target.value))}
-                className="w-full accent-blue-500"
+                className="w-full accent-blue-700 dark:accent-blue-400"
                 aria-label="A noktası y"
               />
             </div>
@@ -180,7 +180,7 @@ export function SlopeLabTab({ isLight }: SlopeLabTabProps) {
                 step={1}
                 value={x2}
                 onChange={(e) => setX2(Number(e.target.value))}
-                className="w-full accent-purple-500"
+                className="w-full accent-purple-700 dark:accent-purple-400"
                 aria-label="B noktası x"
               />
             </div>
@@ -193,7 +193,7 @@ export function SlopeLabTab({ isLight }: SlopeLabTabProps) {
                 step={1}
                 value={y2}
                 onChange={(e) => setY2(Number(e.target.value))}
-                className="w-full accent-purple-500"
+                className="w-full accent-purple-700 dark:accent-purple-400"
                 aria-label="B noktası y"
               />
             </div>

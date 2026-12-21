@@ -1,12 +1,12 @@
 import { getResendApiKey } from '@/lib/env.server';
 import { createLogger } from '@/lib/logger';
+import { SITE_URL } from '@/lib/site-metadata';
 
 const log = createLogger('email');
 
 const DEFAULT_FROM_ADDRESS =
-  process.env.RESEND_FROM_EMAIL || 'Uğur Hoca Platformu <onboarding@resend.dev>';
-const DEFAULT_PLATFORM_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ugurhoca.org';
+  process.env.RESEND_FROM_EMAIL ||
+  'Uğur Hoca Platformu <onboarding@resend.dev>';
 
 export function escapeEmailHtml(value: string): string {
   return value
@@ -40,14 +40,21 @@ export async function sendEmailNotification(
     .filter(Boolean);
 
   if (recipients.length === 0) {
-    return { delivered: false, skipped: true, error: 'Alıcı e-posta adresi belirtilmedi.' };
+    return {
+      delivered: false,
+      skipped: true,
+      error: 'Alıcı e-posta adresi belirtilmedi.',
+    };
   }
 
   if (!apiKey) {
-    log.info('RESEND_API_KEY tanımlı olmadığı için e-posta gönderimi atlandı.', {
-      subject: input.subject,
-      recipientCount: recipients.length,
-    });
+    log.info(
+      'RESEND_API_KEY tanımlı olmadığı için e-posta gönderimi atlandı.',
+      {
+        subject: input.subject,
+        recipientCount: recipients.length,
+      },
+    );
     return { delivered: false, skipped: true };
   }
 
@@ -107,7 +114,7 @@ export function buildAssignmentNotificationEmail(
     : null;
   const safeDueDate = input.dueDate ? escapeEmailHtml(input.dueDate) : null;
   const targetUrl = escapeEmailHtml(
-    `${(input.platformUrl || DEFAULT_PLATFORM_URL).replace(/\/$/, '')}/odevler`,
+    `${(input.platformUrl || SITE_URL).replace(/\/$/, '')}/odevler`,
   );
 
   return {
@@ -146,9 +153,7 @@ export function buildLiveLessonReminderEmail(
   const safeStudent = escapeEmailHtml(input.studentName || 'Öğrencimiz');
   const safeTitle = escapeEmailHtml(input.lessonTitle);
   const safeScheduledAt = escapeEmailHtml(input.scheduledAt);
-  const targetUrl = escapeEmailHtml(
-    input.roomUrl || `${DEFAULT_PLATFORM_URL.replace(/\/$/, '')}/canli-ders`,
-  );
+  const targetUrl = escapeEmailHtml(input.roomUrl || `${SITE_URL}/canli-ders`);
 
   return {
     subject: `Canlı Ders Hatırlatması: ${input.lessonTitle}`,

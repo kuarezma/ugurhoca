@@ -61,7 +61,9 @@ export function FloatingThemeToggle() {
     return null;
 
   return (
-    <div className="hidden md:block fixed bottom-5 left-5 z-[90]">
+    // Üst menüsü olan sayfada tema düğmesi zaten menüde durur (404 gibi yolu
+    // önceden bilinemeyen sayfalar için listeye ek olarak CSS ile gizlenir).
+    <div className="hidden md:block fixed bottom-5 left-5 z-[90] [body:has(.site-nav-panel)_&]:hidden">
       <ThemeToggle compact className="shadow-lg backdrop-blur-lg" />
     </div>
   );

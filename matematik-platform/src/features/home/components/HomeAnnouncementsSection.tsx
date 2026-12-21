@@ -26,10 +26,10 @@ export function HomeAnnouncementsSection({
 
   return (
     <section className="px-4 pt-2 pb-3 sm:py-6">
-      <div className="max-w-6xl mx-auto light-section light:p-5 light:sm:p-6">
+      <div className="max-w-[1072px] mx-auto light-section light:p-5 light:sm:p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-lg sm:text-2xl font-bold text-primary">
+            <h2 className="font-display text-lg sm:text-2xl font-bold text-primary">
               Haberler
             </h2>
             <p className="text-sm text-secondary">
@@ -98,7 +98,7 @@ export function HomeAnnouncementsSection({
                       month: 'short',
                     })}
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold line-clamp-2 mb-1 sm:mb-2 text-primary">
+                  <h3 className="font-display text-sm sm:text-base font-bold line-clamp-2 mb-1 sm:mb-2 text-primary">
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm line-clamp-2 text-secondary">

@@ -35,7 +35,7 @@ export default function ProfileNotificationsPanel({
       className="fixed left-4 right-4 top-14 z-50 max-h-96 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-2xl sm:left-auto sm:right-4 sm:w-80"
     >
       <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 p-4">
-        <h3 className="font-bold text-slate-900 dark:text-white">
+        <h3 className="font-display font-bold text-slate-900 dark:text-white">
           Bildirimler
         </h3>
         <span className="text-xs text-slate-500 dark:text-slate-400">

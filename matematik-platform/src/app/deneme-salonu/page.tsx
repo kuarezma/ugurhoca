@@ -13,10 +13,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function DenemeSalonuPage() {
   return (
     <div className="min-h-screen page-surface text-primary">
-      <SitePageNavigation
-        accountHref="/kayit"
-        accountLabel="Ücretsiz Kayıt Ol"
-      />
+      <SitePageNavigation />
 
       <main className="px-4 pb-8 pt-24 sm:px-6 sm:pb-12 sm:pt-28">
         <div className="max-w-4xl mx-auto">

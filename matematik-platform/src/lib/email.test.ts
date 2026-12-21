@@ -35,13 +35,12 @@ describe('email notification service', () => {
       assignmentTitle: 'Çarpanlar & Katlar',
       dueDate: '2026-10-20',
       description: 'Sayfa 12-15 arası çözülecek.',
-      platformUrl: 'https://www.ugurhoca.org',
     });
 
     expect(email.subject).toBe('Yeni Ödev Atandı: Çarpanlar & Katlar');
     expect(email.html).toContain('Ali &lt;Admin&gt;');
     expect(email.html).toContain('Çarpanlar &amp; Katlar');
-    expect(email.html).toContain('https://www.ugurhoca.org/odevler');
+    expect(email.html).toContain('https://www.ugurhoca.com/odevler');
   });
 
   it('builds live lesson reminder email', () => {
@@ -69,7 +68,9 @@ describe('email notification service', () => {
 
   it('delivers email via Resend API when RESEND_API_KEY is configured', async () => {
     getResendApiKeyMock.mockReturnValue('re_test_key');
-    const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
 
     const result = await sendEmailNotification({

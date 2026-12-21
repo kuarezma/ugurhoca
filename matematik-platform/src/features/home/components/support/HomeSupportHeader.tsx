@@ -15,21 +15,15 @@ export function HomeSupportHeader({ user }: HomeSupportHeaderProps) {
           <MessageSquareText className="w-4 h-4" />
           Uğur Hoca'ya Yaz
         </div>
-        <h2
-          className="text-2xl sm:text-3xl font-bold mb-2 light:text-slate-900 dark:text-white"
-        >
+        <h2 className="font-display text-2xl sm:text-3xl font-bold mb-2 light:text-slate-900 dark:text-white">
           Sorunu yaz, belge veya resim ekle
         </h2>
-        <p
-          className="text-sm sm:text-base light:text-slate-600 dark:text-slate-400"
-        >
+        <p className="text-sm sm:text-base light:text-slate-600 dark:text-slate-400">
           Mesajın ve eklerin doğrudan bana bildirim olarak gelir.
         </p>
       </div>
       {user && !user.isAdmin && (
-        <div
-          className="flex items-center gap-2 text-xs light:text-slate-600 dark:text-slate-400"
-        >
+        <div className="flex items-center gap-2 text-xs light:text-slate-600 dark:text-slate-400">
           <Paperclip className="w-4 h-4" />
           PDF, resim ve kısa not gönderebilirsin
         </div>

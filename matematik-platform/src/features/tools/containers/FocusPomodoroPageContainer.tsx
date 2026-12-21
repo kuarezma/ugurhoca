@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Timer,
   Play,
@@ -18,22 +18,22 @@ import {
   BookOpen,
   Headphones,
   Bell,
-} from "lucide-react";
-import { SafeLink } from "@/components/SafeLink";
-import { useTheme } from "@/components/ThemeProvider";
-import { HomeNavbar } from "@/features/home/components/HomeNavbar";
-import { HomeFooter } from "@/features/home/components/HomeFooter";
-import { gameAudio } from "@/features/games/utils/gameAudio";
-import { useGameSoundMute } from "@/features/games/hooks/useGameSoundMute";
+} from 'lucide-react';
+import { SafeLink } from '@/components/SafeLink';
+import { useTheme } from '@/components/ThemeProvider';
+import { HomeNavbar } from '@/features/home/components/HomeNavbar';
+import { HomeFooter } from '@/features/home/components/HomeFooter';
+import { gameAudio } from '@/features/games/utils/gameAudio';
+import { useGameSoundMute } from '@/features/games/hooks/useGameSoundMute';
 import {
   ambientAudio,
   AMBIENT_SOUND_OPTIONS,
   type AmbientSoundType,
-} from "@/features/games/utils/ambientAudio";
-import { getCurrentUserProfile, signOutClient } from "@/lib/auth-client";
-import type { AppUser } from "@/types";
+} from '@/features/games/utils/ambientAudio';
+import { getCurrentUserProfile, signOutClient } from '@/lib/auth-client';
+import type { AppUser } from '@/types';
 
-type TimerMode = "focus25" | "focus50" | "break5" | "break10";
+type TimerMode = 'focus25' | 'focus50' | 'break5' | 'break10';
 
 const MODE_DURATIONS: Record<TimerMode, number> = {
   focus25: 25 * 60,
@@ -42,34 +42,53 @@ const MODE_DURATIONS: Record<TimerMode, number> = {
   break10: 10 * 60,
 };
 
-const MODE_LABELS: Record<TimerMode, { title: string; subtitle: string; icon: typeof Brain }> = {
-  focus25: { title: "25 Dk Standart Odak", subtitle: "Hızlı soru çözümü ve konu tekrarı", icon: Brain },
-  focus50: { title: "50 Dk Derin Odak", subtitle: "LGS / YKS deneme sınavı ve karmaşık problemler", icon: Flame },
-  break5: { title: "5 Dk Kısa Mola", subtitle: "Su iç, gözlerini dinlendir, derin nefes al", icon: Coffee },
-  break10: { title: "10 Dk Uzun Mola", subtitle: "Ayağa kalk, hafif esneme hareketleri yap", icon: Coffee },
+const MODE_LABELS: Record<
+  TimerMode,
+  { title: string; subtitle: string; icon: typeof Brain }
+> = {
+  focus25: {
+    title: '25 Dk Standart Odak',
+    subtitle: 'Hızlı soru çözümü ve konu tekrarı',
+    icon: Brain,
+  },
+  focus50: {
+    title: '50 Dk Derin Odak',
+    subtitle: 'LGS / YKS deneme sınavı ve karmaşık problemler',
+    icon: Flame,
+  },
+  break5: {
+    title: '5 Dk Kısa Mola',
+    subtitle: 'Su iç, gözlerini dinlendir, derin nefes al',
+    icon: Coffee,
+  },
+  break10: {
+    title: '10 Dk Uzun Mola',
+    subtitle: 'Ayağa kalk, hafif esneme hareketleri yap',
+    icon: Coffee,
+  },
 };
 
 export function FocusPomodoroPageContainer() {
   const router = useRouter();
   const { theme } = useTheme();
-  const isLight = theme === "light";
+  const isLight = theme === 'light';
 
   const [user, setUser] = useState<AppUser | null>(null);
   const { isMuted, toggleMute, setMuted } = useGameSoundMute();
   const soundEnabled = !isMuted;
 
-  const [mode, setMode] = useState<TimerMode>("focus25");
+  const [mode, setMode] = useState<TimerMode>('focus25');
   const [timeLeft, setTimeLeft] = useState(MODE_DURATIONS.focus25);
   const [isRunning, setIsRunning] = useState(false);
   const [completedSessions, setCompletedSessions] = useState(0);
-  const [ambientSound, setAmbientSound] = useState<AmbientSoundType>("none");
+  const [ambientSound, setAmbientSound] = useState<AmbientSoundType>('none');
   const [ambientVolume, setAmbientVolume] = useState<number>(0.4);
-  const [sessionGoal, setSessionGoal] = useState("");
+  const [sessionGoal, setSessionGoal] = useState('');
   const [testChimePlaying, setTestChimePlaying] = useState(false);
 
   const timerRef = useRef<number | null>(null);
   const endTimeRef = useRef<number | null>(null);
-  const originalTitleRef = useRef<string>("");
+  const originalTitleRef = useRef<string>('');
   const timeLeftRef = useRef(timeLeft);
 
   useEffect(() => {
@@ -87,7 +106,7 @@ export function FocusPomodoroPageContainer() {
   const handleLogout = async () => {
     await signOutClient();
     setUser(null);
-    router.push("/");
+    router.push('/');
   };
 
   useEffect(() => {
@@ -97,20 +116,20 @@ export function FocusPomodoroPageContainer() {
   const totalDuration = MODE_DURATIONS[mode];
   const progressPercent = ((totalDuration - timeLeft) / totalDuration) * 100;
 
-  const isBreak = mode.startsWith("break");
+  const isBreak = mode.startsWith('break');
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
-  const timeString = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 
   // Sayacı çalıştırma ve sekme başlığı senkronizasyonu
   useEffect(() => {
-    if (typeof document !== "undefined" && !originalTitleRef.current) {
+    if (typeof document !== 'undefined' && !originalTitleRef.current) {
       originalTitleRef.current = document.title;
     }
 
     if (!isRunning) {
       if (timerRef.current) clearInterval(timerRef.current);
-      if (typeof document !== "undefined" && originalTitleRef.current) {
+      if (typeof document !== 'undefined' && originalTitleRef.current) {
         document.title = originalTitleRef.current;
       }
       return;
@@ -119,10 +138,12 @@ export function FocusPomodoroPageContainer() {
     const initialTime = timeLeftRef.current;
     endTimeRef.current = Date.now() + initialTime * 1000;
 
-    if (typeof document !== "undefined") {
-      const emoji = isBreak ? "☕" : "🍅";
-      const m = Math.floor(initialTime / 60).toString().padStart(2, "0");
-      const s = (initialTime % 60).toString().padStart(2, "0");
+    if (typeof document !== 'undefined') {
+      const emoji = isBreak ? '☕' : '🍅';
+      const m = Math.floor(initialTime / 60)
+        .toString()
+        .padStart(2, '0');
+      const s = (initialTime % 60).toString().padStart(2, '0');
       document.title = `${emoji} ${m}:${s} - Odak | Uğur Hoca`;
     }
 
@@ -133,11 +154,11 @@ export function FocusPomodoroPageContainer() {
 
       setTimeLeft(nextTime);
 
-      if (typeof document !== "undefined") {
+      if (typeof document !== 'undefined') {
         const currentMins = Math.floor(nextTime / 60);
         const currentSecs = nextTime % 60;
-        const formatted = `${currentMins.toString().padStart(2, "0")}:${currentSecs.toString().padStart(2, "0")}`;
-        const emoji = isBreak ? "☕" : "🍅";
+        const formatted = `${currentMins.toString().padStart(2, '0')}:${currentSecs.toString().padStart(2, '0')}`;
+        const emoji = isBreak ? '☕' : '🍅';
         document.title = `${emoji} ${formatted} - Odak | Uğur Hoca`;
       }
 
@@ -146,14 +167,17 @@ export function FocusPomodoroPageContainer() {
         if (soundEnabled) {
           gameAudio.playPomodoroBell();
         }
-        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        if (
+          typeof navigator !== 'undefined' &&
+          typeof navigator.vibrate === 'function'
+        ) {
           try {
             navigator.vibrate([200, 100, 200]);
           } catch {
             // Sessizce devam et
           }
         }
-        if (mode.startsWith("focus")) {
+        if (mode.startsWith('focus')) {
           setCompletedSessions((c) => c + 1);
         }
       }
@@ -161,7 +185,7 @@ export function FocusPomodoroPageContainer() {
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
-      if (typeof document !== "undefined" && originalTitleRef.current) {
+      if (typeof document !== 'undefined' && originalTitleRef.current) {
         document.title = originalTitleRef.current;
       }
     };
@@ -178,7 +202,7 @@ export function FocusPomodoroPageContainer() {
   useEffect(() => {
     if (isMuted) {
       ambientAudio.stop();
-    } else if (ambientSound !== "none") {
+    } else if (ambientSound !== 'none') {
       ambientAudio.play(ambientSound, ambientVolume);
     }
   }, [isMuted, ambientSound, ambientVolume]);
@@ -207,10 +231,10 @@ export function FocusPomodoroPageContainer() {
     void ambientAudio.resume();
 
     // Aynı sese tekrar tıklandıysa kapat
-    const nextType: AmbientSoundType = ambientSound === type ? "none" : type;
+    const nextType: AmbientSoundType = ambientSound === type ? 'none' : type;
     setAmbientSound(nextType);
 
-    if (nextType === "none") {
+    if (nextType === 'none') {
       ambientAudio.stop();
       return;
     }
@@ -243,7 +267,7 @@ export function FocusPomodoroPageContainer() {
   return (
     <div
       className={`page-surface min-h-screen transition-colors duration-300 ${
-        isLight ? "bg-slate-50 text-slate-900" : "dark:bg-slate-950 text-white"
+        isLight ? 'bg-slate-50 text-slate-900' : 'dark:bg-slate-950 text-white'
       }`}
     >
       <HomeNavbar user={user} onLogout={handleLogout} />
@@ -255,8 +279,8 @@ export function FocusPomodoroPageContainer() {
             href="/"
             className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 border ${
               isLight
-                ? "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-sm"
-                : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+                ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-sm'
+                : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
             }`}
           >
             <ArrowLeft className="h-4 w-4" />
@@ -284,17 +308,18 @@ export function FocusPomodoroPageContainer() {
               </div>
               <h1
                 className={`font-display text-2xl sm:text-4xl font-extrabold tracking-tight ${
-                  isLight ? "text-slate-900" : "text-white"
+                  isLight ? 'text-slate-900' : 'text-white'
                 }`}
               >
                 Matematik Odak Sayacı
               </h1>
               <p
                 className={`max-w-2xl text-xs sm:text-base leading-relaxed ${
-                  isLight ? "text-slate-600" : "text-slate-300"
+                  isLight ? 'text-slate-600' : 'text-slate-300'
                 }`}
               >
-                25 veya 50 dakikalık kesintisiz çalışma bloklarıyla dikkatini topla, arka plan ambiyans sesleriyle çalışma verimini katla.
+                25 veya 50 dakikalık kesintisiz çalışma bloklarıyla dikkatini
+                topla, arka plan ambiyans sesleriyle çalışma verimini katla.
               </p>
             </div>
 
@@ -306,25 +331,27 @@ export function FocusPomodoroPageContainer() {
                 aria-label="Zil Sesini Test Et"
                 className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition-all hover:scale-105 active:scale-95 ${
                   testChimePlaying
-                    ? "border-amber-500 bg-amber-500/20 text-amber-600 dark:text-amber-400"
+                    ? 'border-amber-500 bg-amber-500/20 text-amber-600 dark:text-amber-400'
                     : isLight
-                      ? "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                      : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                      ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
-                <Bell className={`h-4 w-4 ${testChimePlaying ? "animate-bounce text-amber-500" : "text-indigo-500"}`} />
-                <span>{testChimePlaying ? "Çalıyor..." : "Zili Test Et"}</span>
+                <Bell
+                  className={`h-4 w-4 ${testChimePlaying ? 'animate-bounce text-amber-500' : 'text-indigo-500'}`}
+                />
+                <span>{testChimePlaying ? 'Çalıyor...' : 'Zili Test Et'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={toggleMute}
-                title={soundEnabled ? "Sesi Kapat" : "Sesi Aç"}
-                aria-label={soundEnabled ? "Sesi Kapat" : "Sesi Aç"}
+                title={soundEnabled ? 'Sesi Kapat' : 'Sesi Aç'}
+                aria-label={soundEnabled ? 'Sesi Kapat' : 'Sesi Aç'}
                 className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition-colors ${
                   isLight
-                    ? "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                    ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
                 {soundEnabled ? (
@@ -349,17 +376,17 @@ export function FocusPomodoroPageContainer() {
           <div
             className={`lg:col-span-2 overflow-hidden rounded-3xl border p-6 sm:p-10 transition-all duration-300 ${
               isLight
-                ? "border-slate-200/90 bg-white shadow-bento"
-                : "border-white/10 bg-slate-900/90 shadow-2xl backdrop-blur-xl"
+                ? 'border-slate-200/90 bg-white shadow-bento'
+                : 'border-white/10 bg-slate-900/90 shadow-2xl backdrop-blur-xl'
             }`}
           >
             {/* Mod Seçici Butonları */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
               {[
-                { id: "focus25", label: "🎯 25 Dk Odak" },
-                { id: "focus50", label: "🔥 50 Dk Derin Odak" },
-                { id: "break5", label: "☕ 5 Dk Mola" },
-                { id: "break10", label: "🌴 10 Dk Uzun Mola" },
+                { id: 'focus25', label: '🎯 25 Dk Odak' },
+                { id: 'focus50', label: '🔥 50 Dk Derin Odak' },
+                { id: 'break5', label: '☕ 5 Dk Mola' },
+                { id: 'break10', label: '🌴 10 Dk Uzun Mola' },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -371,8 +398,8 @@ export function FocusPomodoroPageContainer() {
                         ? 'border-brand-primary bg-tone-success-bg text-tone-success-fg dark:text-brand-primary-soft shadow-sm'
                         : 'border-brand-primary bg-tone-success-bg text-tone-success-fg dark:text-brand-primary-soft shadow-sm'
                       : isLight
-                        ? "border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-slate-100"
-                        : "border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                        ? 'border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-slate-100'
+                        : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {m.label}
@@ -385,12 +412,12 @@ export function FocusPomodoroPageContainer() {
               <div
                 className={`text-6xl sm:text-8xl font-black font-mono tracking-tight select-none transition-colors ${
                   isBreak
-                    ? "text-accent-success-ink"
+                    ? 'text-accent-success-ink'
                     : isRunning
-                      ? "text-rose-500 animate-pulse"
+                      ? 'text-rose-500 animate-pulse'
                       : isLight
-                        ? "text-slate-900"
-                        : "text-white"
+                        ? 'text-slate-900'
+                        : 'text-white'
                 }`}
               >
                 {timeString}
@@ -401,7 +428,7 @@ export function FocusPomodoroPageContainer() {
                 <div
                   className={`h-full transition-all duration-1000 rounded-full ${
                     isBreak
-                      ? "bg-gradient-to-r from-emerald-500 to-teal-400"
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
                       : 'bg-brand-danger'
                   }`}
                   style={{ width: `${progressPercent}%` }}
@@ -409,7 +436,11 @@ export function FocusPomodoroPageContainer() {
               </div>
 
               <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                {isBreak ? (<Coffee className="h-4 w-4 text-accent-success-ink" /> ): (<Brain className="h-4 w-4 text-rose-400" />)}
+                {isBreak ? (
+                  <Coffee className="h-4 w-4 text-accent-success-ink" />
+                ) : (
+                  <Brain className="h-4 w-4 text-rose-400" />
+                )}
                 <span>{MODE_LABELS[mode].subtitle}</span>
               </div>
             </div>
@@ -425,8 +456,8 @@ export function FocusPomodoroPageContainer() {
                   placeholder="Bu seansta neye odaklanıyorsun? (Örn: LGS Çarpanlar 20 Soru)"
                   className={`w-full rounded-2xl border pl-10 pr-4 py-2.5 text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-rose-500/50 ${
                     isLight
-                      ? "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
-                      : "border-white/10 bg-white/5 text-white placeholder:text-slate-500"
+                      ? 'border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400'
+                      : 'border-white/10 bg-white/5 text-white placeholder:text-slate-500'
                   }`}
                 />
               </div>
@@ -453,7 +484,9 @@ export function FocusPomodoroPageContainer() {
                 ) : (
                   <>
                     <Play className="h-5 w-5 fill-current" />
-                    <span>{timeLeft < totalDuration ? "Devam Et" : "Başlat"}</span>
+                    <span>
+                      {timeLeft < totalDuration ? 'Devam Et' : 'Başlat'}
+                    </span>
                   </>
                 )}
               </button>
@@ -465,8 +498,8 @@ export function FocusPomodoroPageContainer() {
                 aria-label="Sayacı Sıfırla"
                 className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95 ${
                   isLight
-                    ? "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
-                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                    ? 'border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
                 <RotateCcw className="h-5 w-5" />
@@ -480,7 +513,9 @@ export function FocusPomodoroPageContainer() {
             {/* Seans İstatistiği */}
             <div
               className={`rounded-3xl border p-5 transition-all ${
-                isLight ? "border-slate-200/90 bg-white shadow-bento" : "border-white/10 bg-slate-900/90"
+                isLight
+                  ? 'border-slate-200/90 bg-white shadow-bento'
+                  : 'border-white/10 bg-slate-900/90'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -489,10 +524,12 @@ export function FocusPomodoroPageContainer() {
                     <Flame className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                       Tamamlanan Seanslar
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Bugünkü odak blokların</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Bugünkü odak blokların
+                    </p>
                   </div>
                 </div>
                 <span className="text-2xl font-black text-amber-500">
@@ -500,31 +537,35 @@ export function FocusPomodoroPageContainer() {
                 </span>
               </div>
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Her 4 odak seansından sonra 10-15 dakikalık uzun bir mola vermeyi unutma!
+                Her 4 odak seansından sonra 10-15 dakikalık uzun bir mola
+                vermeyi unutma!
               </p>
             </div>
 
             {/* Arka Plan Ambiyans Sesleri */}
             <div
               className={`rounded-3xl border p-5 transition-all ${
-                isLight ? "border-slate-200/90 bg-white shadow-bento" : "border-white/10 bg-slate-900/90"
+                isLight
+                  ? 'border-slate-200/90 bg-white shadow-bento'
+                  : 'border-white/10 bg-slate-900/90'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Headphones className="h-4 w-4 text-indigo-500" />
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                     Arka Plan Ambiyans Sesi
                   </h3>
                 </div>
-                {ambientSound !== "none" && (
+                {ambientSound !== 'none' && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-accent-success-ink dark:text-emerald-400 animate-pulse">
                     Çalıyor
                   </span>
                 )}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-                Doğal ses dalgalarıyla dikkatini topla (Durdurmak için seçili karta tekrar dokun):
+                Doğal ses dalgalarıyla dikkatini topla (Durdurmak için seçili
+                karta tekrar dokun):
               </p>
               <div className="grid grid-cols-2 gap-2 mb-4">
                 {AMBIENT_SOUND_OPTIONS.map((snd) => {
@@ -538,15 +579,15 @@ export function FocusPomodoroPageContainer() {
                         isSelected
                           ? 'border-brand-primary bg-tone-success-bg dark:bg-brand-primary/20 text-tone-success-fg dark:text-brand-primary-soft shadow-sm ring-1 ring-brand-primary/50'
                           : isLight
-                            ? "border-slate-200 bg-slate-50/80 text-slate-600 hover:bg-slate-100 hover:border-slate-300"
-                            : "border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                            ? 'border-slate-200 bg-slate-50/80 text-slate-600 hover:bg-slate-100 hover:border-slate-300'
+                            : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
                       }`}
                     >
                       <div className="flex items-center gap-2 truncate">
                         <span className="text-base">{snd.icon}</span>
                         <span className="truncate">{snd.name}</span>
                       </div>
-                      {isSelected && snd.id !== "none" && (
+                      {isSelected && snd.id !== 'none' && (
                         <span className="h-2 w-2 rounded-full bg-indigo-500 animate-ping" />
                       )}
                     </button>
@@ -555,7 +596,7 @@ export function FocusPomodoroPageContainer() {
               </div>
 
               {/* Ses Düzeyi Kaydırıcı */}
-              {ambientSound !== "none" && (
+              {ambientSound !== 'none' && (
                 <div className="rounded-2xl border p-3 bg-slate-50/50 dark:bg-white/5 border-slate-200/80 dark:border-white/10">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                     <span className="flex items-center gap-1.5">
@@ -583,27 +624,36 @@ export function FocusPomodoroPageContainer() {
             {/* Odak İpuçları */}
             <div
               className={`rounded-3xl border p-5 transition-all ${
-                isLight ? "border-slate-200/90 bg-white shadow-bento" : "border-white/10 bg-slate-900/90"
+                isLight
+                  ? 'border-slate-200/90 bg-white shadow-bento'
+                  : 'border-white/10 bg-slate-900/90'
               }`}
             >
               <div className="flex items-center gap-2 mb-3">
                 <BookOpen className="h-4 w-4 text-accent-success-ink" />
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                   Matematik Çalışma Taktikleri
                 </h3>
               </div>
               <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-accent-success-ink shrink-0 mt-0.5" />
-                  <span>Telefonunu sessize alıp çalışma masasından uzağa koy.</span>
+                  <span>
+                    Telefonunu sessize alıp çalışma masasından uzağa koy.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-accent-success-ink shrink-0 mt-0.5" />
-                  <span>Yanına mutlaka bir bardak su ve karalama kağıdı al.</span>
+                  <span>
+                    Yanına mutlaka bir bardak su ve karalama kağıdı al.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-accent-success-ink shrink-0 mt-0.5" />
-                  <span>Takıldığın soruda 3 dakikadan fazla durma; turlama tekniğini uygula.</span>
+                  <span>
+                    Takıldığın soruda 3 dakikadan fazla durma; turlama tekniğini
+                    uygula.
+                  </span>
                 </li>
               </ul>
             </div>

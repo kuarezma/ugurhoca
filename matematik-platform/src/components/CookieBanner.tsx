@@ -86,7 +86,7 @@ export default function CookieBanner() {
               ’nı inceleyebilirsin.
             </p>
 
-            <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5em),1fr))] gap-2 text-sm">
+            <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9em),1fr))] gap-2 text-sm">
               <button
                 type="button"
                 onClick={() => persist('rejected')}

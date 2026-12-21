@@ -5,6 +5,19 @@ import { isIP } from 'node:net';
 
 const IMAGE_FETCH_TIMEOUT_MS = 7_000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+// SVG bilinçli olarak yok: bu yanıt sitenin kendi origin'inden sunulur ve
+// doğrudan açılan bir SVG içindeki script ugurhoca.com yetkisiyle çalışırdı.
+const ALLOWED_IMAGE_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+  'image/bmp',
+  'image/x-icon',
+  'image/vnd.microsoft.icon',
+]);
 const DEFAULT_IMAGE_PROXY_ALLOWED_HOSTS = [
   'drive.google.com',
   '.googleusercontent.com',
@@ -44,13 +57,19 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Invalid url' }, { status: 400 });
   }
   if (!['http:', 'https:'].includes(parsed.protocol)) {
-    return NextResponse.json({ error: 'Invalid url protocol' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Invalid url protocol' },
+      { status: 400 },
+    );
   }
   if (isPrivateOrLocalHost(parsed.hostname)) {
     return NextResponse.json({ error: 'Blocked hostname' }, { status: 400 });
   }
   if (!isAllowedRemoteHost(parsed.hostname, getAllowedImageProxyHosts())) {
-    return NextResponse.json({ error: 'Hostname is not allowlisted' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Hostname is not allowlisted' },
+      { status: 400 },
+    );
   }
 
   let fetchUrl = parsed.toString();
@@ -71,24 +90,38 @@ export async function GET(request: Request) {
         signal: AbortSignal.timeout(IMAGE_FETCH_TIMEOUT_MS),
         headers: {
           'User-Agent': 'Mozilla/5.0',
-          'Accept': 'image/*,*/*;q=0.8',
+          Accept: 'image/*,*/*;q=0.8',
         },
       });
 
       if ([301, 302, 303, 307, 308].includes(res.status)) {
         const location = res.headers.get('location');
         if (!location) {
-          return NextResponse.json({ error: 'Redirect without location' }, { status: 400 });
+          return NextResponse.json(
+            { error: 'Redirect without location' },
+            { status: 400 },
+          );
         }
         const nextUrl = new URL(location, currentUrl);
         if (!['http:', 'https:'].includes(nextUrl.protocol)) {
-          return NextResponse.json({ error: 'Invalid redirect protocol' }, { status: 400 });
+          return NextResponse.json(
+            { error: 'Invalid redirect protocol' },
+            { status: 400 },
+          );
         }
         if (isPrivateOrLocalHost(nextUrl.hostname)) {
-          return NextResponse.json({ error: 'Blocked redirect hostname' }, { status: 400 });
+          return NextResponse.json(
+            { error: 'Blocked redirect hostname' },
+            { status: 400 },
+          );
         }
-        if (!isAllowedRemoteHost(nextUrl.hostname, getAllowedImageProxyHosts())) {
-          return NextResponse.json({ error: 'Redirect hostname is not allowlisted' }, { status: 400 });
+        if (
+          !isAllowedRemoteHost(nextUrl.hostname, getAllowedImageProxyHosts())
+        ) {
+          return NextResponse.json(
+            { error: 'Redirect hostname is not allowlisted' },
+            { status: 400 },
+          );
         }
         currentUrl = nextUrl.toString();
         continue;
@@ -98,18 +131,24 @@ export async function GET(request: Request) {
     }
 
     if (!res || !res.ok) {
-      return NextResponse.json({ error: 'Failed to fetch image' }, { status: res?.status ?? 500 });
+      return NextResponse.json(
+        { error: 'Failed to fetch image' },
+        { status: res?.status ?? 500 },
+      );
     }
 
-    const contentType = res.headers.get('content-type') || 'image/jpeg';
+    const contentType = (res.headers.get('content-type') || 'image/jpeg')
+      .split(';')[0]
+      .trim()
+      .toLowerCase();
     const contentLength = Number(res.headers.get('content-length') ?? '0');
     if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES) {
       return NextResponse.json({ error: 'Image too large' }, { status: 413 });
     }
 
-    if (!contentType.startsWith('image/')) {
+    if (!ALLOWED_IMAGE_TYPES.has(contentType)) {
       return NextResponse.json(
-        { error: 'Fetched resource is not an image' },
+        { error: 'Fetched resource is not a supported image' },
         { status: 415 },
       );
     }
@@ -122,6 +161,7 @@ export async function GET(request: Request) {
     return new NextResponse(buffer, {
       headers: {
         'Content-Type': contentType,
+        'X-Content-Type-Options': 'nosniff',
         'Cache-Control':
           'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
       },
@@ -171,7 +211,11 @@ const isPrivateOrLocalHost = (host: string) => {
     );
   }
   if (ipKind === 6) {
-    return lowerHost === '::1' || lowerHost.startsWith('fc') || lowerHost.startsWith('fd');
+    return (
+      lowerHost === '::1' ||
+      lowerHost.startsWith('fc') ||
+      lowerHost.startsWith('fd')
+    );
   }
   return false;
 };

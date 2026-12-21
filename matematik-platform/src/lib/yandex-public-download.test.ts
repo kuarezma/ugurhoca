@@ -16,13 +16,16 @@ describe('yandex-public-download', () => {
       await resolveYandexPublicDownloadUrl('https://example.com/test.pdf'),
     ).toBe('https://example.com/test.pdf');
     expect(
-      await resolveYandexPublicDownloadUrl('https://drive.google.com/file/d/123'),
+      await resolveYandexPublicDownloadUrl(
+        'https://drive.google.com/file/d/123',
+      ),
     ).toBe('https://drive.google.com/file/d/123');
   });
 
   it('resolves yandex public url through api and returns direct download href', async () => {
     const yandexUrl = 'https://disk.yandex.com.tr/d/unique-file-123';
-    const directHref = 'https://downloader.disk.yandex.net/disk/direct-download-link';
+    const directHref =
+      'https://downloader.disk.yandex.net/disk/direct-download-link';
 
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({ href: directHref }),
@@ -46,7 +49,8 @@ describe('yandex-public-download', () => {
 
   it('deduplicates concurrent in-flight requests for the same url', async () => {
     const yandexUrl = 'https://yadi.sk/d/concurrent-test-456';
-    const directHref = 'https://downloader.disk.yandex.net/disk/concurrent-link';
+    const directHref =
+      'https://downloader.disk.yandex.net/disk/concurrent-link';
 
     let resolvePromise: (value: Response) => void;
     const delayedPromise = new Promise<Response>((resolve) => {
@@ -92,5 +96,28 @@ describe('yandex-public-download', () => {
 
     const resolved = await resolveYandexPublicDownloadUrl(yandexUrl);
     expect(resolved).toBe(yandexUrl);
+  });
+
+  it('önbellek sınırı aşılınca en eski bağlantıyı düşürür', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        ({
+          json: async () => ({ href: 'https://ornek.com/a' }),
+          ok: true,
+        }) as Response,
+    );
+    const link = (index: number) =>
+      `https://disk.yandex.com.tr/d/sinir-testi-${index}`;
+
+    for (let index = 0; index <= 500; index += 1) {
+      await resolveYandexPublicDownloadUrl(link(index));
+    }
+    fetchMock.mockClear();
+
+    await resolveYandexPublicDownloadUrl(link(500));
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await resolveYandexPublicDownloadUrl(link(0));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

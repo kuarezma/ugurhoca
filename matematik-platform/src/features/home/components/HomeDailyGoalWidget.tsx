@@ -110,7 +110,7 @@ export function HomeDailyGoalWidget(_props: { isLight?: boolean }) {
       className="relative px-4 py-4 sm:py-6"
       aria-label="Günlük Soru Hedefim"
     >
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-[1072px]">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -324,7 +324,7 @@ export function HomeDailyGoalWidget(_props: { isLight?: boolean }) {
                 <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent-bg text-accent-fg">
                   <Award className="h-3.5 w-3.5" />
                 </div>
-                <h3 className="text-xs sm:text-sm font-bold text-primary flex items-center gap-2">
+                <h3 className="font-display text-xs sm:text-sm font-bold text-primary flex items-center gap-2">
                   Günün Çalışma Görevleri
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${

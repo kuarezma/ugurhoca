@@ -9,6 +9,8 @@
  */
 const CACHE_NAME = 'ugurhoca-core-v5';
 const STATIC_CACHE_NAME = `${CACHE_NAME}-static`;
+// Her deploy yeni özetli dosya adları üretir; sınır olmazsa eski chunk'lar birikir.
+const MAX_STATIC_ENTRIES = 300;
 const OFFLINE_URL = '/offline.html';
 
 const CORE_ASSETS = [OFFLINE_URL, '/favicon.ico', '/icon-512.png'];
@@ -57,6 +59,14 @@ async function cleanOldCaches(
   return Promise.all(deletes);
 }
 
+async function trimCache(cache, maxEntries = MAX_STATIC_ENTRIES) {
+  // keys() ekleme sırasıyla döner; en eski kayıtlar baştadır.
+  const keys = await cache.keys();
+  await Promise.all(
+    keys.slice(0, Math.max(0, keys.length - maxEntries)).map((key) => cache.delete(key)),
+  );
+}
+
 async function fetchAndCacheStatic(
   request,
   cacheStorage = caches,
@@ -68,6 +78,7 @@ async function fetchAndCacheStatic(
     try {
       const cache = await cacheStorage.open(STATIC_CACHE_NAME);
       await cache.put(request, clone);
+      await trimCache(cache);
     } catch (_) {}
     return networkResponse;
   }
@@ -183,6 +194,7 @@ if (typeof module !== 'undefined' && module.exports) {
     isImmutableNextAsset,
     isStaticAsset,
     cleanOldCaches,
+    trimCache,
     handleStaticAssetRequest,
   };
 }

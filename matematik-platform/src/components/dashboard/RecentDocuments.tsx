@@ -19,7 +19,7 @@ function RecentDocuments({ documents }: RecentDocumentsProps) {
       className="rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 p-6"
     >
       <div className="mb-5">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
           Son Belgeler
         </h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

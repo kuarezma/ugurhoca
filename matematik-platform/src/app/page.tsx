@@ -59,9 +59,9 @@ export default function Home() {
         />
       }
       recentDocumentsSlot={
-        <Suspense fallback={null}>
-          <HomeRecentDocumentsSlot documentsPromise={recentDocumentsPromise} />
-        </Suspense>
+        // Suspense'e alınmaz: sayfa önceden üretildiği için akış hız kazandırmaz,
+        // sonradan araya giren bölüm ise altındaki her şeyi aşağı iter.
+        <HomeRecentDocumentsSlot documentsPromise={recentDocumentsPromise} />
       }
       announcementsSlot={
         <Suspense fallback={null}>

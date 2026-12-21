@@ -218,7 +218,10 @@ const config = [
       'jsx-a11y/click-events-have-key-events': 'warn',
       'jsx-a11y/heading-has-content': 'error',
       'jsx-a11y/interactive-supports-focus': 'warn',
-      'jsx-a11y/label-has-associated-control': 'error',
+      'jsx-a11y/label-has-associated-control': [
+        'error',
+        { controlComponents: ['HydratedInput'] },
+      ],
       'jsx-a11y/no-autofocus': 'error',
       'jsx-a11y/no-noninteractive-element-interactions': 'warn',
       'jsx-a11y/no-static-element-interactions': 'warn',

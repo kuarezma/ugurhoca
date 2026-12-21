@@ -54,7 +54,7 @@ export function HomeHowItWorksSection({
   return (
     <section
       aria-labelledby="how-it-works-title"
-      className="mx-auto max-w-6xl px-4 py-8 sm:py-12"
+      className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 sm:py-12"
     >
       <div className="relative overflow-hidden rounded-3xl border border-sky-200/75 dark:border-sky-400/20 bg-surface-1/80 backdrop-blur-2xl p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_45px_-15px_rgba(14,165,233,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_50px_-15px_rgba(2,6,23,0.65)]">
         {/* Üst Prizmatik Işık Kırılım Çizgisi */}

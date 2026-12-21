@@ -119,7 +119,7 @@ describe('POST /api/lessons/persist', () => {
       },
       body: JSON.stringify({
         roomId: 'mismatched-room',
-        event: 'whiteboard_draw',
+        event: 'question',
       }),
     });
 
@@ -181,7 +181,7 @@ describe('POST /api/lessons/persist', () => {
       },
       body: JSON.stringify({
         roomId: 'room-101',
-        event: 'whiteboard_draw',
+        event: 'question',
         payload: { x: 10, y: 20 },
       }),
     });
@@ -207,12 +207,10 @@ describe('POST /api/lessons/persist', () => {
         return {
           select: vi.fn().mockReturnValue({
             eq: vi.fn().mockReturnValue({
-              single: vi
-                .fn()
-                .mockResolvedValue({
-                  data: { id: 'lesson-uuid-42' },
-                  error: null,
-                }),
+              single: vi.fn().mockResolvedValue({
+                data: { id: 'lesson-uuid-42' },
+                error: null,
+              }),
             }),
           }),
         };
@@ -231,7 +229,7 @@ describe('POST /api/lessons/persist', () => {
       },
       body: JSON.stringify({
         roomId: 'room-101',
-        event: 'whiteboard_draw',
+        event: 'question',
         payload: { path: [1, 2, 3] },
       }),
     });
@@ -243,7 +241,7 @@ describe('POST /api/lessons/persist', () => {
     expect(data.ok).toBe(true);
 
     expect(insertMock).toHaveBeenCalledWith({
-      event_type: 'whiteboard_draw',
+      event_type: 'question',
       lesson_id: 'lesson-uuid-42',
       payload: {
         path: [1, 2, 3],
@@ -251,5 +249,85 @@ describe('POST /api/lessons/persist', () => {
         role: 'teacher',
       },
     });
+  });
+
+  const persistAs = (
+    role: 'teacher' | 'student',
+    event: string,
+    payload: Record<string, unknown> = {},
+  ) => {
+    mockVerifyPersistToken.mockReturnValue({
+      roomId: 'room-101',
+      identity: `${role}_1`,
+      role,
+    });
+    return POST(
+      new Request('https://ugurhoca.com/api/lessons/persist', {
+        method: 'POST',
+        headers: {
+          authorization: 'Bearer valid-token',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ roomId: 'room-101', event, payload }),
+      }),
+    );
+  };
+
+  it.each([
+    ['student', 'join_approved'],
+    ['student', 'question'],
+    ['student', 'clear_question'],
+    ['teacher', 'join_approved'],
+  ] as const)(
+    '%s rolü %s olayını yazamaz (yetki kaydı sahteciliği)',
+    async (role, event) => {
+      const response = await persistAs(role, event, {
+        target_identity: 'student_1',
+      });
+
+      expect(response.status).toBe(403);
+      expect(mockSupabaseFrom).not.toHaveBeenCalled();
+    },
+  );
+
+  it('aşırı büyük olay verisini kaydetmeden reddeder', async () => {
+    const response = await persistAs('student', 'answer', {
+      note: 'a'.repeat(9_000),
+    });
+
+    expect(response.status).toBe(413);
+    expect(mockSupabaseFrom).not.toHaveBeenCalled();
+  });
+
+  it('hız sınırını oda yerine kişi başına uygular', async () => {
+    mockEnforceRateLimit.mockResolvedValue(
+      NextResponse.json({ error: 'Çok fazla istek.' }, { status: 429 }),
+    );
+
+    await persistAs('student', 'answer');
+
+    expect(mockEnforceRateLimit).toHaveBeenCalledWith(
+      'lesson-persist',
+      'room-101:student_1',
+      expect.any(Object),
+    );
+  });
+
+  it('veritabanı hatasını başarı gibi göstermez', async () => {
+    mockSupabaseFrom.mockImplementation((table: string) =>
+      table === 'live_lessons'
+        ? {
+            select: () => ({
+              eq: () => ({
+                single: async () => ({ data: { id: 'lesson-1' }, error: null }),
+              }),
+            }),
+          }
+        : { insert: async () => ({ error: { message: 'db' } }) },
+    );
+
+    const response = await persistAs('student', 'answer', { choiceIndex: 1 });
+
+    expect(response.status).toBe(500);
   });
 });

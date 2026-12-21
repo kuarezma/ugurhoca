@@ -36,7 +36,7 @@ export function SitePageNavigation({
   const resolvedAccountHref =
     accountHref ?? (isSignedIn ? '/profil' : '/giris');
   const resolvedAccountLabel =
-    accountLabel ?? (isSignedIn ? 'Hesabım' : 'Giriş Yap');
+    accountLabel ?? (isSignedIn ? 'Hesabım' : 'Giriş yap');
 
   useEffect(() => {
     if (hideAccountLink || hasCustomAccount) return;

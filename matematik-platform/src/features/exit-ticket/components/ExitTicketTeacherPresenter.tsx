@@ -150,7 +150,7 @@ export function ExitTicketTeacherPresenter({
               {session.grade}. Sınıf • {session.questions.length} Soru
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             {session.title}
           </h1>
         </div>
@@ -179,6 +179,20 @@ export function ExitTicketTeacherPresenter({
           </button>
         </div>
       </div>
+
+      {!session.isCloudSession && (
+        <p className="flex items-start gap-2 rounded-2xl border border-tone-warn-border bg-tone-warn-bg px-4 py-3 text-sm text-tone-warn-fg">
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            aria-hidden="true"
+          />
+          <span>
+            Bu oturum yalnızca bu cihazda açık. Öğrencilerin kendi
+            telefonlarından katılabilmesi için öğretmen hesabıyla giriş yapıp
+            oturumu yeniden aç.
+          </span>
+        </p>
+      )}
 
       {/* Soru Sekmeleri ve Durum */}
       <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1">
@@ -395,7 +409,7 @@ export function ExitTicketTeacherPresenter({
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                 Ders Sonu Çıkış Bileti Raporu
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-300">

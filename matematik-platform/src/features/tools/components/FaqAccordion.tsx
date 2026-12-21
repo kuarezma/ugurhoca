@@ -20,7 +20,7 @@ export function FaqAccordion({
 }: FaqAccordionProps) {
   return (
     <div className="mt-12 space-y-4">
-      <h2 className="text-lg font-bold text-primary flex items-center gap-2">
+      <h2 className="font-display text-lg font-bold text-primary flex items-center gap-2">
         <Info className={`h-4 w-4 ${iconColorClass}`} />
         {title}
       </h2>

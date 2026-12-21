@@ -18,6 +18,7 @@ import type {
   ContentQuickFilter,
   ContentSortOrder,
 } from '@/features/content/types';
+import { HydratedInput } from '@/components/ui/HydratedInput';
 
 export type ContentViewMode = 'grid' | 'list' | 'packs';
 
@@ -60,8 +61,8 @@ export default function ContentFilterBar({
     <div className="space-y-4">
       {/* Search Input */}
       <div className="relative flex-1 group">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-secondary transition-colors group-focus-within:text-blue-600" />
-        <input
+        <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-secondary transition-colors group-focus-within:text-blue-600" />
+        <HydratedInput
           id="content-search-input"
           name="q"
           type="text"
@@ -73,6 +74,7 @@ export default function ContentFilterBar({
         />
         {searchTerm && (
           <button
+            type="button"
             onClick={onClearSearch}
             className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-secondary transition-colors hover:bg-surface-3 hover:text-primary"
             title="Aramayı Temizle"
@@ -104,7 +106,7 @@ export default function ContentFilterBar({
           {/* Sort and View Mode */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
             <div className="relative flex flex-1 min-w-[170px] sm:flex-initial items-center">
-              <ArrowUpDown className="pointer-events-none absolute left-3.5 h-4 w-4 text-secondary" />
+              <ArrowUpDown className="pointer-events-none absolute left-3.5 z-10 h-4 w-4 text-secondary" />
               <select
                 id="content-sort-select"
                 name="sort"

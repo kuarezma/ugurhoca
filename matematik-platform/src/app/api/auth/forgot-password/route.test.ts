@@ -44,6 +44,14 @@ vi.mock('@/lib/supabase/server', () => ({
   }),
 }));
 
+const { sendMock } = vi.hoisted(() => ({ sendMock: vi.fn() }));
+vi.mock('resend', () => ({
+  Resend: class {
+    emails = { send: sendMock };
+  },
+}));
+
+import { getResendApiKey } from '@/lib/env.server';
 import { enforceRateLimit } from '@/lib/rate-limit';
 
 describe('POST /api/auth/forgot-password', () => {
@@ -56,7 +64,9 @@ describe('POST /api/auth/forgot-password', () => {
       JSON.stringify({ error: 'Çok fazla istek.' }),
       { status: 429, headers: { 'content-type': 'application/json' } },
     );
-    vi.mocked(enforceRateLimit).mockResolvedValueOnce(rateLimitResponse as never);
+    vi.mocked(enforceRateLimit).mockResolvedValueOnce(
+      rateLimitResponse as never,
+    );
 
     const req = new Request('http://localhost/api/auth/forgot-password', {
       method: 'POST',
@@ -149,5 +159,25 @@ describe('POST /api/auth/forgot-password', () => {
     const data = await res.json();
     expect(data.success).toBe(true);
     expect(data.message).toContain('Talebiniz alındı');
+  });
+
+  it('öğretmene giden e-postada öğrenci adını HTML olarak yorumlatmaz', async () => {
+    vi.mocked(getResendApiKey).mockReturnValueOnce('re_test');
+    mockRpc.mockResolvedValueOnce({
+      data: [{ email: 'ogrenci@ugurhoca.local' }],
+      error: null,
+    });
+
+    const res = await POST(
+      new Request('http://localhost/api/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ identifier: 'Ali <b>Kaya</b>' }),
+      }),
+    );
+
+    expect(res.status).toBe(200);
+    const { html } = sendMock.mock.calls[0][0] as { html: string };
+    expect(html).toContain('Ali &lt;b&gt;Kaya&lt;/b&gt;');
+    expect(html).not.toContain('<b>Kaya</b>');
   });
 });

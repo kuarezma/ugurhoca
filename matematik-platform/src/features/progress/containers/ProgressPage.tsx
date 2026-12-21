@@ -470,7 +470,7 @@ export default function IlerlemePage({ initialData }: ProgressPageProps) {
         {/* Başlık ve Çalışma Ekle */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold mb-1 text-primary">
+            <h1 className="font-display text-3xl font-bold mb-1 text-primary">
               Gelişim Ekranı
             </h1>
             <p className="text-secondary">
@@ -650,7 +650,7 @@ export default function IlerlemePage({ initialData }: ProgressPageProps) {
             transition={{ delay: 0.4 }}
             className="rounded-3xl p-6 border border-border-default bg-surface-1"
           >
-            <h2 className="font-bold text-lg mb-6 text-primary">
+            <h2 className="font-display font-bold text-lg mb-6 text-primary">
               Detaylı Konu İlerlemesi
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
