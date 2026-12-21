@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.0 88.0" width="200.0" height="88.0">
+<rect x="0.7" y="0.7" width="198.6" height="86.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="49.6" y="43.6" width="34.6" height="12.6" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.05"/>
+<text x="66.9" y="49.9" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >1</text>
+<rect x="84.2" y="43.6" width="15.8" height="12.6" fill="#C7D2FE" stroke="#3730A3" stroke-width="1.05"/>
+<rect x="100.0" y="43.6" width="34.6" height="12.6" fill="#C7D2FE" stroke="#3730A3" stroke-width="1.05"/>
+<rect x="134.7" y="43.6" width="15.8" height="12.6" fill="#C7D2FE" stroke="#3730A3" stroke-width="1.05"/>
+<rect x="84.2" y="9.0" width="15.8" height="34.6" fill="#C7D2FE" stroke="#3730A3" stroke-width="1.05"/>
+<rect x="100.0" y="56.2" width="34.6" height="15.8" fill="#C7D2FE" stroke="#3730A3" stroke-width="1.05"/>
+<text x="66.9" y="63.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.9" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >11</text>
+<text x="92.1" y="63.2" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.9" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central" >5</text>
+<text x="45.6" y="49.9" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.9" font-weight="800" fill="#0F766E" text-anchor="end" dominant-baseline="central" >4</text>
+</svg>

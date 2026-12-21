@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195.0 46.0" width="195.0" height="46.0">
+<rect x="0.7" y="0.7" width="193.6" height="44.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="14" y="10" width="66" height="24" rx="2" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<text x="47.0" y="22.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Fotoğraf</text>
+<rect x="80" y="14" width="20" height="16" fill="#FEF3C7" stroke="#B45309" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="90.0" y="22.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central" >?</text>
+<rect x="100" y="10" width="66" height="24" rx="2" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<text x="133.0" y="22.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Fotoğraf</text>
+<text x="177.0" y="22.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="11" font-weight="800" fill="#334155" text-anchor="middle" dominant-baseline="central" >…</text>
+<text x="90.0" y="39.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central" >boşluk</text>
+</svg>

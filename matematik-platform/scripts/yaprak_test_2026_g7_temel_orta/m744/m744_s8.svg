@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135.0 82.0" width="135.0" height="82.0">
+<rect x="0.7" y="0.7" width="133.6" height="80.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="38" y="12" width="58" height="54" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="38" y1="12.0" x2="96" y2="12.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="18.0" x2="96" y2="18.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="24.0" x2="96" y2="24.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="30.0" x2="96" y2="30.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="36.0" x2="96" y2="36.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="42.0" x2="96" y2="42.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="48.0" x2="96" y2="48.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="54.0" x2="96" y2="54.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="60.0" x2="96" y2="60.0" stroke="#3730A3" stroke-width="0.85"/>
+<line x1="38" y1="66.0" x2="96" y2="66.0" stroke="#3730A3" stroke-width="0.85"/>
+<text x="67.5" y="75.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >10 yatay çizgi → ? katman</text>
+</svg>

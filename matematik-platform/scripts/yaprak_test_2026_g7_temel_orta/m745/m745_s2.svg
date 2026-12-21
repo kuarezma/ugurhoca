@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195.0 52.0" width="195.0" height="52.0">
+<rect x="0.7" y="0.7" width="193.6" height="50.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="7.0" y="13" width="84" height="30" rx="4" fill="#0F172A" stroke="#3730A3" stroke-width="1.2"/>
+<text x="49.0" y="7.2" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >İlk</text>
+<text x="49.0" y="28.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="9.2" font-weight="800" fill="#38BDF8" text-anchor="middle" dominant-baseline="central" >2,412 m³</text>
+<rect x="104.0" y="13" width="84" height="30" rx="4" fill="#0F172A" stroke="#3730A3" stroke-width="1.2"/>
+<text x="146.0" y="7.2" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Son</text>
+<text x="146.0" y="28.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="9.2" font-weight="800" fill="#38BDF8" text-anchor="middle" dominant-baseline="central" >2,438 m³</text>
+<text x="97.5" y="28.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="12" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >→</text>
+</svg>

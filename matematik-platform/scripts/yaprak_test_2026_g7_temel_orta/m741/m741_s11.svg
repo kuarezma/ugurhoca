@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195.0 64.0" width="195.0" height="64.0">
+<rect x="0.7" y="0.7" width="193.6" height="62.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="51.0" y="9.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Üst</text>
+<rect x="33.8" y="20.8" width="11.5" height="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.9"/>
+<rect x="45.2" y="20.8" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="56.8" y="20.8" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="33.8" y="32.2" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="45.2" y="32.2" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="56.8" y="32.2" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="33.8" y="43.8" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="45.2" y="43.8" width="11.5" height="11.5" fill="#3730A3" stroke="#334155" stroke-width="0.9"/>
+<rect x="56.8" y="43.8" width="11.5" height="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.9"/>
+<text x="97.5" y="9.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Ön</text>
+<rect x="80.2" y="20.8" width="11.5" height="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.9"/>
+<rect x="91.8" y="20.8" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<rect x="103.2" y="20.8" width="11.5" height="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.9"/>
+<rect x="80.2" y="32.2" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<rect x="91.8" y="32.2" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<rect x="103.2" y="32.2" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<rect x="80.2" y="43.8" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<rect x="91.8" y="43.8" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<rect x="103.2" y="43.8" width="11.5" height="11.5" fill="#E11D48" stroke="#334155" stroke-width="0.9"/>
+<text x="144.0" y="9.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Sağ</text>
+<rect x="126.8" y="20.8" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="138.2" y="20.8" width="11.5" height="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.9"/>
+<rect x="149.8" y="20.8" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="126.8" y="32.2" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="138.2" y="32.2" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="149.8" y="32.2" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="126.8" y="43.8" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="138.2" y="43.8" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+<rect x="149.8" y="43.8" width="11.5" height="11.5" fill="#0F766E" stroke="#334155" stroke-width="0.9"/>
+</svg>

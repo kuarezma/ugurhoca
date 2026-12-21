@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215.0 52.0" width="215.0" height="52.0">
+<rect x="0.7" y="0.7" width="213.6" height="50.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="12.0" y1="28.0" x2="203.0" y2="28.0" stroke="#0F172A" stroke-width="1.6"/>
+<polygon points="9.0,28.0 15.0,24.5 15.0,31.5" fill="#0F172A"/>
+<polygon points="206.0,28.0 200.0,24.5 200.0,31.5" fill="#0F172A"/>
+<line x1="22.0" y1="24.8" x2="22.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="41.0" y1="24.8" x2="41.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="60.0" y1="24.8" x2="60.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="79.0" y1="24.8" x2="79.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="98.0" y1="24.8" x2="98.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="117.0" y1="24.8" x2="117.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="136.0" y1="24.8" x2="136.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="155.0" y1="24.8" x2="155.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="174.0" y1="24.8" x2="174.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="193.0" y1="24.8" x2="193.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="22.0" y1="22.8" x2="22.0" y2="33.2" stroke="#0F172A" stroke-width="1.4"/>
+<text x="22.0" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >−4</text>
+<line x1="193.0" y1="22.8" x2="193.0" y2="33.2" stroke="#0F172A" stroke-width="1.4"/>
+<text x="193.0" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >2</text>
+<circle cx="98.0" cy="28.0" r="3.9" fill="#BE123C" stroke="#BE123C" stroke-width="1.6"/>
+<text x="98.0" y="15.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >M</text>
+</svg>

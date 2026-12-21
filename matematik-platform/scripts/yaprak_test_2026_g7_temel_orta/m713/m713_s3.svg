@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205.0 52.0" width="205.0" height="52.0">
+<rect x="0.7" y="0.7" width="203.6" height="50.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="12.0" y1="28.0" x2="193.0" y2="28.0" stroke="#0F172A" stroke-width="1.6"/>
+<polygon points="9.0,28.0 15.0,24.5 15.0,31.5" fill="#0F172A"/>
+<polygon points="196.0,28.0 190.0,24.5 190.0,31.5" fill="#0F172A"/>
+<line x1="22.0" y1="24.8" x2="22.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="62.3" y1="24.8" x2="62.3" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="102.5" y1="24.8" x2="102.5" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="142.8" y1="24.8" x2="142.8" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="183.0" y1="24.8" x2="183.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="22.0" y1="22.8" x2="22.0" y2="33.2" stroke="#0F172A" stroke-width="1.4"/>
+<text x="22.0" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >−1,2</text>
+<line x1="102.5" y1="22.8" x2="102.5" y2="33.2" stroke="#0F172A" stroke-width="1.4"/>
+<text x="102.5" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >−1,1</text>
+<line x1="183.0" y1="22.8" x2="183.0" y2="33.2" stroke="#0F172A" stroke-width="1.4"/>
+<text x="183.0" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >−1</text>
+<circle cx="102.5" cy="28.0" r="3.9" fill="#3730A3" stroke="#3730A3" stroke-width="1.6"/>
+<text x="102.5" y="15.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >B</text>
+</svg>

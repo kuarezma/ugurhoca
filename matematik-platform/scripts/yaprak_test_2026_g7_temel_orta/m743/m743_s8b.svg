@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118.0 76.0" width="118.0" height="76.0">
+<rect x="0.7" y="0.7" width="116.6" height="74.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="35.3,54.0 65.1,54.0 65.1,29.8 35.3,29.8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<polygon points="65.1,54.0 78.4,46.2 78.4,22.0 65.1,29.8" fill="#FCD34D" stroke="#B45309" stroke-width="1.2"/>
+<polygon points="35.3,29.8 65.1,29.8 78.4,22.0 48.6,22.0" fill="#FDE68A" stroke="#B45309" stroke-width="1.2"/>
+<line x1="35.3" y1="54.0" x2="48.6" y2="46.2" stroke="#B45309" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.55"/>
+<line x1="48.6" y1="46.2" x2="78.4" y2="46.2" stroke="#B45309" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.55"/>
+<line x1="48.6" y1="46.2" x2="48.6" y2="22.0" stroke="#B45309" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.55"/>
+<text x="50.2" y="64.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.6" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >7</text>
+<text x="77.8" y="59.1" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.0" font-weight="700" fill="#0F172A" text-anchor="start" dominant-baseline="central" >5</text>
+<text x="82.9" y="34.1" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="700" fill="#0F172A" text-anchor="start" dominant-baseline="central" >4</text>
+<text x="59.0" y="10.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.6" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >L</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175.0 92.0" width="175.0" height="92.0">
+<rect x="0.7" y="0.7" width="173.6" height="90.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="52.0" y="9.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.6" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Önce</text>
+<rect x="34.0" y="37.2" width="36.0" height="36.8" fill="#BAE6FD" stroke="#0284C7" stroke-width="0.9"/>
+<rect x="34.0" y="18.0" width="36.0" height="56.0" fill="none" stroke="#0F172A" stroke-width="1.2"/>
+<line x1="34.0" y1="62.8" x2="42.0" y2="62.8" stroke="#334155" stroke-width="0.7"/>
+<line x1="34.0" y1="51.6" x2="42.0" y2="51.6" stroke="#334155" stroke-width="0.7"/>
+<line x1="34.0" y1="40.4" x2="42.0" y2="40.4" stroke="#334155" stroke-width="0.7"/>
+<line x1="34.0" y1="29.2" x2="42.0" y2="29.2" stroke="#334155" stroke-width="0.7"/>
+<text x="52.0" y="83.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >425 mL</text>
+<text x="123.0" y="9.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.6" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Sonra</text>
+<rect x="105.0" y="33.1" width="36.0" height="40.9" fill="#BAE6FD" stroke="#0284C7" stroke-width="0.9"/>
+<ellipse cx="123" cy="64" rx="8" ry="6" fill="#64748B" stroke="#1E293B" stroke-width="0.9"/>
+<rect x="105.0" y="18.0" width="36.0" height="56.0" fill="none" stroke="#0F172A" stroke-width="1.2"/>
+<line x1="105.0" y1="62.8" x2="113.0" y2="62.8" stroke="#334155" stroke-width="0.7"/>
+<line x1="105.0" y1="51.6" x2="113.0" y2="51.6" stroke="#334155" stroke-width="0.7"/>
+<line x1="105.0" y1="40.4" x2="113.0" y2="40.4" stroke="#334155" stroke-width="0.7"/>
+<line x1="105.0" y1="29.2" x2="113.0" y2="29.2" stroke="#334155" stroke-width="0.7"/>
+<text x="123.0" y="83.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >472 mL</text>
+<text x="87.5" y="46.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="12" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >→</text>
+</svg>

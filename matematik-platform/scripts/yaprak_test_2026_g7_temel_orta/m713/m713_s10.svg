@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210.0 52.0" width="210.0" height="52.0">
+<rect x="0.7" y="0.7" width="208.6" height="50.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="12.0" y1="28.0" x2="198.0" y2="28.0" stroke="#0F172A" stroke-width="1.6"/>
+<polygon points="9.0,28.0 15.0,24.5 15.0,31.5" fill="#0F172A"/>
+<polygon points="201.0,28.0 195.0,24.5 195.0,31.5" fill="#0F172A"/>
+<line x1="22.0" y1="24.8" x2="22.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="38.6" y1="24.8" x2="38.6" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="55.2" y1="24.8" x2="55.2" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="71.8" y1="24.8" x2="71.8" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="88.4" y1="24.8" x2="88.4" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="105.0" y1="24.8" x2="105.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="121.6" y1="24.8" x2="121.6" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="138.2" y1="24.8" x2="138.2" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="154.8" y1="24.8" x2="154.8" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="171.4" y1="24.8" x2="171.4" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="188.0" y1="24.8" x2="188.0" y2="31.2" stroke="#64748B" stroke-width="0.9"/>
+<line x1="22.0" y1="22.8" x2="22.0" y2="33.2" stroke="#0F172A" stroke-width="1.4"/>
+<text x="22.0" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >−1</text>
+<line x1="188.0" y1="21.5" x2="188.0" y2="34.5" stroke="#3730A3" stroke-width="2.0"/>
+<text x="188.0" y="43.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >0</text>
+<circle cx="38.6" cy="28.0" r="3.9" fill="#BE123C" stroke="#BE123C" stroke-width="1.6"/>
+<text x="38.6" y="15.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >K</text>
+<circle cx="55.2" cy="28.0" r="3.9" fill="#0F766E" stroke="#0F766E" stroke-width="1.6"/>
+<text x="55.2" y="15.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >L</text>
+<circle cx="71.8" cy="28.0" r="3.9" fill="#0F766E" stroke="#0F766E" stroke-width="1.6"/>
+<text x="71.8" y="15.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >M</text>
+<circle cx="88.4" cy="28.0" r="3.9" fill="#BE123C" stroke="#BE123C" stroke-width="1.6"/>
+<text x="88.4" y="15.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.4" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >N</text>
+</svg>

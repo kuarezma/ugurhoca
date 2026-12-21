@@ -1,0 +1,112 @@
+[
+  {
+    "code": "MAT.7.1.1",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Tam Sayılar ve Rasyonel Sayıların Farklı Temsilleri - Yaprak Test 01",
+    "outcome": "MAT.7.1.1. Gerçek yaşam ya da matematiksel durumlarda doğal sayı, tam sayı ve rasyonel sayıları yorumlayabilme",
+    "studentFile": "7_Sinif_MAT711_Tam_ve_Rasyonel_Sayilar_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT711_Tam_ve_Rasyonel_Sayilar_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Tam Sayılar ve Rasyonel Sayıların Farklı Temsilleri (MAT.7.1.1) — İşaretli tam sayılar, sayı kümeleri, tam sayıyı rasyonel olarak yazma, mutlak değer, sayı doğrusunda negatif kesir ve eşit aralıklı ölçek yorumlama, denk kesirler ve çok koşullu muhakeme orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-C, 6-A, 7-D, 8-B, 9-A, 10-D, 11-B, 12-C"
+  },
+  {
+    "code": "MAT.7.1.2",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Rasyonel Sayıların Ondalık Gösterimleri - Yaprak Test 01",
+    "outcome": "MAT.7.1.2. Gerçek yaşam durumlarında rasyonel sayıların ondalık gösterimlerini yansıtabilme",
+    "studentFile": "7_Sinif_MAT712_Rasyonel_Ondalik_Gosterim_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT712_Rasyonel_Ondalik_Gosterim_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Rasyonel Sayıların Ondalık Gösterimleri (MAT.7.1.2) — Payda genişletme, bölme işlemiyle sonlu ve devirli ondalık açılım bulma, negatif ondalık gösterim, devir başlangıcı ve uzunluğu, sadeleştirme ile sonluluk koşulu ve kalan tekrarı muhakemesi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-A, 6-C, 7-B, 8-D, 9-D, 10-B, 11-C, 12-A"
+  },
+  {
+    "code": "MAT.7.1.3",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Rasyonel Sayılarda Karşılaştırma ve Sıralama - Yaprak Test 01",
+    "outcome": "MAT.7.1.3. Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme",
+    "studentFile": "7_Sinif_MAT713_Rasyonel_Karsilastirma_Siralama_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT713_Rasyonel_Karsilastirma_Siralama_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Rasyonel Sayılarda Karşılaştırma ve Sıralama (MAT.7.1.3) — Ardışık tam sayılar arasında konumlandırma, kesir-ondalık-devirli karşılaştırması, negatif yön ve sıfıra yakınlık yorumu, eşik değer ve açık aralık analizi, eşitlik içeren sıralama orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-B, 6-D, 7-A, 8-C, 9-B, 10-C, 11-A, 12-D"
+  },
+  {
+    "code": "MAT.7.1.4",
+    "grade": 7,
+    "order": 3,
+    "title": "7. Sınıf Matematik - Rasyonel Sayılarla İşlemler ve Problem Çözme - Yaprak Test 03",
+    "outcome": "MAT.7.1.4. Rasyonel sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+    "studentFile": "7_Sinif_MAT714_Rasyonel_Islemler_Problem_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT714_Rasyonel_Islemler_Problem_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Rasyonel Sayılarla İşlemler ve Problem Çözme (MAT.7.1.4) — Dört işlem, sayı doğrusu ve alan modelleme, çok adımlı kesir problemleri, ters işlemle kontrol, boşluklu yerleşimde en fazla sayı, dağılma özelliği stratejisi, örtüşmeli genelleme ve karşı örnek orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-A, 2-C, 3-B, 4-D, 5-C, 6-B, 7-D, 8-A, 9-C, 10-A, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.7.4.1",
+    "grade": 7,
+    "order": 2,
+    "title": "7. Sınıf Matematik - Cisimlerin Farklı Yönlerden Görünümleri - Yaprak Test 02",
+    "outcome": "MAT.7.4.1. Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
+    "studentFile": "7_Sinif_MAT741_Cisimlerin_Gorunumleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT741_Cisimlerin_Gorunumleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Cisimlerin Farklı Yönlerden Görünümleri (MAT.7.4.1) — Tek veri kaynağından üretilen eş küplü yapılar, ön/sağ/sol/üst görünümler, kat planı okuma, kule ekleme-kaldırma-yer değiştirme ve üç görünümden en az/en çok küp sayısı orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-C, 6-A, 7-D, 8-B, 9-A, 10-D, 11-B, 12-C"
+  },
+  {
+    "code": "MAT.7.4.2",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Dikdörtgenler Prizmasının Yüzey Alanı - Yaprak Test 01",
+    "outcome": "MAT.7.4.2. Dikdörtgenler prizmasının yüzey alanını yorumlayabilme",
+    "studentFile": "7_Sinif_MAT742_Prizma_Yuzey_Alani_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT742_Prizma_Yuzey_Alani_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Dikdörtgenler Prizmasının Yüzey Alanı (MAT.7.4.2) — Karşılıklı yüzler, yüzey açınımından alan hesabı, eksik kapak tamamlama, farklı açınımları karşılaştırma, açık kutu ve pencereli açınım, ayrıt değişimi ve karton artığı optimizasyonu orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-D, 6-B, 7-A, 8-C, 9-B, 10-D, 11-C, 12-A"
+  },
+  {
+    "code": "MAT.7.4.3",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Dikdörtgenler Prizmasının Hacmi (Eş Nesneler) - Yaprak Test 01",
+    "outcome": "MAT.7.4.3. Dikdörtgenler prizmasının hacmini eş nesneler aracılığıyla yorumlayabilme",
+    "studentFile": "7_Sinif_MAT743_Prizma_Hacmi_Es_Nesneler_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT743_Prizma_Hacmi_Es_Nesneler_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Dikdörtgenler Prizmasının Hacmi — Eş Nesneler (MAT.7.4.3) — Katmanlardan hacim bulma, kat sayısı, eş hacimli düzenler, standart olmayan küp ve blok birimleri, eksik katman ve boş köşe hesabı, kat eşitleme aktarımı ve tam sığan en büyük eş küp seçimi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-A, 6-C, 7-B, 8-D, 9-C, 10-A, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.7.4.4",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Dikdörtgenler Prizmasının Hacim Bağıntısı - Yaprak Test 01",
+    "outcome": "MAT.7.4.4. Dikdörtgenler prizmasının hacim bağıntısını değerlendirebilme",
+    "studentFile": "7_Sinif_MAT744_Prizma_Hacim_Bagintisi_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT744_Prizma_Hacim_Bagintisi_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Dikdörtgenler Prizmasının Hacim Bağıntısı (MAT.7.4.4) — Birim küp ölçütü, gizli küpleri sayma, taban alanı × yükseklik, taban değişimi, eksik katman, hacim artışı, eş hacimli tabanlar, çizgi-aralık ayrımı, ayrıt değişiminin etkisi, iki yüzden hacim ve ortak sıra analizi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-B, 6-A, 7-D, 8-C, 9-C, 10-A, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.7.4.5",
+    "grade": 7,
+    "order": 1,
+    "title": "7. Sınıf Matematik - Hacim Ölçme Birimleri - Yaprak Test 01",
+    "outcome": "MAT.7.4.5. Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme",
+    "studentFile": "7_Sinif_MAT745_Hacim_Olcme_Birimleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT745_Hacim_Olcme_Birimleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Hacim Ölçme Birimleri (MAT.7.4.5) — m³ ve litre ölçütleri, sayaç okuma, mm³–cm³–dm³–m³ ile mL–cL–dL–L dönüşümleri, eşit porsiyonlama, su taşırma yöntemi, en yakın ölçüm ve hatalı kayıt belirleme, yedekli tam kapasite ve dönüşüm çarpanları genellemesi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-D, 6-C, 7-B, 8-A, 9-D, 10-B, 11-A, 12-C"
+  },
+  {
+    "code": "MAT.7.4.6",
+    "grade": 7,
+    "order": 2,
+    "title": "7. Sınıf Matematik - Dikdörtgenler Prizmasının Yüzey Alanı ve Hacmi - Yaprak Test 02",
+    "outcome": "MAT.7.4.6. Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme",
+    "studentFile": "7_Sinif_MAT746_Prizma_Alan_Hacim_Problem_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "7_Sinif_MAT746_Prizma_Alan_Hacim_Problem_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Dikdörtgenler Prizması Yüzey Alanı ve Hacim Problemleri (MAT.7.4.6) — Karşılıklı yüz etiketleme, taban alanı bulma, kapaksız kutu, hacim kestirimi, akvaryum su değişimi, bindirme payı, tam sığma, birleştirilen cisimler, boya planlama, oyuklu blok, malzeme tasarrufu ve kesim genellemesi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-C, 6-D, 7-A, 8-B, 9-A, 10-C, 11-B, 12-D"
+  }
+]

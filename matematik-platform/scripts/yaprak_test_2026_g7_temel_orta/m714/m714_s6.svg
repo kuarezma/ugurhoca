@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175.0 72.0" width="175.0" height="72.0">
+<rect x="0.7" y="0.7" width="173.6" height="70.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="22.5" y="10.0" width="26.0" height="12.5" fill="#FCA5A5" stroke="#334155" stroke-width="0.9"/>
+<line x1="24.5" y1="20.5" x2="46.5" y2="12.0" stroke="#BE123C" stroke-width="0.9"/>
+<rect x="48.5" y="10.0" width="26.0" height="12.5" fill="#FCA5A5" stroke="#334155" stroke-width="0.9"/>
+<line x1="50.5" y1="20.5" x2="72.5" y2="12.0" stroke="#BE123C" stroke-width="0.9"/>
+<rect x="74.5" y="10.0" width="26.0" height="12.5" fill="#FCA5A5" stroke="#334155" stroke-width="0.9"/>
+<line x1="76.5" y1="20.5" x2="98.5" y2="12.0" stroke="#BE123C" stroke-width="0.9"/>
+<rect x="100.5" y="10.0" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="126.5" y="10.0" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="22.5" y="22.5" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="48.5" y="22.5" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="74.5" y="22.5" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="100.5" y="22.5" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="126.5" y="22.5" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="22.5" y="35.0" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="48.5" y="35.0" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="74.5" y="35.0" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="100.5" y="35.0" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="126.5" y="35.0" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="22.5" y="47.5" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="48.5" y="47.5" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="74.5" y="47.5" width="26.0" height="12.5" fill="#86EFAC" stroke="#334155" stroke-width="0.9"/>
+<rect x="100.5" y="47.5" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<rect x="126.5" y="47.5" width="26.0" height="12.5" fill="#F8FAFC" stroke="#334155" stroke-width="0.9"/>
+<text x="61.5" y="69.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >Çiçek alanı</text>
+<text x="126.5" y="67.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="700" fill="#334155" text-anchor="middle" dominant-baseline="central" >Diğer</text>
+</svg>

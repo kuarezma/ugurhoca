@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.0 48.0" width="200.0" height="48.0">
+<rect x="0.7" y="0.7" width="198.6" height="46.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="24.0" y="13" width="58.0" height="16.0" rx="2" fill="#DBEAFE" fill-opacity="0.85" stroke="#3730A3" stroke-width="1.05"/>
+<text x="53.0" y="21.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >1. levha</text>
+<rect x="71.0" y="13" width="58.0" height="16.0" rx="2" fill="#E0E7FF" fill-opacity="0.85" stroke="#3730A3" stroke-width="1.05"/>
+<text x="100.0" y="21.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >2. levha</text>
+<rect x="118.0" y="13" width="58.0" height="16.0" rx="2" fill="#DBEAFE" fill-opacity="0.85" stroke="#3730A3" stroke-width="1.05"/>
+<text x="147.0" y="21.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >3. levha</text>
+<rect x="71.0" y="13" width="11.0" height="16.0" fill="#FDE68A" fill-opacity="0.75" stroke="#B45309" stroke-width="0.9"/>
+<rect x="118.0" y="13" width="11.0" height="16.0" fill="#FDE68A" fill-opacity="0.75" stroke="#B45309" stroke-width="0.9"/>
+<text x="100.0" y="39.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central" >Her örtüşme: 1⁄8 m  •  Her levha: 7⁄8 m</text>
+</svg>

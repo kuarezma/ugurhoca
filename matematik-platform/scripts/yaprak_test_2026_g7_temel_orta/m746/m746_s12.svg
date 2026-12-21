@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205.0 54.0" width="205.0" height="54.0">
+<rect x="0.7" y="0.7" width="203.6" height="52.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="14" y="15" width="38" height="24" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<polygon points="14,15 21,9 59,9 52,15" fill="#C7D2FE" stroke="#3730A3" stroke-width="0.9"/>
+<polygon points="52,15 59,9 59,33 52,39" fill="#818CF8" stroke="#3730A3" stroke-width="0.9"/>
+<line x1="60" y1="6" x2="60" y2="43" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+<rect x="60" y="15" width="38" height="24" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<polygon points="60,15 67,9 105,9 98,15" fill="#C7D2FE" stroke="#3730A3" stroke-width="0.9"/>
+<polygon points="98,15 105,9 105,33 98,39" fill="#818CF8" stroke="#3730A3" stroke-width="0.9"/>
+<line x1="106" y1="6" x2="106" y2="43" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+<rect x="106" y="15" width="38" height="24" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<polygon points="106,15 113,9 151,9 144,15" fill="#C7D2FE" stroke="#3730A3" stroke-width="0.9"/>
+<polygon points="144,15 151,9 151,33 144,39" fill="#818CF8" stroke="#3730A3" stroke-width="0.9"/>
+<line x1="152" y1="6" x2="152" y2="43" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+<rect x="152" y="15" width="38" height="24" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<polygon points="152,15 159,9 197,9 190,15" fill="#C7D2FE" stroke="#3730A3" stroke-width="0.9"/>
+<polygon points="190,15 197,9 197,33 190,39" fill="#818CF8" stroke="#3730A3" stroke-width="0.9"/>
+<text x="102.5" y="46.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.3" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >Örnek: 3 kesim → 4 parça (6 yeni kesit yüzü)</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190.0 68.0" width="190.0" height="68.0">
+<rect x="0.7" y="0.7" width="188.6" height="66.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="20" y="18" width="66" height="34" fill="#DBEAFE" stroke="#3730A3" stroke-width="1.1"/>
+<text x="53.0" y="35.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >920 cm²</text>
+<rect x="86" y="18" width="12" height="34" fill="#FCA5A5" stroke="#BE123C" stroke-width="1.0" stroke-dasharray="2,2"/>
+<rect x="98" y="18" width="72" height="34" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.1"/>
+<text x="134.0" y="35.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.8" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >1200 cm²</text>
+<text x="92.0" y="10.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >Temas yüzü: 180 cm²</text>
+<text x="92.0" y="59.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="700" fill="#334155" text-anchor="middle" dominant-baseline="central" >Yapıştırıldığında 2 yüz içte kalır</text>
+</svg>
