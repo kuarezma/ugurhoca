@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204.0 104.0" width="204.0" height="104.0">
+<rect x="0.7" y="0.7" width="202.6" height="102.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="82.5" cy="49.0" r="27.7" fill="#EEF2FF" fill-opacity="0.32" stroke="#3730A3" stroke-width="1.0" stroke-dasharray="3,2"/>
+<circle cx="110.2" cy="49.0" r="39.0" fill="#CCFBF1" fill-opacity="0.32" stroke="#0F766E" stroke-width="1.0" stroke-dasharray="3,2"/>
+<polygon points="82.5,49.0 110.2,49.0 82.8,21.3" fill="#FEF3C7" fill-opacity="0.55" stroke="#B45309" stroke-width="1.5"/>
+<circle cx="82.5" cy="49.0" r="2.6" fill="#3730A3"/>
+<text x="74.0" y="59.0" font-family="Quicksand" font-size="6.9" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">M</text>
+<circle cx="110.2" cy="49.0" r="2.6" fill="#0F766E"/>
+<text x="118.7" y="59.0" font-family="Quicksand" font-size="6.9" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">N</text>
+<circle cx="82.8" cy="21.3" r="2.6" fill="#BE123C"/>
+<text x="82.8" y="13.3" font-family="Quicksand" font-size="6.9" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">P</text>
+<text x="70.6" y="29.1" font-family="Quicksand" font-size="6.1" font-weight="800" fill="#3730A3" text-anchor="end" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">r₁=27</text>
+<text x="108.5" y="29.1" font-family="Quicksand" font-size="6.1" font-weight="800" fill="#0F766E" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">r₂=38</text>
+<text x="96.4" y="59.5" font-family="Quicksand" font-size="5.9" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">MN=27</text>
+</svg>

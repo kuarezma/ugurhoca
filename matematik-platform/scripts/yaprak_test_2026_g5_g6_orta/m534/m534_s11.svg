@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180.0 78.0" width="180.0" height="78.0">
+<rect x="0.7" y="0.7" width="178.6" height="76.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="90.0" y1="48.4" x2="122.8" y2="48.4" stroke="#0F172A" stroke-width="1.4"/>
+<line x1="90.0" y1="48.4" x2="114.7" y2="26.9" stroke="#0F172A" stroke-width="1.4"/>
+<line x1="90.0" y1="48.4" x2="82.1" y2="16.6" stroke="#0F172A" stroke-width="1.4"/>
+<line x1="90.0" y1="48.4" x2="57.2" y2="48.4" stroke="#0F172A" stroke-width="1.4"/>
+<path d="M 103.8,48.4 A 13.8,13.8 0 0 0 100.4,39.3" fill="none" stroke="#3730A3" stroke-width="1.3"/>
+<text x="113.7" y="39.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >41°</text>
+<path d="M 100.4,39.3 A 13.8,13.8 0 0 0 86.7,35.0" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+<text x="97.6" y="24.3" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >63°</text>
+<path d="M 86.7,35.0 A 13.8,13.8 0 0 0 76.2,48.4" fill="none" stroke="#BE123C" stroke-width="1.3"/>
+<text x="70.1" y="32.8" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >?</text>
+<circle cx="90.0" cy="48.4" r="2.3" fill="#0F172A"/>
+<text x="90.0" y="57.4" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#334155" text-anchor="middle" dominant-baseline="central" >O</text>
+</svg>

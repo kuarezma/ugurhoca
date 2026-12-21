@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196.0 74.0" width="196.0" height="74.0">
+<rect x="0.7" y="0.7" width="194.6" height="72.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="124.6,37.0 111.3,60.0 84.7,60.0 71.4,37.0 84.7,14.0 111.3,14.0" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/>
+<circle cx="124.6" cy="37.0" r="2.2" fill="#3730A3"/>
+<text x="133.4" y="37.0" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">E</text>
+<circle cx="111.3" cy="60.0" r="2.2" fill="#3730A3"/>
+<text x="115.7" y="66.5" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">F</text>
+<circle cx="84.7" cy="60.0" r="2.2" fill="#3730A3"/>
+<text x="80.3" y="66.5" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">G</text>
+<circle cx="71.4" cy="37.0" r="2.2" fill="#3730A3"/>
+<text x="62.6" y="37.0" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">H</text>
+<circle cx="84.7" cy="14.0" r="2.2" fill="#3730A3"/>
+<text x="80.3" y="9.0" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">J</text>
+<circle cx="111.3" cy="14.0" r="2.2" fill="#3730A3"/>
+<text x="115.7" y="9.0" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">K</text>
+</svg>

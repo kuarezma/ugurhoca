@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.0 44.0" width="200.0" height="44.0">
+<rect x="0.7" y="0.7" width="198.6" height="42.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="8.0" y="8" width="40" height="28" rx="4" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<text x="28.0" y="22.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >132</text>
+<rect x="56.0" y="8" width="40" height="28" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.1"/>
+<text x="76.0" y="22.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >□</text>
+<rect x="104.0" y="8" width="40" height="28" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.1"/>
+<text x="124.0" y="22.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >?</text>
+<rect x="152.0" y="8" width="40" height="28" rx="4" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.1"/>
+<text x="172.0" y="22.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >168</text>
+</svg>

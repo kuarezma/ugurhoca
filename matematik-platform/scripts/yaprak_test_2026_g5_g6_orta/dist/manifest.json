@@ -1,0 +1,222 @@
+[
+  {
+    "code": "MAT.5.3.1",
+    "grade": 5,
+    "order": 3,
+    "title": "5. Sınıf Matematik - Temel Geometrik Çizimler ve İnşalar - Yaprak Test 03",
+    "outcome": "MAT.5.3.1. Temel geometrik çizimler için matematiksel araç ve teknolojiden yararlanabilme",
+    "studentFile": "5_Sinif_MAT531_Temel_Geometrik_Cizimler_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT531_Temel_Geometrik_Cizimler_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1) — Nokta, doğru, ışın, doğru parçası, kırık cetvel ölçümü, açıölçer, pergel ve gönye kullanımı ile çok adımlı çizim araç sırası orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-A, 6-C, 7-D, 8-B, 9-D, 10-A, 11-B, 12-C"
+  },
+  {
+    "code": "MAT.5.3.2",
+    "grade": 5,
+    "order": 1,
+    "title": "5. Sınıf Matematik - Temel Geometrik Çizim Özellikleri - Yaprak Test 01",
+    "outcome": "MAT.5.3.2. Temel geometrik çizimlere dayalı deneyimlerini yansıtabilme",
+    "studentFile": "5_Sinif_MAT532_Geometrik_Cizim_Ozellikleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT532_Geometrik_Cizim_Ozellikleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Temel Geometrik Çizim Özellikleri (MAT.5.3.2) — Doğru, ışın ve doğru parçası özellikleri, parça sayma, açı değişmezliği, çember içi-üzeri-dışı, zıt ışınlar, örtüşen doğru parçaları ve eş çember kesişim çıkarımları orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-B, 6-D, 7-A, 8-C, 9-A, 10-C, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.5.3.3",
+    "grade": 5,
+    "order": 2,
+    "title": "5. Sınıf Matematik - Açı Ölçme ve İletki Kullanımı - Yaprak Test 02",
+    "outcome": "MAT.5.3.3. Açıları ölçmek için matematiksel araç ve teknolojiden yararlanabilme",
+    "studentFile": "5_Sinif_MAT533_Aci_Olcme_Iletki_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT533_Aci_Olcme_Iletki_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Açı Ölçme ve İletki Kullanımı (MAT.5.3.3) — Çift ölçekli gerçek iletki okuma, dar/dik/geniş/doğru açı sınıflandırması, sıfıra hizalanmayan ölçüm, birlikte döndürme ve karma ölçek problemleri orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-C, 6-A, 7-B, 8-D, 9-B, 10-D, 11-A, 12-C"
+  },
+  {
+    "code": "MAT.5.3.4",
+    "grade": 5,
+    "order": 1,
+    "title": "5. Sınıf Matematik - İki ve Üç Doğrunun Durumları ve Açılar - Yaprak Test 01",
+    "outcome": "MAT.5.3.4. Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşabilecek açılara dair çıkarım yapabilme",
+    "studentFile": "5_Sinif_MAT534_Dogrular_ve_Acilar_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT534_Dogrular_ve_Acilar_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "İki ve Üç Doğrunun Durumları ve Açılar (MAT.5.3.4) — Paralel/kesişen/çakışık doğrular, ters/komşu/tümler/bütünler açılar, düzlem bölgeleri ve üç doğrunun kesişim sayıları orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-C, 6-A, 7-D, 8-B, 9-A, 10-D, 11-C, 12-B"
+  },
+  {
+    "code": "MAT.5.3.5",
+    "grade": 5,
+    "order": 2,
+    "title": "5. Sınıf Matematik - Çokgenler ve Çember - Yaprak Test 02",
+    "outcome": "MAT.5.3.5. Çokgenleri düzlemde ardışık olarak kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme",
+    "studentFile": "5_Sinif_MAT535_Cokgenler_Elemanlari_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT535_Cokgenler_Elemanlari_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Çokgenler ve Temel Elemanlar (MAT.5.3.5) — Açık/kapalı şekil ayrımı, köşe/kenar/köşegen/iç açı, ardışık adlandırma, doğrudaş noktada kenar sayma ve köşegenle ayırma orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-D, 6-C, 7-B, 8-A, 9-C, 10-B, 11-A, 12-D"
+  },
+  {
+    "code": "MAT.5.3.6",
+    "grade": 5,
+    "order": 3,
+    "title": "5. Sınıf Matematik - Çokgenlerin Kenar, Açı ve Köşegen Özellikleri - Yaprak Test 03",
+    "outcome": "MAT.5.3.6. Çokgenlerin özellikleri ile ilgili edindiği deneyimleri yansıtabilme",
+    "studentFile": "5_Sinif_MAT536_Cokgen_Ozellikleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT536_Cokgen_Ozellikleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Çokgenlerin Özellikleri (MAT.5.3.6) — Kenar ve açısına göre üçgenler, özel dörtgenler, düzgün çokgenler, üçgen/dörtgen eksik açı, karşı örnek, köşegen karşılaştırması, eş çevre ve birleşik ikizkenar şekil orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-C, 3-B, 4-A, 5-B, 6-D, 7-A, 8-C, 9-D, 10-A, 11-C, 12-B"
+  },
+  {
+    "code": "MAT.5.3.7",
+    "grade": 5,
+    "order": 2,
+    "title": "5. Sınıf Matematik - Kesişen Çemberlerle Üçgen İnşası - Yaprak Test 02",
+    "outcome": "MAT.5.3.7. Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
+    "studentFile": "5_Sinif_MAT537_Kesisen_Cemberler_Ucgen_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT537_Kesisen_Cemberler_Ucgen_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Kesişen Çemberlerle Üçgen İnşası (MAT.5.3.7) — İki noktada kesişen gerçek çember çiftleriyle eşkenar/ikizkenar/çeşitkenar üçgen analizi, teğetlik sınırı, çap-yarıçap dönüşümü, en küçük tam uzaklık ve ortak koşul muhakemesi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-C, 6-A, 7-D, 8-B, 9-A, 10-D, 11-B, 12-C"
+  },
+  {
+    "code": "MAT.5.1.1",
+    "grade": 5,
+    "order": 1,
+    "title": "5. Sınıf Matematik - Çok Basamaklı Doğal Sayılar - Yaprak Test 01",
+    "outcome": "MAT.5.1.1. Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
+    "studentFile": "5_Sinif_MAT511_Cok_Basamakli_Sayilar_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT511_Cok_Basamakli_Sayilar_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Çok Basamaklı Doğal Sayılar (MAT.5.1.1) — Milyonlar ve milyarlar bölüğü, okunuştan yazılışa, basamak adı ve değeri, sıfır bölüğü, çözümleme, bölük ekleme/değiştirme ve çok koşullu eksik rakam orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-D, 6-B, 7-C, 8-A, 9-B, 10-C, 11-A, 12-D"
+  },
+  {
+    "code": "MAT.5.1.2",
+    "grade": 5,
+    "order": 5,
+    "title": "5. Sınıf Matematik - Doğal Sayılarla Dört İşlem Problemleri - Yaprak Test 05",
+    "outcome": "MAT.5.1.2. Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+    "studentFile": "5_Sinif_MAT512_Dort_Islem_Problemleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT512_Dort_Islem_Problemleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Doğal Sayılarla Dört İşlem Problemleri (MAT.5.1.2) — Kalanlı bölme ve yorumlama, tahmin, zihinden işlem, ters işlem, bütçe, zaman aralığı, ekonomik paket seçimi ve iki aşamalı bölme orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-B, 6-D, 7-A, 8-C, 9-D, 10-A, 11-C, 12-B"
+  },
+  {
+    "code": "MAT.5.4.1",
+    "grade": 5,
+    "order": 3,
+    "title": "5. Sınıf Matematik - Dört İşlem Problemleri ve Dikdörtgenin Çevre Uzunluğu - Yaprak Test 03",
+    "outcome": "MAT.5.4.1. Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
+    "studentFile": "5_Sinif_MAT541_Dikdortgen_Cevre_Kenar_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "5_Sinif_MAT541_Dikdortgen_Cevre_Kenar_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Dikdörtgenin Çevre Uzunluğu ve Kenarları (MAT.5.4.1) — Eksik kenar, yarı çevre çiftleri, kare özel durumu, farklı dikdörtgen sayma, kat koşulu, en küçük/en büyük alan ve koşullu tasarım listeleme orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-A, 2-C, 3-B, 4-D, 5-A, 6-C, 7-B, 8-D, 9-C, 10-B, 11-D, 12-A"
+  },
+  {
+    "code": "MAT.6.1.1",
+    "grade": 6,
+    "order": 4,
+    "title": "6. Sınıf Matematik - Çarpanlar ve Katlar - Yaprak Test 04",
+    "outcome": "MAT.6.1.1. Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme",
+    "studentFile": "6_Sinif_MAT611_Carpanlar_ve_Katlar_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT611_Carpanlar_ve_Katlar_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Doğal Sayının Çarpanları ve Katları (MAT.6.1.1) — Çarpan ilişkisi, ritmik ilerleme, hata bulma, en yakın kat, sınırlı çarpan, karşı örnek, başlangıç noktalı ritim, koşullu paket ve ardışık kat dizisi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-C, 6-A, 7-D, 8-B, 9-A, 10-D, 11-B, 12-C"
+  },
+  {
+    "code": "MAT.6.1.2",
+    "grade": 6,
+    "order": 2,
+    "title": "6. Sınıf Matematik - Bölünebilme Kriterleri - Yaprak Test 02",
+    "outcome": "MAT.6.1.2. Bir doğal sayının 2, 3, 4, 5, 6, 9 ve 10 ile tam bölünebilme kriterlerine ilişkin çıkarım yapabilme",
+    "studentFile": "6_Sinif_MAT612_Bolunebilme_Kriterleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT612_Bolunebilme_Kriterleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Tam Bölünebilme Kriterleri (MAT.6.1.2) — 2, 3, 4, 5, 6, 9 ve 10 ile tam bölünebilme, değişmeyen rakam toplamı, olasılık sayma, en az ekleme, karşı örnek, üçlü eleme ve çok koşullu sayı kurma orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-A, 6-C, 7-B, 8-D, 9-D, 10-B, 11-C, 12-A"
+  },
+  {
+    "code": "MAT.6.1.3",
+    "grade": 6,
+    "order": 1,
+    "title": "6. Sınıf Matematik - Asal Sayılar ve Asal Çarpanlar - Yaprak Test 01",
+    "outcome": "MAT.6.1.3. Bir doğal sayının asal olma durumunu ve asal çarpanlarını çözümleyebilme",
+    "studentFile": "6_Sinif_MAT613_Asal_Sayilar_ve_Carpanlar_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT613_Asal_Sayilar_ve_Carpanlar_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Asal Sayılar ve Asal Çarpanlar (MAT.6.1.3) — Asal tanımı, bileşik sayı kanıtı, çarpan ağacı, asal çiftler, eleme yöntemi, ters okuma, yeni asal ekleme, toplamları verilen asal çiftler ve asal azaltma orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-B, 6-D, 7-A, 8-C, 9-B, 10-C, 11-A, 12-D"
+  },
+  {
+    "code": "MAT.6.1.4",
+    "grade": 6,
+    "order": 1,
+    "title": "6. Sınıf Matematik - Ortak Kat ve Ortak Bölen - Yaprak Test 01",
+    "outcome": "MAT.6.1.4. Günlük hayat problemleri ya da matematiksel durumlar üzerinden ortak kat ve ortak böleni yorumlayabilme",
+    "studentFile": "6_Sinif_MAT614_Ortak_Kat_ve_Bolen_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT614_Ortak_Kat_ve_Bolen_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Ortak Kat ve Ortak Bölen (MAT.6.1.4) — Listeleme ve yorumlama yoluyla ortak bölen, ortak kat, Venn kesişimi, tekrar eden olay, özdeş paket, eşit değer, sınırlı kesim, takvim yorumu, ortak kalan ve bahçe çevresi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-A, 2-C, 3-B, 4-D, 5-D, 6-B, 7-C, 8-A, 9-C, 10-A, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.6.6.1",
+    "grade": 6,
+    "order": 2,
+    "title": "6. Sınıf Matematik - Deneysel Olasılık ve Tahmin - Yaprak Test 02",
+    "outcome": "MAT.6.6.1. Bir olayın olasılığını gözleme dayalı tahmin edebilme",
+    "studentFile": "6_Sinif_MAT661_Deneysel_Olasilik_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT661_Deneysel_Olasilik_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Deneysel Olasılık ve Gözleme Dayalı Tahmin (MAT.6.6.1) — Göreli sıklık, tümleyen olay, kararlılaşma, farklı örneklem kıyaslama, veri birleştirme, geçerli gözlem ve örneklem büyüklüğü etkisi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-C, 6-A, 7-D, 8-B, 9-A, 10-C, 11-B, 12-D"
+  },
+  {
+    "code": "MAT.6.1.5",
+    "grade": 6,
+    "order": 1,
+    "title": "6. Sınıf Matematik - Ondalık Gösterimlerin Basamak Değerleri - Yaprak Test 01",
+    "outcome": "MAT.6.1.5. Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme",
+    "studentFile": "6_Sinif_MAT615_Ondalik_Basamak_Cozumleme_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT615_Ondalik_Basamak_Cozumleme_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Ondalık Gösterimlerin Basamak Değerleri ve Çözümleme (MAT.6.1.5) — Onda/yüzde/binde birler, yer tutucu sıfır, çözümleme, basamak katı, kesir toplamı, yeniden gruplama, eksik rakam ve eldeli çözümleme orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-A, 6-D, 7-B, 8-C, 9-D, 10-B, 11-C, 12-A"
+  },
+  {
+    "code": "MAT.6.1.6",
+    "grade": 6,
+    "order": 4,
+    "title": "6. Sınıf Matematik - Kesir ve Bölme İşlemi İlişkisi - Yaprak Test 04",
+    "outcome": "MAT.6.1.6. Kesir ve bölme işlemi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme",
+    "studentFile": "6_Sinif_MAT616_Kesir_Bolme_Iliskisi_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT616_Kesir_Bolme_Iliskisi_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Kesir ve Bölme İşlemi İlişkisi (MAT.6.1.6) — Eşit paylaşım, sonlu/devirli ondalık örüntüleri, devir başlangıcı ve döngüsü, genişletme, sadeleşme ile sonluluk, tümevarımsal genelleme ve varsayım sınama orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-C, 4-A, 5-B, 6-C, 7-A, 8-D, 9-C, 10-A, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.6.1.7",
+    "grade": 6,
+    "order": 2,
+    "title": "6. Sınıf Matematik - Kesir, Ondalık ve Yüzde Problemleri - Yaprak Test 02",
+    "outcome": "MAT.6.1.7. Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+    "studentFile": "6_Sinif_MAT617_Kesir_Ondalik_Yuzde_Problem_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT617_Kesir_Ondalik_Yuzde_Problem_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Kesir, Ondalık ve Yüzde Problemleri (MAT.6.1.7) — Farklı gösterimleri toplama, ondalık bölme, alışveriş ve para üstü, parçadan bütüne, indirim ve kargo kıyaslama, tam parça, yüzde bulma, ardışık dağıtım ve kampanya bütçesi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-B, 2-D, 3-A, 4-C, 5-A, 6-D, 7-B, 8-C, 9-D, 10-B, 11-C, 12-A"
+  },
+  {
+    "code": "MAT.6.1.8",
+    "grade": 6,
+    "order": 4,
+    "title": "6. Sınıf Matematik - Uzunluk Ölçme Birimleri - Yaprak Test 04",
+    "outcome": "MAT.6.1.8. Karşılaştığı günlük hayat ya da matematiksel durumlarda standart uzunluk ölçme birimlerini değerlendirebilme",
+    "studentFile": "6_Sinif_MAT618_Uzunluk_Olcme_Birimleri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT618_Uzunluk_Olcme_Birimleri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Standart Uzunluk Ölçme Birimleri (MAT.6.1.8) — Uygun birim seçimi, km–hm–dam–m–dm–cm–mm dönüşümleri, cetvel okuma, örtüşen çıta, boşluklu raf yerleşimi, işaret-aralık ayrımı, kesim kaybı ve adım hedefi orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-C, 2-A, 3-D, 4-B, 5-B, 6-C, 7-A, 8-D, 9-C, 10-A, 11-D, 12-B"
+  },
+  {
+    "code": "MAT.6.5.1",
+    "grade": 6,
+    "order": 3,
+    "title": "6. Sınıf Matematik - Kategorik ve Nicel (Kesikli) Veri Dağılımları - Yaprak Test 03",
+    "outcome": "MAT.6.5.1. Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+    "studentFile": "6_Sinif_MAT651_Kategorik_Kesikli_Veri_Orta_Yaprak_Test_Ogrenci.pdf",
+    "teacherFile": "6_Sinif_MAT651_Kategorik_Kesikli_Veri_Orta_Yaprak_Test_Ogretmen_Cozumlu.pdf",
+    "cleanDescription": "Kategorik ve Nicel (Kesikli) Veri Dağılımları (MAT.6.5.1) — Araştırma sorusu, tarafsız anket, veri türü, eksik sıklık, nokta grafiği, kök-yaprak ve açıklık, ortalama/ortanca/tepe değer, sütun grafiğiyle karar ve hatalı veri düzeltme orta düzey yaprak testi (12 Özgün Soru • Çözümlü & Optik Kodlamalı).",
+    "answerKeyText": "1-D, 2-B, 3-A, 4-C, 5-D, 6-A, 7-C, 8-B, 9-A, 10-D, 11-B, 12-C"
+  }
+]

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196.0 76.0" width="196.0" height="76.0">
+<rect x="0.7" y="0.7" width="194.6" height="74.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="98.0,14.0 123.2,32.3 113.6,62.0 82.4,62.0 72.8,32.3" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/>
+<circle cx="98.0" cy="14.0" r="2.2" fill="#3730A3"/>
+<text x="98.0" y="9.0" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">K</text>
+<circle cx="123.2" cy="32.3" r="2.2" fill="#3730A3"/>
+<text x="131.6" y="29.6" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">N</text>
+<circle cx="113.6" cy="62.0" r="2.2" fill="#3730A3"/>
+<text x="118.8" y="68.5" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">L</text>
+<circle cx="82.4" cy="62.0" r="2.2" fill="#3730A3"/>
+<text x="77.2" y="68.5" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">P</text>
+<circle cx="72.8" cy="32.3" r="2.2" fill="#3730A3"/>
+<text x="64.4" y="29.6" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">M</text>
+</svg>

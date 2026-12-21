@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196.0 74.0" width="196.0" height="74.0">
+<rect x="0.7" y="0.7" width="194.6" height="72.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="57.7,58.0 138.3,58.0 119.3,14.0 57.7,14.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+<circle cx="57.7" cy="58.0" r="2.2" fill="#B45309"/>
+<text x="49.7" y="60.6" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="end" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">K (90°)</text>
+<circle cx="138.3" cy="58.0" r="2.2" fill="#B45309"/>
+<text x="146.3" y="60.2" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">L (?)</text>
+<circle cx="119.3" cy="14.0" r="2.2" fill="#B45309"/>
+<text x="127.3" y="10.8" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="start" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">M (112°)</text>
+<circle cx="57.7" cy="14.0" r="2.2" fill="#B45309"/>
+<text x="49.7" y="11.4" font-family="Quicksand" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="end" dominant-baseline="central" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round">N (90°)</text>
+</svg>

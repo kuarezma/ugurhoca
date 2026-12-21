@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210.0 56.0" width="210.0" height="56.0">
+<rect x="0.7" y="0.7" width="208.6" height="54.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="10" y1="16" x2="46" y2="16" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="10" y1="28" x2="46" y2="28" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="10" y1="40" x2="46" y2="40" stroke="#3730A3" stroke-width="1.2"/>
+<text x="28.0" y="49.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >I</text>
+<line x1="60" y1="20" x2="98" y2="20" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="60" y1="36" x2="98" y2="36" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="68" y1="10" x2="90" y2="44" stroke="#BE123C" stroke-width="1.2"/>
+<text x="79.0" y="49.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >II</text>
+<line x1="112" y1="28" x2="148" y2="28" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="116" y1="12" x2="144" y2="42" stroke="#0F766E" stroke-width="1.2"/>
+<line x1="144" y1="12" x2="116" y2="42" stroke="#BE123C" stroke-width="1.2"/>
+<text x="130.0" y="49.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >III</text>
+<line x1="162" y1="36" x2="200" y2="36" stroke="#3730A3" stroke-width="1.2"/>
+<line x1="164" y1="40" x2="184" y2="10" stroke="#0F766E" stroke-width="1.2"/>
+<line x1="198" y1="40" x2="178" y2="10" stroke="#BE123C" stroke-width="1.2"/>
+<text x="181.0" y="49.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >IV</text>
+</svg>

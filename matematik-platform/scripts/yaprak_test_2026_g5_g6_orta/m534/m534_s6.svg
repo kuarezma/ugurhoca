@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175.0 76.0" width="175.0" height="76.0">
+<rect x="0.7" y="0.7" width="173.6" height="74.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="87.5" y1="47.1" x2="119.4" y2="47.1" stroke="#0F172A" stroke-width="1.4"/>
+<line x1="87.5" y1="47.1" x2="73.0" y2="18.7" stroke="#0F172A" stroke-width="1.4"/>
+<line x1="87.5" y1="47.1" x2="55.6" y2="47.1" stroke="#0F172A" stroke-width="1.4"/>
+<path d="M 81.4,35.2 A 13.4,13.4 0 0 0 74.1,47.1" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+<text x="66.3" y="34.1" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >?</text>
+<path d="M 100.9,47.1 A 13.4,13.4 0 0 0 81.4,35.2" fill="none" stroke="#BE123C" stroke-width="1.3"/>
+<text x="100.5" y="25.9" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >117°</text>
+<circle cx="87.5" cy="47.1" r="2.3" fill="#0F172A"/>
+<text x="87.5" y="56.1" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.8" font-weight="800" fill="#334155" text-anchor="middle" dominant-baseline="central" >O</text>
+</svg>

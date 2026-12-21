@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155.0 72.0" width="155.0" height="72.0">
+<rect x="0.7" y="0.7" width="153.6" height="70.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.5" y="9.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >Anahtar: 2 | 4 = 24</text>
+<line x1="56" y1="18" x2="56" y2="63" stroke="#3730A3" stroke-width="1.3"/>
+<text x="42.0" y="26.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.0" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >2</text>
+<text x="68.0" y="26.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.0" font-weight="700" fill="#0F172A" text-anchor="start" dominant-baseline="central" >4  7  7</text>
+<text x="42.0" y="40.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.0" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >3</text>
+<text x="68.0" y="40.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.0" font-weight="700" fill="#0F172A" text-anchor="start" dominant-baseline="central" >0  6</text>
+<text x="42.0" y="55.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.0" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >4</text>
+<text x="68.0" y="55.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="8.0" font-weight="700" fill="#0F172A" text-anchor="start" dominant-baseline="central" >1  3</text>
+</svg>

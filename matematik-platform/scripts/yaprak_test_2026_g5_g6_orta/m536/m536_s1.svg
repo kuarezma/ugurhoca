@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196.0 70.0" width="196.0" height="70.0">
+<rect x="0.7" y="0.7" width="194.6" height="68.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="67.8,56.0 128.2,56.0 98.0,14.0" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/>
+<text x="98.0" y="65.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >10 cm</text>
+<text x="121.7" y="31.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >7 cm</text>
+<text x="74.3" y="31.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >7 cm</text>
+<circle cx="67.8" cy="56.0" r="2.2" fill="#3730A3"/>
+<circle cx="128.2" cy="56.0" r="2.2" fill="#3730A3"/>
+<circle cx="98.0" cy="14.0" r="2.2" fill="#3730A3"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.0 52.0" width="200.0" height="52.0">
+<rect x="0.7" y="0.7" width="198.6" height="50.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="12" y="22" width="176" height="22" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1.0"/>
+<line x1="22.0" y1="22" x2="22.0" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="22.0" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >2</text>
+<line x1="41.5" y1="22" x2="41.5" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="41.5" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >3</text>
+<line x1="61.0" y1="22" x2="61.0" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="61.0" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >4</text>
+<line x1="80.5" y1="22" x2="80.5" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="80.5" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >5</text>
+<line x1="100.0" y1="22" x2="100.0" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="100.0" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >6</text>
+<line x1="119.5" y1="22" x2="119.5" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="119.5" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >7</text>
+<line x1="139.0" y1="22" x2="139.0" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="139.0" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >8</text>
+<line x1="158.5" y1="22" x2="158.5" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="158.5" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >9</text>
+<line x1="178.0" y1="22" x2="178.0" y2="30" stroke="#92400E" stroke-width="0.9"/>
+<text x="178.0" y="37.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#78350F" text-anchor="middle" dominant-baseline="central" >10</text>
+<line x1="27.9" y1="13" x2="160.4" y2="13" stroke="#3730A3" stroke-width="2.4"/>
+<text x="27.9" y="6.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >2,3</text>
+<text x="160.4" y="6.5" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.4" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >9,1</text>
+</svg>

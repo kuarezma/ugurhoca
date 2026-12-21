@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110.0 88.0" width="110.0" height="88.0">
+<rect x="0.7" y="0.7" width="108.6" height="86.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="55.0" y="9.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >28 çevirmede 11 ★</text>
+<path d="M 55.0,51.0 L 55.0,22.3 A 28.7,28.7 0 0 1 72.9,73.4 Z" fill="#FDE68A" stroke="#1E293B" stroke-width="0.9"/>
+<text x="71.8" y="45.1" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >★</text>
+<path d="M 55.0,51.0 L 72.9,73.4 A 28.7,28.7 0 1 1 55.0,22.3 Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="0.9"/>
+<text x="38.2" y="56.9" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#0F172A" text-anchor="middle" dominant-baseline="central" >Diğer</text>
+<circle cx="55.0" cy="51.0" r="2.5" fill="#0F172A"/>
+</svg>

@@ -1,0 +1,125 @@
+#import "/ugur_yaprak_test_sablonu.typ": kesir, tam_kesir, test_soru, yaprak_test_sayfalari
+
+#let build_doc(is_ogretmen: false) = {
+  let keys = ("D", "B", "C", "A", "C", "A", "B", "D", "B", "D", "A", "C")
+  let pt = if is_ogretmen { 7.2pt } else { 7.5pt }
+  let sw = if is_ogretmen { 41mm } else { 47mm }
+
+  let sorular = (
+    test_soru(1, seviye: "Kavrama", kazanim_etiketi: "Sağ Ölçek",
+      metin: [OA ışını sağdaki 0° çizgisi üzerindedir.],
+      gorsel: image("/m533/m533_s1.svg", width: sw),
+      kok: [AOB açısı kaç derecedir?],
+      secenekler: (("A", [145°]), ("B", [55°]), ("C", [45°]), ("D", [35°])),
+      layout_secenek: "4x1", dogru: "D",
+      cozum: [35 − 0 = *35°* (dar açı).],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(2, seviye: "Kavrama", kazanim_etiketi: "Sol Ölçek",
+      metin: [OC sola uzanır; OD sağ ölçekte 112° işaretinden geçmektedir.],
+      gorsel: image("/m533/m533_s2.svg", width: sw),
+      kok: [COD açısı kaç derecedir?],
+      secenekler: (("A", [112°]), ("B", [68°]), ("C", [78°]), ("D", [122°])),
+      layout_secenek: "4x1", dogru: "B",
+      cozum: [Sol 0°'dan okunur: 180° − 112° = *68°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(3, seviye: "Orta Beceri", kazanim_etiketi: "Dik Açı",
+      metin: [Bir rafın yatay kenarı ile taşıyıcısı arasına iletki konmuştur.],
+      gorsel: image("/m533/m533_s3.svg", width: sw),
+      kok: [Ölçüm ve açı türü hangisidir?],
+      secenekler: (("A", [80° dar]), ("B", [100° geniş]), ("C", [90° dik]), ("D", [180° doğru])),
+      layout_secenek: "2x2", dogru: "C",
+      cozum: [90° − 0° = *90° dik açı*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(4, seviye: "Orta Beceri", kazanim_etiketi: "Geniş Açı",
+      metin: [Maket kollarından OG sağdaki 0°'a hizalanmıştır; OH 125°'dedir.],
+      gorsel: image("/m533/m533_s4.svg", width: sw),
+      kok: [GOH açısının ölçüsü ve türü hangisidir?],
+      secenekler: (("A", [125° geniş]), ("B", [55° dar]), ("C", [135° geniş]), ("D", [65° dar])),
+      layout_secenek: "2x2", dogru: "A",
+      cozum: [90° < *125°* < 180° → geniş açı.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(5, seviye: "Orta Beceri", kazanim_etiketi: "Doğru Açı",
+      metin: [OJ ve OK kolları aynı doğru üzerinde zıt yönlere bakıyor.],
+      gorsel: image("/m533/m533_s5.svg", width: sw),
+      kok: [Üst taraftaki açıklık kaç derecedir?],
+      secenekler: (("A", [0°]), ("B", [90°]), ("C", [180°]), ("D", [360°])),
+      layout_secenek: "4x1", dogru: "C",
+      cozum: [Zıt iki ışının arası yarım dönüş = *180°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(6, seviye: "Orta-Üst", kazanim_etiketi: "Döndürme",
+      metin: [24° ile 160° arasındaki LOM açısının iki kolu *birlikte 15°* sola döndürülüyor (39° ve 175°).],
+      gorsel: image("/m533/m533_s6.svg", width: sw),
+      kok: [Son açı kaç derecedir?],
+      secenekler: (("A", [136°]), ("B", [151°]), ("C", [121°]), ("D", [175°])),
+      layout_secenek: "4x1", dogru: "A",
+      cozum: [Birlikte dönünce açıklık korunur: 175° − 39° = *136°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(7, seviye: "Kavrama", kazanim_etiketi: "Dar Açı",
+      metin: [Kapının açılma miktarı 78° olarak ölçülüyor.],
+      gorsel: image("/m533/m533_s7.svg", width: sw),
+      kok: [Bu açının türü nedir?],
+      secenekler: (("A", [Dik]), ("B", [Dar]), ("C", [Geniş]), ("D", [Doğru])),
+      layout_secenek: "4x1", dogru: "B",
+      cozum: [78° < 90° olduğu için *dar açıdır*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(8, seviye: "Kavrama", kazanim_etiketi: "Ters Okuma",
+      metin: [OR ışını soldaki 0° ile çakışıyor. Sağdaki iç ölçek yerine soldan başlayan ölçek okunuyor.],
+      gorsel: image("/m533/m533_s8.svg", width: sw),
+      kok: [ROS açısı kaç derecedir?],
+      secenekler: (("A", [35°]), ("B", [55°]), ("C", [135°]), ("D", [145°])),
+      layout_secenek: "4x1", dogru: "D",
+      cozum: [180° − 35° = *145°* (geniş açı).],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(9, seviye: "Orta Beceri", kazanim_etiketi: "Sıfırsız Okuma",
+      metin: [İletki kaydığı için ilk kol 12°, ikinci kol 100° işaretindedir.],
+      gorsel: image("/m533/m533_s9.svg", width: sw),
+      kok: [İki kol arasındaki açı kaç derecedir?],
+      secenekler: (("A", [112°]), ("B", [88°]), ("C", [100°]), ("D", [92°])),
+      layout_secenek: "4x1", dogru: "B",
+      cozum: [100° − 12° = *88°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(10, seviye: "Orta Beceri", kazanim_etiketi: "Hassas Okuma",
+      metin: [OV sağ 0°'dadır; OY ise 110° çizgisinden sonra *6. küçük bölmededir* (her bölme 1°).],
+      gorsel: image("/m533/m533_s10.svg", width: sw),
+      kok: [VOY açısı kaç derecedir?],
+      secenekler: (("A", [106°]), ("B", [114°]), ("C", [115°]), ("D", [116°])),
+      layout_secenek: "4x1", dogru: "D",
+      cozum: [110° + 6° = *116°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(11, seviye: "Orta Beceri", kazanim_etiketi: "Dijital Açı",
+      metin: [Uygulama iki ışının sağ yataya göre açılarını *54°* ve *117°* olarak veriyor.],
+      gorsel: image("/m533/m533_s11.svg", width: sw),
+      kok: [Aralarındaki küçük açı kaç derecedir?],
+      secenekler: (("A", [63°]), ("B", [71°]), ("C", [117°]), ("D", [171°])),
+      layout_secenek: "4x1", dogru: "A",
+      cozum: [117° − 54° = *63°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+
+    test_soru(12, seviye: "Orta-Üst", kazanim_etiketi: "Karma Ölçek",
+      metin: [OB sağ uçtan *38°*, OĞ sol uçtan *28°* içeridedir. Ortadaki açıklık boyanmıştır.],
+      gorsel: image("/m533/m533_s12.svg", width: sw),
+      kok: [Boyanan BOĞ açısı kaç derecedir?],
+      secenekler: (("A", [66°]), ("B", [104°]), ("C", [114°]), ("D", [142°])),
+      layout_secenek: "4x1", dogru: "C",
+      cozum: [180° − (38° + 28°) = 180° − 66° = *114°*.],
+      islem_alani: 4pt, metin_punto: pt, is_ogretmen: is_ogretmen),
+  )
+
+  yaprak_test_sayfalari(
+    sinif: "5", tema: "3", test: "2",
+    konu: "GEOMETRİK ŞEKİLLER",
+    alt_konu: "Orta Düzey • Açı Ölçme ve İletki • MAT.5.3.3",
+    keys: keys, qr_path: "/m533/qr_m533.png",
+    is_ogretmen: is_ogretmen, sorular: sorular,
+  )
+}

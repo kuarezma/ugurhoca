@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150.0 102.0" width="150.0" height="102.0">
+<rect x="0.7" y="0.7" width="148.6" height="100.6" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="25" y1="14" x2="125" y2="14" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="25" y1="34" x2="125" y2="34" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="25" y1="54" x2="125" y2="54" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="25" y1="74" x2="125" y2="74" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="25" y1="94" x2="125" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="25" y1="14" x2="25" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="45" y1="14" x2="45" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="65" y1="14" x2="65" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="85" y1="14" x2="85" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="105" y1="14" x2="105" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="125" y1="14" x2="125" y2="94" stroke="#CBD5E1" stroke-width="0.9"/>
+<circle cx="25" cy="14" r="3" fill="#3730A3"/>
+<text x="17.0" y="10.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="6.6" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >O</text>
+<circle cx="65" cy="34" r="3.2" fill="#BE123C"/>
+<text x="72.0" y="28.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#BE123C" text-anchor="middle" dominant-baseline="central" >P</text>
+<circle cx="85" cy="54" r="3.2" fill="#0F766E"/>
+<text x="92.0" y="48.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#0F766E" text-anchor="middle" dominant-baseline="central" >R</text>
+<circle cx="65" cy="74" r="3.2" fill="#B45309"/>
+<text x="72.0" y="68.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central" >S</text>
+<circle cx="105" cy="34" r="3.2" fill="#3730A3"/>
+<text x="112.0" y="28.0" font-family="Quicksand, Baloo 2, sans-serif" font-size="7.2" font-weight="800" fill="#3730A3" text-anchor="middle" dominant-baseline="central" >T</text>
+</svg>
