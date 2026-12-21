@@ -18,6 +18,7 @@ import type {
   ContentQuickFilter,
   ContentSortOrder,
 } from '@/features/content/types';
+import { HydratedInput } from '@/components/ui/HydratedInput';
 
 export type ContentViewMode = 'grid' | 'list' | 'packs';
 
@@ -61,7 +62,7 @@ export default function ContentFilterBar({
       {/* Search Input */}
       <div className="relative flex-1 group">
         <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-secondary transition-colors group-focus-within:text-blue-600" />
-        <input
+        <HydratedInput
           id="content-search-input"
           name="q"
           type="text"

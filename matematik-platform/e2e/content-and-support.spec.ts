@@ -165,6 +165,42 @@ test.describe('4. İçerik Arama/Filtreleme, Destek Sohbeti ve Yasal Sayfalar', 
     await expect(searchInput).toHaveValue('Çarpanlar');
   });
 
+  test('/icerikler araması sayfa hazır olur olmaz yazılan metni silmez', async ({
+    page,
+  }) => {
+    // Kutuya, React'in bağlandığı ilk anda (açılış etkileri çalışmadan) yazar.
+    await page.addInitScript(() => {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = () => {
+        const input = document.getElementById('content-search-input');
+        const isHydrated =
+          input &&
+          Object.keys(input).some((key) => key.startsWith('__reactProps'));
+        if (!isHydrated) {
+          channel.port2.postMessage(null);
+          return;
+        }
+        Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          'value',
+        )?.set?.call(input, 'Çarpanlar');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        document.documentElement.dataset.earlySearch = 'typed';
+      };
+      channel.port2.postMessage(null);
+    });
+
+    await page.goto('/icerikler');
+    await expect(
+      page.locator('html[data-early-search="typed"]'),
+    ).toBeAttached();
+    // Metin birkaç kare sonra siliniyordu; hemen bakmak hatayı kaçırır.
+    await page.waitForTimeout(1000);
+    await expect(page.locator('#content-search-input')).toHaveValue(
+      'Çarpanlar',
+    );
+  });
+
   test('destek sohbetinde PDF eki reddedilir ve metin mesajı gönderilir', async ({
     page,
   }) => {

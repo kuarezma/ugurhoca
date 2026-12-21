@@ -1,6 +1,7 @@
 'use client';
 
-import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes, type SelectHTMLAttributes } from 'react';
+import { forwardRef, useId, useImperativeHandle, useRef, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes, type SelectHTMLAttributes } from 'react';
+import { useHydratedValue } from '@/hooks/useHydratedValue';
 import { cn } from '@/lib/cn';
 
 type FieldProps = {
@@ -26,6 +27,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 ) {
   const autoId = useId();
   const inputId = id ?? `in-${autoId}`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
+  useHydratedValue(inputRef, rest.value, rest.onChange);
   const describedBy: string[] = [];
   if (hint) describedBy.push(`${inputId}-hint`);
   if (error) describedBy.push(`${inputId}-err`);
@@ -44,7 +48,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           </span>
         ) : null}
         <input
-          ref={ref}
+          ref={inputRef}
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy.length > 0 ? describedBy.join(' ') : undefined}
@@ -126,6 +130,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
 ) {
   const autoId = useId();
   const inputId = id ?? `sel-${autoId}`;
+  const selectRef = useRef<HTMLSelectElement>(null);
+  useImperativeHandle(ref, () => selectRef.current as HTMLSelectElement, []);
+  useHydratedValue(selectRef, rest.value, rest.onChange);
   const describedBy: string[] = [];
   if (hint) describedBy.push(`${inputId}-hint`);
   if (error) describedBy.push(`${inputId}-err`);
@@ -144,7 +151,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           </span>
         ) : null}
         <select
-          ref={ref}
+          ref={selectRef}
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy.length > 0 ? describedBy.join(' ') : undefined}

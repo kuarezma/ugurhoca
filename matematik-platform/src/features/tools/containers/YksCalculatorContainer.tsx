@@ -22,6 +22,7 @@ import {
   type YksScoreType,
 } from '@/lib/examCalculators';
 import { FaqAccordion, type FaqItem } from '../components/FaqAccordion';
+import { HydratedInput } from '@/components/ui/HydratedInput';
 
 const YKS_FAQS: FaqItem[] = [
   {
@@ -145,7 +146,7 @@ export function YksCalculatorContainer() {
                   {obp.toFixed(1)} / 100
                 </span>
               </div>
-              <input
+              <HydratedInput
                 type="range"
                 min={50}
                 max={100}
@@ -239,7 +240,7 @@ export function YksCalculatorContainer() {
                         </div>
 
                         <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-                          <input
+                          <HydratedInput
                             type="number"
                             min={0}
                             max={meta.questions}
@@ -252,7 +253,7 @@ export function YksCalculatorContainer() {
                             className="h-9 w-12 rounded-xl border border-emerald-500/40 bg-surface-1 text-center font-mono font-bold text-accent-success-ink dark:text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                           />
 
-                          <input
+                          <HydratedInput
                             type="number"
                             min={0}
                             max={meta.questions}

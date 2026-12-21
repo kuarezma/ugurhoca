@@ -246,7 +246,7 @@ export default function LoginPage() {
                 placeholder="Örn: Ahmet Yılmaz"
                 value={formData.fullName}
                 onChange={(e) =>
-                  setFormData({ ...formData, fullName: e.target.value })
+                  setFormData((form) => ({ ...form, fullName: e.target.value }))
                 }
                 hint="Kayıttaki ad soyadın ile aynı olmalı. Büyük/küçük harf fark etmez."
                 error={fieldErrors.fullName}
@@ -260,7 +260,7 @@ export default function LoginPage() {
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={(e) =>
-                  setFormData({ ...formData, password: e.target.value })
+                  setFormData((form) => ({ ...form, password: e.target.value }))
                 }
                 error={fieldErrors.password}
                 required

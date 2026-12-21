@@ -22,6 +22,7 @@ import {
 import { LGS_TARGET_PRESETS } from '@/components/ExamScoreCalculatorModal';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { LGS_CALCULATOR_TITLE, LGS_FAQS } from '../lgs-content';
+import { HydratedInput } from '@/components/ui/HydratedInput';
 
 export function LgsCalculatorContainer() {
   const [inputs, setInputs] = useState<LgsInputs>(createInitialLgsInputs());
@@ -136,7 +137,7 @@ export function LgsCalculatorContainer() {
                           <span className="mb-1 block text-xs font-semibold text-secondary min-[400px]:hidden">
                             Doğru
                           </span>
-                          <input
+                          <HydratedInput
                             type="number"
                             min={0}
                             max={sub.questions}
@@ -159,7 +160,7 @@ export function LgsCalculatorContainer() {
                           <span className="mb-1 block text-xs font-semibold text-secondary min-[400px]:hidden">
                             Yanlış
                           </span>
-                          <input
+                          <HydratedInput
                             type="number"
                             min={0}
                             max={sub.questions}

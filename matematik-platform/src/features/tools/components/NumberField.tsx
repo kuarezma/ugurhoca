@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { HydratedInput } from '@/components/ui/HydratedInput';
 
 type NumberFieldProps = {
   id: string;
@@ -46,7 +47,7 @@ export function NumberField({
       >
         {label}
       </label>
-      <input
+      <HydratedInput
         id={id}
         type="number"
         inputMode={integer ? 'numeric' : 'decimal'}
