@@ -51,6 +51,7 @@ describe('resolveWeeklyCurriculumForDate', () => {
     expect(grade6?.weekLabel).toBe('14 Aralık – 18 Aralık 2026');
   });
   it.each([
+    ['2026-12-21T08:00:00Z', '21–25 Aralık', 'current'],
     ['2026-12-25T20:59:00Z', '21–25 Aralık', 'current'],
     ['2026-12-25T21:00:00Z', '28–31 Aralık', 'upcoming'],
     ['2026-12-28T08:00:00Z', '28–31 Aralık', 'current'],
@@ -74,8 +75,11 @@ describe('resolveWeeklyCurriculumForDate', () => {
     expect(Object.fromEntries(url.searchParams)).toEqual({
       type: 'yaprak-test',
       grade: '6',
-      q: 'Kesikli Veri Dağılımları',
+      q: 'Veri Dağılımları',
     });
+    const query = url.searchParams.get('q')!;
+    expect('Uzunluk Ölçme ve Kesikli Veri Dağılımları').toContain(query);
+    expect('Kategorik ve Nicel (Kesikli) Veri Dağılımları').toContain(query);
   });
 
   it('keeps continuous data for Grade 7 in the December rollover', () => {
