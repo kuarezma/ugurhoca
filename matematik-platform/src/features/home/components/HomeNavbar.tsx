@@ -73,7 +73,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
                 event.preventDefault();
               }
             }}
-            className="group flex min-w-0 items-center lg:shrink-0 gap-2.5 sm:gap-3"
+            className="group flex min-w-0 items-center lg:shrink-0 gap-2.5 max-[359px]:gap-1.5 sm:gap-3"
           >
             <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-2xl bg-surface-2 border border-sky-300/60 dark:border-sky-400/30 text-xl sm:text-2xl transition-transform duration-200 group-hover:scale-105 select-none overflow-hidden p-0.5 shadow-xs">
               <Image
@@ -86,7 +86,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-display text-base sm:text-xl font-bold leading-tight truncate text-primary">
+              <span className="font-display text-base max-[359px]:text-sm sm:text-xl font-bold leading-tight truncate text-primary">
                 Uğur Hoca
               </span>
               <span className="hidden sm:block lg:hidden 2xl:block text-xs font-black text-secondary uppercase tracking-wider whitespace-nowrap">
@@ -200,7 +200,7 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
             )}
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 lg:hidden">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 max-[359px]:gap-0.5 lg:hidden">
             <button
               type="button"
               onClick={handleOpenCommandPalette}
