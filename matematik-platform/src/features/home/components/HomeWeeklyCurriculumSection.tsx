@@ -62,10 +62,10 @@ const gradeVisualMeta: Record<5 | 6 | 7 | 8, GradeVisualMeta> = {
 };
 
 export function buildWeeklyCurriculumHref(input: CurriculumCardInput): string {
-  // For this outcome, the worksheet title contains only the shorter topic.
+  // Match both combined and standalone worksheet titles, including '(Kesikli)'.
   const query =
     input.grade === 6 && input.outcomeCode === 'MAT.6.5.1'
-      ? 'Kesikli Veri Dağılımları'
+      ? 'Veri Dağılımları'
       : input.topic;
   const params = new URLSearchParams({
     type: 'yaprak-test',
