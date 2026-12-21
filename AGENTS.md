@@ -17,6 +17,10 @@ Güvenlik sınırları: yetki her zaman server'da (`requireAdmin` / `getVerified
 - Web sitesine (`ugurhoca.com` / `matematik-platform`), Google Drive paylaşım klasörlerine veya veritabanına (`public.documents` vb.) yüklenen hiçbir yaprak testte, çalışma kağıdında, PDF'te veya içerik açıklamasında **Okul Müdürü ismi** (`Okul Müdürü`, `Mustafa ÖZKAN`, `Ali Rıza HACIOĞLU` vb.), **özel ders** ibaresi/materyali veya **öğrenci/veli kişisel verileri** kesinlikle yer almaz.
 - Paylaşılan materyallerde yalnızca ders öğretmeni künyesi (`Uğur YAŞAYAN • Matematik Öğretmeni`) bulunur; yükleme öncesinde tüm PDF metinleri (`pdftotext`) ve veritabanı alanları bu gizlilik filtresinden geçirilir.
 
+## Yaprak Test Mizanpaj Kuralı (Zorunlu)
+
+- Öğrenci yaprak testlerinde soruların altında **kesikli kenarlıklı veya dolgulu işlem alanı kutusu (`#FAFCFF` / `dash: "dashed"`) kesinlikle çizilmez**; yalnızca çerçevesiz, çizgisiz, tamamen boş beyaz alan (`#v(4.5pt + islem_alani)`) bırakılır. Öğretmen nüshalarındaki yeşil çözüm kutuları korunur.
+
 ## Otonom Git ve Dağıtım Protokolü
 
 Her tamamlanan işten sonra (geliştirme, hata düzeltme, refactor veya mekanik doğrulama sonrasında) tüm değişiklikler onay beklenmeksizin otomatik olarak sahneye alınır (`git add .`), konvansiyonel anlamlı bir commit mesajıyla commit edilir ve derhal uzak depoya push edilir (`git push origin <branch>`).

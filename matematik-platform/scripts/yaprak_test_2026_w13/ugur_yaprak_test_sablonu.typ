@@ -371,23 +371,9 @@
       ]
     ]
 
-    // Öğrenci İşlem Alanı
+    // Öğrenci İşlem Alanı (çerçevesiz, çizgisiz, tamamen boş beyaz alan)
     #if not is_ogretmen and islem_alani != none and islem_alani > 0pt [
-      #v(4.5pt)
-      #pad(left: 18pt)[
-        #box(
-          width: 100%,
-          height: islem_alani,
-          stroke: (paint: rgb("#CBD5E1"), thickness: 0.6pt, dash: "dashed"),
-          radius: 3.5pt,
-          fill: rgb("#FAFCFF"),
-          inset: (x: 5pt, y: 3pt)
-        )[
-          #place(bottom + right)[
-            #text(font: font_metin, weight: 700, size: 5.8pt, fill: rgb("#94A3B8"))[İşlem Alanı]
-          ]
-        ]
-      ]
+      #v(4.5pt + islem_alani)
     ]
 
     // Öğretmen Yeşil Çözüm Kutusu

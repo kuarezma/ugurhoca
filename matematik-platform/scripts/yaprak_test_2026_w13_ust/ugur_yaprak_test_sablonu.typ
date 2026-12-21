@@ -371,21 +371,9 @@
       ]
     ]
 
-    // Öğrenci İşlem Alanı
+    // Öğrenci İşlem Alanı (çerçevesiz, çizgisiz, tamamen boş beyaz alan)
     #if not is_ogretmen and islem_alani != none and islem_alani > 0pt [
-      #v(4.5pt)
-      #pad(left: 18pt)[
-        #box(
-          width: 100%,
-          height: islem_alani,
-          stroke: (paint: rgb("#CBD5E1"), thickness: 0.6pt, dash: "dashed"),
-          radius: 3.5pt,
-          fill: rgb("#FAFCFF"),
-          inset: (x: 5pt, y: 3pt)
-        )[
-          // Boş işlem alanı (GEMINI.md K-PDF2)
-        ]
-      ]
+      #v(4.5pt + islem_alani)
     ]
 
     // Öğretmen Yeşil Çözüm Kutusu
