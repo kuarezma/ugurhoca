@@ -304,7 +304,7 @@ export default function HomePage({
               </div>
             </section>
           </div>
-          {/* 3. LGS ve YKS Sayacı */}
+          {/* 3. LGS ve YKS Sayacı (ziyaretçi ikisini birlikte görür) */}
           <HomeExamCountdownSection
             onOpenCalculator={(tab) =>
               setCalculatorState({
@@ -313,7 +313,6 @@ export default function HomePage({
                 tab: tab === 'yks' ? 'yks' : 'lgs',
               })
             }
-            middleSchoolOnly={!user}
             userGrade={user?.grade}
           />
 
