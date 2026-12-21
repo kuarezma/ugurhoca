@@ -46,7 +46,7 @@ export function useContentInteractions({
     async (content: ContentDocument) => {
       if (!content.file_url) return;
 
-      window.open(content.file_url, '_blank');
+      window.open(content.file_url, '_blank', 'noopener');
       const nextDownloads = (content.downloads || 0) + 1;
       applyDocumentPatch(content.id, { downloads: nextDownloads });
       setPreviewDoc((current) =>

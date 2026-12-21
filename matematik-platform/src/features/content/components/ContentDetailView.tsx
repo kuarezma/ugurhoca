@@ -1,4 +1,5 @@
 import { SafeLink as Link } from '@/components/SafeLink';
+import { serializeJsonLd } from '@/lib/json-ld';
 import { EmbedPreviewFrame } from '@/components/EmbedPreviewFrame';
 import { SitePageNavigation } from '@/components/SitePageNavigation';
 import { ContentScratchpadButton } from './ContentScratchpadButton';
@@ -87,7 +88,7 @@ export function ContentDetailView({
       <SitePageNavigation />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <div className="border-b border-subtle bg-surface-1/60 backdrop-blur-md">

@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { getBearerOrCookieAccessToken } from '@/lib/api-auth';
 import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
 import { createLogger } from '@/lib/logger';
+import { removeUserFiles } from '@/features/account/server/removeUserFiles';
 
 const log = createLogger('api:delete-account');
 
@@ -89,7 +90,33 @@ export async function POST(request: Request) {
         { table: 'user_badges', run: () => adminClient.from('user_badges').delete().eq('user_id', userId) },
         { table: 'user_mistakes', run: () => adminClient.from('user_mistakes').delete().eq('user_id', userId) },
         { table: 'user_progress', run: () => adminClient.from('user_progress').delete().eq('user_id', userId) },
+        // Aşağıdakilerde hesap silinince satır kalır: ya auth.users bağı hiç
+        // yoktur ya da SET NULL öğrencinin adını satırda bırakır.
+        { table: 'notifications', run: () => adminClient.from('notifications').delete().eq('user_id', userId) },
+        { table: 'shared_documents', run: () => adminClient.from('shared_documents').delete().eq('student_id', userId) },
+        { table: 'assignments', run: () => adminClient.from('assignments').delete().eq('student_id', userId) },
+        { table: 'comments', run: () => adminClient.from('comments').delete().eq('user_id', userId) },
+        { table: 'archived_game_scores', run: () => adminClient.from('archived_game_scores').delete().eq('user_id', userId) },
+        { table: 'live_lesson_participants', run: () => adminClient.from('live_lesson_participants').delete().eq('user_id', userId) },
+        { table: 'live_lesson_events', run: () => adminClient.from('live_lesson_events').delete().eq('user_id', userId) },
+        { table: 'live_lesson_chat_messages', run: () => adminClient.from('live_lesson_chat_messages').delete().eq('user_id', userId) },
+        // Öğretmenin gelen kutusundaki kopyalar (gönderen, JSON mesajın içinde).
+        { table: 'notifications (gelen kutusu)', run: () => adminClient.from('notifications').delete().eq('type', 'message').like('message', `%"sender_id":"${userId}"%`) },
       ];
+
+      try {
+        // Dosya yolları teslim satırlarından okunduğu için tablolardan önce.
+        await removeUserFiles(adminClient, userId);
+      } catch (storageError) {
+        log.error('Hesap silme: dosyalar silinemedi', storageError, { userId });
+        return NextResponse.json(
+          {
+            error:
+              'Dosyalarınız tam olarak silinemedi. Hesabınız silinmedi; lütfen tekrar deneyin veya destek ekibiyle iletişime geçin.',
+          },
+          { status: 500 },
+        );
+      }
 
       const results = await Promise.allSettled(deletions.map((d) => d.run()));
       const failures = results
