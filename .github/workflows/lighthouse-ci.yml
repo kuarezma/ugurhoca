@@ -43,7 +43,7 @@ jobs:
 
       - name: Install Lighthouse CI
         id: lhci-install
-        run: npm install -g @lhci/cli@0.14.x
+        run: npm install -g @lhci/cli@0.18.0
 
       - name: Run Lighthouse CI (Desktop)
         run: lhci autorun --config=./.lighthouserc.json
