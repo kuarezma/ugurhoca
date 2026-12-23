@@ -70,12 +70,22 @@ export function ExitTicketTeacherPresenter({
     const pollCloudSession = async () => {
       const cloud = await fetchCloudExitTicketSession(session.code);
       if (!isCancelled && cloud) {
-        // Yerel yanıtlar ile sunucu yanıtlarını birleştir
-        const existingIds = new Set(session.responses.map((r) => r.id));
-        const hasNewResponses = cloud.responses.some(
-          (r) => !existingIds.has(r.id),
-        );
-        if (hasNewResponses || cloud.status !== session.status) {
+        // Aynı öğrenci şıkkını değiştirdiğinde upsert satır kimliğini korur.
+        // Bu yüzden yalnızca yeni kimliklere değil, yanıtın içeriğine de bak.
+        const existing = new Map(session.responses.map((r) => [r.id, r]));
+        const responsesChanged =
+          cloud.responses.length !== session.responses.length ||
+          cloud.responses.some((r) => {
+            const previous = existing.get(r.id);
+            return (
+              !previous ||
+              previous.selectedIndex !== r.selectedIndex ||
+              previous.questionIndex !== r.questionIndex ||
+              previous.studentName !== r.studentName ||
+              previous.submittedAt !== r.submittedAt
+            );
+          });
+        if (responsesChanged || cloud.status !== session.status) {
           const merged: ExitTicketSession = {
             ...session,
             status: cloud.status,
