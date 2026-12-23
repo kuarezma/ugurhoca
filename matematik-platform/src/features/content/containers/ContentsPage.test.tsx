@@ -165,7 +165,12 @@ describe('ContentsPage static feed and client filters', () => {
       navigation.suspend = true;
       const html = renderToString(<ContentsPage initialGrade={grade} />);
 
-      expect(html).toContain(filename);
+      const heroImage = html
+        .match(/<img\b[^>]*>/g)
+        ?.find((tag) => tag.includes(filename));
+      expect(heroImage).toBeDefined();
+      expect(heroImage).toContain('loading="eager"');
+      expect(heroImage).toMatch(/fetchpriority="high"/i);
     },
   );
 

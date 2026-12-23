@@ -69,6 +69,8 @@ export function ContentHeading({
             }
             width={gradePreview ? 800 : 960}
             height={gradePreview ? 600 : 720}
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 768px) 176px, (min-width: 640px) 160px, 96px"
             className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(15,23,42,0.1)] dark:brightness-90 dark:contrast-[1.02] dark:drop-shadow-[0_12px_20px_rgba(2,6,23,0.45)]"
           />
