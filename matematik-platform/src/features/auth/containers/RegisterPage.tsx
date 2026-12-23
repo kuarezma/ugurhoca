@@ -26,7 +26,7 @@ import {
 } from '@/lib/student-identity';
 import { toUserMessage } from '@/lib/auth-user-message';
 import { createLogger } from '@/lib/logger';
-import { passwordStrength } from '@/lib/validation/auth';
+import { fullNameSchema, passwordStrength } from '@/lib/validation/auth';
 import { Mascot } from '@/components/Mascot';
 import { fireConfetti } from '@/components/ConfettiBurst';
 import { Input, Select } from '@/components/ui/Input';
@@ -75,10 +75,8 @@ export default function RegisterPage() {
 
   const validate = (): FieldErrors => {
     const errs: FieldErrors = {};
-    const name = formData.name.trim();
-    if (!name) errs.name = 'Ad ve soyad gerekli.';
-    else if (name.split(/\s+/).filter(Boolean).length < 2)
-      errs.name = 'Lütfen ad ve soyadı birlikte girin.';
+    const name = fullNameSchema.safeParse(formData.name);
+    if (!name.success) errs.name = name.error.issues[0].message;
     if (!formData.grade) errs.grade = 'Sınıf seçimi gerekli.';
     if (!formData.password) errs.password = 'Şifre gerekli.';
     else if (formData.password.length < 6)

@@ -20,9 +20,14 @@ describe('fullNameSchema', () => {
     expect(result.success).toBe(false);
   });
 
-  it('rejects numbers/symbols', () => {
-    const result = fullNameSchema.safeParse('Ayşe 123');
-    expect(result.success).toBe(false);
+  it.each(['Ayşe Yılmaz 8-A', 'İpek O’Connor'])('accepts %s', (name) => {
+    expect(fullNameSchema.safeParse(name).success).toBe(true);
+  });
+
+  it('rejects names above the lookup API limit', () => {
+    const name = `Ada ${'a'.repeat(156)}`;
+    expect(fullNameSchema.safeParse(name).success).toBe(true);
+    expect(fullNameSchema.safeParse(`${name}a`).success).toBe(false);
   });
 });
 

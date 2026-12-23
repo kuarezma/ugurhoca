@@ -4,18 +4,14 @@ import { z } from 'zod';
 // every page load files a csp-violation report.
 z.config({ jitless: true });
 
-const turkishNamePattern = /^[A-Za-zÇĞİÖŞÜçğıöşü\s-']+$/;
-
+// Hesap adı, aynı isimli öğrencileri ayıran 8-A gibi bir ek içerebilir.
 export const fullNameSchema = z
   .string({ message: 'Ad ve soyad gerekli.' })
   .trim()
-  .min(3, 'Ad soyad en az 3 karakter olmalı.')
-  .max(80, 'Ad soyad en fazla 80 karakter olabilir.')
+  .min(1, 'Ad ve soyad gerekli.')
+  .max(160, 'Ad soyad en fazla 160 karakter olabilir.')
   .refine((value) => value.split(/\s+/).filter(Boolean).length >= 2, {
     message: 'Lütfen ad ve soyadı birlikte girin (örn: Ahmet Yılmaz).',
-  })
-  .refine((value) => turkishNamePattern.test(value), {
-    message: 'Ad ve soyad yalnızca harf, boşluk ve kesme işareti içerebilir.',
   });
 
 export const passwordSchema = z
@@ -81,21 +77,23 @@ export const changePasswordSchema = z
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 
-export const supportMessageSchema = z.object({
-  message: z
-    .string()
-    .trim()
-    .max(2000, 'Mesaj en fazla 2000 karakter olabilir.')
-    .optional()
-    .default(''),
-  attachmentCount: z.number().int().min(0).max(5).default(0),
-}).refine(
-  (data) => data.message.trim().length > 0 || data.attachmentCount > 0,
-  {
-    path: ['message'],
-    message: 'Mesaj yaz ya da en az bir dosya ekle.',
-  },
-);
+export const supportMessageSchema = z
+  .object({
+    message: z
+      .string()
+      .trim()
+      .max(2000, 'Mesaj en fazla 2000 karakter olabilir.')
+      .optional()
+      .default(''),
+    attachmentCount: z.number().int().min(0).max(5).default(0),
+  })
+  .refine(
+    (data) => data.message.trim().length > 0 || data.attachmentCount > 0,
+    {
+      path: ['message'],
+      message: 'Mesaj yaz ya da en az bir dosya ekle.',
+    },
+  );
 
 export type SupportMessageInput = z.infer<typeof supportMessageSchema>;
 
@@ -107,7 +105,8 @@ export function passwordStrength(password: string): {
   if (password.length >= 6) score += 1;
   if (password.length >= 10) score += 1;
   if (/[A-ZÇĞİÖŞÜ]/.test(password) && /[a-zçğıöşü]/.test(password)) score += 1;
-  if (/\d/.test(password) && /[^A-Za-z0-9çğıöşüÇĞİÖŞÜ]/.test(password)) score += 1;
+  if (/\d/.test(password) && /[^A-Za-z0-9çğıöşüÇĞİÖŞÜ]/.test(password))
+    score += 1;
 
   const clamped = Math.min(4, score) as 0 | 1 | 2 | 3 | 4;
   const labels = ['çok zayıf', 'zayıf', 'orta', 'iyi', 'güçlü'] as const;

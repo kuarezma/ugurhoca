@@ -60,7 +60,9 @@ describe('login redirect and errors', () => {
     mocks.fetch.mockResolvedValue({
       ok: true,
       json: () =>
-        Promise.resolve({ data: { matches: [{ email: 'ada@ugurhoca.local' }] } }),
+        Promise.resolve({
+          data: { matches: [{ email: 'ada@ugurhoca.local' }] },
+        }),
     });
     mocks.signIn.mockResolvedValue({
       data: { session: { access_token: 'token' } },
@@ -78,6 +80,42 @@ describe('login redirect and errors', () => {
       expect(mocks.push).toHaveBeenCalledWith('/icerikler?grade=8'),
     );
   });
+  it('hesap adına eklenen sınıf koduyla giriş yapar', async () => {
+    const email = 'ada_ogrenci_8a@ugurhoca.local';
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      json: async () => ({ data: { matches: [{ email }] } }),
+    });
+    mocks.signIn.mockResolvedValue({
+      data: { session: { access_token: 'token' } },
+      error: null,
+    });
+
+    render(<LoginPage />);
+    fireEvent.change(screen.getByLabelText('Ad ve soyad'), {
+      target: { value: 'Ada Öğrenci 8-A' },
+    });
+    fireEvent.change(screen.getByLabelText('Şifre'), {
+      target: { value: 'test-password' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Giriş yap' }));
+
+    await waitFor(() => expect(mocks.push).toHaveBeenCalledWith('/profil'));
+    expect(mocks.fetch).toHaveBeenCalledWith(
+      '/api/auth/lookup',
+      expect.objectContaining({
+        body: JSON.stringify({
+          action: 'login',
+          nameNormalized: 'ada öğrenci 8-a',
+          displayName: 'Ada Öğrenci 8-A',
+        }),
+      }),
+    );
+    expect(mocks.signIn).toHaveBeenCalledWith({
+      email,
+      password: 'test-password',
+    });
+  });
   it('waits for the HttpOnly session cookie before redirecting after login', async () => {
     let finishSync: (ok: boolean) => void = () => undefined;
     mocks.writeToken.mockReturnValueOnce(
@@ -88,7 +126,9 @@ describe('login redirect and errors', () => {
     mocks.fetch.mockResolvedValue({
       ok: true,
       json: () =>
-        Promise.resolve({ data: { matches: [{ email: 'ada@ugurhoca.local' }] } }),
+        Promise.resolve({
+          data: { matches: [{ email: 'ada@ugurhoca.local' }] },
+        }),
     });
     mocks.signIn.mockResolvedValue({
       data: { session: { access_token: 'token' } },
@@ -112,7 +152,9 @@ describe('login redirect and errors', () => {
     mocks.fetch.mockResolvedValue({
       ok: true,
       json: () =>
-        Promise.resolve({ data: { matches: [{ email: 'ada@ugurhoca.local' }] } }),
+        Promise.resolve({
+          data: { matches: [{ email: 'ada@ugurhoca.local' }] },
+        }),
     });
     mocks.signIn.mockResolvedValue({
       data: { session: { access_token: 'token' } },
