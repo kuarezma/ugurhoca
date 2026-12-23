@@ -39,7 +39,12 @@ GRANT EXECUTE ON FUNCTION auth.jwt(), auth.uid(), auth.role()
 CREATE TABLE auth.users (
   id uuid PRIMARY KEY,
   email text,
-  raw_user_meta_data jsonb DEFAULT '{}'::jsonb
+  raw_user_meta_data jsonb DEFAULT '{}'::jsonb,
+  created_at timestamptz,
+  email_confirmed_at timestamptz,
+  deleted_at timestamptz,
+  banned_until timestamptz,
+  is_anonymous boolean NOT NULL DEFAULT false
 );
 
 CREATE TABLE storage.buckets (
