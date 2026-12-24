@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import type { LiveLessonDisplaySettings } from "@/features/live-lessons/lib/room-data";
+import type { LiveLessonDisplaySettings } from '@/features/live-lessons/lib/room-data';
 
 type Props = {
   settings: LiveLessonDisplaySettings;
@@ -18,13 +18,30 @@ export function DisplaySettingsPanel({ onChange, settings }: Props) {
       <h2 className="text-sm font-semibold">Görüntü düzeni</h2>
       <div className="mt-3 grid gap-2 text-xs">
         <label className="grid gap-1">
+          <span className="text-foreground/70">Ana alan</span>
+          <select
+            value={settings.mainView ?? 'screen'}
+            onChange={(event) =>
+              update(
+                'mainView',
+                event.target.value as LiveLessonDisplaySettings['mainView'],
+              )
+            }
+            className="min-h-9 rounded-lg border border-border bg-background px-2"
+          >
+            <option value="screen">Ekran paylaşımı</option>
+            <option value="whiteboard">Ortak tahta</option>
+          </select>
+        </label>
+        <label className="grid gap-1">
           <span className="text-foreground/70">Kamera konumu</span>
           <select
             value={settings.cameraPlacement}
             onChange={(event) =>
               update(
-                "cameraPlacement",
-                event.target.value as LiveLessonDisplaySettings["cameraPlacement"],
+                'cameraPlacement',
+                event.target
+                  .value as LiveLessonDisplaySettings['cameraPlacement'],
               )
             }
             className="min-h-9 rounded-lg border border-border bg-background px-2"
@@ -39,7 +56,10 @@ export function DisplaySettingsPanel({ onChange, settings }: Props) {
           <select
             value={settings.cameraSize}
             onChange={(event) =>
-              update("cameraSize", event.target.value as LiveLessonDisplaySettings["cameraSize"])
+              update(
+                'cameraSize',
+                event.target.value as LiveLessonDisplaySettings['cameraSize'],
+              )
             }
             className="min-h-9 rounded-lg border border-border bg-background px-2"
           >
@@ -53,7 +73,10 @@ export function DisplaySettingsPanel({ onChange, settings }: Props) {
           <select
             value={settings.screenFit}
             onChange={(event) =>
-              update("screenFit", event.target.value as LiveLessonDisplaySettings["screenFit"])
+              update(
+                'screenFit',
+                event.target.value as LiveLessonDisplaySettings['screenFit'],
+              )
             }
             className="min-h-9 rounded-lg border border-border bg-background px-2"
           >
@@ -66,7 +89,10 @@ export function DisplaySettingsPanel({ onChange, settings }: Props) {
           <select
             value={settings.panelWidth}
             onChange={(event) =>
-              update("panelWidth", event.target.value as LiveLessonDisplaySettings["panelWidth"])
+              update(
+                'panelWidth',
+                event.target.value as LiveLessonDisplaySettings['panelWidth'],
+              )
             }
             className="min-h-9 rounded-lg border border-border bg-background px-2"
           >

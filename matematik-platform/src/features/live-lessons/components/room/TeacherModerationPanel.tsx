@@ -8,6 +8,7 @@ import {
 import { RoomEvent, type Participant } from 'livekit-client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { useWhiteboard } from '@/features/live-lessons/components/room/WhiteboardProvider';
 import {
   decodeDataPayload,
   encodeRoomDataMessage,
@@ -48,9 +49,7 @@ export function TeacherModerationPanel({
   const [micPermissions, setMicPermissions] = useState<Record<string, boolean>>(
     {},
   );
-  const [whiteboardPermissions, setWhiteboardPermissions] = useState<
-    Record<string, boolean>
-  >({});
+  const { drawers: whiteboardPermissions, setDrawer } = useWhiteboard();
   const [error, setError] = useState<string | null>(null);
   // Öğrenci başına son karar numarası ve kayıt sırası: art arda "Ses ver" ve
   // "Sustur" basılınca kayıtlar sırayla yazılır, eski karar yenisini ezmez.
@@ -243,25 +242,6 @@ export function TeacherModerationPanel({
     [publishRoom, saveMicrophonePermission, teacherIdentity],
   );
 
-  const setWhiteboardPermission = useCallback(
-    async (targetIdentity: string, allowed: boolean) => {
-      setWhiteboardPermissions((prev) => ({
-        ...prev,
-        [targetIdentity]: allowed,
-      }));
-      await publishRoom(
-        {
-          allowed,
-          fromIdentity: teacherIdentity,
-          kind: 'whiteboard_permission',
-          targetIdentity,
-        },
-        [targetIdentity],
-      );
-    },
-    [publishRoom, teacherIdentity],
-  );
-
   const giveSpeakingTurn = useCallback(
     async (targetIdentity: string) => {
       if (await setMicrophonePermission(targetIdentity, true)) {
@@ -344,10 +324,7 @@ export function TeacherModerationPanel({
                 <button
                   type="button"
                   onClick={() =>
-                    void setWhiteboardPermission(
-                      r.identity,
-                      !whiteboardPermissions[r.identity],
-                    )
+                    setDrawer(r.identity, !whiteboardPermissions[r.identity])
                   }
                   className={`rounded-md px-2 py-1 text-[10px] font-semibold transition ${
                     whiteboardPermissions[r.identity]
@@ -457,12 +434,7 @@ export function TeacherModerationPanel({
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      void setWhiteboardPermission(
-                        id,
-                        !whiteboardPermissions[id],
-                      )
-                    }
+                    onClick={() => setDrawer(id, !whiteboardPermissions[id])}
                     className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
                       whiteboardPermissions[id]
                         ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'

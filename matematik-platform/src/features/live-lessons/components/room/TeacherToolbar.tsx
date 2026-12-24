@@ -9,9 +9,13 @@ import { useToast } from '@/components/Toast';
 
 type TeacherToolbarProps = {
   onOpenModeration?: () => void;
+  onScreenShareStart?: () => void;
 };
 
-export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
+export function TeacherToolbar({
+  onOpenModeration,
+  onScreenShareStart,
+}: TeacherToolbarProps = {}) {
   const { showToast } = useToast();
   const { sendQuestion } = useLiveQuiz();
   const { localParticipant, isCameraEnabled, isMicrophoneEnabled } =
@@ -27,12 +31,13 @@ export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
     try {
       const on = localParticipant.isScreenShareEnabled;
       await localParticipant.setScreenShareEnabled(!on);
+      if (!on) onScreenShareStart?.();
     } catch {
       /* kullanıcı iptal edebilir */
     } finally {
       setScreenBusy(false);
     }
-  }, [localParticipant]);
+  }, [localParticipant, onScreenShareStart]);
 
   const toggleMic = useCallback(async () => {
     setMicBusy(true);

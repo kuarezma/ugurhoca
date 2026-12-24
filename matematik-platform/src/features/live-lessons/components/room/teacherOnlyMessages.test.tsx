@@ -9,6 +9,7 @@ import {
 import { LiveQuizProvider } from '../quiz/LiveQuizProvider';
 import { QuizPanel } from '../quiz/QuizPanel';
 import { DisplaySettingsBridge } from './DisplaySettingsBridge';
+import { WhiteboardProvider } from './WhiteboardProvider';
 import { LivePollStudentOverlay } from './LivePollStudentOverlay';
 
 const { listeners, participant, room } = vi.hoisted(() => {
@@ -72,14 +73,16 @@ const clear = (fromIdentity: string) =>
 const studentRole = { role: 'student' as const };
 
 const inQuiz = (children: React.ReactNode) => (
-  <LiveQuizProvider
-    {...studentRole}
-    identity="student_a"
-    persistToken={null}
-    roomId="room-1"
-  >
-    {children}
-  </LiveQuizProvider>
+  <WhiteboardProvider {...studentRole} identity="student_a" roomId="room-1">
+    <LiveQuizProvider
+      {...studentRole}
+      identity="student_a"
+      persistToken={null}
+      roomId="room-1"
+    >
+      {children}
+    </LiveQuizProvider>
+  </WhiteboardProvider>
 );
 
 beforeEach(() => listeners.clear());

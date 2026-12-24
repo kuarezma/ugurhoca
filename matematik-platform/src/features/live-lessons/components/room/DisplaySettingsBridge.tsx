@@ -8,6 +8,7 @@ import {
 import { ConnectionState, RoomEvent, type Participant } from 'livekit-client';
 import { useEffect, useRef } from 'react';
 import { useLiveQuiz } from '@/features/live-lessons/components/quiz/LiveQuizProvider';
+import { useWhiteboard } from '@/features/live-lessons/components/room/WhiteboardProvider';
 import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
 import {
   decodeDataPayload,
@@ -37,6 +38,7 @@ export function DisplaySettingsBridge({
   const { localParticipant } = useLocalParticipant();
   const connectionState = useConnectionState(room);
   const { applySnapshot, getSnapshot } = useLiveQuiz();
+  const { sendBoard } = useWhiteboard();
   const lastPublishedRef = useRef('');
   const lastReplyRef = useRef(new Map<string, number>());
 
@@ -164,6 +166,7 @@ export function DisplaySettingsBridge({
         return;
       }
       lastReplyRef.current.set(sender, now);
+      sendBoard(sender);
       void localParticipant
         .publishData(
           encodeRoomDataMessage({
@@ -180,7 +183,15 @@ export function DisplaySettingsBridge({
     return () => {
       room.off(RoomEvent.DataReceived, onData);
     };
-  }, [getSnapshot, identity, localParticipant, role, room, settings]);
+  }, [
+    getSnapshot,
+    identity,
+    localParticipant,
+    role,
+    room,
+    sendBoard,
+    settings,
+  ]);
 
   return null;
 }
