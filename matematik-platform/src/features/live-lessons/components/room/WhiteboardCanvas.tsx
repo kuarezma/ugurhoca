@@ -224,7 +224,10 @@ export function WhiteboardCanvas({ role }: { role: 'teacher' | 'student' }) {
           aria-label="Ortak tahta"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerEnd}
+          onPointerUp={(event) => {
+            handlePointerMove(event);
+            handlePointerEnd(event);
+          }}
           onPointerCancel={handlePointerEnd}
           className={`max-h-full max-w-full rounded-lg bg-white shadow-sm ${
             canDraw ? 'cursor-crosshair touch-none' : ''

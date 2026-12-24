@@ -10,17 +10,28 @@ export const network = new Map<string, FakeRoom>();
 export const traffic: {
   packets: { from: string; message: Record<string, unknown> }[];
   dropNext: string | null;
-} = { dropNext: null, packets: [] };
+  /** Bu kimliğin mesajları bekletilir; `release` ile sırayla ulaşır. */
+  holdFrom: string | null;
+  held: (() => void)[];
+} = { dropNext: null, held: [], holdFrom: null, packets: [] };
+
+export function release() {
+  traffic.holdFrom = null;
+  traffic.held.splice(0).forEach((deliver) => deliver());
+}
 
 export function resetNetwork() {
   network.clear();
   traffic.packets = [];
   traffic.dropNext = null;
+  traffic.holdFrom = null;
+  traffic.held = [];
 }
 
 export function createRoom(identity: string) {
   const handlers = new Set<Handler>();
-  return {
+  let publishBroken = false;
+  const room = {
     handlers,
     localParticipant: {
       identity,
@@ -30,6 +41,10 @@ export function createRoom(identity: string) {
           payload: Uint8Array,
           options?: { destinationIdentities?: string[] },
         ) => {
+          // LiveKit, bağlantıdan önce reddettiği ilk gönderimin sonucunu saklar
+          // ve bağlandıktan sonrakileri de reddeder.
+          if (room.state === ConnectionState.Connecting) publishBroken = true;
+          if (publishBroken) throw new Error('PC manager is closed');
           const message = JSON.parse(new TextDecoder().decode(payload));
           traffic.packets.push({ from: identity, message });
           if (traffic.dropNext === message.kind) {
@@ -37,21 +52,24 @@ export function createRoom(identity: string) {
             return;
           }
           const targets = options?.destinationIdentities;
-          network.forEach((room, target) => {
-            if (target === identity) return;
-            if (targets && !targets.includes(target)) return;
-            if (room.state !== ConnectionState.Connected) return;
-            room.handlers.forEach((handler) =>
-              handler(
-                payload,
-                { identity, isLocal: false },
-                undefined,
-                undefined,
-                undefined,
-                identity,
-              ),
-            );
-          });
+          const deliver = () =>
+            network.forEach((peer, target) => {
+              if (target === identity) return;
+              if (targets && !targets.includes(target)) return;
+              if (peer.state !== ConnectionState.Connected) return;
+              peer.handlers.forEach((handler) =>
+                handler(
+                  payload,
+                  { identity, isLocal: false },
+                  undefined,
+                  undefined,
+                  undefined,
+                  identity,
+                ),
+              );
+            });
+          if (traffic.holdFrom === identity) traffic.held.push(deliver);
+          else deliver();
         },
       ),
     },
@@ -70,4 +88,5 @@ export function createRoom(identity: string) {
     },
     state: ConnectionState.Connected as ConnectionState,
   };
+  return room;
 }

@@ -15,6 +15,7 @@ import {
 import {
   createRoom,
   network,
+  release,
   resetNetwork,
   traffic,
   type FakeRoom,
@@ -84,8 +85,9 @@ function Client({ identity }: { identity: string }) {
 
 const wait = (ms: number) => act(async () => vi.advanceTimersByTimeAsync(ms));
 
-async function join(identity: string) {
+async function join(identity: string, state = ConnectionState.Connected) {
   network.set(identity, createRoom(identity));
+  network.get(identity)!.state = state;
   const view = render(<Client identity={identity} />);
   await wait(0);
   const ui = within(view.container);
@@ -335,7 +337,106 @@ describe('öğrencinin çizimi', () => {
   });
 });
 
+describe('aynı anda çizim', () => {
+  it('öğretmen silerken yolda olan öğrenci çizgisi iki ekranda aynı sırada durur', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    await toggleDrawer(teacher);
+    traffic.holdFrom = 'student_a';
+    await draw(student, [10, 10], [50, 50]);
+    // Gecikme olsa da öğrenci çizgisini hemen görür.
+    expect(student.strokes()).toHaveLength(1);
+    fireEvent.click(teacher.ui.getByRole('button', { name: 'Silgi' }));
+    await draw(teacher, [10, 10], [50, 50]);
+    await act(async () => release());
+    await wait(0);
+
+    expect(teacher.strokes().map(({ mode }) => mode)).toEqual([
+      'erase',
+      'draw',
+    ]);
+    expect(student.strokes()).toEqual(teacher.strokes());
+  });
+
+  it('kalem kalkarken gelen son nokta çizgiye eklenir', async () => {
+    const teacher = await join('teacher_1');
+    fireEvent.pointerDown(canvas(teacher), at([10, 10]));
+    fireEvent.pointerUp(canvas(teacher), at([40, 40]));
+    await wait(0);
+    expect(teacher.strokes()[0].points).toEqual([80, 80, 320, 320]);
+  });
+});
+
 describe('sonradan girenler ve yenileme', () => {
+  it('öğretmen bağlanmadan önce hazırlanan ekran, sonraki çizimleri engellemez', async () => {
+    const student = await join('student_a');
+    const teacher = await join('teacher_1', ConnectionState.Connecting);
+    teacher.room.state = ConnectionState.Connected;
+    await teacher.refresh();
+    await draw(teacher, [10, 10], [20, 20]);
+    expect(teacher.strokes()).toHaveLength(1);
+    expect(student.strokes()).toEqual(teacher.strokes());
+    expect(traffic.packets.map(({ message }) => message.kind)).toContain(
+      'display_settings',
+    );
+  });
+
+  it('öğretmen çizerken giren öğrenci noktaları iki kez almaz', async () => {
+    const teacher = await join('teacher_1');
+    fireEvent.pointerDown(canvas(teacher), at([10, 10]));
+    fireEvent.pointerMove(canvas(teacher), at([20, 20]));
+    const student = await join('student_a');
+    fireEvent.pointerUp(canvas(teacher), at([30, 30]));
+    await wait(100);
+    expect(teacher.strokes()[0].points).toHaveLength(6);
+    expect(student.strokes()).toEqual(teacher.strokes());
+  });
+
+  it('hemen yenileyen öğretmende son çizim ve izin iptali kaybolmaz', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    await toggleDrawer(teacher);
+    await wait(300);
+    await toggleDrawer(teacher);
+    await draw(teacher, [10, 10], [20, 20]);
+    const board = teacher.strokes();
+    // Sayfa yenilenirken React temizliği çalışmaz, yalnız pagehide gelir.
+    window.dispatchEvent(new Event('pagehide'));
+    const saved = window.sessionStorage.getItem('canli-tahta:room-1')!;
+    teacher.leave();
+    window.sessionStorage.setItem('canli-tahta:room-1', saved);
+    const again = await join('teacher_1');
+    expect(again.strokes()).toEqual(board);
+    expect(student.ui.queryByRole('toolbar')).not.toBeInTheDocument();
+    await send('student_a', forged());
+    expect(again.strokes()).toEqual(board);
+  });
+
+  it('tahta ulaşmadıysa öğrenci yeniden ister', async () => {
+    const teacher = await join('teacher_1');
+    await draw(teacher, [10, 10], [20, 20]);
+    teacher.room.localParticipant.publishData.mockRejectedValueOnce(
+      new Error('kanal kapandı'),
+    );
+    const student = await join('student_a');
+    expect(student.strokes()).toEqual([]);
+    await wait(3000);
+    expect(student.strokes()).toEqual(teacher.strokes());
+  });
+
+  it('öğretmenin kopması sırasında kaçan izin, dönünce ulaşır', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    traffic.dropNext = 'whiteboard_permission';
+    await toggleDrawer(teacher);
+    expect(student.ui.queryByRole('toolbar')).not.toBeInTheDocument();
+    teacher.room.state = ConnectionState.Reconnecting;
+    await teacher.refresh();
+    teacher.room.state = ConnectionState.Connected;
+    await teacher.refresh();
+    expect(student.ui.getByRole('toolbar')).toBeInTheDocument();
+  });
+
   const bigBoard = Array.from({ length: 150 }, (_, i) => ({
     ...forged().stroke,
     id: `cizgi-${i}`,

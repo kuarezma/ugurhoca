@@ -331,7 +331,12 @@ export function TeacherModerationPanel({
                       ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'
                       : 'border border-border hover:bg-foreground/5'
                   }`}
-                  title="Ortak beyaz tahta çizim izni"
+                  aria-pressed={!!whiteboardPermissions[r.identity]}
+                  title={
+                    whiteboardPermissions[r.identity]
+                      ? 'Tahtaya çizebiliyor; izni kaldırmak için tıklayın'
+                      : 'Ortak tahtaya çizim izni ver'
+                  }
                 >
                   {whiteboardPermissions[r.identity] ? 'Tahta açık' : 'Tahta'}
                 </button>
@@ -440,7 +445,12 @@ export function TeacherModerationPanel({
                         ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'
                         : 'border border-border hover:bg-foreground/5 text-foreground/80'
                     }`}
-                    title="Ortak beyaz tahta çizim yetkisi"
+                    aria-pressed={!!whiteboardPermissions[id]}
+                    title={
+                      whiteboardPermissions[id]
+                        ? 'Tahtaya çizebiliyor; izni kaldırmak için tıklayın'
+                        : 'Ortak tahtaya çizim izni ver'
+                    }
                   >
                     {whiteboardPermissions[id] ? 'Tahta Açık' : 'Tahta İzni'}
                   </button>

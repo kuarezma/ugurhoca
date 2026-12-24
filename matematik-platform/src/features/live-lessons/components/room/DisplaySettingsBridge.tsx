@@ -40,22 +40,33 @@ export function DisplaySettingsBridge({
   const { applySnapshot, getSnapshot } = useLiveQuiz();
   const { sendBoard } = useWhiteboard();
   const lastPublishedRef = useRef('');
+  // Tahta gönderilirken düzen değişirse yanıt eskisini taşımasın.
+  const settingsRef = useRef(settings);
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
   const lastReplyRef = useRef(new Map<string, number>());
 
   useEffect(() => {
-    if (role !== 'teacher') return;
+    // LiveKit bağlantıdan önceki gönderimi reddeder ve bu reddi saklar:
+    // ders boyunca öğretmenin bütün mesajları (soru, izin, tahta) düşer.
+    if (role !== 'teacher' || connectionState !== ConnectionState.Connected) {
+      return;
+    }
     const serialized = JSON.stringify(settings);
     if (lastPublishedRef.current === serialized) return;
     lastPublishedRef.current = serialized;
-    void localParticipant.publishData(
-      encodeRoomDataMessage({
-        fromIdentity: identity,
-        kind: 'display_settings',
-        settings,
-      }),
-      { reliable: true },
-    );
-  }, [identity, localParticipant, role, settings]);
+    void localParticipant
+      .publishData(
+        encodeRoomDataMessage({
+          fromIdentity: identity,
+          kind: 'display_settings',
+          settings,
+        }),
+        { reliable: true },
+      )
+      .catch(() => {});
+  }, [connectionState, identity, localParticipant, role, settings]);
 
   useEffect(() => {
     if (role !== 'student') return;
@@ -166,16 +177,21 @@ export function DisplaySettingsBridge({
         return;
       }
       lastReplyRef.current.set(sender, now);
-      sendBoard(sender);
-      void localParticipant
-        .publishData(
-          encodeRoomDataMessage({
-            ...getSnapshot(),
-            fromIdentity: identity,
-            kind: 'room_state',
-            settings,
-          }),
-          { destinationIdentities: [sender], reliable: true },
+      // Öğrenci bu yanıtı alınca istemeyi bırakır; tahta eksik gittiyse yanıt
+      // verilmez, birkaç saniye sonra yeniden ister.
+      void sendBoard(sender)
+        .then((sent) =>
+          sent
+            ? localParticipant.publishData(
+                encodeRoomDataMessage({
+                  ...getSnapshot(),
+                  fromIdentity: identity,
+                  kind: 'room_state',
+                  settings: settingsRef.current,
+                }),
+                { destinationIdentities: [sender], reliable: true },
+              )
+            : undefined,
         )
         .catch(() => {});
     };
@@ -183,15 +199,7 @@ export function DisplaySettingsBridge({
     return () => {
       room.off(RoomEvent.DataReceived, onData);
     };
-  }, [
-    getSnapshot,
-    identity,
-    localParticipant,
-    role,
-    room,
-    sendBoard,
-    settings,
-  ]);
+  }, [getSnapshot, identity, localParticipant, role, room, sendBoard]);
 
   return null;
 }
