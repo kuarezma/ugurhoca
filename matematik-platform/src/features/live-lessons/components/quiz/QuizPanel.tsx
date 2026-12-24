@@ -1,14 +1,15 @@
-"use client";
+'use client';
 
-import { useRoomContext } from "@livekit/components-react";
-import { RoomEvent, type Participant } from "livekit-client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRoomContext } from '@livekit/components-react';
+import { RoomEvent, type Participant } from 'livekit-client';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   encodeQuizMessage,
   type QuizMessage,
-} from "@/features/live-lessons/lib/quiz-messages";
-import { decodeDataPayload } from "@/features/live-lessons/lib/room-data";
+} from '@/features/live-lessons/lib/quiz-messages';
+import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
+import { decodeDataPayload } from '@/features/live-lessons/lib/room-data';
 
 type ActiveQuestion = {
   id: string;
@@ -23,7 +24,7 @@ type AnswerRow = {
 };
 
 function csvCell(value: string): string {
-  const v = value.replace(/\r\n/g, "\n");
+  const v = value.replace(/\r\n/g, '\n');
   if (/[",\n]/.test(v)) return `"${v.replace(/"/g, '""')}"`;
   return v;
 }
@@ -39,7 +40,7 @@ export function QuizPanel({
 }: {
   participantNames?: Record<string, string>;
   roomId: string;
-  role: "teacher" | "student";
+  role: 'teacher' | 'student';
   displayName: string;
   identity: string;
   persistToken: string | null;
@@ -53,10 +54,10 @@ export function QuizPanel({
   const persistEvent = useCallback(
     (event: string, payload: Record<string, unknown>) => {
       if (!persistToken) return;
-      void fetch("/api/lessons/persist", {
-        method: "POST",
+      void fetch('/api/lessons/persist', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
           Authorization: `Bearer ${persistToken}`,
         },
         body: JSON.stringify({ roomId, event, payload }),
@@ -65,17 +66,32 @@ export function QuizPanel({
     [persistToken, roomId],
   );
 
-  const [draftPrompt, setDraftPrompt] = useState("2 + 2 kaçtır?");
-  const [draftOptions, setDraftOptions] = useState(["2", "3", "4", "5"]);
+  const [draftPrompt, setDraftPrompt] = useState('2 + 2 kaçtır?');
+  const [draftOptions, setDraftOptions] = useState(['2', '3', '4', '5']);
   const [draftCorrect, setDraftCorrect] = useState(2);
 
   useEffect(() => {
-    const onData = (payload: Uint8Array, participant?: Participant) => {
+    const onData = (
+      payload: Uint8Array,
+      participant?: Participant,
+      _kind?: unknown,
+      _topic?: unknown,
+      _encryption?: unknown,
+      senderIdentity?: string,
+    ) => {
       const decoded = decodeDataPayload(payload);
-      if (!decoded || decoded.channel !== "quiz") return;
+      if (!decoded || decoded.channel !== 'quiz') return;
       const msg = decoded.message;
 
-      if (msg.kind === "question") {
+      // Soruyu yalnız öğretmen açıp kapatabilir. Mesajın içindeki kimlik
+      // değil, LiveKit'in doğruladığı gönderen esas alınır; öğretmen kaydı
+      // henüz yüklenmediyse o kimlik yalnız senderIdentity'de gelir.
+      const fromTeacher = isTeacherIdentity(
+        participant?.identity ?? senderIdentity ?? '',
+      );
+      if (msg.kind !== 'answer' && !fromTeacher) return;
+
+      if (msg.kind === 'question') {
         setActive({
           id: msg.questionId,
           prompt: msg.prompt,
@@ -87,15 +103,15 @@ export function QuizPanel({
         return;
       }
 
-      if (msg.kind === "clear_question") {
+      if (msg.kind === 'clear_question') {
         setActive(null);
         setAnswers({});
         setMyChoice(null);
         return;
       }
 
-      if (msg.kind === "answer") {
-        if (role !== "teacher") return;
+      if (msg.kind === 'answer') {
+        if (role !== 'teacher') return;
         if (
           participant?.identity &&
           participant.identity !== msg.fromIdentity
@@ -110,7 +126,7 @@ export function QuizPanel({
           },
         }));
 
-        persistEvent("answer", {
+        persistEvent('answer', {
           questionId: msg.questionId,
           participantIdentity: msg.fromIdentity,
           displayName: msg.displayName,
@@ -138,13 +154,13 @@ export function QuizPanel({
     const opts = draftOptions.map((o) => o.trim()).filter(Boolean);
     if (opts.length < 2) return;
     const questionId =
-      typeof crypto !== "undefined" && crypto.randomUUID
+      typeof crypto !== 'undefined' && crypto.randomUUID
         ? crypto.randomUUID()
         : `q_${Date.now()}`;
     const correct = Math.min(Math.max(0, draftCorrect), opts.length - 1);
     const q: ActiveQuestion = {
       id: questionId,
-      prompt: draftPrompt.trim() || "Soru",
+      prompt: draftPrompt.trim() || 'Soru',
       options: opts,
       correctIndex: correct,
     };
@@ -152,7 +168,7 @@ export function QuizPanel({
     setAnswers({});
     setMyChoice(null);
     const msg: QuizMessage = {
-      kind: "question",
+      kind: 'question',
       questionId,
       prompt: q.prompt,
       options: q.options,
@@ -160,20 +176,27 @@ export function QuizPanel({
       fromIdentity: identity,
     };
     await publish(msg);
-    persistEvent("question", {
+    persistEvent('question', {
       questionId,
       prompt: q.prompt,
       options: q.options,
       correctIndex: correct,
     });
-  }, [draftCorrect, draftOptions, draftPrompt, identity, persistEvent, publish]);
+  }, [
+    draftCorrect,
+    draftOptions,
+    draftPrompt,
+    identity,
+    persistEvent,
+    publish,
+  ]);
 
   const clearQuestion = useCallback(async () => {
     setActive(null);
     setAnswers({});
     setMyChoice(null);
-    await publish({ kind: "clear_question", fromIdentity: identity });
-    persistEvent("clear_question", {});
+    await publish({ kind: 'clear_question', fromIdentity: identity });
+    persistEvent('clear_question', {});
   }, [identity, persistEvent, publish]);
 
   const sendAnswer = useCallback(
@@ -181,7 +204,7 @@ export function QuizPanel({
       if (!active) return;
       setMyChoice(choiceIndex);
       const msg: QuizMessage = {
-        kind: "answer",
+        kind: 'answer',
         questionId: active.id,
         choiceIndex,
         fromIdentity: identity,
@@ -193,9 +216,19 @@ export function QuizPanel({
   );
 
   const summary = useMemo(() => {
-    const rows = Object.entries(answers).map(([id, row]) => [id, { ...row,
-      displayName: role === 'teacher' ? (participantNames[id] || row.displayName) : 'Öğrenci',
-    }] as const);
+    const rows = Object.entries(answers).map(
+      ([id, row]) =>
+        [
+          id,
+          {
+            ...row,
+            displayName:
+              role === 'teacher'
+                ? participantNames[id] || row.displayName
+                : 'Öğrenci',
+          },
+        ] as const,
+    );
     const counts: Record<number, number> = {};
     for (const [, v] of rows) {
       counts[v.choiceIndex] = (counts[v.choiceIndex] ?? 0) + 1;
@@ -204,27 +237,27 @@ export function QuizPanel({
   }, [answers, participantNames, role]);
 
   const buildQuestionCsv = useCallback(() => {
-    if (!active) return "";
+    if (!active) return '';
     const lines: string[] = [
-      "soru",
+      'soru',
       csvCell(active.prompt),
-      "dogru_sik",
+      'dogru_sik',
       String(active.correctIndex + 1),
-      "",
-      "katilimci,sik_index,sik_metni,dogru",
+      '',
+      'katilimci,sik_index,sik_metni,dogru',
     ];
     for (const [, row] of summary.rows) {
-      const optText = active.options[row.choiceIndex] ?? "";
+      const optText = active.options[row.choiceIndex] ?? '';
       lines.push(
         [
           csvCell(row.displayName),
           String(row.choiceIndex + 1),
           csvCell(optText),
-          row.choiceIndex === active.correctIndex ? "evet" : "hayir",
-        ].join(","),
+          row.choiceIndex === active.correctIndex ? 'evet' : 'hayir',
+        ].join(','),
       );
     }
-    return lines.join("\n");
+    return lines.join('\n');
   }, [active, summary.rows]);
 
   const [exportHint, setExportHint] = useState<string | null>(null);
@@ -249,34 +282,34 @@ export function QuizPanel({
   const copyCsv = useCallback(async () => {
     const text = buildQuestionCsv();
     if (!text) {
-      flashExportHint("Önce bir soru gönderin.");
+      flashExportHint('Önce bir soru gönderin.');
       return;
     }
     try {
       await navigator.clipboard.writeText(text);
-      flashExportHint("CSV panoya kopyalandı.");
+      flashExportHint('CSV panoya kopyalandı.');
     } catch {
-      flashExportHint("Panoya kopyalanamadı.");
+      flashExportHint('Panoya kopyalanamadı.');
     }
   }, [buildQuestionCsv, flashExportHint]);
 
   const downloadCsv = useCallback(() => {
     const text = buildQuestionCsv();
     if (!text || !active) {
-      flashExportHint("Önce bir soru gönderin.");
+      flashExportHint('Önce bir soru gönderin.');
       return;
     }
-    const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
+    const a = document.createElement('a');
     a.href = url;
     a.download = `soru-${active.id.slice(0, 8)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    flashExportHint("CSV indirildi.");
+    flashExportHint('CSV indirildi.');
   }, [active, buildQuestionCsv, flashExportHint]);
 
-  if (role === "student" && interactionLocked) {
+  if (role === 'student' && interactionLocked) {
     return (
       <aside className="flex w-full shrink-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 md:w-80">
         <h2 className="text-sm font-semibold">Soru</h2>
@@ -287,20 +320,26 @@ export function QuizPanel({
     );
   }
 
-  if (role === "teacher") {
+  if (role === 'teacher') {
     return (
       <aside className="flex max-h-[min(70vh,42rem)] w-full shrink-0 flex-col gap-4 overflow-y-auto rounded-xl border border-border bg-card p-4 md:w-80">
         <h2 className="text-sm font-semibold">Canlı Soru & Anket</h2>
 
         {/* Hızlı Şablonlar */}
         <div className="space-y-1.5">
-          <span className="text-[11px] font-bold text-foreground/70">Hızlı Oylama & Quiz Şablonları</span>
+          <span className="text-[11px] font-bold text-foreground/70">
+            Hızlı Oylama & Quiz Şablonları
+          </span>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => {
-                setDraftPrompt("Bu konuyu ne kadar anladınız?");
-                setDraftOptions(["Çok İyi Anladım 🚀", "Kısmen Anladım 🤔", "Tekrar Edelim 🙋‍♂️"]);
+                setDraftPrompt('Bu konuyu ne kadar anladınız?');
+                setDraftOptions([
+                  'Çok İyi Anladım 🚀',
+                  'Kısmen Anladım 🤔',
+                  'Tekrar Edelim 🙋‍♂️',
+                ]);
                 setDraftCorrect(0);
               }}
               className="rounded-lg border border-border bg-background/60 p-1.5 text-left text-[11px] font-semibold hover:border-accent hover:text-brand-ink transition"
@@ -310,8 +349,8 @@ export function QuizPanel({
             <button
               type="button"
               onClick={() => {
-                setDraftPrompt("Paylaşılan ifade sizce doğru mu, yanlış mı?");
-                setDraftOptions(["Doğru (D) ✅", "Yanlış (Y) ❌"]);
+                setDraftPrompt('Paylaşılan ifade sizce doğru mu, yanlış mı?');
+                setDraftOptions(['Doğru (D) ✅', 'Yanlış (Y) ❌']);
                 setDraftCorrect(0);
               }}
               className="rounded-lg border border-border bg-background/60 p-1.5 text-left text-[11px] font-semibold hover:border-accent hover:text-brand-ink transition"
@@ -321,8 +360,8 @@ export function QuizPanel({
             <button
               type="button"
               onClick={() => {
-                setDraftPrompt("Ekranda çözülen sorunun doğru cevabı hangisi?");
-                setDraftOptions(["A", "B", "C", "D"]);
+                setDraftPrompt('Ekranda çözülen sorunun doğru cevabı hangisi?');
+                setDraftOptions(['A', 'B', 'C', 'D']);
                 setDraftCorrect(0);
               }}
               className="rounded-lg border border-border bg-background/60 p-1.5 text-left text-[11px] font-semibold hover:border-accent hover:text-brand-ink transition"
@@ -332,8 +371,12 @@ export function QuizPanel({
             <button
               type="button"
               onClick={() => {
-                setDraftPrompt("Şimdi nasıl devam edelim?");
-                setDraftOptions(["Yeni Soru Çözelim 📝", "Konuya Devam Edelim 📚", "Kısa Bir Mola ☕"]);
+                setDraftPrompt('Şimdi nasıl devam edelim?');
+                setDraftOptions([
+                  'Yeni Soru Çözelim 📝',
+                  'Konuya Devam Edelim 📚',
+                  'Kısa Bir Mola ☕',
+                ]);
                 setDraftCorrect(0);
               }}
               className="rounded-lg border border-border bg-background/60 p-1.5 text-left text-[11px] font-semibold hover:border-accent hover:text-brand-ink transition"
@@ -424,10 +467,16 @@ export function QuizPanel({
         {active && (
           <div className="space-y-3 border-t border-border pt-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-bold text-foreground/80">Canlı Oylama Dağılımı</p>
-              <span className="text-[11px] font-semibold text-brand-ink">{summary.rows.length} Yanıt</span>
+              <p className="text-xs font-bold text-foreground/80">
+                Canlı Oylama Dağılımı
+              </p>
+              <span className="text-[11px] font-semibold text-brand-ink">
+                {summary.rows.length} Yanıt
+              </span>
             </div>
-            <p className="text-xs font-medium text-foreground">{active.prompt}</p>
+            <p className="text-xs font-medium text-foreground">
+              {active.prompt}
+            </p>
 
             <div className="space-y-2">
               {active.options.map((o, i) => {
@@ -464,8 +513,8 @@ export function QuizPanel({
                   key={id}
                   className={
                     row.choiceIndex === active.correctIndex
-                      ? "text-accent-success-ink dark:text-emerald-400"
-                      : "text-foreground/80"
+                      ? 'text-accent-success-ink dark:text-emerald-400'
+                      : 'text-foreground/80'
                   }
                 >
                   {row.displayName}: şık {row.choiceIndex + 1}
@@ -500,8 +549,8 @@ export function QuizPanel({
                   onClick={() => void sendAnswer(i)}
                   className={`touch-target w-full rounded-xl border px-4 py-3 text-left text-base font-medium transition ${
                     selected
-                      ? "border-accent bg-accent/15 ring-2 ring-accent"
-                      : "border-border hover:bg-foreground/5"
+                      ? 'border-accent bg-accent/15 ring-2 ring-accent'
+                      : 'border-border hover:bg-foreground/5'
                   } disabled:opacity-70`}
                 >
                   {label}
