@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öneri A: Sayı doğrusu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Outfit', sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .baslik { font-family: 'Baloo 2', sans-serif; line-height: 1.15; }
+button, a { font: inherit; color: inherit; text-decoration: none; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.kap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.ust { display: flex; align-items: center; gap: 32px; height: 72px; }
+.marka { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.menu { display: flex; gap: 24px; font-weight: 500; font-size: 15px; }
+.ust-sag { margin-left: auto; display: flex; align-items: center; gap: 18px; font-weight: 500; font-size: 15px; }
+.mobil { display: none; }
+.alt-menu { display: none; }
+@media (max-width: 700px) {
+  .menu, .ust-sag .genis { display: none; }
+  .mobil { display: inline-flex; }
+  .kap { width: calc(100% - 32px); }
+  .ust { height: 60px; gap: 12px; }
+  .alt-menu { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 4px 10px; font-size: 12px; text-align: center; font-weight: 500; z-index: 5; }
+  .alt-menu span { padding: 8px 0; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .menu, .ust-sag .genis, .ust .arama { display: none; }
+  .mobil { display: inline-flex; }
+}
+</style>
+<style>
+  :root { --ink:#16203A; --muted:#4F5A75; --line:#D9E0EA; --band:#EEF2F7; --mavi:#1D4FD7; --bugun:#C2255C; }
+  body { background: #fff; color: var(--ink); }
+  header { border-bottom: 1px solid var(--line); }
+  .ara { color: var(--muted); }
+  .dugme { background: var(--mavi); color: #fff; border-radius: 10px; padding: 10px 18px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .dugme.ikincil { background: #fff; color: var(--mavi); box-shadow: inset 0 0 0 1.5px var(--mavi); }
+  .hafta-alani { background: var(--band); padding: 26px 0 30px; }
+  .secim { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .secim-ad { font-family: 'Baloo 2'; font-weight: 700; font-size: 20px; }
+  .siniflar { display: inline-grid; grid-template-columns: repeat(4, 112px); background: #fff; border-radius: 12px; padding: 4px; }
+  .siniflar button { min-height: 44px; border-radius: 9px; font-weight: 600; }
+  .siniflar button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tarih-notu { margin-left: auto; color: var(--muted); }
+
+  /* sayi dogrusu */
+  .dogru { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 34px; padding: 0 14px; }
+  .dogru::before { content: ''; position: absolute; left: 8px; right: 8px; top: 57px; height: 3px; background: var(--ink); }
+  .ok { position: absolute; top: 51px; width: 0; height: 0; border-block: 7.5px solid transparent; }
+  .ok.sol { left: -2px; border-right: 12px solid var(--ink); }
+  .ok.sag { right: -2px; border-left: 12px solid var(--ink); }
+  .nokta { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
+  .nokta .ad { height: 46px; display: flex; align-items: flex-end; font-weight: 500; font-size: 14px; color: var(--muted); max-width: 140px; justify-content: center; line-height: 1.25; }
+  .nokta .isaret { height: 25px; display: flex; align-items: center; justify-content: center; }
+  .nokta .isaret i { width: 3px; height: 17px; background: var(--ink); display: block; }
+  .nokta .no { font-family: 'Baloo 2'; font-weight: 700; font-size: 26px; line-height: 1.2; margin-top: 4px; }
+  .nokta .gun { font-size: 13px; color: var(--muted); }
+  .nokta.bugun .isaret i { width: 24px; height: 24px; border-radius: 50%; background: var(--bugun); box-shadow: 0 0 0 4px var(--band); }
+  .nokta.bugun .no, .nokta.bugun .gun { color: var(--bugun); }
+  .nokta[aria-pressed="true"] .ad { color: var(--ink); font-weight: 700; }
+  .nokta[aria-pressed="true"]:not(.bugun) .isaret i { width: 20px; height: 20px; border-radius: 50%; background: var(--mavi); }
+
+  main { padding: 36px 0 48px; }
+  .iki { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; align-items: start; }
+  h1 { font-size: 42px; font-weight: 700; text-wrap: balance; }
+  .ozet { color: var(--muted); font-size: 18px; margin-top: 10px; max-width: 56ch; }
+  .testler { list-style: none; margin-top: 22px; border-top: 2px solid var(--ink); }
+  .testler li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .testler .t { font-weight: 600; font-size: 18px; margin-right: auto; }
+  .testler .goz { color: var(--mavi); font-weight: 500; padding: 10px 6px; }
+  .bos { padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .daha { display: inline-block; margin-top: 16px; color: var(--mavi); font-weight: 600; padding: 8px 0; }
+  .yan { display: grid; gap: 28px; }
+  .yan section { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .yan h2 { font-size: 22px; }
+  .yan p { color: var(--muted); margin: 4px 0 12px; }
+  .lgs b { font-family: 'Baloo 2'; font-size: 52px; line-height: 1; margin-right: 8px; }
+  .kisa { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--band); border-radius: 14px; margin-top: 44px; }
+  .kisa a { padding: 20px 24px; }
+  .kisa a + a { border-left: 2px solid #fff; }
+  .kisa strong { display: block; font-family: 'Baloo 2'; font-size: 20px; }
+  .kisa span { color: var(--muted); font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 700px) {
+    .hafta-alani { padding: 16px 0 18px; }
+    .secim { gap: 10px; }
+    .secim-ad { font-size: 17px; }
+    .siniflar { display: grid; width: 100%; grid-template-columns: repeat(4, 1fr); }
+    .tarih-notu { margin-left: 0; font-size: 14px; }
+    .dogru { margin-top: 12px; grid-template-columns: repeat(3, 1fr); padding: 0 8px; }
+    .nokta.uzak { display: none; }
+    .nokta .ad { font-size: 12.5px; height: 36px; }
+    .dogru::before { top: 47px; }
+    .ok { top: 41px; }
+    .nokta .no { font-size: 22px; }
+    main { padding: 22px 0 104px; }
+    .iki { grid-template-columns: 1fr; gap: 30px; }
+    h1 { font-size: 30px; }
+    .ozet { font-size: 16px; }
+    .testler .goz { display: none; }
+    .kisa { grid-template-columns: 1fr; margin-top: 28px; }
+    .kisa a + a { border-left: 0; border-top: 2px solid #fff; }
+    .alt-menu { background: #fff; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="kap ust">
+    <a class="marka" href="#">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 15h26" stroke="#16203A" stroke-width="3" stroke-linecap="round"/><path d="M7 10v10M23 10v10" stroke="#16203A" stroke-width="2"/><circle cx="15" cy="15" r="6" fill="#C2255C"/></svg>
+      Uğur Hoca
+    </a>
+    <nav class="menu"><a href="#">İçerikler</a><a href="#">Testler</a><a href="#">Oyunlar</a><a href="#">Araçlar</a><a href="#">Rehberlik</a><a href="#">Canlı ders</a></nav>
+    <div class="ust-sag"><a class="ara" href="#">Ara</a><a class="genis" href="#">Giriş yap</a><a class="genis dugme" href="#">Ücretsiz katıl</a><a class="mobil" href="#">Menü</a></div>
+  </div>
+</header>
+
+<div class="hafta-alani">
+  <div class="kap">
+    <div class="secim">
+      <span class="secim-ad">Sınıfın</span>
+      <div class="siniflar" id="siniflar"></div>
+      <span class="tarih-notu" id="tarih"></span>
+    </div>
+    <div class="dogru" id="dogru" aria-label="Haftalar"></div>
+  </div>
+</div>
+
+<main class="kap">
+  <div class="iki">
+    <section>
+      <h1 id="konu"></h1>
+      <p class="ozet" id="ozet"></p>
+      <ul class="testler" id="testler"></ul>
+      <a class="daha" href="#" id="daha"></a>
+    </section>
+    <aside class="yan">
+      <section>
+        <h2>Yazılıya hazırlık</h2>
+        <p id="yazili"></p>
+        <a class="dugme ikincil" href="#">Sınavın PDF’ini aç</a>
+      </section>
+      <section class="lgs" id="lgs" hidden>
+        <p style="margin-bottom:0"><b>170</b>gün kaldı</p>
+        <p>LGS, 13 Haziran 2027 Pazar</p>
+        <a class="daha" href="#" style="margin-top:0">Netini ve puanını hesapla</a>
+      </section>
+      <section>
+        <h2>Takıldığın soru mu var?</h2>
+        <p>Fotoğrafını çek, Uğur Hoca’ya gönder.</p>
+        <a class="dugme ikincil" href="#">Hocaya yaz</a>
+      </section>
+    </aside>
+  </div>
+  <div class="kisa">
+    <a href="#"><strong>Zihin oyunları</strong><span>Giriş yaparak oyna</span></a>
+    <a href="#"><strong>Meydan okuma</strong><span>Günlük hedef ve rozet</span></a>
+    <a href="#"><strong>Araçlar</strong><span>LGS puanı, pomodoro, formül kartları, işlem tahtası</span></a>
+  </div>
+</main>
+
+<footer><div class="kap">Ücretsiz ve reklamsız. Gizlilik, KVKK, çerez politikası ve iletişim.</div></footer>
+<nav class="alt-menu"><span style="color:var(--mavi);font-weight:700">Ana sayfa</span><span>İçerikler</span><span>Oyunlar</span><span>Araçlar</span><span>Destek</span></nav>
+
+<script>
+window.HAFTALAR={
+ "5": [
+  {
+   "no": 11,
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "topic": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme",
+   "short": "Problem çözme",
+   "summary": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "30 Kas–4 Ara"
+  },
+  {
+   "no": 12,
+   "start": "2026-12-07",
+   "end": "2026-12-11",
+   "topic": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme",
+   "short": "Problem çözme",
+   "summary": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "7–11 Ara"
+  },
+  {
+   "no": 13,
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "topic": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme",
+   "short": "Problem çözme",
+   "summary": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "14–18 Ara"
+  },
+  {
+   "no": 14,
+   "start": "2026-12-21",
+   "end": "2026-12-25",
+   "topic": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme",
+   "short": "Problem çözme",
+   "summary": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "21–25 Ara"
+  },
+  {
+   "no": 15,
+   "start": "2026-12-28",
+   "end": "2026-12-31",
+   "topic": "Dikdörtgenin Çevre Uzunluğu ve Alanı",
+   "short": "Çevre ve alan",
+   "summary": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
+   "tests": [],
+   "date": "28 Ara–1 Oca"
+  },
+  {
+   "no": 16,
+   "start": "2027-01-04",
+   "end": "2027-01-08",
+   "topic": "Dikdörtgenin Çevre Uzunluğu ve Alanı",
+   "short": "Çevre ve alan",
+   "summary": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
+   "tests": [],
+   "date": "4–8 Oca"
+  }
+ ],
+ "6": [
+  {
+   "no": 11,
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "topic": "Kesirlerle Dört İşlem İçeren Problem Çözme",
+   "short": "Kesir problemleri",
+   "summary": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+   "tests": [
+    1,
+    2
+   ],
+   "date": "30 Kas–4 Ara"
+  },
+  {
+   "no": 12,
+   "start": "2026-12-07",
+   "end": "2026-12-11",
+   "topic": "Kesirlerle Dört İşlem İçeren Problem Çözme",
+   "short": "Kesir problemleri",
+   "summary": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+   "tests": [
+    1,
+    2
+   ],
+   "date": "7–11 Ara"
+  },
+  {
+   "no": 13,
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "topic": "Uzunluk Ölçme",
+   "short": "Uzunluk ölçme",
+   "summary": "Karşılaştığı günlük hayat ya da matematiksel durumlarda standart uzunluk ölçme birimlerini değerlendirebilme",
+   "tests": [
+    4
+   ],
+   "date": "14–18 Ara"
+  },
+  {
+   "no": 14,
+   "start": "2026-12-21",
+   "end": "2026-12-25",
+   "topic": "Kategorik ve Nicel (Kesikli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+   "tests": [
+    1,
+    2,
+    3
+   ],
+   "date": "21–25 Ara"
+  },
+  {
+   "no": 15,
+   "start": "2026-12-28",
+   "end": "2026-12-31",
+   "topic": "Kategorik ve Nicel (Kesikli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+   "tests": [
+    1,
+    2,
+    3
+   ],
+   "date": "28 Ara–1 Oca"
+  },
+  {
+   "no": 16,
+   "start": "2027-01-04",
+   "end": "2027-01-08",
+   "topic": "Kategorik ve Nicel (Kesikli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+   "tests": [
+    1,
+    2,
+    3
+   ],
+   "date": "4–8 Oca"
+  }
+ ],
+ "7": [
+  {
+   "no": 11,
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "topic": "Dikdörtgenler Prizmasının Hacmi ve Yüzey Alanı",
+   "short": "Hacim ve yüzey alanı",
+   "summary": "Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme",
+   "tests": [
+    1,
+    2
+   ],
+   "date": "30 Kas–4 Ara"
+  },
+  {
+   "no": 12,
+   "start": "2026-12-07",
+   "end": "2026-12-11",
+   "topic": "Dikdörtgenler Prizmasının Hacmi ve Yüzey Alanı",
+   "short": "Hacim ve yüzey alanı",
+   "summary": "Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme",
+   "tests": [
+    1,
+    2
+   ],
+   "date": "7–11 Ara"
+  },
+  {
+   "no": 13,
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "topic": "Kategorik ve Nicel (Sürekli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "14–18 Ara"
+  },
+  {
+   "no": 14,
+   "start": "2026-12-21",
+   "end": "2026-12-25",
+   "topic": "Kategorik ve Nicel (Sürekli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "21–25 Ara"
+  },
+  {
+   "no": 15,
+   "start": "2026-12-28",
+   "end": "2026-12-31",
+   "topic": "Kategorik ve Nicel (Sürekli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumları tartışabilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "28 Ara–1 Oca"
+  },
+  {
+   "no": 16,
+   "start": "2027-01-04",
+   "end": "2027-01-08",
+   "topic": "Kategorik ve Nicel (Sürekli) Veri Dağılımları",
+   "short": "Veri dağılımları",
+   "summary": "Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumları tartışabilme",
+   "tests": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "date": "4–8 Oca"
+  }
+ ],
+ "8": [
+  {
+   "no": 11,
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "topic": "Veri Analizi",
+   "short": "Veri analizi",
+   "summary": "En fazla üç veri grubuna ait çizgi ve sütun grafiklerini yorumlar.",
+   "tests": [
+    1
+   ],
+   "date": "30 Kas–4 Ara"
+  },
+  {
+   "no": 12,
+   "start": "2026-12-07",
+   "end": "2026-12-11",
+   "topic": "Veri Analizi",
+   "short": "Veri analizi",
+   "summary": "Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",
+   "tests": [
+    1
+   ],
+   "date": "7–11 Ara"
+  },
+  {
+   "no": 13,
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "topic": "Veri Analizi",
+   "short": "Veri analizi",
+   "summary": "Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",
+   "tests": [
+    1
+   ],
+   "date": "14–18 Ara"
+  },
+  {
+   "no": 14,
+   "start": "2026-12-21",
+   "end": "2026-12-25",
+   "topic": "Basit Olayların Olma Olasılığı",
+   "short": "Olasılık",
+   "summary": "Eşit şansa sahip olan olaylarda her bir çıktının olasılık değerinin eşit olduğunu ve bu değerin 1/n olduğunu açıklar.",
+   "tests": [
+    1,
+    2
+   ],
+   "date": "21–25 Ara"
+  },
+  {
+   "no": 15,
+   "start": "2026-12-28",
+   "end": "2027-01-01",
+   "topic": "Basit Olayların Olma Olasılığı",
+   "short": "Olasılık",
+   "summary": "Olasılık değerinin 0 ile 1 arasında (0 ve 1 dâhil) olduğunu anlar.",
+   "tests": [
+    1,
+    2
+   ],
+   "date": "28 Ara–1 Oca"
+  },
+  {
+   "no": 16,
+   "start": "2027-01-04",
+   "end": "2027-01-08",
+   "topic": "Cebirsel İfadeler ve Özdeşlikler",
+   "short": "Cebirsel ifadeler",
+   "summary": "Basit cebirsel ifadeleri anlar ve farklı biçimlerde yazar.",
+   "tests": [
+    1
+   ],
+   "date": "4–8 Oca"
+  }
+ ]
+};
+</script>
+<script>
+  const BUGUN = 14;
+  let sinif = Number(new URLSearchParams(location.search).get('sinif')) || 6;
+  let hafta = Number(new URLSearchParams(location.search).get('hafta')) || BUGUN;
+  const $ = (id) => document.getElementById(id);
+  function ciz() {
+    const haftalar = window.HAFTALAR[sinif];
+    const h = haftalar.find((x) => x.no === hafta);
+    $('siniflar').innerHTML = [5, 6, 7, 8].map((s) => `<button data-s="${s}" aria-pressed="${s === sinif}">${s}. sınıf</button>`).join('');
+    $('dogru').innerHTML = '<span class="ok sol"></span><span class="ok sag"></span>' + haftalar.map((x) => `
+      <button class="nokta ${x.no === BUGUN ? 'bugun' : ''} ${Math.abs(x.no - hafta) > 1 ? 'uzak' : ''}" data-h="${x.no}" aria-pressed="${x.no === hafta}">
+        <span class="ad">${x.short}</span><span class="isaret"><i></i></span><span class="no">${x.no}</span>
+        <span class="gun">${x.no === BUGUN ? 'bu hafta' : x.date}</span>
+      </button>`).join('');
+    $('tarih').textContent = `${h.no}. ders haftası, ${h.date}`;
+    $('konu').textContent = h.topic;
+    $('ozet').textContent = h.summary;
+    $('testler').innerHTML = h.tests.length
+      ? h.tests.map((n, i) => `<li><span class="t">Yaprak test ${n}</span><a class="goz" href="#">İncele</a><a class="dugme ${i ? 'ikincil' : ''}" href="#">PDF aç</a></li>`).join('')
+      : '<li class="bos">Bu konunun yaprak testi henüz yüklenmedi. Hazır olunca burada görünecek.</li>';
+    $('daha').textContent = `${sinif}. sınıfın bütün içerikleri`;
+    $('yazili').textContent = `${sinif}. sınıf 1. dönem 2. yazılı hazırlık sınavı, 23 Aralık`;
+    $('lgs').hidden = sinif !== 8;
+  }
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-s]'); const h = e.target.closest('[data-h]');
+    if (s) { sinif = Number(s.dataset.s); ciz(); }
+    if (h) { hafta = Number(h.dataset.h); ciz(); }
+  });
+  ciz();
+</script>
+</body>
+</html>
