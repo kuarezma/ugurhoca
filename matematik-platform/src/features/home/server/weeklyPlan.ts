@@ -10,16 +10,17 @@ import type {
   WeeklyPlan,
   WeeklyWorksheets,
 } from '@/features/home/weekly-plan-types';
+import {
+  isCurriculumTopic,
+  matchesCurriculumDocument,
+  type CurriculumDocument,
+} from '@/features/content/curriculum-coverage';
 import { worksheetKey } from '@/features/home/weekly-plan-types';
 import curriculumRows from './weeklyCurriculumData.json';
 import { resolvePeriod, toIstanbulIsoDate } from './weeklyCurriculum';
 import { weeklyScenes } from './weeklyScenes';
 
-export type WorksheetRow = {
-  id: string;
-  title: string;
-  grade?: (number | string)[] | null;
-};
+export type WorksheetRow = CurriculumDocument;
 
 const worksheetTitle = /^(\d)\. Sınıf Matematik - (.*?) - Yaprak Test (\d+)$/;
 
@@ -39,24 +40,42 @@ function formatDateLabel(weekStart: string, weekEnd: string): string {
     : `${start.day} ${start.month}–${end.day} ${end.month}`;
 }
 
-/** `rows` en yeniden eskiye gelir; aynı numara iki kez yüklendiyse yenisi kalır. */
+/**
+ * `rows` en yeniden eskiye gelir; aynı başlık ve numara iki kez yüklendiyse
+ * yenisi kalır. Farklı başlıkların numaraları çakışırsa testler baştan numaralanır.
+ */
 function findWorksheets(
   rows: readonly WorksheetRow[],
   grade: PlanGrade,
   titles: readonly string[],
 ): PlanWorksheet[] {
-  const found = new Map<number, string>();
+  const found = new Map<string, PlanWorksheet & { titleIndex: number }>();
   for (const row of rows) {
     const match = worksheetTitle.exec(row.title);
-    if (!match || Number(match[1]) !== grade || !titles.includes(match[2])) {
-      continue;
-    }
+    if (!match || Number(match[1]) !== grade) continue;
+    const titleIndex = titles.indexOf(match[2]);
+    if (titleIndex === -1) continue;
     const no = Number(match[3]);
-    if (!found.has(no)) found.set(no, `/icerikler/${buildDocumentSlug(row)}`);
+    const key = `${titleIndex}|${no}`;
+    if (!found.has(key)) {
+      found.set(key, {
+        no,
+        titleIndex,
+        href: `/icerikler/${buildDocumentSlug(row)}`,
+      });
+    }
   }
-  return [...found]
-    .sort(([a], [b]) => a - b)
-    .map(([no, href]) => ({ no, href }));
+  const items = [...found.values()];
+  const hasCollision =
+    new Set(items.map((item) => item.no)).size < items.length;
+  return items
+    .sort((a, b) =>
+      hasCollision ? a.titleIndex - b.titleIndex || a.no - b.no : a.no - b.no,
+    )
+    .map(({ no, href }, index) => ({
+      no: hasCollision ? index + 1 : no,
+      href,
+    }));
 }
 
 function buildGradePlan(grade: PlanGrade, isoDate: string): GradePlan {
@@ -112,7 +131,15 @@ export function buildWeeklyWorksheets(
   for (const grade of [5, 6, 7, 8] as const) {
     for (const [topic, scene] of Object.entries(weeklyScenes[grade])) {
       const found = findWorksheets(rows, grade, scene.worksheetTitles);
-      if (found.length > 0) result[worksheetKey(grade, topic)] = found;
+      // Konu araması da boş dönecekse bunu bildir; sonuç verecekse anahtar yazılmaz.
+      const isKnownEmpty =
+        isCurriculumTopic(grade, topic) &&
+        !rows.some((row) =>
+          matchesCurriculumDocument(row, grade, topic, 'yaprak-test'),
+        );
+      if (found.length > 0 || isKnownEmpty) {
+        result[worksheetKey(grade, topic)] = found;
+      }
     }
   }
   return result;

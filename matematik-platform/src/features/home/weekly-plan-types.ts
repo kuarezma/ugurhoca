@@ -17,7 +17,10 @@ export type PlanTopic = {
   alt: string;
 };
 
-/** Anahtar `${sınıf}|${topic}`; eşleşen testi olmayan konu haritada yer almaz. */
+/**
+ * Anahtar `${sınıf}|${topic}`. Boş dizi: konunun testi yok.
+ * Anahtar yoksa durum bilinmiyor; konu aramasına bağlanır.
+ */
 export type WeeklyWorksheets = Partial<Record<string, PlanWorksheet[]>>;
 
 export function worksheetKey(grade: PlanGrade, topic: string): string {

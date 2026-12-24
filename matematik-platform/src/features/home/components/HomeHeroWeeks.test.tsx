@@ -86,6 +86,7 @@ describe('HomeHeroSection hafta çizgisi', () => {
         { no: 1, href: '/icerikler/test-1' },
         { no: 2, href: '/icerikler/test-2' },
       ],
+      [worksheetKey(6, '6. sınıf konu 6')]: [],
     });
     await act(async () => {
       render(
@@ -105,13 +106,23 @@ describe('HomeHeroSection hafta çizgisi', () => {
       '/icerikler/test-2',
     );
 
-    // Testi olmayan haftada arama bağlantısına düşer.
+    // Testi olup olmadığı bilinmeyen haftada arama bağlantısına düşer.
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Sonraki hafta' }));
     });
     expect(
       screen.getByRole('link', { name: 'Yaprak testleri gör' }),
     ).toHaveAttribute('href', expect.stringContaining('type=yaprak-test'));
+
+    // Testi olmadığı bilinen haftada boş listeye göndermez.
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Sonraki hafta' }));
+    });
+    expect(screen.getByText('Bu konunun testi hazırlanıyor')).toBeVisible();
+    expect(
+      screen.queryByRole('link', { name: 'Yaprak testleri gör' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tüm konular' })).toBeVisible();
   });
 });
 

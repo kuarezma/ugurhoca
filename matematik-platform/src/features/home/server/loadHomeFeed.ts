@@ -201,7 +201,7 @@ async function fetchWeeklyWorksheetsStrict(): Promise<WeeklyWorksheets> {
   const supabase = createCachedPublicSupabaseClient('home-weekly-worksheets');
   const { data, error } = await supabase
     .from('documents')
-    .select('id,title,grade,is_admin_only')
+    .select('id,title,description,type,grade,is_admin_only')
     .eq('type', 'yaprak-test')
     .order('created_at', { ascending: false })
     .limit(1000)
@@ -218,7 +218,7 @@ async function fetchWeeklyWorksheetsStrict(): Promise<WeeklyWorksheets> {
 // Başarısız sonuç önbelleğe yazılmaz (bkz. getCachedActiveQuizCount).
 const getCachedWeeklyWorksheets = unstable_cache(
   fetchWeeklyWorksheetsStrict,
-  ['home-weekly-worksheets-v1'],
+  ['home-weekly-worksheets-v2'],
   { revalidate: 300, tags: ['home-weekly-worksheets'] },
 );
 

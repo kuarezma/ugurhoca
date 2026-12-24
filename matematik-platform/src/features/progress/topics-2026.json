@@ -28,7 +28,10 @@
     {
       "topic": "Doğal Sayılarla Dört İşlem İçeren Problem Çözme",
       "theme": "Sayılar ve Nicelikler",
-      "aliases": ["Doğal Sayılarla İşlemler"]
+      "aliases": [
+        "Doğal Sayılarla İşlemler",
+        "Doğal Sayılarla Dört İşlem Problemleri"
+      ]
     },
     {
       "topic": "Dikdörtgenin Çevre Uzunluğu ve Alanı",
