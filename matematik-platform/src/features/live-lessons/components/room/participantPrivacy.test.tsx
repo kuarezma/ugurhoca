@@ -18,7 +18,7 @@ import { encodeRoomDataMessage } from '@/features/live-lessons/lib/room-data';
 const { room, participant, listeners } = vi.hoisted(() => {
   const listeners = new Map<string, Set<(...args: unknown[]) => void>>();
   const participant = {
-    identity: 'student-a',
+    identity: 'student_a',
     name: 'Öğrenci',
     publishData: vi.fn().mockResolvedValue(undefined),
     setMicrophoneEnabled: vi.fn(),
@@ -42,7 +42,7 @@ vi.mock('@livekit/components-react', () => ({
     localParticipant: participant,
     isMicrophoneEnabled: false,
   }),
-  useRemoteParticipants: () => [{ identity: 'student-b', name: 'Öğrenci' }],
+  useRemoteParticipants: () => [{ identity: 'student_b', name: 'Öğrenci' }],
 }));
 const question = encodeQuizMessage({
   kind: 'question',
@@ -50,9 +50,9 @@ const question = encodeQuizMessage({
   prompt: 'Gizlilik test sorusu',
   options: ['Birinci seçenek', 'İkinci seçenek'],
   correctIndex: 0,
-  fromIdentity: 'teacher-1',
+  fromIdentity: 'teacher_1',
 });
-function receive(payload: Uint8Array, identity = 'teacher-1') {
+function receive(payload: Uint8Array, identity = 'teacher_1') {
   act(() => {
     listeners
       .get(RoomEvent.DataReceived)
@@ -82,7 +82,7 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
   it('katılma, el kaldırma ve mikrofon isteğinde gerçek ad yayınlamaz', async () => {
     render(
       <StudentEngagementBar
-        identity="student-a"
+        identity="student_a"
         displayName="Ada Gerçek"
         lessonId="lesson"
         requireStudentApproval
@@ -117,14 +117,14 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
           <QuizPanel
             roomId="room1"
             {...studentRole}
-            identity="student-a"
+            identity="student_a"
             displayName="Ada Gerçek"
             persistToken={null}
           />
         ) : (
           <LivePollStudentOverlay
             roomId="room1"
-            identity="student-a"
+            identity="student_a"
             displayName="Ada Gerçek"
           />
         ),
@@ -143,7 +143,7 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
     const props = {
       roomId: 'room1',
       role: 'teacher' as const,
-      identity: 'teacher-1',
+      identity: 'teacher_1',
       displayName: 'Öğretmen',
       persistToken: null,
     };
@@ -154,16 +154,13 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
         kind: 'answer',
         questionId: 'q1',
         choiceIndex: 0,
-        fromIdentity: 'student-b',
+        fromIdentity: 'student_b',
         displayName: 'Öğrenci',
       }),
-      'student-b',
+      'student_b',
     );
     rerender(
-      <QuizPanel
-        {...props}
-        participantNames={{ 'student-b': 'Bora Gerçek' }}
-      />,
+      <QuizPanel {...props} participantNames={{ student_b: 'Bora Gerçek' }} />,
     );
     expect(screen.getByText('Bora Gerçek: şık 1')).toBeInTheDocument();
   });
@@ -171,18 +168,18 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
     render(
       <TeacherModerationPanel
         lessonId="lesson"
-        teacherIdentity="teacher-1"
+        teacherIdentity="teacher_1"
         requireStudentApproval
-        participantNames={{ 'student-b': 'Bora Gerçek' }}
+        participantNames={{ student_b: 'Bora Gerçek' }}
       />,
     );
     receive(
       encodeRoomDataMessage({
         kind: 'join_request',
-        fromIdentity: 'student-b',
+        fromIdentity: 'student_b',
         displayName: 'Öğrenci',
       }),
-      'student-b',
+      'student_b',
     );
     expect(screen.getAllByText('Bora Gerçek')).toHaveLength(2);
   });

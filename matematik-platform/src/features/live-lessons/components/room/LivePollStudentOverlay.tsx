@@ -1,14 +1,22 @@
-"use client";
+'use client';
 
-import { useRoomContext } from "@livekit/components-react";
-import { RoomEvent, type Participant } from "livekit-client";
-import { useCallback, useEffect, useState, useMemo } from "react";
-import { HelpCircle, X, ChevronDown, ChevronUp, CheckCircle2, BarChart2 } from "lucide-react";
+import { useRoomContext } from '@livekit/components-react';
+import { RoomEvent, type Participant } from 'livekit-client';
+import { useCallback, useEffect, useState, useMemo } from 'react';
+import {
+  HelpCircle,
+  X,
+  ChevronDown,
+  ChevronUp,
+  CheckCircle2,
+  BarChart2,
+} from 'lucide-react';
 import {
   encodeQuizMessage,
   type QuizMessage,
-} from "@/features/live-lessons/lib/quiz-messages";
-import { decodeDataPayload } from "@/features/live-lessons/lib/room-data";
+} from '@/features/live-lessons/lib/quiz-messages';
+import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
+import { decodeDataPayload } from '@/features/live-lessons/lib/room-data';
 
 type ActiveQuestion = {
   id: string;
@@ -39,7 +47,9 @@ export function LivePollStudentOverlay({
   interactionLocked = false,
 }: LivePollStudentOverlayProps) {
   const room = useRoomContext();
-  const [activeQuestion, setActiveQuestion] = useState<ActiveQuestion | null>(null);
+  const [activeQuestion, setActiveQuestion] = useState<ActiveQuestion | null>(
+    null,
+  );
   const [answers, setAnswers] = useState<Record<string, AnswerRow>>({});
   const [myChoice, setMyChoice] = useState<number | null>(null);
   const [isMinimized, setIsMinimized] = useState(false);
@@ -48,10 +58,10 @@ export function LivePollStudentOverlay({
   const persistEvent = useCallback(
     (event: string, payload: Record<string, unknown>) => {
       if (!persistToken) return;
-      void fetch("/api/lessons/persist", {
-        method: "POST",
+      void fetch('/api/lessons/persist', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
           Authorization: `Bearer ${persistToken}`,
         },
         body: JSON.stringify({ roomId, event, payload }),
@@ -63,10 +73,16 @@ export function LivePollStudentOverlay({
   const onData = useCallback(
     (payload: Uint8Array, participant?: Participant) => {
       const decoded = decodeDataPayload(payload);
-      if (!decoded || decoded.channel !== "quiz") return;
+      if (!decoded || decoded.channel !== 'quiz') return;
       const msg = decoded.message as QuizMessage;
 
-      if (msg.kind === "question") {
+      // Soruyu yalnız öğretmen açıp kapatabilir. Mesajın içindeki kimlik
+      // değil, LiveKit'in doğruladığı gönderen esas alınır.
+      const fromTeacher =
+        !!participant && isTeacherIdentity(participant.identity);
+      if (msg.kind !== 'answer' && !fromTeacher) return;
+
+      if (msg.kind === 'question') {
         setActiveQuestion({
           id: msg.questionId,
           prompt: msg.prompt,
@@ -77,17 +93,17 @@ export function LivePollStudentOverlay({
         setMyChoice(null);
         setIsMinimized(false);
         setIsDismissed(false);
-      } else if (msg.kind === "clear_question") {
+      } else if (msg.kind === 'clear_question') {
         setActiveQuestion(null);
         setAnswers({});
         setMyChoice(null);
-      } else if (msg.kind === "answer") {
+      } else if (msg.kind === 'answer') {
         const fromId = participant?.identity || msg.fromIdentity;
         setAnswers((prev) => ({
           ...prev,
           [fromId]: {
             choiceIndex: msg.choiceIndex,
-            displayName: msg.displayName || participant?.name || "Öğrenci",
+            displayName: msg.displayName || participant?.name || 'Öğrenci',
           },
         }));
       }
@@ -107,18 +123,18 @@ export function LivePollStudentOverlay({
 
     setMyChoice(choiceIndex);
     const msg: QuizMessage = {
-      kind: "answer",
+      kind: 'answer',
       questionId: activeQuestion.id,
       choiceIndex,
       fromIdentity: identity,
-      displayName: "Öğrenci",
+      displayName: 'Öğrenci',
     };
 
     try {
       await room.localParticipant.publishData(encodeQuizMessage(msg), {
         reliable: true,
       });
-      persistEvent("answer", {
+      persistEvent('answer', {
         questionId: activeQuestion.id,
         choiceIndex,
       });
@@ -129,7 +145,10 @@ export function LivePollStudentOverlay({
 
   const handleClearPoll = async () => {
     try {
-      const clearMsg: QuizMessage = { kind: "clear_question", fromIdentity: identity };
+      const clearMsg: QuizMessage = {
+        kind: 'clear_question',
+        fromIdentity: identity,
+      };
       await room.localParticipant.publishData(encodeQuizMessage(clearMsg), {
         reliable: true,
       });
@@ -166,7 +185,9 @@ export function LivePollStudentOverlay({
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300">
               <HelpCircle className="h-4 w-4" />
-              <span>{isTeacher ? 'Canlı Anket Yönetimi' : 'Canlı Soru / Anket'}</span>
+              <span>
+                {isTeacher ? 'Canlı Anket Yönetimi' : 'Canlı Soru / Anket'}
+              </span>
             </div>
             {isTeacher && (
               <span className="rounded bg-violet-500/10 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300 px-1.5 py-0.5 text-[10px] font-semibold">
@@ -191,7 +212,11 @@ export function LivePollStudentOverlay({
               aria-label={isMinimized ? 'Genişlet' : 'Küçült'}
               className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
-              {isMinimized ? (<ChevronUp className="h-4 w-4" /> ): (<ChevronDown className="h-4 w-4" />)}
+              {isMinimized ? (
+                <ChevronUp className="h-4 w-4" />
+              ) : (
+                <ChevronDown className="h-4 w-4" />
+              )}
             </button>
             <button
               type="button"
@@ -235,7 +260,9 @@ export function LivePollStudentOverlay({
                   <button
                     key={opt + idx}
                     type="button"
-                    disabled={isTeacher || myChoice !== null || interactionLocked}
+                    disabled={
+                      isTeacher || myChoice !== null || interactionLocked
+                    }
                     onClick={() => void handleSelectChoice(idx)}
                     className={`relative overflow-hidden rounded-xl border p-3 text-left transition-all text-xs font-semibold ${
                       isSelected
@@ -249,7 +276,9 @@ export function LivePollStudentOverlay({
                     {showStats && stat && (
                       <div
                         className={`absolute inset-y-0 left-0 transition-all duration-500 ${
-                          isSelected ? 'bg-brand-primary/30' : 'bg-violet-500/15'
+                          isSelected
+                            ? 'bg-brand-primary/30'
+                            : 'bg-violet-500/15'
                         }`}
                         style={{ width: `${stat.percent}%` }}
                       />
