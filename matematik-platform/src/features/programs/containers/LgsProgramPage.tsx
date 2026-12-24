@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   ChevronRight,
   ExternalLink,
@@ -286,11 +285,7 @@ export default function LgsWizardPage() {
       <div className="mx-auto max-w-6xl">
         <ProgramBackLink isLight={isLight} />
 
-        <motion.section
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl border border-default bg-surface-1 p-5 shadow-sm sm:p-7"
-        >
+        <section className="rounded-3xl border border-default bg-surface-1 p-5 shadow-sm sm:p-7">
           <ProgramWizardHeader
             badgeClassName="text-white bg-sky-700"
             badgeLabel="LGS Tercih Sihirbazı"
@@ -823,7 +818,7 @@ export default function LgsWizardPage() {
               </div>
             </div>
           )}
-        </motion.section>
+        </section>
       </div>
     </main>
   );
