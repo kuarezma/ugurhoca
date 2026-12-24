@@ -100,6 +100,23 @@ describe('curriculum document matching', () => {
     );
   });
 
+  it('finds grade 5 four-operation worksheets named "Problemleri"', () => {
+    expect(
+      matchesCurriculumDocument(
+        {
+          ...worksheet,
+          grade: [5],
+          title:
+            '5. Sınıf Matematik - Doğal Sayılarla Dört İşlem Problemleri - Yaprak Test 05',
+          description: 'Kalanlı bölme ve yorumlama',
+        },
+        5,
+        'Doğal Sayılarla Dört İşlem İçeren Problem Çözme',
+        'yaprak-test',
+      ),
+    ).toBe(true);
+  });
+
   it('counts multi-grade documents once per topic and reports readable gaps', () => {
     const rows = calculateCurriculumCoverage([
       worksheet,

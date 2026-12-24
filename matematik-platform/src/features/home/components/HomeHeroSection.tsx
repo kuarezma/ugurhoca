@@ -196,8 +196,15 @@ function WorksheetLinks({
   worksheets?: readonly PlanWorksheet[];
   searchHref: string;
 }) {
-  const [first, ...rest] = worksheets ?? [];
-  if (!first) return <SearchWorksheetsLink href={searchHref} />;
+  if (!worksheets) return <SearchWorksheetsLink href={searchHref} />;
+  const [first, ...rest] = worksheets;
+  if (!first) {
+    return (
+      <p className="inline-flex min-h-[48px] items-center font-bold text-secondary">
+        Bu konunun testi hazırlanıyor
+      </p>
+    );
+  }
   const shown = rest.slice(0, worksheetButtonLimit - 1);
 
   return (

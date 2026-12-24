@@ -62,18 +62,21 @@ describe('buildWeeklyPlan', () => {
         id: '11111111-1111-4111-8111-111111111111',
         title:
           '5. Sınıf Matematik - Açı Ölçme ve İletki Kullanımı - Yaprak Test 2',
+        type: 'yaprak-test',
         grade: [5],
       },
       {
         id: '22222222-2222-4222-8222-222222222222',
         title:
           '5. Sınıf Matematik - Açı Ölçme ve İletki Kullanımı - Yaprak Test 1',
+        type: 'yaprak-test',
         grade: [5],
       },
       {
         id: '33333333-3333-4333-8333-333333333333',
         title:
           '6. Sınıf Matematik - Açı Ölçme ve İletki Kullanımı - Yaprak Test 3',
+        type: 'yaprak-test',
         grade: [6],
       },
     ]);
@@ -82,7 +85,7 @@ describe('buildWeeklyPlan', () => {
     expect(found[0].href).toMatch(
       /^\/icerikler\/.+--22222222-2222-4222-8222-222222222222$/,
     );
-    expect(Object.keys(worksheets)).toEqual(['5|Açı Ölçme']);
+    expect(worksheets['6|Uzunluk Ölçme']).toEqual([]);
   });
 
   it('13. haftanın birleşik yaprak testlerini uzunluk konusuna bağlar', () => {
@@ -92,9 +95,54 @@ describe('buildWeeklyPlan', () => {
     ].map((title, index) => ({
       id: `4444444${index}-4444-4444-8444-444444444444`,
       title: `6. Sınıf Matematik - ${title}`,
+      type: 'yaprak-test',
       grade: [6],
     }));
     const found = buildWeeklyWorksheets(rows)['6|Uzunluk Ölçme'] ?? [];
     expect(found.map((item) => item.no)).toEqual([1, 4]);
+  });
+
+  const row = (index: number, grade: number, title: string) => ({
+    id: `5555555${index}-5555-4555-8555-555555555555`,
+    title: `${grade}. Sınıf Matematik - ${title}`,
+    type: 'yaprak-test',
+    grade: [grade],
+  });
+
+  it('farklı başlıklı testlerin numarası çakışınca ikisini de gösterir', () => {
+    const found =
+      buildWeeklyWorksheets([
+        row(
+          1,
+          8,
+          'Çarpanlar ve Katlar (EBOB-EKOK ve Aralarında Asal 40 Soru) - Yaprak Test 01',
+        ),
+        row(
+          2,
+          8,
+          'Çarpanlar ve Katlar (Pozitif Tam Sayı Çarpanları) - Yaprak Test 01',
+        ),
+      ])['8|Çarpanlar ve Katlar'] ?? [];
+    expect(found.map((item) => item.no)).toEqual([1, 2]);
+    expect(found[0].href).toContain('--55555552-');
+    expect(found[1].href).toContain('--55555551-');
+  });
+
+  it('aynı başlık ve numara iki kez yüklendiyse yalnız yenisini gösterir', () => {
+    const title = 'Üslü İfadeler ve Bilimsel Gösterim - Yaprak Test 01';
+    const found =
+      buildWeeklyWorksheets([row(1, 8, title), row(2, 8, title)])[
+        '8|Üslü İfadeler'
+      ] ?? [];
+    expect(found).toHaveLength(1);
+    expect(found[0].href).toContain('--55555551-');
+  });
+
+  it('testi olmayan konuyu boş, yalnız aramada bulunanı bilinmiyor bırakır', () => {
+    const worksheets = buildWeeklyWorksheets([
+      row(1, 8, 'Üçgenler ve Eşitlik - Yaprak Test 01'),
+    ]);
+    expect(worksheets['7|Yansıma Dönüşümü']).toEqual([]);
+    expect(worksheets).not.toHaveProperty('8|Üçgenler');
   });
 });
