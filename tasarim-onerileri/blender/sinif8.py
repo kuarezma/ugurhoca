@@ -31,7 +31,8 @@ def uslu8():
         x = (k - 1.5) * 1.55
         for j in range(n):
             o = box((x, 0, 0.26 + j * 0.53), (0.82, 0.82, 0.5), renk[k], 0.08)
-            hareket(o, 'dus', 0.04 + k * 0.22 + j * 0.055, 0.4, yuk=3.0)
+            # sekmeli düşüşte küpler iç içe giriyor (siyah yüzey): yumuşak iniş
+            hareket(o, 'gel', 0.04 + k * 0.22 + j * 0.055, 0.4, dx=0.0, dz=3.0)
         levha(metin, (x, -1.2, 0.35), 0.38)
 
 

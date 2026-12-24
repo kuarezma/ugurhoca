@@ -33,6 +33,14 @@ describe('buildWeeklyPlan', () => {
     }
   });
 
+  it('her konunun sahnesinin hareketli görseli vardır', () => {
+    const missing = Object.values(weeklyScenes)
+      .flatMap((topics) => Object.values(topics))
+      .map((topic) => `${topic.scene}-hareket.webp`)
+      .filter((file) => !existsSync(path.join(imageDir, file)));
+    expect([...new Set(missing)]).toEqual([]);
+  });
+
   it('içinde bulunulan haftayı seçer', () => {
     const plan = buildWeeklyPlan(new Date('2026-12-24T09:00:00Z'));
     const week = plan[6].weeks[plan[6].currentNo - 1];

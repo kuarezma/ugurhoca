@@ -260,7 +260,8 @@ def alan6():
         return ((x - 3.25) * k, (y - 1.5) * k)
 
     prizma([P(1.5, 0), P(5, 0), P(6.5, 3), P(1.5, 3)], 0.36, AMBER_A)
-    ucgen = prizma([P(0, 0), P(1.5, 0), P(1.5, 3)], 0.36, AMBER_K, loc=(5 * k, 0, 0))
+    # üçgen kayarken gövdeyle aynı düzleme gelirse yüzeyler siyah çıkıyor: kıl payı önde ve üstte
+    ucgen = prizma([P(0, 0), P(1.5, 0), P(1.5, 3)], 0.36, AMBER_K, loc=(5 * k, -0.006, 0.012))
     hareket(ucgen, 'kay', 0.3, 0.95, dx=-5 * k)
     for p, q in ((P(0, 0), P(1.5, 3)), (P(0, 0), P(1.5, 0))):
         kesikli((*p, 0.06), (*q, 0.06), 0.045, AMBER, 7)
