@@ -46,6 +46,7 @@ export function StudentEngagementBar({
   // yanıtının yeni kararı ezmesini önler.
   const micDecisionRef = useRef(0);
   const micRestoredRef = useRef(false);
+  const micMutedLiveRef = useRef(false);
 
   const unlockAfterApproval = useCallback(() => {
     setApprovalResolved(true);
@@ -183,14 +184,19 @@ export function StudentEngagementBar({
       decidedAtOnRequest ??= decidedAt;
       const newlyRejected =
         micRequestSent && !allowed && decidedAt !== decidedAtOnRequest;
+      // Öğretmen az önce susturduysa sunucudaki eski izin geçerli sayılmaz;
+      // yalnız istekten sonra verilen yeni bir karar mikrofonu açar.
+      const staleGrant =
+        allowed && micMutedLiveRef.current && decidedAt === decidedAtOnRequest;
+      if (staleGrant) return;
       if (allowed === micAllowedRef.current && !newlyRejected) return;
       applyMicPermission(allowed, micRequestSent);
     };
 
     void syncMicPermission();
-    const interval = micRequestSent
-      ? window.setInterval(() => void syncMicPermission(), 3000)
-      : undefined;
+    const interval = window.setInterval(() => {
+      if (micRequestSent || !micRestoredRef.current) void syncMicPermission();
+    }, 3000);
     return () => {
       cancelled = true;
       window.clearInterval(interval);
@@ -226,6 +232,8 @@ export function StudentEngagementBar({
       if (!participant || participant.isLocal) return;
       if (msg.fromIdentity !== participant.identity) return;
       if (!isTeacherIdentity(participant.identity)) return;
+      micRestoredRef.current = true;
+      micMutedLiveRef.current = !msg.allowed;
       applyMicPermission(msg.allowed, true);
     };
     room.on(RoomEvent.DataReceived, onData);

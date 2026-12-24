@@ -205,6 +205,39 @@ describe('öğrenci mikrofon izni', () => {
     ).toBeInTheDocument();
   });
 
+  it('susturma kaydedilemediyse yeni istek eski izni geri getirmez, yalnız yeni onay getirir', async () => {
+    fetchMock.mockResolvedValue(json({ allowed: true, decidedAt: 't0' }));
+    render(bar());
+    await flush();
+    receivePermission(false);
+    await flush();
+    participant.setMicrophoneEnabled.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Mikrofon izni iste' }));
+    await wait(6000);
+    expect(participant.setMicrophoneEnabled).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole('button', { name: 'İzin bekleniyor' }),
+    ).toBeInTheDocument();
+
+    fetchMock.mockResolvedValue(json({ allowed: true, decidedAt: 't1' }));
+    await wait(3000);
+    expect(participant.setMicrophoneEnabled).toHaveBeenCalledWith(true);
+  });
+
+  it('izin okunamazsa yeniden dener ve kaçırılan susturmayı uygular', async () => {
+    fetchMock.mockResolvedValue(json({ allowed: true }));
+    const { rerender } = render(bar());
+    await flush();
+    connection.state = ConnectionState.Reconnecting;
+    rerender(bar());
+    fetchMock.mockResolvedValueOnce(json({}, false));
+    fetchMock.mockResolvedValue(json({ allowed: false }));
+    connection.state = ConnectionState.Connected;
+    rerender(bar());
+    await wait(3000);
+    expect(participant.setMicrophoneEnabled).toHaveBeenCalledWith(false);
+  });
+
   it('ret mesajı kaybolursa öğrenci beklemede kalmaz', async () => {
     fetchMock.mockResolvedValue(json({ allowed: false, decidedAt: 't0' }));
     render(bar());
