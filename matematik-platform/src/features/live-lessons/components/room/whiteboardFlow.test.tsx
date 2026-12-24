@@ -358,6 +358,27 @@ describe('aynı anda çizim', () => {
     expect(student.strokes()).toEqual(teacher.strokes());
   });
 
+  it('tahta dolduğu için kabul edilmeyen çizgi öğrencide de kalmaz', async () => {
+    window.sessionStorage.setItem(
+      'canli-tahta:room-1',
+      JSON.stringify({
+        drawers: { student_a: true },
+        strokes: [
+          { ...forged().stroke, points: Array(MAX_BOARD_VALUES - 4).fill(4) },
+        ],
+      }),
+    );
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    traffic.holdFrom = 'teacher_1';
+    await draw(teacher, [10, 10], [50, 50]);
+    await draw(student, [60, 60], [70, 70]);
+    await act(async () => release());
+    await wait(0);
+    expect(teacher.strokes()).toHaveLength(2);
+    expect(student.strokes()).toEqual(teacher.strokes());
+  });
+
   it('kalem kalkarken gelen son nokta çizgiye eklenir', async () => {
     const teacher = await join('teacher_1');
     fireEvent.pointerDown(canvas(teacher), at([10, 10]));
@@ -379,6 +400,36 @@ describe('sonradan girenler ve yenileme', () => {
     expect(traffic.packets.map(({ message }) => message.kind)).toContain(
       'display_settings',
     );
+  });
+
+  it('öğretmen bağlanmadan çizerse çizim bağlanınca sınıfa ulaşır', async () => {
+    const student = await join('student_a');
+    const teacher = await join('teacher_1', ConnectionState.Connecting);
+    await draw(teacher, [10, 10], [20, 20]);
+    teacher.room.state = ConnectionState.Connected;
+    await teacher.refresh();
+    await draw(teacher, [30, 30], [40, 40]);
+    expect(teacher.strokes()).toHaveLength(2);
+    expect(student.strokes()).toEqual(teacher.strokes());
+  });
+
+  it('çizerken gelen tahta kopyası öğrencinin çizgisini kesmez', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    await toggleDrawer(teacher);
+    fireEvent.pointerDown(canvas(student), at([10, 10]));
+    fireEvent.pointerMove(canvas(student), at([20, 20]));
+    await wait(1000);
+    fireEvent.pointerMove(canvas(student), at([30, 30]));
+    await send('student_a', { kind: 'room_state_request' });
+    fireEvent.pointerMove(canvas(student), at([40, 40]));
+    fireEvent.pointerUp(canvas(student), at([50, 50]));
+    await wait(100);
+    const points = teacher.strokes().flatMap((stroke) => stroke.points);
+    for (const value of [80, 160, 240, 320, 400]) {
+      expect(points).toContain(value);
+    }
+    expect(student.strokes()).toEqual(teacher.strokes());
   });
 
   it('öğretmen çizerken giren öğrenci noktaları iki kez almaz', async () => {

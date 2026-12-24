@@ -186,6 +186,16 @@ describe('hızlı anket', () => {
     expect(teacher.ui.getByText(/Katılım: 1 Öğrenci/)).toBeInTheDocument();
   });
 
+  it('bağlanmadan basılırsa gönderilmez ama bağlanınca gönderilebilir', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    teacher.room.state = ConnectionState.Connecting;
+    await click(teacher, /Hızlı Anket/);
+    teacher.room.state = ConnectionState.Connected;
+    await click(teacher, /Hızlı Anket/);
+    expect(student.ui.getAllByRole('button').length).toBeGreaterThan(0);
+  });
+
   it('soru ve cevap birer kez kaydedilir', async () => {
     const teacher = await join('teacher_1', { showPanel: true });
     const student = await join('student_a');

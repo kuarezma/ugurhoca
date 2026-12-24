@@ -14,6 +14,7 @@ import {
 } from 'react';
 
 import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
+import { publishLessonData } from '@/features/live-lessons/lib/publish-data';
 import {
   decodeDataPayload,
   encodeRoomDataMessage,
@@ -150,12 +151,7 @@ export function WhiteboardProvider({
     (message: RoomDataMessage, destinationIdentities?: string[]) => {
       const payload = encodeRoomDataMessage(message);
       const sent = queueRef.current
-        .then(() =>
-          room.localParticipant.publishData(payload, {
-            destinationIdentities,
-            reliable: true,
-          }),
-        )
+        .then(() => publishLessonData(room, payload, { destinationIdentities }))
         .then(
           () => true,
           () => false,
@@ -365,7 +361,17 @@ export function WhiteboardProvider({
       if (msg.kind === 'whiteboard_stroke') {
         const known = strokesRef.current.find(({ id }) => id === msg.stroke.id);
         if (known && known.author !== sender) return;
-        if (countBoardValues(strokesRef.current) >= MAX_BOARD_VALUES) return;
+        if (countBoardValues(strokesRef.current) >= MAX_BOARD_VALUES) {
+          // Sessizce atılırsa çizgi yalnız öğrencinin ekranında kalır.
+          const strokeId = msg.stroke.id;
+          commit(strokesRef.current.filter(({ id }) => id !== strokeId));
+          void send({
+            fromIdentity: identity,
+            kind: 'whiteboard_undo',
+            strokeId,
+          });
+          return;
+        }
         const stroke = { ...msg.stroke, author: sender };
         commit(mergeStroke(strokesRef.current, stroke));
         void send({
@@ -403,10 +409,21 @@ export function WhiteboardProvider({
         commitOwn([]);
         commit([]);
       } else if (msg.kind === 'whiteboard_snapshot') {
-        // Yolda olan çizgi öğretmenden dönünce zaten eklenir.
         if (msg.reset) {
-          dropActive();
+          // Yolda olan parça öğretmenden dönünce zaten eklenir; çizilmekte
+          // olan çizgi kaldığı noktadan yeni bir çizgi olarak sürer.
+          flush();
+          const drawn = ownStrokesRef.current.find(
+            ({ id }) => id === activeRef.current?.stroke.id,
+          );
           commitOwn([]);
+          if (activeRef.current && drawn) {
+            activeRef.current.stroke = {
+              ...activeRef.current.stroke,
+              id: crypto.randomUUID(),
+            };
+            extendStroke(drawn.points.slice(-2));
+          }
         }
         commit(
           msg.strokes.reduce(mergeStroke, msg.reset ? [] : strokesRef.current),
@@ -445,6 +462,8 @@ export function WhiteboardProvider({
     commit,
     commitOwn,
     dropActive,
+    extendStroke,
+    flush,
     identity,
     isTeacher,
     room,

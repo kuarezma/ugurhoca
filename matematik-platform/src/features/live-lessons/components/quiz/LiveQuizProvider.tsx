@@ -14,6 +14,7 @@ import {
 } from 'react';
 
 import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
+import { publishLessonData } from '@/features/live-lessons/lib/publish-data';
 import {
   encodeQuizMessage,
   type QuizMessage,
@@ -100,9 +101,7 @@ export function LiveQuizProvider({
 
   const publish = useCallback(
     (message: QuizMessage) =>
-      room.localParticipant.publishData(encodeQuizMessage(message), {
-        reliable: true,
-      }),
+      publishLessonData(room, encodeQuizMessage(message)),
     [room],
   );
 
