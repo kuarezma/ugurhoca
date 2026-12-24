@@ -29,7 +29,7 @@ type LiveQuizContextValue = QuizSnapshot & {
   applySnapshot: (snapshot: QuizSnapshot) => void;
   clearQuestion: () => Promise<void>;
   getSnapshot: () => QuizSnapshot;
-  sendAnswer: (choiceIndex: number) => Promise<void>;
+  sendAnswer: (questionId: string, choiceIndex: number) => Promise<void>;
   sendQuestion: (draft: QuizDraft) => Promise<void>;
 };
 
@@ -91,6 +91,7 @@ export function LiveQuizProvider({
           Authorization: `Bearer ${persistToken}`,
           'Content-Type': 'application/json',
         },
+        keepalive: true,
         method: 'POST',
       }).catch(() => {});
     },
@@ -125,7 +126,10 @@ export function LiveQuizProvider({
       if (msg.kind === 'answer') {
         if (!sender || sender !== msg.fromIdentity) return;
         // Yeni soru açıldıktan sonra ulaşan cevap eski soruya aittir.
-        if (msg.questionId !== quizRef.current.question?.questionId) return;
+        const { answers, question } = quizRef.current;
+        if (msg.questionId !== question?.questionId) return;
+        // Yalnız ilk cevap ve var olan bir şık sayılır.
+        if (sender in answers || !(msg.choiceIndex in question.options)) return;
         setAnswer(sender, msg.choiceIndex);
         return;
       }
@@ -174,17 +178,24 @@ export function LiveQuizProvider({
   );
 
   const clearQuestion = useCallback(async () => {
-    const cleared = quizRef.current.question;
-    await publish({ fromIdentity: identity, kind: 'clear_question' });
-    if (quizRef.current.question === cleared) applySnapshot(EMPTY_QUIZ);
+    const previous = quizRef.current;
+    // Önce burada kapanır; mesaj yoldayken katılan öğrenciye soru gitmesin.
+    applySnapshot(EMPTY_QUIZ);
+    try {
+      await publish({ fromIdentity: identity, kind: 'clear_question' });
+    } catch (error) {
+      if (quizRef.current === EMPTY_QUIZ) applySnapshot(previous);
+      throw error;
+    }
     persistEvent('clear_question', {});
   }, [applySnapshot, identity, persistEvent, publish]);
 
   const sendAnswer = useCallback(
-    async (choiceIndex: number) => {
+    async (questionId: string, choiceIndex: number) => {
       const { answers, question } = quizRef.current;
-      if (!question || role !== 'student' || identity in answers) return;
-      const { questionId } = question;
+      if (role !== 'student' || identity in answers) return;
+      // Ekran yenilenmeden tıklanan şık, az önce kapanan soruya aittir.
+      if (question?.questionId !== questionId) return;
       setAnswer(identity, choiceIndex);
       try {
         await publish({

@@ -135,7 +135,9 @@ export function LivePollStudentOverlay({
                     disabled={
                       isTeacher || myChoice !== null || interactionLocked
                     }
-                    onClick={() => void sendAnswer(idx)}
+                    onClick={() =>
+                      void sendAnswer(activeQuestion.questionId, idx)
+                    }
                     className={`relative overflow-hidden rounded-xl border p-3 text-left transition-all text-xs font-semibold ${
                       isSelected
                         ? 'border-brand-primary bg-brand-primary/20 text-tone-success-fg dark:text-white shadow-md shadow-brand-primary/20'

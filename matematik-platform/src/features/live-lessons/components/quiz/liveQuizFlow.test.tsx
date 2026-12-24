@@ -247,6 +247,8 @@ describe('hızlı anket', () => {
     await click(teacher, quickPoll);
     await click(student, 'C');
     const [questionId] = questionIds();
+    // Hemen sayfayı yenileyen öğrencinin kaydı yarıda kalmasın.
+    expect(vi.mocked(fetch).mock.lastCall?.[1]?.keepalive).toBe(true);
     expect(persisted()).toEqual([
       expect.objectContaining({ event: 'question' }),
       {
@@ -275,6 +277,20 @@ describe('cevap sayımı', () => {
     expect(teacher.ui.getByText('1 Yanıt')).toBeInTheDocument();
   });
 
+  it('geçersiz şıkkı saymaz, ilk cevabı sonradan değiştirmez', async () => {
+    const teacher = await join('teacher_1', { showPanel: true });
+    await join('student_a');
+    await click(teacher, quickPoll);
+    const [questionId] = questionIds();
+    for (const choice of [-1, 4, 1.5]) {
+      await answer('student_a', questionId, choice);
+    }
+    expect(teacher.ui.getByText('0 Yanıt')).toBeInTheDocument();
+    await answer('student_a', questionId, 1);
+    await answer('student_a', questionId, 2);
+    expect(teacher.ui.getByText('Öğrenci: şık 2')).toBeInTheDocument();
+  });
+
   it('öğrenci başkası adına cevap veremez', async () => {
     const teacher = await join('teacher_1');
     await join('student_a');
@@ -300,6 +316,91 @@ describe('cevap sayımı', () => {
   });
 });
 
+describe('zamanlama', () => {
+  it('ekranda eski soru dururken yapılan tıklama yeni soruya sayılmaz', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    await click(teacher, quickPoll);
+    const option = student.ui.getByRole('button', { name: 'B' });
+    // Yeni soru ulaştı ama ekran henüz yeniden çizilmedi.
+    await act(async () => {
+      void send('teacher_1', {
+        correctIndex: 0,
+        fromIdentity: 'teacher_1',
+        kind: 'question',
+        options: ['Bir', 'İki'],
+        prompt: 'Yeni soru',
+        questionId: 'yeni',
+      });
+      option.click();
+    });
+    expect(student.ui.getByText('Yeni soru')).toBeInTheDocument();
+    expect(packets.some(({ message }) => message.kind === 'answer')).toBe(
+      false,
+    );
+  });
+
+  it('bitirme mesajı yoldayken katılan öğrenciye kapanan soru gönderilmez', async () => {
+    const teacher = await join('teacher_1');
+    await click(teacher, quickPoll);
+    teacher.room.localParticipant.publishData.mockImplementationOnce(
+      () => new Promise(() => {}),
+    );
+    await click(teacher, 'Anketi Bitir');
+    const student = await join('student_a');
+    expect(student.ui.queryByText(pollText)).not.toBeInTheDocument();
+  });
+
+  it('soru kaldırılamazsa öğretmende sonuçlarıyla açık kalır', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    await click(teacher, quickPoll);
+    await click(student, 'A');
+    teacher.room.localParticipant.publishData.mockRejectedValueOnce(
+      new Error('kopuk'),
+    );
+    await click(teacher, 'Anketi Bitir');
+    expect(teacher.ui.getByText(/Katılım: 1 Öğrenci/)).toBeInTheDocument();
+  });
+
+  it('cevaptan önce hazırlanmış oda durumu öğrencinin cevabını silmez', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    await click(teacher, quickPoll);
+    const {
+      fromIdentity: _from,
+      kind: _kind,
+      ...question
+    } = packets.find(({ message }) => message.kind === 'question')!.message;
+    await click(student, 'A');
+    await send('teacher_1', {
+      answers: { student_b: 1 },
+      fromIdentity: 'teacher_1',
+      kind: 'room_state',
+      question,
+      settings: defaults,
+    });
+    expect(student.ui.getByText('Cevabınız iletildi')).toBeInTheDocument();
+    expect(student.ui.getByText(/Katılım: 2 Öğrenci/)).toBeInTheDocument();
+  });
+
+  it('art arda gelen durum isteklerine tek yanıt verir', async () => {
+    await join('teacher_1');
+    await join('student_a');
+    await wait(5000);
+    packets = [];
+    for (let i = 0; i < 5; i += 1) {
+      await send('student_a', {
+        fromIdentity: 'student_a',
+        kind: 'room_state_request',
+      });
+    }
+    expect(
+      packets.filter(({ message }) => message.kind === 'room_state'),
+    ).toHaveLength(1);
+  });
+});
+
 describe('derse sonradan giren öğrenci', () => {
   const large = { ...defaults, cameraSize: 'large' as const };
 
@@ -321,6 +422,7 @@ describe('derse sonradan giren öğrenci', () => {
     await click(teacher, quickPoll);
     await click(student, 'A');
     student.leave();
+    await wait(1000);
     const again = await join('student_a');
     expect(again.ui.getByText('Cevabınız iletildi')).toBeInTheDocument();
     expect(again.ui.getByRole('button', { name: /^B/ })).toBeDisabled();
@@ -334,6 +436,7 @@ describe('derse sonradan giren öğrenci', () => {
     await student.update();
     await click(teacher, 'Anketi Bitir');
     expect(student.ui.getByText(pollText)).toBeInTheDocument();
+    await wait(1000);
     student.room.state = ConnectionState.Connected;
     await student.update();
     expect(student.ui.queryByText(pollText)).not.toBeInTheDocument();

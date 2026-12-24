@@ -389,7 +389,7 @@ export function QuizPanel({
                   key={i}
                   type="button"
                   disabled={myChoice !== null}
-                  onClick={() => void sendAnswer(i)}
+                  onClick={() => void sendAnswer(active.questionId, i)}
                   className={`touch-target w-full rounded-xl border px-4 py-3 text-left text-base font-medium transition ${
                     selected
                       ? 'border-accent bg-accent/15 ring-2 ring-accent'
