@@ -1,8 +1,6 @@
 'use client';
 
-import { useRoomContext } from '@livekit/components-react';
-import { RoomEvent, type Participant } from 'livekit-client';
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   HelpCircle,
   X,
@@ -11,179 +9,42 @@ import {
   CheckCircle2,
   BarChart2,
 } from 'lucide-react';
-import {
-  encodeQuizMessage,
-  type QuizMessage,
-} from '@/features/live-lessons/lib/quiz-messages';
-import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
-import { decodeDataPayload } from '@/features/live-lessons/lib/room-data';
-
-type ActiveQuestion = {
-  id: string;
-  prompt: string;
-  options: string[];
-  correctIndex: number;
-};
-
-type AnswerRow = {
-  choiceIndex: number;
-  displayName: string;
-};
+import { useLiveQuiz } from '@/features/live-lessons/components/quiz/LiveQuizProvider';
 
 type LivePollStudentOverlayProps = {
-  identity: string;
-  displayName: string;
-  roomId: string;
+  hidden?: boolean;
   isTeacher?: boolean;
-  persistToken?: string | null;
   interactionLocked?: boolean;
 };
 
 export function LivePollStudentOverlay({
-  identity,
-  roomId,
+  hidden = false,
   isTeacher = false,
-  persistToken = null,
   interactionLocked = false,
 }: LivePollStudentOverlayProps) {
-  const room = useRoomContext();
-  const [activeQuestion, setActiveQuestion] = useState<ActiveQuestion | null>(
-    null,
-  );
-  const [answers, setAnswers] = useState<Record<string, AnswerRow>>({});
-  const [myChoice, setMyChoice] = useState<number | null>(null);
-  const [isMinimized, setIsMinimized] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  const {
+    answers,
+    clearQuestion,
+    myChoice,
+    question: activeQuestion,
+    sendAnswer,
+  } = useLiveQuiz();
+  // Küçültme ve kapatma yalnız o soru için geçerlidir, yeni soru açık gelir.
+  const [minimizedId, setMinimizedId] = useState<string | null>(null);
+  const [dismissedId, setDismissedId] = useState<string | null>(null);
 
-  const persistEvent = useCallback(
-    (event: string, payload: Record<string, unknown>) => {
-      if (!persistToken) return;
-      void fetch('/api/lessons/persist', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${persistToken}`,
-        },
-        body: JSON.stringify({ roomId, event, payload }),
-      });
-    },
-    [persistToken, roomId],
-  );
+  if (!activeQuestion || hidden || dismissedId === activeQuestion.questionId) {
+    return null;
+  }
+  const isMinimized = minimizedId === activeQuestion.questionId;
 
-  const onData = useCallback(
-    (
-      payload: Uint8Array,
-      participant?: Participant,
-      _kind?: unknown,
-      _topic?: unknown,
-      _encryption?: unknown,
-      senderIdentity?: string,
-    ) => {
-      const decoded = decodeDataPayload(payload);
-      if (!decoded || decoded.channel !== 'quiz') return;
-      const msg = decoded.message as QuizMessage;
-
-      // Soruyu yalnız öğretmen açıp kapatabilir. Mesajın içindeki kimlik
-      // değil, LiveKit'in doğruladığı gönderen esas alınır; öğretmen kaydı
-      // henüz yüklenmediyse o kimlik yalnız senderIdentity'de gelir.
-      const fromTeacher = isTeacherIdentity(
-        participant?.identity ?? senderIdentity ?? '',
-      );
-      if (msg.kind !== 'answer' && !fromTeacher) return;
-
-      if (msg.kind === 'question') {
-        setActiveQuestion({
-          id: msg.questionId,
-          prompt: msg.prompt,
-          options: msg.options,
-          correctIndex: msg.correctIndex,
-        });
-        setAnswers({});
-        setMyChoice(null);
-        setIsMinimized(false);
-        setIsDismissed(false);
-      } else if (msg.kind === 'clear_question') {
-        setActiveQuestion(null);
-        setAnswers({});
-        setMyChoice(null);
-      } else if (msg.kind === 'answer') {
-        const fromId = participant?.identity || msg.fromIdentity;
-        setAnswers((prev) => ({
-          ...prev,
-          [fromId]: {
-            choiceIndex: msg.choiceIndex,
-            displayName: msg.displayName || participant?.name || 'Öğrenci',
-          },
-        }));
-      }
-    },
-    [],
-  );
-
-  useEffect(() => {
-    room.on(RoomEvent.DataReceived, onData);
-    return () => {
-      room.off(RoomEvent.DataReceived, onData);
-    };
-  }, [onData, room]);
-
-  const handleSelectChoice = async (choiceIndex: number) => {
-    if (!activeQuestion || myChoice !== null || interactionLocked) return;
-
-    setMyChoice(choiceIndex);
-    const msg: QuizMessage = {
-      kind: 'answer',
-      questionId: activeQuestion.id,
-      choiceIndex,
-      fromIdentity: identity,
-      displayName: 'Öğrenci',
-    };
-
-    try {
-      await room.localParticipant.publishData(encodeQuizMessage(msg), {
-        reliable: true,
-      });
-      persistEvent('answer', {
-        questionId: activeQuestion.id,
-        choiceIndex,
-      });
-    } catch {
-      // ignore
-    }
-  };
-
-  const handleClearPoll = async () => {
-    try {
-      const clearMsg: QuizMessage = {
-        kind: 'clear_question',
-        fromIdentity: identity,
-      };
-      await room.localParticipant.publishData(encodeQuizMessage(clearMsg), {
-        reliable: true,
-      });
-      setActiveQuestion(null);
-      setAnswers({});
-      setMyChoice(null);
-    } catch {
-      // ignore
-    }
-  };
-
-  const totalVotes = Object.keys(answers).length;
-
-  const stats = useMemo(() => {
-    if (!activeQuestion) return [];
-    const total = Object.keys(answers).length;
-    return activeQuestion.options.map((option, idx) => {
-      const count = Object.values(answers).filter(
-        (a) => a.choiceIndex === idx,
-      ).length;
-      const percent = total > 0 ? Math.round((count / total) * 100) : 0;
-      return { option, count, percent };
-    });
-  }, [activeQuestion, answers]);
-
-  if (!activeQuestion || isDismissed) return null;
+  const choices = Object.values(answers);
+  const totalVotes = choices.length;
+  const stats = activeQuestion.options.map((option, idx) => {
+    const count = choices.filter((choice) => choice === idx).length;
+    const percent = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+    return { option, count, percent };
+  });
 
   return (
     <div className="fixed bottom-24 right-4 z-[130] w-full max-w-sm sm:max-w-md animate-in fade-in slide-in-from-bottom-4 duration-300">
@@ -208,7 +69,7 @@ export function LivePollStudentOverlay({
             {isTeacher && (
               <button
                 type="button"
-                onClick={() => void handleClearPoll()}
+                onClick={() => void clearQuestion().catch(() => {})}
                 className="mr-1 rounded-lg bg-rose-500/10 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 px-2 py-1 text-[11px] font-bold hover:bg-rose-500/20 dark:hover:bg-rose-500/30 transition-colors"
                 title="Anketi tüm öğrencilerin ekranından kaldır"
               >
@@ -217,7 +78,9 @@ export function LivePollStudentOverlay({
             )}
             <button
               type="button"
-              onClick={() => setIsMinimized(!isMinimized)}
+              onClick={() =>
+                setMinimizedId(isMinimized ? null : activeQuestion.questionId)
+              }
               aria-label={isMinimized ? 'Genişlet' : 'Küçült'}
               className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
@@ -229,7 +92,7 @@ export function LivePollStudentOverlay({
             </button>
             <button
               type="button"
-              onClick={() => setIsDismissed(true)}
+              onClick={() => setDismissedId(activeQuestion.questionId)}
               aria-label="Kapat"
               className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
@@ -272,7 +135,9 @@ export function LivePollStudentOverlay({
                     disabled={
                       isTeacher || myChoice !== null || interactionLocked
                     }
-                    onClick={() => void handleSelectChoice(idx)}
+                    onClick={() =>
+                      void sendAnswer(activeQuestion.questionId, idx)
+                    }
                     className={`relative overflow-hidden rounded-xl border p-3 text-left transition-all text-xs font-semibold ${
                       isSelected
                         ? 'border-brand-primary bg-brand-primary/20 text-tone-success-fg dark:text-white shadow-md shadow-brand-primary/20'

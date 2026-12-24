@@ -1,27 +1,8 @@
 'use client';
 
-import { useRoomContext } from '@livekit/components-react';
-import { RoomEvent, type Participant } from 'livekit-client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import {
-  encodeQuizMessage,
-  type QuizMessage,
-} from '@/features/live-lessons/lib/quiz-messages';
-import { isTeacherIdentity } from '@/features/live-lessons/lib/lesson-identity';
-import { decodeDataPayload } from '@/features/live-lessons/lib/room-data';
-
-type ActiveQuestion = {
-  id: string;
-  prompt: string;
-  options: string[];
-  correctIndex: number;
-};
-
-type AnswerRow = {
-  choiceIndex: number;
-  displayName: string;
-};
+import { useLiveQuiz } from '@/features/live-lessons/components/quiz/LiveQuizProvider';
 
 function csvCell(value: string): string {
   const v = value.replace(/\r\n/g, '\n');
@@ -31,201 +12,35 @@ function csvCell(value: string): string {
 
 export function QuizPanel({
   participantNames = {},
-  roomId,
   role,
-  displayName,
-  identity,
-  persistToken,
   interactionLocked = false,
 }: {
   participantNames?: Record<string, string>;
-  roomId: string;
   role: 'teacher' | 'student';
-  displayName: string;
-  identity: string;
-  persistToken: string | null;
   interactionLocked?: boolean;
 }) {
-  const room = useRoomContext();
-  const [active, setActive] = useState<ActiveQuestion | null>(null);
-  const [answers, setAnswers] = useState<Record<string, AnswerRow>>({});
-  const [myChoice, setMyChoice] = useState<number | null>(null);
-
-  const persistEvent = useCallback(
-    (event: string, payload: Record<string, unknown>) => {
-      if (!persistToken) return;
-      void fetch('/api/lessons/persist', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${persistToken}`,
-        },
-        body: JSON.stringify({ roomId, event, payload }),
-      }).catch(() => {});
-    },
-    [persistToken, roomId],
-  );
+  const {
+    answers,
+    clearQuestion,
+    myChoice,
+    question: active,
+    sendAnswer,
+    sendQuestion,
+  } = useLiveQuiz();
 
   const [draftPrompt, setDraftPrompt] = useState('2 + 2 kaçtır?');
   const [draftOptions, setDraftOptions] = useState(['2', '3', '4', '5']);
   const [draftCorrect, setDraftCorrect] = useState(2);
 
-  useEffect(() => {
-    const onData = (
-      payload: Uint8Array,
-      participant?: Participant,
-      _kind?: unknown,
-      _topic?: unknown,
-      _encryption?: unknown,
-      senderIdentity?: string,
-    ) => {
-      const decoded = decodeDataPayload(payload);
-      if (!decoded || decoded.channel !== 'quiz') return;
-      const msg = decoded.message;
-
-      // Soruyu yalnız öğretmen açıp kapatabilir. Mesajın içindeki kimlik
-      // değil, LiveKit'in doğruladığı gönderen esas alınır; öğretmen kaydı
-      // henüz yüklenmediyse o kimlik yalnız senderIdentity'de gelir.
-      const fromTeacher = isTeacherIdentity(
-        participant?.identity ?? senderIdentity ?? '',
-      );
-      if (msg.kind !== 'answer' && !fromTeacher) return;
-
-      if (msg.kind === 'question') {
-        setActive({
-          id: msg.questionId,
-          prompt: msg.prompt,
-          options: msg.options,
-          correctIndex: msg.correctIndex,
-        });
-        setAnswers({});
-        setMyChoice(null);
-        return;
-      }
-
-      if (msg.kind === 'clear_question') {
-        setActive(null);
-        setAnswers({});
-        setMyChoice(null);
-        return;
-      }
-
-      if (msg.kind === 'answer') {
-        if (role !== 'teacher') return;
-        if (
-          participant?.identity &&
-          participant.identity !== msg.fromIdentity
-        ) {
-          return;
-        }
-        setAnswers((prev) => ({
-          ...prev,
-          [msg.fromIdentity]: {
-            choiceIndex: msg.choiceIndex,
-            displayName: msg.displayName,
-          },
-        }));
-
-        persistEvent('answer', {
-          questionId: msg.questionId,
-          participantIdentity: msg.fromIdentity,
-          displayName: msg.displayName,
-          choiceIndex: msg.choiceIndex,
-        });
-      }
-    };
-
-    room.on(RoomEvent.DataReceived, onData);
-    return () => {
-      room.off(RoomEvent.DataReceived, onData);
-    };
-  }, [room, role, persistEvent]);
-
-  const publish = useCallback(
-    async (msg: QuizMessage) => {
-      await room.localParticipant.publishData(encodeQuizMessage(msg), {
-        reliable: true,
-      });
-    },
-    [room],
-  );
-
-  const sendQuestion = useCallback(async () => {
-    const opts = draftOptions.map((o) => o.trim()).filter(Boolean);
-    if (opts.length < 2) return;
-    const questionId =
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : `q_${Date.now()}`;
-    const correct = Math.min(Math.max(0, draftCorrect), opts.length - 1);
-    const q: ActiveQuestion = {
-      id: questionId,
-      prompt: draftPrompt.trim() || 'Soru',
-      options: opts,
-      correctIndex: correct,
-    };
-    setActive(q);
-    setAnswers({});
-    setMyChoice(null);
-    const msg: QuizMessage = {
-      kind: 'question',
-      questionId,
-      prompt: q.prompt,
-      options: q.options,
-      correctIndex: correct,
-      fromIdentity: identity,
-    };
-    await publish(msg);
-    persistEvent('question', {
-      questionId,
-      prompt: q.prompt,
-      options: q.options,
-      correctIndex: correct,
-    });
-  }, [
-    draftCorrect,
-    draftOptions,
-    draftPrompt,
-    identity,
-    persistEvent,
-    publish,
-  ]);
-
-  const clearQuestion = useCallback(async () => {
-    setActive(null);
-    setAnswers({});
-    setMyChoice(null);
-    await publish({ kind: 'clear_question', fromIdentity: identity });
-    persistEvent('clear_question', {});
-  }, [identity, persistEvent, publish]);
-
-  const sendAnswer = useCallback(
-    async (choiceIndex: number) => {
-      if (!active) return;
-      setMyChoice(choiceIndex);
-      const msg: QuizMessage = {
-        kind: 'answer',
-        questionId: active.id,
-        choiceIndex,
-        fromIdentity: identity,
-        displayName: role === 'teacher' ? displayName : 'Öğrenci',
-      };
-      await publish(msg);
-    },
-    [active, displayName, identity, publish, role],
-  );
-
   const summary = useMemo(() => {
     const rows = Object.entries(answers).map(
-      ([id, row]) =>
+      ([id, choiceIndex]) =>
         [
           id,
           {
-            ...row,
+            choiceIndex,
             displayName:
-              role === 'teacher'
-                ? participantNames[id] || row.displayName
-                : 'Öğrenci',
+              (role === 'teacher' && participantNames[id]) || 'Öğrenci',
           },
         ] as const,
     );
@@ -238,11 +53,13 @@ export function QuizPanel({
 
   const buildQuestionCsv = useCallback(() => {
     if (!active) return '';
+    // Hızlı ankette doğru şık belirlenmez (-1).
+    const hasCorrect = active.correctIndex >= 0;
     const lines: string[] = [
       'soru',
       csvCell(active.prompt),
       'dogru_sik',
-      String(active.correctIndex + 1),
+      hasCorrect ? String(active.correctIndex + 1) : '',
       '',
       'katilimci,sik_index,sik_metni,dogru',
     ];
@@ -253,7 +70,11 @@ export function QuizPanel({
           csvCell(row.displayName),
           String(row.choiceIndex + 1),
           csvCell(optText),
-          row.choiceIndex === active.correctIndex ? 'evet' : 'hayir',
+          !hasCorrect
+            ? ''
+            : row.choiceIndex === active.correctIndex
+              ? 'evet'
+              : 'hayir',
         ].join(','),
       );
     }
@@ -279,6 +100,28 @@ export function QuizPanel({
     [],
   );
 
+  const sendDraft = useCallback(async () => {
+    const options = draftOptions.map((o) => o.trim()).filter(Boolean);
+    if (options.length < 2) return;
+    try {
+      await sendQuestion({
+        correctIndex: Math.min(Math.max(0, draftCorrect), options.length - 1),
+        options,
+        prompt: draftPrompt.trim() || 'Soru',
+      });
+    } catch {
+      flashExportHint('Soru gönderilemedi.');
+    }
+  }, [draftCorrect, draftOptions, draftPrompt, flashExportHint, sendQuestion]);
+
+  const clearActive = useCallback(async () => {
+    try {
+      await clearQuestion();
+    } catch {
+      flashExportHint('Soru kaldırılamadı.');
+    }
+  }, [clearQuestion, flashExportHint]);
+
   const copyCsv = useCallback(async () => {
     const text = buildQuestionCsv();
     if (!text) {
@@ -303,7 +146,7 @@ export function QuizPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `soru-${active.id.slice(0, 8)}.csv`;
+    a.download = `soru-${active.questionId.slice(0, 8)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     flashExportHint('CSV indirildi.');
@@ -430,14 +273,14 @@ export function QuizPanel({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => void sendQuestion()}
+            onClick={() => void sendDraft()}
             className="touch-target flex-1 rounded-xl bg-accent px-4 py-3 text-sm font-medium text-slate-950 dark:text-slate-950 hover:bg-accent-muted"
           >
             Soruyu gönder
           </button>
           <button
             type="button"
-            onClick={() => void clearQuestion()}
+            onClick={() => void clearActive()}
             className="touch-target rounded-xl border border-border px-4 py-3 text-sm font-medium hover:bg-foreground/5"
           >
             Temizle
@@ -546,7 +389,7 @@ export function QuizPanel({
                   key={i}
                   type="button"
                   disabled={myChoice !== null}
-                  onClick={() => void sendAnswer(i)}
+                  onClick={() => void sendAnswer(active.questionId, i)}
                   className={`touch-target w-full rounded-xl border px-4 py-3 text-left text-base font-medium transition ${
                     selected
                       ? 'border-accent bg-accent/15 ring-2 ring-accent'

@@ -1,5 +1,9 @@
-import type { QuizMessage } from '@/features/live-lessons/lib/quiz-messages';
-import { isQuizMessage } from '@/features/live-lessons/lib/quiz-messages';
+import {
+  isQuizMessage,
+  isQuizSnapshot,
+  type QuizMessage,
+  type QuizSnapshot,
+} from '@/features/live-lessons/lib/quiz-messages';
 
 export type LiveLessonDisplaySettings = {
   cameraPlacement: 'side' | 'overlay' | 'hidden';
@@ -51,11 +55,35 @@ export type RoomDataMessage =
       kind: 'display_settings';
       fromIdentity: string;
       settings: LiveLessonDisplaySettings;
-    };
+    }
+  | {
+      kind: 'room_state_request';
+      fromIdentity: string;
+    }
+  | (QuizSnapshot & {
+      kind: 'room_state';
+      fromIdentity: string;
+      settings: LiveLessonDisplaySettings;
+    });
 
 export type DecodedDataPayload =
   | { channel: 'quiz'; message: QuizMessage }
   | { channel: 'room'; message: RoomDataMessage };
+
+function isDisplaySettings(value: unknown): value is LiveLessonDisplaySettings {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Record<string, unknown>;
+  return (
+    (v.cameraPlacement === 'side' ||
+      v.cameraPlacement === 'overlay' ||
+      v.cameraPlacement === 'hidden') &&
+    (v.cameraSize === 'small' ||
+      v.cameraSize === 'medium' ||
+      v.cameraSize === 'large') &&
+    (v.panelWidth === 'normal' || v.panelWidth === 'wide') &&
+    (v.screenFit === 'contain' || v.screenFit === 'cover')
+  );
+}
 
 function isRoomDataMessage(value: unknown): value is RoomDataMessage {
   if (!value || typeof value !== 'object' || !('kind' in value)) return false;
@@ -110,18 +138,17 @@ function isRoomDataMessage(value: unknown): value is RoomDataMessage {
   }
   if (k === 'display_settings') {
     const v = value as Record<string, unknown>;
-    const settings = v.settings as Record<string, unknown> | undefined;
+    return typeof v.fromIdentity === 'string' && isDisplaySettings(v.settings);
+  }
+  if (k === 'room_state_request') {
+    return typeof (value as Record<string, unknown>).fromIdentity === 'string';
+  }
+  if (k === 'room_state') {
+    const v = value as Record<string, unknown>;
     return (
       typeof v.fromIdentity === 'string' &&
-      !!settings &&
-      (settings.cameraPlacement === 'side' ||
-        settings.cameraPlacement === 'overlay' ||
-        settings.cameraPlacement === 'hidden') &&
-      (settings.cameraSize === 'small' ||
-        settings.cameraSize === 'medium' ||
-        settings.cameraSize === 'large') &&
-      (settings.panelWidth === 'normal' || settings.panelWidth === 'wide') &&
-      (settings.screenFit === 'contain' || settings.screenFit === 'cover')
+      isDisplaySettings(v.settings) &&
+      isQuizSnapshot(value)
     );
   }
   return false;
