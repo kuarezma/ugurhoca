@@ -33,10 +33,23 @@ vi.mock('@livekit/components-react', () => ({
   useRoomContext: () => room,
 }));
 
-function receive(payload: Uint8Array, sender: string | undefined) {
+// LiveKit göndereni henüz tanımıyorsa participant boş gelir, doğrulanmış kimlik
+// yalnız son parametrede bulunur.
+function receive(
+  payload: Uint8Array,
+  sender: string | undefined,
+  known = true,
+) {
   act(() => {
     listeners.get(RoomEvent.DataReceived)?.forEach((handler) => {
-      handler(payload, sender && { identity: sender, isLocal: false });
+      handler(
+        payload,
+        sender && known ? { identity: sender, isLocal: false } : undefined,
+        undefined,
+        undefined,
+        undefined,
+        sender,
+      );
     });
   });
 }
@@ -96,6 +109,23 @@ describe.each([
       expect(screen.queryByText('Örnek soru')).not.toBeInTheDocument();
     },
   );
+
+  it('henüz tanınmayan gönderende de öğretmeni kabul eder, öğrenciyi reddeder', () => {
+    render(element);
+    receive(question('teacher_1'), 'student_b', false);
+    expect(screen.queryByText('Örnek soru')).not.toBeInTheDocument();
+    receive(question('teacher_1'), 'teacher_1', false);
+    expect(screen.getByText('Örnek soru')).toBeInTheDocument();
+  });
+
+  it('öğrencinin kendi kimliğiyle soru açmasına veya silmesine izin vermez', () => {
+    render(element);
+    receive(question('student_b'), 'student_b');
+    expect(screen.queryByText('Örnek soru')).not.toBeInTheDocument();
+    receive(question('teacher_1'), 'teacher_1');
+    receive(clear('student_b'), 'student_b');
+    expect(screen.getByText('Örnek soru')).toBeInTheDocument();
+  });
 
   it('öğrencinin soruyu herkesin ekranından silmesine izin vermez', () => {
     render(element);

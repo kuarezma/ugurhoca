@@ -71,15 +71,24 @@ export function LivePollStudentOverlay({
   );
 
   const onData = useCallback(
-    (payload: Uint8Array, participant?: Participant) => {
+    (
+      payload: Uint8Array,
+      participant?: Participant,
+      _kind?: unknown,
+      _topic?: unknown,
+      _encryption?: unknown,
+      senderIdentity?: string,
+    ) => {
       const decoded = decodeDataPayload(payload);
       if (!decoded || decoded.channel !== 'quiz') return;
       const msg = decoded.message as QuizMessage;
 
       // Soruyu yalnız öğretmen açıp kapatabilir. Mesajın içindeki kimlik
-      // değil, LiveKit'in doğruladığı gönderen esas alınır.
-      const fromTeacher =
-        !!participant && isTeacherIdentity(participant.identity);
+      // değil, LiveKit'in doğruladığı gönderen esas alınır; öğretmen kaydı
+      // henüz yüklenmediyse o kimlik yalnız senderIdentity'de gelir.
+      const fromTeacher = isTeacherIdentity(
+        participant?.identity ?? senderIdentity ?? '',
+      );
       if (msg.kind !== 'answer' && !fromTeacher) return;
 
       if (msg.kind === 'question') {
