@@ -10,10 +10,19 @@ import ContentTopicPacks from '@/features/content/components/ContentTopicPacks';
 import { useContentCompletion } from '@/features/content/hooks/useContentCompletion';
 import { useCloudFavorites } from '@/features/content/hooks/useCloudFavorites';
 
-import type { ContentSortOrder } from '@/features/content/types';
+import type {
+  ContentQuickFilter,
+  ContentSortOrder,
+} from '@/features/content/types';
+import {
+  groupWorksheetsByTopic,
+  type WorksheetTopicPlan,
+} from '@/features/content/worksheet-topics';
 
 import { WorksheetGradeSelection } from './helpers';
 import { WorksheetOutcomeFilters } from './WorksheetOutcomeFilters';
+import { WorksheetTopicOverview } from './WorksheetTopicOverview';
+import { WorksheetTopicSections } from './WorksheetTopicSections';
 type WorksheetResultsProps = {
   worksheetOutcomeEntries: {
     catalogItem: {
@@ -52,6 +61,8 @@ type WorksheetResultsProps = {
   user: AppUser | null;
   worksheetGradeLabel: string | null;
   handleClearTopicFilter: () => void;
+  quickFilter: ContentQuickFilter;
+  worksheetTopicPlan?: WorksheetTopicPlan;
 };
 
 export function WorksheetResults({
@@ -79,6 +90,8 @@ export function WorksheetResults({
   user,
   worksheetGradeLabel,
   handleClearTopicFilter,
+  quickFilter,
+  worksheetTopicPlan,
 }: WorksheetResultsProps) {
   const hasTopicOrSearchFilter = Boolean(
     searchTerm.trim() || selectedWorksheetOutcome,
@@ -87,8 +100,63 @@ export function WorksheetResults({
     selectedWorksheetGrade === 'Mezun'
       ? 'Konu filtresini kaldır (Mezun içeriklerini gör)'
       : `Konu filtresini kaldır (${selectedWorksheetGrade}. sınıf içeriklerini gör)`;
+  const gradeTopics =
+    worksheetSortBy === 'curriculum' &&
+    viewMode !== 'packs' &&
+    typeof selectedWorksheetGrade === 'number'
+      ? worksheetTopicPlan?.[selectedWorksheetGrade]
+      : undefined;
+  const isUnfiltered = !hasTopicOrSearchFilter && quickFilter === 'all';
+  const topicSections =
+    gradeTopics && typeof selectedWorksheetGrade === 'number'
+      ? groupWorksheetsByTopic(
+          filteredWorksheetTests,
+          selectedWorksheetGrade,
+          gradeTopics.topics,
+          { keepEmptyCurrent: isUnfiltered && gradeTopics.period !== 'past' },
+        )
+      : [];
+
+  const renderDocuments = (documents: ContentDocument[]) => (
+    <div
+      className={
+        viewMode === 'list'
+          ? 'space-y-4'
+          : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7'
+      }
+    >
+      {documents.map((content, index) => (
+        <ContentCard
+          key={content.id}
+          content={content}
+          index={index}
+          isCompleted={isCompleted(content.id)}
+          isFavorite={isFavorite(content.id)}
+          isLiked={likedDocs.has(content.id)}
+          onDelete={handleDeleteDocument}
+          onDownload={handleDownloadDocument}
+          onEdit={handleOpenEdit}
+          onOpenComments={handleOpenComments}
+          onPreview={handleOpenPreview}
+          onToggleCompleted={toggleCompleted}
+          onToggleFavorite={toggleFavorite}
+          onToggleLike={handleToggleLike}
+          user={user}
+          viewMode={viewMode === 'list' ? 'list' : 'grid'}
+        />
+      ))}
+    </div>
+  );
+
   return (
     <div className="space-y-6">
+      {gradeTopics && isUnfiltered && filteredWorksheetTests.length > 0 && (
+        <WorksheetTopicOverview
+          sections={topicSections}
+          gradeTopics={gradeTopics}
+        />
+      )}
+
       {/* Kazanım Hızlı Filtre Çipleri */}
       {worksheetOutcomeEntries.length > 0 && (
         <WorksheetOutcomeFilters
@@ -121,52 +189,15 @@ export function WorksheetResults({
             sortBy={worksheetSortBy}
             user={user}
           />
-        ) : viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
-            {filteredWorksheetTests.map((content, index) => (
-              <ContentCard
-                key={content.id}
-                content={content}
-                index={index}
-                isCompleted={isCompleted(content.id)}
-                isFavorite={isFavorite(content.id)}
-                isLiked={likedDocs.has(content.id)}
-                onDelete={handleDeleteDocument}
-                onDownload={handleDownloadDocument}
-                onEdit={handleOpenEdit}
-                onOpenComments={handleOpenComments}
-                onPreview={handleOpenPreview}
-                onToggleCompleted={toggleCompleted}
-                onToggleFavorite={toggleFavorite}
-                onToggleLike={handleToggleLike}
-                user={user}
-                viewMode="grid"
-              />
-            ))}
-          </div>
+        ) : gradeTopics ? (
+          <WorksheetTopicSections
+            sections={topicSections}
+            period={gradeTopics.period}
+            isCompleted={isCompleted}
+            renderDocuments={renderDocuments}
+          />
         ) : (
-          <div className="space-y-4">
-            {filteredWorksheetTests.map((content, index) => (
-              <ContentCard
-                key={content.id}
-                content={content}
-                index={index}
-                isCompleted={isCompleted(content.id)}
-                isFavorite={isFavorite(content.id)}
-                isLiked={likedDocs.has(content.id)}
-                onDelete={handleDeleteDocument}
-                onDownload={handleDownloadDocument}
-                onEdit={handleOpenEdit}
-                onOpenComments={handleOpenComments}
-                onPreview={handleOpenPreview}
-                onToggleCompleted={toggleCompleted}
-                onToggleFavorite={toggleFavorite}
-                onToggleLike={handleToggleLike}
-                user={user}
-                viewMode="list"
-              />
-            ))}
-          </div>
+          renderDocuments(filteredWorksheetTests)
         )
       ) : (
         <EmptyState

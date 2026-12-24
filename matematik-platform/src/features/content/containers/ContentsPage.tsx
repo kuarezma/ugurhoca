@@ -62,6 +62,7 @@ function ContentsPageInner({
   initialSearchParams = '',
   initialWorksheetDocuments = EMPTY_CONTENT_DOCUMENTS,
   initialWorksheetLoadSucceeded = false,
+  worksheetTopicPlan,
 }: ContentsPageProps) {
   const [searchParams, setSearchParams] = useState(
     () => new URLSearchParams(initialSearchParams),
@@ -504,6 +505,7 @@ function ContentsPageInner({
       handleClearTopicFilter={handleClearTopicFilter}
       handleTypeChange={handleTypeChange}
       worksheetGradeLabel={worksheetGradeLabel}
+      worksheetTopicPlan={worksheetTopicPlan}
       setSelectedWorksheetOutcome={setSelectedWorksheetOutcome}
       selectedWorksheetOutcome={selectedWorksheetOutcome}
       loading={loading}
