@@ -11,3 +11,12 @@ export function deriveLiveKitIdentity(
 ): string {
   return `${role}_${userId.slice(0, 24)}`;
 }
+
+/**
+ * Kimliği token rotası atar, istemci değiştiremez. Öğretmen kararı taşıyan
+ * oda mesajları bununla süzülür; yoksa öğrenciler de oda mesajı
+ * gönderebildiği için biri arkadaşının mikrofonunu açtırabilir.
+ */
+export function isTeacherIdentity(identity: string): boolean {
+  return identity.startsWith('teacher_');
+}

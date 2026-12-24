@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { toDisplayGrade } from '@/lib/grade';
+import { normalizeSearchText } from '@/lib/search-text';
 import type { LiveLesson } from '@/features/live-lessons/types';
 import type { AppUser } from '@/types';
 import { GRADE_PLAN_OPTIONS, toLocalInputValue } from './helpers';
@@ -37,10 +38,10 @@ export function LiveLessonPlanForm({
   const [formError, setFormError] = useState<string | null>(null);
 
   const filteredStudents = useMemo(() => {
-    const q = studentSearchQuery.toLocaleLowerCase('tr-TR').trim();
+    const q = normalizeSearchText(studentSearchQuery);
     if (!q) return students;
     return students.filter((s) =>
-      `${s.name || ''} ${s.email || ''}`.toLocaleLowerCase('tr-TR').includes(q),
+      normalizeSearchText(`${s.name || ''} ${s.email || ''}`).includes(q),
     );
   }, [studentSearchQuery, students]);
 

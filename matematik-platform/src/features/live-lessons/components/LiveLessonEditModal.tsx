@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { X, Search, Check, AlertCircle } from 'lucide-react';
 import { useAccessibleModal } from '@/hooks/useAccessibleModal';
 import type { LiveLesson } from '@/features/live-lessons/types';
+import { normalizeSearchText } from '@/lib/search-text';
 import type { AppUser } from '@/types';
 
 type Props = {
@@ -49,8 +50,12 @@ function LiveLessonEditModalContent({
   const modalRef = useAccessibleModal<HTMLDivElement>(true, onClose);
   const [title, setTitle] = useState(lesson.title);
   const [description, setDescription] = useState(lesson.description || '');
-  const [startsAt, setStartsAt] = useState(() => toLocalInputValue(lesson.starts_at));
-  const [durationMinutes, setDurationMinutes] = useState(lesson.duration_minutes);
+  const [startsAt, setStartsAt] = useState(() =>
+    toLocalInputValue(lesson.starts_at),
+  );
+  const [durationMinutes, setDurationMinutes] = useState(
+    lesson.duration_minutes,
+  );
   const [recordingUrl, setRecordingUrl] = useState(lesson.recording_url || '');
   const [materialsUrl, setMaterialsUrl] = useState(lesson.materials_url || '');
   const [targetGrade, setTargetGrade] = useState(lesson.target_grade);
@@ -62,10 +67,10 @@ function LiveLessonEditModalContent({
   const [error, setError] = useState<string | null>(null);
 
   const filteredStudents = useMemo(() => {
-    const q = studentSearch.toLocaleLowerCase('tr-TR').trim();
+    const q = normalizeSearchText(studentSearch);
     if (!q) return students;
     return students.filter((s) =>
-      `${s.name || ''} ${s.email || ''}`.toLocaleLowerCase('tr-TR').includes(q),
+      normalizeSearchText(`${s.name || ''} ${s.email || ''}`).includes(q),
     );
   }, [studentSearch, students]);
 
@@ -108,7 +113,8 @@ function LiveLessonEditModalContent({
           recordingUrl: recordingUrl.trim() || null,
           startsAt: startDate.toISOString(),
           targetGrade,
-          targetStudentIds: targetGrade === 'selected' ? selectedStudentIds : [],
+          targetStudentIds:
+            targetGrade === 'selected' ? selectedStudentIds : [],
           title: title.trim(),
         }),
       });
@@ -143,7 +149,10 @@ function LiveLessonEditModalContent({
     >
       <div className="relative w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
         <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
-          <h2 id="edit-lesson-modal-title" className="min-w-0 text-lg font-bold text-foreground">
+          <h2
+            id="edit-lesson-modal-title"
+            className="min-w-0 text-lg font-bold text-foreground"
+          >
             Dersi Düzenle
           </h2>
           <button
@@ -165,7 +174,10 @@ function LiveLessonEditModalContent({
           )}
 
           <div>
-            <label htmlFor="edit-title" className="block text-xs font-semibold text-foreground/80">
+            <label
+              htmlFor="edit-title"
+              className="block text-xs font-semibold text-foreground/80"
+            >
               Ders Başlığı
             </label>
             <input
@@ -180,7 +192,10 @@ function LiveLessonEditModalContent({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="edit-date" className="block text-xs font-semibold text-foreground/80">
+              <label
+                htmlFor="edit-date"
+                className="block text-xs font-semibold text-foreground/80"
+              >
                 Tarih ve Saat
               </label>
               <input
@@ -194,7 +209,10 @@ function LiveLessonEditModalContent({
             </div>
 
             <div>
-              <label htmlFor="edit-duration" className="block text-xs font-semibold text-foreground/80">
+              <label
+                htmlFor="edit-duration"
+                className="block text-xs font-semibold text-foreground/80"
+              >
                 Süre (Dakika)
               </label>
               <input
@@ -211,7 +229,10 @@ function LiveLessonEditModalContent({
           </div>
 
           <div>
-            <label htmlFor="edit-grade" className="block text-xs font-semibold text-foreground/80">
+            <label
+              htmlFor="edit-grade"
+              className="block text-xs font-semibold text-foreground/80"
+            >
               Hedef Kitle / Sınıf
             </label>
             <select
@@ -231,7 +252,9 @@ function LiveLessonEditModalContent({
           {targetGrade === 'selected' && (
             <div className="space-y-2 rounded-xl border border-border p-3 bg-foreground/[0.02]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-foreground/80">Öğrenci Seçimi</span>
+                <span className="text-xs font-semibold text-foreground/80">
+                  Öğrenci Seçimi
+                </span>
                 <span className="text-[11px] text-foreground/60">
                   {selectedStudentIds.length} öğrenci seçildi
                 </span>
@@ -272,7 +295,10 @@ function LiveLessonEditModalContent({
           )}
 
           <div>
-            <label htmlFor="edit-description" className="block text-xs font-semibold text-foreground/80">
+            <label
+              htmlFor="edit-description"
+              className="block text-xs font-semibold text-foreground/80"
+            >
               Ders Açıklaması / Konu Detayı
             </label>
             <textarea
@@ -287,7 +313,10 @@ function LiveLessonEditModalContent({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="edit-recording" className="block text-xs font-semibold text-foreground/80">
+              <label
+                htmlFor="edit-recording"
+                className="block text-xs font-semibold text-foreground/80"
+              >
                 Ders Kayıt Linki (Opsiyonel)
               </label>
               <input
@@ -300,7 +329,10 @@ function LiveLessonEditModalContent({
               />
             </div>
             <div>
-              <label htmlFor="edit-materials" className="block text-xs font-semibold text-foreground/80">
+              <label
+                htmlFor="edit-materials"
+                className="block text-xs font-semibold text-foreground/80"
+              >
                 Ders Notları / PDF Linki (Opsiyonel)
               </label>
               <input

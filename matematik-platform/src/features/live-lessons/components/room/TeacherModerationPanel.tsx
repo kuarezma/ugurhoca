@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
 import {
   useLocalParticipant,
   useRemoteParticipants,
   useRoomContext,
-} from "@livekit/components-react";
-import { RoomEvent, type Participant } from "livekit-client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+} from '@livekit/components-react';
+import { RoomEvent, type Participant } from 'livekit-client';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   decodeDataPayload,
   encodeRoomDataMessage,
   type RoomDataMessage,
-} from "@/features/live-lessons/lib/room-data";
+} from '@/features/live-lessons/lib/room-data';
 
 type Props = {
   participantNames?: Record<string, string>;
@@ -45,9 +45,17 @@ export function TeacherModerationPanel({
   const [micRequests, setMicRequests] = useState<
     Record<string, { displayName: string }>
   >({});
-  const [micPermissions, setMicPermissions] = useState<Record<string, boolean>>({});
-  const [whiteboardPermissions, setWhiteboardPermissions] = useState<Record<string, boolean>>({});
+  const [micPermissions, setMicPermissions] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [whiteboardPermissions, setWhiteboardPermissions] = useState<
+    Record<string, boolean>
+  >({});
   const [error, setError] = useState<string | null>(null);
+  // Öğrenci başına son karar numarası ve kayıt sırası: art arda "Ses ver" ve
+  // "Sustur" basılınca kayıtlar sırayla yazılır, eski karar yenisini ezmez.
+  const micDecisionRef = useRef<Record<string, number>>({});
+  const micSaveQueueRef = useRef<Record<string, Promise<unknown>>>({});
 
   const publishRoom = useCallback(
     async (msg: RoomDataMessage, destinationIdentities?: string[]) => {
@@ -62,11 +70,11 @@ export function TeacherModerationPanel({
   useEffect(() => {
     const onData = (payload: Uint8Array, participant?: Participant) => {
       const decoded = decodeDataPayload(payload);
-      if (!decoded || decoded.channel !== "room") return;
+      if (!decoded || decoded.channel !== 'room') return;
       const msg = decoded.message;
       const sender = participant?.identity;
 
-      if (msg.kind === "join_request") {
+      if (msg.kind === 'join_request') {
         if (!requireStudentApproval) return;
         if (!sender || sender !== msg.fromIdentity) return;
         setPendingJoins((prev) => ({
@@ -76,7 +84,7 @@ export function TeacherModerationPanel({
         return;
       }
 
-      if (msg.kind === "raise_hand") {
+      if (msg.kind === 'raise_hand') {
         if (!sender || sender !== msg.fromIdentity) return;
         setRaisedHands((prev) => {
           const next = { ...prev };
@@ -90,7 +98,7 @@ export function TeacherModerationPanel({
         return;
       }
 
-      if (msg.kind === "microphone_request") {
+      if (msg.kind === 'microphone_request') {
         if (!sender || sender !== msg.fromIdentity) return;
         setMicRequests((prev) => ({
           ...prev,
@@ -110,13 +118,15 @@ export function TeacherModerationPanel({
       setError(null);
       const response = await fetch(`/api/live-lessons/${lessonId}/approval`, {
         body: JSON.stringify({ targetIdentity }),
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
       });
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as { error?: string ;} | null;
-        setError(payload?.error ?? "Öğrenci onaylanamadı.");
+        const payload = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setError(payload?.error ?? 'Öğrenci onaylanamadı.');
         return;
       }
       setPendingJoins((prev) => {
@@ -124,13 +134,11 @@ export function TeacherModerationPanel({
         delete next[targetIdentity];
         return next;
       });
-      await publishRoom(
-        {
-          kind: "join_approved",
-          targetIdentity,
-          fromIdentity: teacherIdentity,
-        }
-      );
+      await publishRoom({
+        kind: 'join_approved',
+        targetIdentity,
+        fromIdentity: teacherIdentity,
+      });
     },
     [lessonId, publishRoom, teacherIdentity],
   );
@@ -144,7 +152,7 @@ export function TeacherModerationPanel({
       });
       await publishRoom(
         {
-          kind: "lower_hand",
+          kind: 'lower_hand',
           forIdentity,
           fromIdentity: teacherIdentity,
         },
@@ -154,35 +162,98 @@ export function TeacherModerationPanel({
     [publishRoom, teacherIdentity],
   );
 
-  const setMicrophonePermission = useCallback(
-    async (targetIdentity: string, allowed: boolean) => {
-      setMicPermissions((prev) => ({ ...prev, [targetIdentity]: allowed }));
-      setMicRequests((prev) => {
-        const next = { ...prev };
-        delete next[targetIdentity];
-        return next;
-      });
-      await publishRoom(
-        {
-          allowed,
-          fromIdentity: teacherIdentity,
-          kind: "microphone_permission",
-          targetIdentity,
-        },
-        [targetIdentity],
-      );
+  const saveMicrophonePermission = useCallback(
+    (targetIdentity: string, allowed: boolean): Promise<string | null> => {
+      const save = async () => {
+        const fallback = allowed
+          ? 'Mikrofon izni kaydedilemedi. Lütfen tekrar deneyin.'
+          : 'Susturma kaydedilemedi. Lütfen tekrar deneyin.';
+        try {
+          const response = await fetch(
+            `/api/live-lessons/${lessonId}/microphone`,
+            {
+              body: JSON.stringify({ allowed, targetIdentity }),
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              method: 'POST',
+            },
+          );
+          if (response.ok) return null;
+          const payload = (await response.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          return payload?.error ?? fallback;
+        } catch {
+          return fallback;
+        }
+      };
+      const previous =
+        micSaveQueueRef.current[targetIdentity] ?? Promise.resolve();
+      const current = previous.then(save);
+      micSaveQueueRef.current[targetIdentity] = current;
+      return current;
     },
-    [publishRoom, teacherIdentity],
+    [lessonId],
+  );
+
+  const setMicrophonePermission = useCallback(
+    async (targetIdentity: string, allowed: boolean): Promise<boolean> => {
+      const decision = (micDecisionRef.current[targetIdentity] ?? 0) + 1;
+      micDecisionRef.current[targetIdentity] = decision;
+      setError(null);
+
+      const announce = async (): Promise<boolean> => {
+        setMicPermissions((prev) => ({ ...prev, [targetIdentity]: allowed }));
+        setMicRequests((prev) => {
+          const next = { ...prev };
+          delete next[targetIdentity];
+          return next;
+        });
+        try {
+          await publishRoom(
+            {
+              allowed,
+              fromIdentity: teacherIdentity,
+              kind: 'microphone_permission',
+              targetIdentity,
+            },
+            [targetIdentity],
+          );
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      // Susturma beklemez: kayıt gecikse de öğrencinin sesi hemen kesilir.
+      const mutedNow = allowed ? null : announce();
+      const saveError = await saveMicrophonePermission(targetIdentity, allowed);
+      const delivered = await mutedNow;
+      if (decision !== micDecisionRef.current[targetIdentity]) return false;
+      if (saveError) {
+        setError(saveError);
+        return false;
+      }
+      if (!(delivered ?? (await announce()))) {
+        setError('Mikrofon kararı öğrenciye iletilemedi. Tekrar deneyin.');
+        return false;
+      }
+      return true;
+    },
+    [publishRoom, saveMicrophonePermission, teacherIdentity],
   );
 
   const setWhiteboardPermission = useCallback(
     async (targetIdentity: string, allowed: boolean) => {
-      setWhiteboardPermissions((prev) => ({ ...prev, [targetIdentity]: allowed }));
+      setWhiteboardPermissions((prev) => ({
+        ...prev,
+        [targetIdentity]: allowed,
+      }));
       await publishRoom(
         {
           allowed,
           fromIdentity: teacherIdentity,
-          kind: "whiteboard_permission",
+          kind: 'whiteboard_permission',
           targetIdentity,
         },
         [targetIdentity],
@@ -193,8 +264,9 @@ export function TeacherModerationPanel({
 
   const giveSpeakingTurn = useCallback(
     async (targetIdentity: string) => {
-      await setMicrophonePermission(targetIdentity, true);
-      await lowerHand(targetIdentity);
+      if (await setMicrophonePermission(targetIdentity, true)) {
+        await lowerHand(targetIdentity);
+      }
     },
     [lowerHand, setMicrophonePermission],
   );
@@ -218,7 +290,7 @@ export function TeacherModerationPanel({
         self: false,
       });
     }
-    return out.sort((a, b) => a.label.localeCompare(b.label, "tr"));
+    return out.sort((a, b) => a.label.localeCompare(b.label, 'tr'));
   }, [localParticipant, remotes, participantNames]);
 
   const pendingEntries = useMemo(
@@ -244,7 +316,10 @@ export function TeacherModerationPanel({
       ) : null}
       <ul className="space-y-1 text-xs text-foreground/85">
         {rows.map((r) => (
-          <li key={r.identity} className="flex items-center justify-between gap-2">
+          <li
+            key={r.identity}
+            className="flex items-center justify-between gap-2"
+          >
             <span className="min-w-0 truncate">{r.label}</span>
             {r.self ? (
               <span className="shrink-0 text-foreground/50">öğretmen</span>
@@ -255,26 +330,33 @@ export function TeacherModerationPanel({
                   onClick={() => void setMicrophonePermission(r.identity, true)}
                   className="rounded-md px-2 py-1 text-[10px] font-semibold bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
                 >
-                  {micPermissions[r.identity] ? "Ses açık" : "Ses ver"}
+                  {micPermissions[r.identity] ? 'Ses açık' : 'Ses ver'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => void setMicrophonePermission(r.identity, false)}
+                  onClick={() =>
+                    void setMicrophonePermission(r.identity, false)
+                  }
                   className="rounded-md border border-border px-2 py-1 text-[10px] font-semibold hover:bg-foreground/5"
                 >
                   Sustur
                 </button>
                 <button
                   type="button"
-                  onClick={() => void setWhiteboardPermission(r.identity, !whiteboardPermissions[r.identity])}
+                  onClick={() =>
+                    void setWhiteboardPermission(
+                      r.identity,
+                      !whiteboardPermissions[r.identity],
+                    )
+                  }
                   className={`rounded-md px-2 py-1 text-[10px] font-semibold transition ${
                     whiteboardPermissions[r.identity]
                       ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'
-                      : "border border-border hover:bg-foreground/5"
+                      : 'border border-border hover:bg-foreground/5'
                   }`}
                   title="Ortak beyaz tahta çizim izni"
                 >
-                  {whiteboardPermissions[r.identity] ? "Tahta açık" : "Tahta"}
+                  {whiteboardPermissions[r.identity] ? 'Tahta açık' : 'Tahta'}
                 </button>
               </span>
             )}
@@ -293,7 +375,9 @@ export function TeacherModerationPanel({
                 key={id}
                 className="flex items-center justify-between gap-2 text-xs"
               >
-                <span className="min-w-0 truncate">{participantNames[id] || v.displayName}</span>
+                <span className="min-w-0 truncate">
+                  {participantNames[id] || v.displayName}
+                </span>
                 <button
                   type="button"
                   onClick={() => void approveJoin(id)}
@@ -318,7 +402,9 @@ export function TeacherModerationPanel({
                 key={id}
                 className="flex items-center justify-between gap-2 text-xs"
               >
-                <span className="min-w-0 truncate">{participantNames[id] || v.displayName}</span>
+                <span className="min-w-0 truncate">
+                  {participantNames[id] || v.displayName}
+                </span>
                 <span className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
@@ -356,7 +442,9 @@ export function TeacherModerationPanel({
                   <span className="w-4 h-4 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
-                  <span className="min-w-0 truncate font-medium">{participantNames[id] || v.displayName}</span>
+                  <span className="min-w-0 truncate font-medium">
+                    {participantNames[id] || v.displayName}
+                  </span>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
@@ -369,15 +457,20 @@ export function TeacherModerationPanel({
                   </button>
                   <button
                     type="button"
-                    onClick={() => void setWhiteboardPermission(id, !whiteboardPermissions[id])}
+                    onClick={() =>
+                      void setWhiteboardPermission(
+                        id,
+                        !whiteboardPermissions[id],
+                      )
+                    }
                     className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
                       whiteboardPermissions[id]
                         ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'
-                        : "border border-border hover:bg-foreground/5 text-foreground/80"
+                        : 'border border-border hover:bg-foreground/5 text-foreground/80'
                     }`}
                     title="Ortak beyaz tahta çizim yetkisi"
                   >
-                    {whiteboardPermissions[id] ? "Tahta Açık" : "Tahta İzni"}
+                    {whiteboardPermissions[id] ? 'Tahta Açık' : 'Tahta İzni'}
                   </button>
                   <button
                     type="button"
