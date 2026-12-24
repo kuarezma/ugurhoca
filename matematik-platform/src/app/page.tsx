@@ -8,8 +8,10 @@ import {
   loadActiveQuizCount,
   loadInitialHomeFeed,
   loadRecentHomeDocuments,
+  loadWeeklyWorksheets,
 } from '@/features/home/server/loadHomeFeed';
 import { resolveWeeklyCurriculumForDate } from '@/features/home/server/weeklyCurriculum';
+import { buildWeeklyPlan } from '@/features/home/server/weeklyPlan';
 import { createPageMetadata } from '@/lib/site-metadata';
 
 export const metadata: Metadata = createPageMetadata({
@@ -46,11 +48,15 @@ export default function Home() {
   const announcementsPromise = loadInitialHomeFeed();
   const recentDocumentsPromise = loadRecentHomeDocuments();
   const activeQuizCountPromise = loadActiveQuizCount();
+  const weeklyPlan = buildWeeklyPlan(new Date());
+  const worksheetsPromise = loadWeeklyWorksheets();
 
   return (
     <HomePage
       activeQuizCountPromise={activeQuizCountPromise}
       weeklyItems={weeklyCurriculum.items}
+      weeklyPlan={weeklyPlan}
+      worksheetsPromise={worksheetsPromise}
       weeklyCurriculumSlot={
         <HomeWeeklyCurriculumSection
           items={weeklyCurriculum.items}

@@ -120,7 +120,7 @@ export function HomeSupportSection({ user }: HomeSupportSectionProps) {
   };
 
   return (
-    <section className="defer-section px-4 py-8 sm:py-12">
+    <section id="hocaya-yaz" className="defer-section px-4 py-8 sm:py-12">
       <div className="max-w-[1072px] mx-auto">
         <div className="relative overflow-hidden rounded-3xl border border-sky-200/75 dark:border-sky-400/20 bg-surface-1/80 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_45px_-15px_rgba(14,165,233,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_50px_-15px_rgba(2,6,23,0.65)] font-sans">
           {/* Üst Prizmatik Işık Kırılım Çizgisi */}
