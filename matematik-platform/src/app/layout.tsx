@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Outfit, Baloo_2 } from 'next/font/google';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import { PublicSpeedInsights } from '@/components/PublicSpeedInsights';
 import { Providers } from '@/components/Providers';
 import { SiteBackground } from '@/components/SiteBackground';
 import { PerformanceRuntimeProvider } from '@/components/PerformanceRuntimeProvider';
@@ -199,7 +199,7 @@ export default function RootLayout({
           </div>
           <MobileBottomNav />
         </Providers>
-        <SpeedInsights />
+        <PublicSpeedInsights />
         {/* Service Worker kaydı (sayfa ilk boyamasını bloke etmez) */}
         <script
           dangerouslySetInnerHTML={{
