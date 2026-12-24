@@ -8,12 +8,12 @@ import type {
   LiveLessonDashboardData,
 } from '@/features/live-lessons/types';
 import type { AdminUser } from '@/features/admin/types';
+import { normalizeSearchText } from '@/lib/search-text';
 import {
   attendanceForLesson,
   buildEditForm,
   countForLesson,
   exportAllAttendanceCsv,
-  normalizeSearchText,
   type EditFormState,
 } from './AdminLiveLessonsTab/helpers';
 import { LiveLessonCard } from './AdminLiveLessonsTab/LiveLessonCard';

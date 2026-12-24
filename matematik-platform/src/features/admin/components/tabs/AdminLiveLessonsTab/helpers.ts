@@ -93,10 +93,6 @@ export function formatAudience(lesson: LiveLesson, students: AdminUser[]) {
     : `${firstName} + ${selectedCount - 1} öğrenci`;
 }
 
-export function normalizeSearchText(value: string) {
-  return value.toLocaleLowerCase('tr-TR').trim();
-}
-
 export function buildEditForm(lesson: LiveLesson): EditFormState {
   return {
     description: lesson.description || '',

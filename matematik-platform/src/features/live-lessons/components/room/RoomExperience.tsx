@@ -80,7 +80,9 @@ export function RoomExperience({
   const [lessonUnlocked, setLessonUnlocked] = useState(
     () => role === 'teacher' || !requireStudentApproval,
   );
-  const [displaySettings, setDisplaySettings] = useState(defaultDisplaySettings);
+  const [displaySettings, setDisplaySettings] = useState(
+    defaultDisplaySettings,
+  );
   const [leaving, setLeaving] = useState(false);
   const [activeTab, setActiveTab] = useState<DockTab>('chat');
   const [isScratchpadOpen, setIsScratchpadOpen] = useState(false);
@@ -220,7 +222,8 @@ export function RoomExperience({
       : displaySettings.cameraSize === 'small'
         ? 'w-36 max-w-[34vw]'
         : 'w-56 max-w-[38vw]';
-  const sidePanelWidth = displaySettings.panelWidth === 'wide' ? 'lg:w-[28rem]' : 'lg:w-96';
+  const sidePanelWidth =
+    displaySettings.panelWidth === 'wide' ? 'lg:w-[28rem]' : 'lg:w-96';
 
   // Lobi / Bekleme Ekranı
   if (!token) {
@@ -329,7 +332,11 @@ export function RoomExperience({
             className="rounded-xl border border-border bg-card p-2 text-foreground/70 hover:bg-foreground/5 hover:text-foreground transition"
             title={isFullscreen ? 'Tam Ekrandan Çık' : 'Tam Ekran'}
           >
-            {isFullscreen ? (<Minimize2 className="h-3.5 w-3.5" /> ): (<Maximize2 className="h-3.5 w-3.5" />)}
+            {isFullscreen ? (
+              <Minimize2 className="h-3.5 w-3.5" />
+            ) : (
+              <Maximize2 className="h-3.5 w-3.5" />
+            )}
           </button>
 
           {role === 'teacher' && (
@@ -351,7 +358,9 @@ export function RoomExperience({
                   </>
                 )}
               </button>
-              <TeacherToolbar onOpenModeration={() => setActiveTab('participants')} />
+              <TeacherToolbar
+                onOpenModeration={() => setActiveTab('participants')}
+              />
             </>
           )}
 
@@ -376,9 +385,12 @@ export function RoomExperience({
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary/10 text-brand-ink">
                 <Users className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-foreground">Öğretmen Onayı Bekleniyor</h3>
+              <h3 className="text-base font-bold text-foreground">
+                Öğretmen Onayı Bekleniyor
+              </h3>
               <p className="text-xs leading-relaxed text-foreground/70">
-                Öğretmeniniz derse girişinizi onayladığında ekran ve ses otomatik olarak açılacaktır. Lütfen bekleyin.
+                Öğretmeniniz derse girişinizi onayladığında ekran ve ses
+                otomatik olarak açılacaktır. Lütfen bekleyin.
               </p>
             </div>
           </div>
@@ -393,11 +405,16 @@ export function RoomExperience({
           }`}
         >
           <div className="relative flex min-h-0 flex-1">
-            <RemoteScreenShareView fit={displaySettings.screenFit} role={role} />
+            <RemoteScreenShareView
+              fit={displaySettings.screenFit}
+              role={role}
+            />
 
             {/* Overlay Kamera */}
             {displaySettings.cameraPlacement === 'overlay' && (
-              <div className={`absolute right-3 top-3 z-10 ${overlayCameraSize} shadow-2xl drop-shadow-lg`}>
+              <div
+                className={`absolute right-3 top-3 z-10 ${overlayCameraSize} shadow-2xl drop-shadow-lg`}
+              >
                 <TeacherCameraView
                   cameraSize={displaySettings.cameraSize}
                   role={role}
@@ -408,7 +425,9 @@ export function RoomExperience({
         </div>
 
         {/* Sağ Alan: Sekmeli Dock Paneli */}
-        <aside className={`flex min-h-0 w-full min-w-0 flex-col gap-2 ${sidePanelWidth} lg:shrink-0`}>
+        <aside
+          className={`flex min-h-0 w-full min-w-0 flex-col gap-2 ${sidePanelWidth} lg:shrink-0`}
+        >
           {/* Yan Panel Kamerası (Eğer 'side' seçiliyse her zaman üstte kalır) */}
           {displaySettings.cameraPlacement === 'side' && (
             <div className="shrink-0">
@@ -482,23 +501,32 @@ export function RoomExperience({
               <LiveLessonChatPanel lessonId={lesson.id} />
             )}
 
-            {activeTab === 'participants' && (
-              role === 'teacher' ? (
+            {/* Öğretmen paneli sekme kapalıyken de açık kalır: giriş, el kaldırma
+                ve mikrofon istekleri anlık mesajdır, dinlenmezse kaybolur. */}
+            {role === 'teacher' && (
+              <div
+                className={activeTab === 'participants' ? 'contents' : 'hidden'}
+              >
                 <TeacherModerationPanel
                   participantNames={participantNames}
                   teacherIdentity={identity}
                   lessonId={lesson.id}
                   requireStudentApproval={requireStudentApproval}
                 />
-              ) : (
-                <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center text-xs text-foreground/70">
-                  <Users className="h-8 w-8 text-brand-ink mb-2" />
-                  <p className="font-semibold text-foreground">Sınıf Katılımcıları</p>
-                  <p className="mt-1">
-                    Öğretmeniniz ve sınıf arkadaşlarınız derse bağlı. Söz hakkı istemek için aşağıdaki el kaldır butonunu kullanabilirsiniz.
-                  </p>
-                </div>
-              )
+              </div>
+            )}
+
+            {role !== 'teacher' && activeTab === 'participants' && (
+              <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center text-xs text-foreground/70">
+                <Users className="h-8 w-8 text-brand-ink mb-2" />
+                <p className="font-semibold text-foreground">
+                  Sınıf Katılımcıları
+                </p>
+                <p className="mt-1">
+                  Öğretmeniniz ve sınıf arkadaşlarınız derse bağlı. Söz hakkı
+                  istemek için aşağıdaki el kaldır butonunu kullanabilirsiniz.
+                </p>
+              </div>
             )}
 
             {activeTab === 'quiz' && (
@@ -510,7 +538,9 @@ export function RoomExperience({
                 identity={identity}
                 persistToken={persistToken}
                 interactionLocked={
-                  role === 'student' && requireStudentApproval && !lessonUnlocked
+                  role === 'student' &&
+                  requireStudentApproval &&
+                  !lessonUnlocked
                 }
               />
             )}
