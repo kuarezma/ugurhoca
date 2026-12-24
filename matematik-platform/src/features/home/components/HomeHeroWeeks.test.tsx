@@ -132,22 +132,81 @@ describe('WeekVisual', () => {
       vi.fn(() => ({ matches: reduce })),
     );
 
-  it('açılışta animasyon indirmez, konu değişince oynatır', async () => {
+  const animationRequest = (scene: string) =>
+    [`/images/konular/${scene}-hareket.webp`, { priority: 'low' }] as const;
+
+  /** Ortamdaki sahte gözlemci bildirim vermez; görünme oranını test bildirir. */
+  const stubVisibility = () => {
+    let report: (ratio: number) => void = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          report = (intersectionRatio) =>
+            callback(
+              [{ intersectionRatio } as IntersectionObserverEntry],
+              this as unknown as IntersectionObserver,
+            );
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    return (ratio: number) => act(async () => report(ratio));
+  };
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(navigator, 'connection');
+  });
+
+  it('görsel görününce bir kez oynatır, başka görsele geçince yeniden', async () => {
     const fetchMock = stubFetch();
     stubMotion(false);
+    const see = stubVisibility();
     const { rerender } = render(<WeekVisual scene="aci5" alt="Açı" />);
-    expect(fetchMock).not.toHaveBeenCalled();
-
-    await act(async () => {
-      rerender(<WeekVisual scene="cizim5" alt="Çizim" />);
-    });
+    await see(1);
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
-      '/images/konular/cizim5-hareket.webp',
+      ...animationRequest('aci5'),
     );
     expect(screen.getByTestId('week-animation')).toHaveAttribute(
       'src',
       'blob:animasyon',
     );
+
+    rerender(<WeekVisual scene="cizim5" alt="Çizim" />);
+    await see(1);
+    expect(fetchMock).toHaveBeenLastCalledWith(...animationRequest('cizim5'));
+  });
+
+  it('görsel yeterince görünmeden animasyonu başlatmaz', async () => {
+    const fetchMock = stubFetch();
+    stubMotion(false);
+    const see = stubVisibility();
+    render(<WeekVisual scene="aci5" alt="Açı" />);
+    await see(0.1);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await see(1);
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('veri tasarrufunda kendiliğinden oynatmaz, istenince oynatır', async () => {
+    const fetchMock = stubFetch();
+    stubMotion(false);
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      value: { saveData: true },
+    });
+    await act(async () => {
+      render(<WeekVisual scene="aci5" alt="Açı" />);
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Oynat' }));
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it('hareketi azalt açıkken animasyon indirmez', async () => {
