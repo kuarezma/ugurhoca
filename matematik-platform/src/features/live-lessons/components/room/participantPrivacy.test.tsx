@@ -11,6 +11,7 @@ import { ConnectionState, RoomEvent } from 'livekit-client';
 import { StudentEngagementBar } from './StudentEngagementBar';
 import { LivePollStudentOverlay } from './LivePollStudentOverlay';
 import { TeacherModerationPanel } from './TeacherModerationPanel';
+import { LiveQuizProvider } from '../quiz/LiveQuizProvider';
 import { QuizPanel } from '../quiz/QuizPanel';
 import { encodeQuizMessage } from '@/features/live-lessons/lib/quiz-messages';
 import { encodeRoomDataMessage } from '@/features/live-lessons/lib/room-data';
@@ -113,21 +114,18 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
     async (variant) => {
       const studentRole = { role: 'student' as const };
       render(
-        variant === 'panel' ? (
-          <QuizPanel
-            roomId="room1"
-            {...studentRole}
-            identity="student_a"
-            displayName="Ada Gerçek"
-            persistToken={null}
-          />
-        ) : (
-          <LivePollStudentOverlay
-            roomId="room1"
-            identity="student_a"
-            displayName="Ada Gerçek"
-          />
-        ),
+        <LiveQuizProvider
+          {...studentRole}
+          identity="student_a"
+          persistToken={null}
+          roomId="room1"
+        >
+          {variant === 'panel' ? (
+            <QuizPanel {...studentRole} />
+          ) : (
+            <LivePollStudentOverlay />
+          )}
+        </LiveQuizProvider>,
       );
       receive(question);
       fireEvent.click(screen.getByRole('button', { name: /Birinci seçenek/ }));
@@ -140,14 +138,18 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
     },
   );
   it('öğretmen cevap listesi sonradan gelen yetkili ad haritasını kullanır', () => {
-    const props = {
-      roomId: 'room1',
-      role: 'teacher' as const,
-      identity: 'teacher_1',
-      displayName: 'Öğretmen',
-      persistToken: null,
-    };
-    const { rerender } = render(<QuizPanel {...props} />);
+    const teacherRole = { role: 'teacher' as const };
+    const panel = (participantNames?: Record<string, string>) => (
+      <LiveQuizProvider
+        {...teacherRole}
+        identity="teacher_1"
+        persistToken={null}
+        roomId="room1"
+      >
+        <QuizPanel {...teacherRole} participantNames={participantNames} />
+      </LiveQuizProvider>
+    );
+    const { rerender } = render(panel());
     receive(question);
     receive(
       encodeQuizMessage({
@@ -159,9 +161,7 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
       }),
       'student_b',
     );
-    rerender(
-      <QuizPanel {...props} participantNames={{ student_b: 'Bora Gerçek' }} />,
-    );
+    rerender(panel({ student_b: 'Bora Gerçek' }));
     expect(screen.getByText('Bora Gerçek: şık 1')).toBeInTheDocument();
   });
   it('öğretmen katılımcı ve onay listelerinde gerçek adları görür', () => {

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useLocalParticipant } from "@livekit/components-react";
-import { useCallback, useState } from "react";
-import { BarChart2 } from "lucide-react";
-import { TeacherQuestionPoolModal } from "@/features/live-lessons/components/TeacherQuestionPoolModal";
-import { encodeQuizMessage } from "@/features/live-lessons/lib/quiz-messages";
-import { useToast } from "@/components/Toast";
+import { useLocalParticipant } from '@livekit/components-react';
+import { useCallback, useState } from 'react';
+import { BarChart2 } from 'lucide-react';
+import { TeacherQuestionPoolModal } from '@/features/live-lessons/components/TeacherQuestionPoolModal';
+import { useLiveQuiz } from '@/features/live-lessons/components/quiz/LiveQuizProvider';
+import { useToast } from '@/components/Toast';
 
 type TeacherToolbarProps = {
   onOpenModeration?: () => void;
@@ -13,6 +13,7 @@ type TeacherToolbarProps = {
 
 export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
   const { showToast } = useToast();
+  const { sendQuestion } = useLiveQuiz();
   const { localParticipant, isCameraEnabled, isMicrophoneEnabled } =
     useLocalParticipant();
   const [cameraBusy, setCameraBusy] = useState(false);
@@ -58,24 +59,18 @@ export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
   const handleLaunchQuickPoll = useCallback(async () => {
     setPollBusy(true);
     try {
-      const quickPoll = {
-        kind: "question" as const,
-        questionId: `quick_poll_${Date.now()}`,
-        prompt: "Hızlı Soru: Doğru seçeneği işaretleyin",
-        options: ["A", "B", "C", "D"],
+      await sendQuestion({
+        prompt: 'Hızlı Soru: Doğru seçeneği işaretleyin',
+        options: ['A', 'B', 'C', 'D'],
         correctIndex: -1,
-        fromIdentity: localParticipant.identity,
-      };
-      await localParticipant.publishData(encodeQuizMessage(quickPoll), {
-        reliable: true,
       });
-      showToast("success", "Hızlı anket öğrencilerin ekranına gönderildi.");
+      showToast('success', 'Hızlı anket öğrencilerin ekranına gönderildi.');
     } catch {
-      showToast("error", "Anket gönderilemedi.");
+      showToast('error', 'Anket gönderilemedi.');
     } finally {
       setPollBusy(false);
     }
-  }, [localParticipant, showToast]);
+  }, [sendQuestion, showToast]);
 
   const screenOn = localParticipant.isScreenShareEnabled;
 
@@ -88,10 +83,14 @@ export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
         className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50 ${
           isMicrophoneEnabled
             ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'
-            : "border border-border bg-card hover:bg-foreground/5"
+            : 'border border-border bg-card hover:bg-foreground/5'
         }`}
       >
-        {micBusy ? "…" : isMicrophoneEnabled ? "Mikrofonu kapat" : "Mikrofonu aç"}
+        {micBusy
+          ? '…'
+          : isMicrophoneEnabled
+            ? 'Mikrofonu kapat'
+            : 'Mikrofonu aç'}
       </button>
       <button
         type="button"
@@ -100,10 +99,10 @@ export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
         className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50 ${
           isCameraEnabled
             ? 'bg-brand-primary hover:bg-brand-primary text-slate-950 dark:text-slate-950'
-            : "border border-border bg-card hover:bg-foreground/5"
+            : 'border border-border bg-card hover:bg-foreground/5'
         }`}
       >
-        {cameraBusy ? "…" : isCameraEnabled ? "Kamerayı kapat" : "Kamerayı aç"}
+        {cameraBusy ? '…' : isCameraEnabled ? 'Kamerayı kapat' : 'Kamerayı aç'}
       </button>
       <button
         type="button"
@@ -111,11 +110,11 @@ export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
         disabled={screenBusy}
         className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50 ${
           screenOn
-            ? "bg-red-600 hover:bg-red-500 text-slate-950 dark:text-slate-950"
+            ? 'bg-red-600 hover:bg-red-500 text-slate-950 dark:text-slate-950'
             : 'bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none'
         }`}
       >
-        {screenBusy ? "…" : screenOn ? "Paylaşımı durdur" : "Ekranı paylaş"}
+        {screenBusy ? '…' : screenOn ? 'Paylaşımı durdur' : 'Ekranı paylaş'}
       </button>
       <button
         type="button"
@@ -125,7 +124,7 @@ export function TeacherToolbar({ onOpenModeration }: TeacherToolbarProps = {}) {
         title="Öğrencilerin ekranına anlık A-B-C-D anketi gönder"
       >
         <BarChart2 className="w-3.5 h-3.5 text-violet-400" />
-        <span>{pollBusy ? "Gönderiliyor..." : "Hızlı Anket (A-B-C-D)"}</span>
+        <span>{pollBusy ? 'Gönderiliyor...' : 'Hızlı Anket (A-B-C-D)'}</span>
       </button>
       <button
         type="button"

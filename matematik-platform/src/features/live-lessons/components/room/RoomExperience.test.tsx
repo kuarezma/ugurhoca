@@ -30,7 +30,11 @@ vi.mock('./LiveLessonChatPanel', () => ({
   LiveLessonChatPanel: () => <p>Sohbet içeriği</p>,
 }));
 vi.mock('./LivePollStudentOverlay', () => ({
-  LivePollStudentOverlay: () => null,
+  LivePollStudentOverlay: ({ hidden }: { hidden?: boolean }) =>
+    hidden ? null : <p>Yüzen anket</p>,
+}));
+vi.mock('../quiz/LiveQuizProvider', () => ({
+  LiveQuizProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
 vi.mock('./RemoteScreenShareView', () => ({
   RemoteScreenShareView: () => null,
@@ -103,7 +107,9 @@ describe('RoomExperience', () => {
     fireEvent.click(screen.getByText('Katılımcılar'));
     expect(screen.getByText('Bekleyen istek: 1')).toBe(panel);
     expect(panel.closest('.hidden')).toBeNull();
+    expect(screen.getByText('Yüzen anket')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Quiz'));
+    expect(screen.queryByText('Yüzen anket')).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('Katılımcılar'));
     expect(screen.getByText('Bekleyen istek: 1')).toBeInTheDocument();
   });

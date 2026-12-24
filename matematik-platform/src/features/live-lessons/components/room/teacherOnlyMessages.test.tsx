@@ -6,6 +6,7 @@ import {
   encodeRoomDataMessage,
   type LiveLessonDisplaySettings,
 } from '@/features/live-lessons/lib/room-data';
+import { LiveQuizProvider } from '../quiz/LiveQuizProvider';
 import { QuizPanel } from '../quiz/QuizPanel';
 import { DisplaySettingsBridge } from './DisplaySettingsBridge';
 import { LivePollStudentOverlay } from './LivePollStudentOverlay';
@@ -17,6 +18,7 @@ const { listeners, participant, room } = vi.hoisted(() => {
     listeners,
     participant,
     room: {
+      remoteParticipants: new Map(),
       localParticipant: participant,
       off: (event: string, handler: (...args: unknown[]) => void) =>
         listeners.get(event)?.delete(handler),
@@ -29,6 +31,7 @@ const { listeners, participant, room } = vi.hoisted(() => {
 });
 
 vi.mock('@livekit/components-react', () => ({
+  useConnectionState: () => 'connected',
   useLocalParticipant: () => ({ localParticipant: participant }),
   useRoomContext: () => room,
 }));
@@ -68,33 +71,26 @@ const clear = (fromIdentity: string) =>
 
 const studentRole = { role: 'student' as const };
 
+const inQuiz = (children: React.ReactNode) => (
+  <LiveQuizProvider
+    {...studentRole}
+    identity="student_a"
+    persistToken={null}
+    roomId="room-1"
+  >
+    {children}
+  </LiveQuizProvider>
+);
+
 beforeEach(() => listeners.clear());
 afterEach(cleanup);
 
 describe.each([
-  [
-    'quiz paneli',
-    <QuizPanel
-      key="panel"
-      {...studentRole}
-      displayName="Test"
-      identity="student_a"
-      persistToken={null}
-      roomId="room-1"
-    />,
-  ],
-  [
-    'yüzen soru penceresi',
-    <LivePollStudentOverlay
-      key="overlay"
-      displayName="Test"
-      identity="student_a"
-      roomId="room-1"
-    />,
-  ],
+  ['quiz paneli', <QuizPanel key="panel" {...studentRole} />],
+  ['yüzen soru penceresi', <LivePollStudentOverlay key="overlay" />],
 ])('%s', (_name, element) => {
   it('öğretmenin sorusunu gösterir ve kaldırır', () => {
-    render(element);
+    render(inQuiz(element));
     receive(question('teacher_1'), 'teacher_1');
     expect(screen.getByText('Örnek soru')).toBeInTheDocument();
     receive(clear('teacher_1'), 'teacher_1');
@@ -104,14 +100,14 @@ describe.each([
   it.each(['student_b', undefined])(
     'öğretmen adına gönderilmiş sahte soruyu göstermez (gönderen: %s)',
     (sender) => {
-      render(element);
+      render(inQuiz(element));
       receive(question('teacher_1'), sender);
       expect(screen.queryByText('Örnek soru')).not.toBeInTheDocument();
     },
   );
 
   it('henüz tanınmayan gönderende de öğretmeni kabul eder, öğrenciyi reddeder', () => {
-    render(element);
+    render(inQuiz(element));
     receive(question('teacher_1'), 'student_b', false);
     expect(screen.queryByText('Örnek soru')).not.toBeInTheDocument();
     receive(question('teacher_1'), 'teacher_1', false);
@@ -119,7 +115,7 @@ describe.each([
   });
 
   it('öğrencinin kendi kimliğiyle soru açmasına veya silmesine izin vermez', () => {
-    render(element);
+    render(inQuiz(element));
     receive(question('student_b'), 'student_b');
     expect(screen.queryByText('Örnek soru')).not.toBeInTheDocument();
     receive(question('teacher_1'), 'teacher_1');
@@ -128,7 +124,7 @@ describe.each([
   });
 
   it('öğrencinin soruyu herkesin ekranından silmesine izin vermez', () => {
-    render(element);
+    render(inQuiz(element));
     receive(question('teacher_1'), 'teacher_1');
     receive(clear('teacher_1'), 'student_b');
     expect(screen.getByText('Örnek soru')).toBeInTheDocument();
@@ -148,12 +144,14 @@ describe('görünüm ayarları', () => {
   it('yalnız öğretmenden kabul edilir', () => {
     const onSettingsChange = vi.fn();
     render(
-      <DisplaySettingsBridge
-        {...studentRole}
-        identity="student_a"
-        onSettingsChange={onSettingsChange}
-        settings={settings}
-      />,
+      inQuiz(
+        <DisplaySettingsBridge
+          {...studentRole}
+          identity="student_a"
+          onSettingsChange={onSettingsChange}
+          settings={settings}
+        />,
+      ),
     );
     receive(message('student_b'), 'student_b');
     expect(onSettingsChange).not.toHaveBeenCalled();
