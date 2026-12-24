@@ -7,6 +7,8 @@ import { resolveYandexPublicDownloadUrl } from '@/lib/yandex-public-download';
 import { createLogger } from '@/lib/logger';
 import type { HomeInitialFeed } from '@/features/home/home-initial-feed';
 import type { Announcement, ContentDocument } from '@/types';
+import type { WeeklyWorksheets } from '@/features/home/weekly-plan-types';
+import { buildWeeklyWorksheets, type WorksheetRow } from './weeklyPlan';
 
 const log = createLogger('home:load-feed');
 
@@ -192,5 +194,43 @@ export async function loadActiveQuizCount(): Promise<number | null> {
   } catch {
     log.warn('Etkin test sayısı yüklenemedi');
     return null;
+  }
+}
+
+async function fetchWeeklyWorksheetsStrict(): Promise<WeeklyWorksheets> {
+  const supabase = createCachedPublicSupabaseClient('home-weekly-worksheets');
+  const { data, error } = await supabase
+    .from('documents')
+    .select('id,title,grade,is_admin_only')
+    .eq('type', 'yaprak-test')
+    .order('created_at', { ascending: false })
+    .limit(1000)
+    .abortSignal(AbortSignal.timeout(ANNOUNCEMENTS_QUERY_TIMEOUT_MS));
+
+  if (error || !Array.isArray(data)) {
+    throw new Error(error?.message || 'Yaprak testler alınamadı');
+  }
+
+  const rows = data as (WorksheetRow & { is_admin_only?: boolean | null })[];
+  return buildWeeklyWorksheets(rows.filter((row) => !row.is_admin_only));
+}
+
+// Başarısız sonuç önbelleğe yazılmaz (bkz. getCachedActiveQuizCount).
+const getCachedWeeklyWorksheets = unstable_cache(
+  fetchWeeklyWorksheetsStrict,
+  ['home-weekly-worksheets-v1'],
+  { revalidate: 300, tags: ['home-weekly-worksheets'] },
+);
+
+export async function loadWeeklyWorksheets(): Promise<WeeklyWorksheets> {
+  if (!hasSupabasePublicEnv()) {
+    return {};
+  }
+
+  try {
+    return await getCachedWeeklyWorksheets();
+  } catch {
+    log.warn('Haftalık yaprak testler yüklenemedi');
+    return {};
   }
 }

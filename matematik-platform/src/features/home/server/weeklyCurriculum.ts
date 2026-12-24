@@ -18,7 +18,7 @@ type CurriculumPeriod = 'current' | 'upcoming' | 'past';
 
 const entries = curriculumRows as RawCurriculumEntry[];
 
-function toIstanbulIsoDate(now: Date): string {
+export function toIstanbulIsoDate(now: Date): string {
   const formatted = formatIstanbulDate(now, {
     year: 'numeric',
     month: '2-digit',
@@ -31,7 +31,7 @@ function toIstanbulIsoDate(now: Date): string {
   return '2026-11-10';
 }
 
-function resolvePeriod(
+export function resolvePeriod(
   isoDate: string,
   weekStart: string,
   weekEnd: string,

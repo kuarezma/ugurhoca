@@ -1,0 +1,5 @@
+# yeniden üretilebilen çıktılar ve inceleme görüntüleri
+__pycache__/
+*.mp4
+*.png
+tum-gorseller.*

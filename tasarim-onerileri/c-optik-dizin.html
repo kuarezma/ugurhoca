@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öneri C: Optik dizin</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Outfit', sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .baslik { font-family: 'Baloo 2', sans-serif; line-height: 1.15; }
+button, a { font: inherit; color: inherit; text-decoration: none; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.kap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.ust { display: flex; align-items: center; gap: 32px; height: 72px; }
+.marka { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.menu { display: flex; gap: 24px; font-weight: 500; font-size: 15px; }
+.ust-sag { margin-left: auto; display: flex; align-items: center; gap: 18px; font-weight: 500; font-size: 15px; }
+.mobil { display: none; }
+.alt-menu { display: none; }
+@media (max-width: 700px) {
+  .menu, .ust-sag .genis { display: none; }
+  .mobil { display: inline-flex; }
+  .kap { width: calc(100% - 32px); }
+  .ust { height: 60px; gap: 12px; }
+  .alt-menu { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 4px 10px; font-size: 12px; text-align: center; font-weight: 500; z-index: 5; }
+  .alt-menu span { padding: 8px 0; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .menu, .ust-sag .genis, .ust .arama { display: none; }
+  .mobil { display: inline-flex; }
+}
+</style>
+<style>
+  :root { --ink:#1E1B2E; --muted:#59536B; --pembe:#B3174F; --kagit:#FBE9EF; --line:#EBC3D2; --indigo:#3B3F8F; }
+  body { background: #fff; color: var(--ink); }
+  header { border-bottom: 3px solid var(--pembe); }
+  .arama { flex: 1; max-width: 360px; border: 1.5px solid #8D87A0; border-radius: 8px; padding: 9px 14px; color: var(--muted); }
+  .ust .dugme { background: var(--pembe); color: #fff; border-radius: 8px; padding: 9px 16px; }
+  .baslik-satiri { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 34px 0 16px; }
+  h1 { font-size: 36px; font-weight: 700; }
+  .baslik-satiri p { color: var(--muted); }
+  /* optik form: soldaki zamanlama isaretleri */
+  .form { position: relative; padding-left: 34px; }
+  .form::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: repeating-linear-gradient(to bottom, var(--ink) 0 7px, transparent 7px 24px); }
+  .satir { display: grid; grid-template-columns: 112px 1.4fr 300px 170px; gap: 20px; align-items: center; padding: 18px 18px; }
+  .satir:nth-child(odd) { background: var(--kagit); }
+  .satir.tepe { background: none; border-bottom: 2px solid var(--pembe); padding-block: 8px; font-weight: 600; color: var(--pembe); font-size: 14px; }
+  .sinif { display: flex; align-items: center; gap: 10px; font-weight: 600; white-space: nowrap; }
+  .yuvarlak { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--pembe); background: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: 'Baloo 2'; font-weight: 700; font-size: 20px; color: var(--pembe); flex: none; }
+  .yuvarlak.dolu { background: var(--pembe); color: #fff; }
+  .konu strong { font-family: 'Baloo 2'; font-size: 20px; line-height: 1.25; display: block; }
+  .konu span { color: var(--muted); font-size: 14px; }
+  .sorular { display: flex; gap: 10px; }
+  .yazili { color: var(--indigo); font-weight: 600; justify-self: end; padding: 10px 0; white-space: nowrap; }
+  .sutun { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; margin-top: 46px; }
+  h2 { font-size: 24px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .belge { display: grid; grid-template-columns: 70px 1fr auto; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .belge time { color: var(--muted); font-size: 14px; }
+  .belge a { color: var(--indigo); font-weight: 600; }
+  .lgs p { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .lgs b { font-family: 'Baloo 2'; font-size: 48px; line-height: 1; margin-right: 8px; color: var(--pembe); }
+  .lgs a { color: var(--indigo); font-weight: 600; }
+  .kisa { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 40px 0 52px; font-weight: 600; }
+  .kisa a { display: flex; align-items: center; gap: 10px; }
+  .kisa a::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--pembe); }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 14px; }
+  @media (min-width: 701px) and (max-width: 1000px) {
+    .satir { grid-template-columns: 112px 1fr 130px; row-gap: 10px; }
+    .satir.tepe { display: none; }
+    .sorular { grid-column: 2 / -1; grid-row: 2; }
+    .yazili { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 700px) {
+    .arama { display: none; }
+    .baslik-satiri { display: block; margin: 20px 0 12px; }
+    h1 { font-size: 27px; }
+    .form { padding-left: 20px; }
+    .form::before { width: 10px; }
+    .satir { grid-template-columns: 1fr auto; gap: 10px; padding: 14px 12px; }
+    .satir.tepe { display: none; }
+    .konu { grid-column: 1 / -1; grid-row: 2; }
+    .konu strong { font-size: 18px; }
+    .yazili { grid-column: 2; grid-row: 1; }
+    .sorular { grid-column: 1 / -1; gap: 9px; }
+    .satir .sinif .yuvarlak { width: 36px; height: 36px; font-size: 17px; }
+    .sutun { grid-template-columns: 1fr; gap: 30px; margin-top: 30px; }
+    .belge { grid-template-columns: 1fr auto; }
+    .belge time { display: none; }
+    .kisa { margin-bottom: 110px; }
+    .alt-menu { background: #fff; border-top: 3px solid var(--pembe); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="kap ust">
+    <a class="marka" href="#">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#B3174F" stroke-width="2.5"/><circle cx="15" cy="15" r="7.5" fill="#B3174F"/></svg>
+      Uğur Hoca
+    </a>
+    <nav class="menu"><a href="#">İçerikler</a><a href="#">Testler</a><a href="#">Oyunlar</a><a href="#">Araçlar</a><a href="#">Rehberlik</a></nav>
+    <div class="arama">Konu veya belge ara</div>
+    <div class="ust-sag"><a class="genis" href="#">Giriş yap</a><a class="genis dugme" href="#">Ücretsiz katıl</a><a class="mobil" href="#">Ara</a><a class="mobil" href="#">Menü</a></div>
+  </div>
+</header>
+
+<main class="kap">
+  <div class="baslik-satiri"><h1>Bu haftanın yaprak testleri</h1><p>21–25 Aralık. Bir numaraya dokun, PDF açılsın.</p></div>
+  <div class="form">
+    <div class="satir tepe"><span>Sınıf</span><span>Konu</span><span>Yaprak test numarası</span><span style="justify-self:end">Yazılıya hazırlık</span></div>
+    <div class="satir">
+      <span class="sinif"><span class="yuvarlak">5</span>sınıf</span>
+      <span class="konu"><strong>Doğal Sayılarla Dört İşlem Problemleri</strong><span>Sayılar ve Nicelikler</span></span>
+      <span class="sorular"><a class="yuvarlak" href="#">1</a><a class="yuvarlak" href="#">2</a><a class="yuvarlak" href="#">3</a><a class="yuvarlak" href="#">4</a><a class="yuvarlak" href="#">5</a></span>
+      <a class="yazili" href="#">Sınavı aç</a>
+    </div>
+    <div class="satir">
+      <span class="sinif"><span class="yuvarlak dolu">6</span>sınıf</span>
+      <span class="konu"><strong>Kategorik ve Nicel (Kesikli) Veri Dağılımları</strong><span>İstatistiksel Araştırma Süreci</span></span>
+      <span class="sorular"><a class="yuvarlak" href="#">1</a><a class="yuvarlak" href="#">2</a><a class="yuvarlak" href="#">3</a></span>
+      <a class="yazili" href="#">Sınavı aç</a>
+    </div>
+    <div class="satir">
+      <span class="sinif"><span class="yuvarlak">7</span>sınıf</span>
+      <span class="konu"><strong>Kategorik ve Nicel (Sürekli) Veri Dağılımları</strong><span>İstatistiksel Araştırma Süreci</span></span>
+      <span class="sorular"><a class="yuvarlak" href="#">1</a><a class="yuvarlak" href="#">2</a><a class="yuvarlak" href="#">3</a><a class="yuvarlak" href="#">4</a><a class="yuvarlak" href="#">5</a></span>
+      <a class="yazili" href="#">Sınavı aç</a>
+    </div>
+    <div class="satir">
+      <span class="sinif"><span class="yuvarlak">8</span>sınıf</span>
+      <span class="konu"><strong>Basit Olayların Olma Olasılığı</strong><span>Olasılık</span></span>
+      <span class="sorular"><a class="yuvarlak" href="#">1</a><a class="yuvarlak" href="#">2</a></span>
+      <a class="yazili" href="#">Sınavı aç</a>
+    </div>
+  </div>
+
+  <div class="sutun">
+    <section>
+      <h2>Son eklenenler</h2>
+      <div class="belge"><time>23 Ara</time><span>8. sınıf 2. yazılı hazırlık sınavı</span><a href="#">PDF aç</a></div>
+      <div class="belge"><time>23 Ara</time><span>7. sınıf 2. yazılı hazırlık sınavı</span><a href="#">PDF aç</a></div>
+      <div class="belge"><time>23 Ara</time><span>6. sınıf 2. yazılı hazırlık sınavı</span><a href="#">PDF aç</a></div>
+      <div class="belge"><time>23 Ara</time><span>5. sınıf 2. yazılı hazırlık sınavı</span><a href="#">PDF aç</a></div>
+    </section>
+    <section class="lgs">
+      <h2>LGS</h2>
+      <p><b>170</b>gün kaldı</p>
+      <p><a href="#">Netini ve puanını hesapla</a></p>
+      <p><a href="#">Lise hedefini belirle</a></p>
+    </section>
+  </div>
+  <div class="kisa"><a href="#">Zihin oyunları</a><a href="#">Meydan okuma</a><a href="#">Pomodoro</a><a href="#">Formül kartları</a><a href="#">İşlem tahtası</a><a href="#">Hocaya yaz</a></div>
+</main>
+
+<footer><div class="kap">Ücretsiz ve reklamsız. Gizlilik, KVKK, çerez politikası ve iletişim.</div></footer>
+<nav class="alt-menu"><span style="color:var(--pembe);font-weight:700">Ana sayfa</span><span>İçerikler</span><span>Oyunlar</span><span>Araçlar</span><span>Destek</span></nav>
+</body>
+</html>

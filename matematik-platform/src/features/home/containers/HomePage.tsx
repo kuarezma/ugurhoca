@@ -23,6 +23,10 @@ import {
 import { HomeUserContext } from '@/features/home/components/HomeRecentDocumentsSection';
 import { HomeSupportSection } from '@/features/home/components/HomeSupportSection';
 import { useHomePageData } from '@/features/home/hooks/useHomePageData';
+import type {
+  WeeklyPlan,
+  WeeklyWorksheets,
+} from '@/features/home/weekly-plan-types';
 import { ActiveLiveLessonBadge } from '@/features/live-lessons/components/ActiveLiveLessonBadge';
 
 const ExamScoreCalculatorModal = dynamic(
@@ -132,6 +136,9 @@ type HomePageProps = {
   /** Resmi 2026-2027 yıllık planından sunucuda çözümlenen haftalık müfredat kartları. */
   weeklyCurriculumSlot?: ReactNode;
   weeklyItems?: readonly CurriculumCardInput[];
+  weeklyPlan?: WeeklyPlan;
+  /** Haftalık konuların yaprak test bağlantıları; ilk HTML bunu beklemez. */
+  worksheetsPromise?: Promise<WeeklyWorksheets>;
 };
 
 export default function HomePage({
@@ -141,6 +148,8 @@ export default function HomePage({
   recentDocumentsSlot,
   weeklyCurriculumSlot,
   weeklyItems,
+  weeklyPlan,
+  worksheetsPromise,
 }: HomePageProps) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -239,6 +248,8 @@ export default function HomePage({
             activeQuizCount={activeQuizCount}
             activeQuizCountPromise={activeQuizCountPromise}
             weeklyItems={weeklyItems}
+            weeklyPlan={weeklyPlan}
+            worksheetsPromise={worksheetsPromise}
             summary={summary}
             summaryStatus={summaryStatus}
             hasAuthHint={hasAuthHint}
