@@ -32,7 +32,7 @@ function shortDate(isoDate: string) {
   };
 }
 
-function formatDateLabel(weekStart: string, weekEnd: string): string {
+export function formatDateLabel(weekStart: string, weekEnd: string): string {
   const start = shortDate(weekStart);
   const end = shortDate(weekEnd);
   return start.month === end.month

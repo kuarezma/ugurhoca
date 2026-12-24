@@ -10,6 +10,7 @@ import type {
   ContentQuickFilter,
   ContentSortOrder,
 } from '@/features/content/types';
+import type { WorksheetTopicPlan } from '@/features/content/worksheet-topics';
 import { WorksheetGradeSelection } from './helpers';
 export type ContentsViewProps = {
   setSearchParams: Dispatch<SetStateAction<URLSearchParams>>;
@@ -57,6 +58,7 @@ export type ContentsViewProps = {
   handleClearTopicFilter: () => void;
   handleTypeChange: (type: string) => void;
   worksheetGradeLabel: string | null;
+  worksheetTopicPlan?: WorksheetTopicPlan;
   setSelectedWorksheetOutcome: Dispatch<SetStateAction<string | null>>;
   selectedWorksheetOutcome: string | null;
   loading: boolean;

@@ -10,6 +10,7 @@ import type {
 } from '@/features/content/types';
 
 import { WORKSHEET_GRADE_OPTIONS } from '@/features/content/worksheet-display';
+import type { WorksheetTopicPlan } from '@/features/content/worksheet-topics';
 
 import type { ContentDocument, GradeValue } from '@/types';
 export const log = createLogger('contents-page');
@@ -145,6 +146,7 @@ export type ContentsPageProps = {
   initialSearchParams?: string;
   initialWorksheetDocuments?: ContentDocument[];
   initialWorksheetLoadSucceeded?: boolean;
+  worksheetTopicPlan?: WorksheetTopicPlan;
 };
 
 export const EMPTY_CONTENT_DOCUMENTS: ContentDocument[] = [];

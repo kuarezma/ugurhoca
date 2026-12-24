@@ -407,7 +407,7 @@ function ContentCard({
                 <AcademicSheetCover content={content} size="sm" />
               )}
               <div className="min-w-0 flex-1">
-                <h3 className="text-base sm:text-xl font-display font-bold leading-snug text-primary group-hover:text-accent-fg transition-colors line-clamp-2">
+                <h3 className="text-base sm:text-xl font-display font-bold leading-snug text-primary group-hover:text-accent-fg transition-colors line-clamp-4">
                   <Link
                     href={`/icerikler/${documentSlug}`}
                     className="hover:underline focus:outline-none focus-visible:underline"
@@ -513,7 +513,7 @@ function ContentCard({
             </div>
           </div>
 
-          <h3 className="text-base sm:text-lg font-display font-bold leading-snug text-primary mb-2 line-clamp-2 group-hover:text-accent-fg transition-colors">
+          <h3 className="text-base sm:text-lg font-display font-bold leading-snug text-primary mb-2 line-clamp-4 group-hover:text-accent-fg transition-colors">
             <Link
               href={`/icerikler/${documentSlug}`}
               className="hover:underline focus:outline-none focus-visible:underline"

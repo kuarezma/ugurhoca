@@ -257,6 +257,8 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                 user={props.user}
                 worksheetGradeLabel={props.worksheetGradeLabel}
                 handleClearTopicFilter={props.handleClearTopicFilter}
+                quickFilter={props.quickFilter}
+                worksheetTopicPlan={props.worksheetTopicPlan}
               />
             )
           ) : props.isFeedSwitching ||

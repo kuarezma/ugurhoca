@@ -10,6 +10,7 @@ import {
 } from '@/features/content/server';
 import { normalizeContentGrade } from '@/features/content/utils';
 import { isWorksheetType } from '@/features/content/worksheet-display';
+import { buildWorksheetTopicPlan } from '@/features/content/worksheet-topic-plan';
 import { createPageMetadata } from '@/lib/site-metadata';
 
 export const metadata: Metadata = createPageMetadata({
@@ -71,6 +72,7 @@ export default async function IceriklerPage({
       initialSearchParams={initialSearchParams.toString()}
       initialWorksheetDocuments={initialWorksheetData.documents}
       initialWorksheetLoadSucceeded={initialWorksheetData.isHydrated}
+      worksheetTopicPlan={buildWorksheetTopicPlan(new Date())}
     />
   );
 }
