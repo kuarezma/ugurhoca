@@ -419,6 +419,16 @@ export default function AdminTrackingTab({
             <option value="all">Tüm öğrenciler</option>
             <option value="favorites">Favoriler</option>
           </Select>
+          <label className="relative block">
+            <span className="sr-only">Takip etiketi</span>
+            <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tertiary" />
+            <input
+              value={labelFilter}
+              onChange={(event) => setLabelFilter(event.target.value)}
+              placeholder="Etiket"
+              className="w-full rounded-xl border border-border-default bg-surface-2 py-2.5 pl-10 pr-3 text-sm text-primary placeholder:text-tertiary outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+            />
+          </label>
           <Select
             aria-label="Sıralama"
             value={sortOption}
@@ -431,16 +441,6 @@ export default function AdminTrackingTab({
             <option value="weeklyTargetLag">Sırala: Hedefin gerisinde</option>
             <option value="latestQuizPercent">Sırala: En düşük son test</option>
           </Select>
-          <label className="relative block">
-            <span className="sr-only">Takip etiketi</span>
-            <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tertiary" />
-            <input
-              value={labelFilter}
-              onChange={(event) => setLabelFilter(event.target.value)}
-              placeholder="Etiket"
-              className="w-full rounded-xl border border-border-default bg-surface-2 py-2.5 pl-10 pr-3 text-sm text-primary placeholder:text-tertiary outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 lg:w-36"
-            />
-          </label>
         </div>
         {hasActiveFilters && (
           <button

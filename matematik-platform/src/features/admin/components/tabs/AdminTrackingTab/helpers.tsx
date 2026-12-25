@@ -33,7 +33,7 @@ export function Select({
       aria-label={ariaLabel}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="w-full rounded-xl border border-border-default bg-surface-1 px-3 py-2.5 text-sm text-primary outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 lg:w-40"
+      className="w-full rounded-xl border border-border-default bg-surface-1 px-3 py-2.5 text-sm text-primary outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
     >
       {children}
     </select>
