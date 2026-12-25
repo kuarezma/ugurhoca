@@ -13,7 +13,6 @@ import {
 
 import { useToast } from '@/components/Toast';
 import RouteLoadingShell from '@/components/RouteLoadingShell';
-import { CONTENT_TYPE_MAPPING } from '@/features/content/constants';
 import { type ContentViewMode } from '@/features/content/components/ContentFilterBar';
 import { useContentCompletion } from '@/features/content/hooks/useContentCompletion';
 import { useCloudFavorites } from '@/features/content/hooks/useCloudFavorites';
@@ -28,8 +27,10 @@ import type {
 } from '@/features/content/types';
 
 import {
+  hasWorksheetTopicOrder,
   isSecondaryContentGrade,
   isWorksheetType,
+  resolveContentTypeFromParams,
 } from '@/features/content/worksheet-display';
 import {
   WORKSHEET_OUTCOME_CATALOG,
@@ -79,12 +80,10 @@ function ContentsPageInner({
     [],
   );
   const { showToast } = useToast();
-  const rawTypeFromUrl =
-    searchParams.get('type') || searchParams.get('category');
-  const typeFromUrl = rawTypeFromUrl
-    ? CONTENT_TYPE_MAPPING[rawTypeFromUrl] || rawTypeFromUrl
-    : urlFiltersReady
-      ? 'all'
+  const hasTypeInUrl = searchParams.has('type') || searchParams.has('category');
+  const typeFromUrl =
+    hasTypeInUrl || urlFiltersReady
+      ? resolveContentTypeFromParams(searchParams)
       : initialType;
   const worksheetGradeFromUrl =
     searchParams.get('grade') ||
@@ -257,7 +256,6 @@ function ContentsPageInner({
     ensureWorksheetOutcomeCatalog,
     selectedWorksheetGrade,
     setSelectedType,
-    setSelectedGrade,
     appliedWorksheetLinkRef,
     worksheetGradeFromUrl,
     worksheetOutcomeFromUrl,
@@ -396,24 +394,47 @@ function ContentsPageInner({
         return;
       }
 
+      const url = new URL(window.location.href);
+      const isTopicGrade =
+        selectedType === 'all' && hasWorksheetTopicOrder(nextGrade);
+      if (isTopicGrade && !searchTerm.trim()) {
+        const parsedGrade = Number(nextGrade);
+        url.searchParams.set('type', 'yaprak-test');
+        url.searchParams.set('grade', nextGrade);
+        // Kutudan silinen arama adreste kalmasın.
+        url.searchParams.delete('q');
+        url.searchParams.delete('outcome');
+        appliedWorksheetLinkRef.current = `${nextGrade}:`;
+        window.history.pushState({}, '', url.toString());
+        // Adres ve seçim aynı anda değişmezse arada sınıf kartları görünür.
+        handleUrlFiltersChange(new URLSearchParams(url.search));
+        setSelectedType('yaprak-test');
+        void loadWorksheetGradeDocuments(parsedGrade);
+        return;
+      }
+
       startTransition(() => {
         if (nextGrade === 'all') setSelectedGrade('all');
         else if (nextGrade === 'Mezun') setSelectedGrade('Mezun');
         else setSelectedGrade(Number(nextGrade));
       });
 
-      const url = new URL(window.location.href);
       if (nextGrade === 'all') {
         url.searchParams.delete('grade');
       } else {
         url.searchParams.set('grade', nextGrade);
+        // Arama sürerken bütün türlerde kalınır.
+        if (isTopicGrade) url.searchParams.set('type', 'all');
       }
       window.history.pushState({}, '', url.toString());
     },
     [
+      handleUrlFiltersChange,
       isWorksheetBrowser,
       loadWorksheetGradeDocuments,
       resetWorksheetHierarchy,
+      searchTerm,
+      selectedType,
       updateWorksheetBrowserUrl,
     ],
   );

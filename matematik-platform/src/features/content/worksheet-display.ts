@@ -1,4 +1,5 @@
 import { WORKSHEET_OUTCOME_CATALOG } from '@/features/content/worksheet-catalog';
+import { CONTENT_TYPE_MAPPING } from '@/features/content/constants';
 import type { ContentDocument, GradeValue } from '@/types';
 
 export const PRIMARY_CONTENT_GRADES = [5, 6, 7, 8] as const;
@@ -32,6 +33,21 @@ type WorksheetMetadata = {
 };
 
 export const isWorksheetType = (type?: string | null) => type === 'yaprak-test';
+
+/** Konu sırası olan sınıflar (5–8). */
+export const hasWorksheetTopicOrder = (grade?: string | null): boolean =>
+  PRIMARY_CONTENT_GRADES.some((option) => String(option) === grade);
+
+/** Adresteki filtrelerden içerik türü; yalnız sınıf seçiliyse konu bölümleri açılır. */
+export const resolveContentTypeFromParams = (
+  params: URLSearchParams,
+): string => {
+  const rawType = params.get('type') || params.get('category');
+  if (rawType) return CONTENT_TYPE_MAPPING[rawType] || rawType;
+  return hasWorksheetTopicOrder(params.get('grade')) && !params.get('q')?.trim()
+    ? 'yaprak-test'
+    : 'all';
+};
 
 export const normalizeWorksheetOutcome = (value?: string | null) =>
   value?.trim().replace(/\s+/g, ' ') || '';
@@ -146,18 +162,22 @@ export const resolveWorksheetOutcome = (
     if (rawOutcome) {
       const trimmed = rawOutcome.trim();
       const directMatch = catalog.find(
-        (item) => item.full.toLocaleLowerCase('tr') === trimmed.toLocaleLowerCase('tr'),
+        (item) =>
+          item.full.toLocaleLowerCase('tr') === trimmed.toLocaleLowerCase('tr'),
       );
       if (directMatch) return directMatch.full;
     }
 
     // 2. Extract official MEB code from outcome (e.g., MAT.5.2.3. or M.8.3.3.1.)
     if (rawOutcome) {
-      const codeMatch = rawOutcome.match(/(MAT\.\d+\.\d+\.\d+|M\.\d+\.\d+\.\d+\.\d+)/i);
+      const codeMatch = rawOutcome.match(
+        /(MAT\.\d+\.\d+\.\d+|M\.\d+\.\d+\.\d+\.\d+)/i,
+      );
       if (codeMatch) {
         const normalizedCode = codeMatch[1].toUpperCase();
         const itemByCode = catalog.find(
-          (item) => item.code.replace(/\.?$/, '').toUpperCase() === normalizedCode,
+          (item) =>
+            item.code.replace(/\.?$/, '').toUpperCase() === normalizedCode,
         );
         if (itemByCode) return itemByCode.full;
       }
@@ -189,14 +209,20 @@ export const resolveWorksheetOutcome = (
         const match = catalog.find((item) => item.code.startsWith('M.8.2.2.6'));
         if (match) return match.full;
       }
-      if (searchSource.includes('doğrusal denklemler') || searchSource.includes('dogrusal')) {
+      if (
+        searchSource.includes('doğrusal denklemler') ||
+        searchSource.includes('dogrusal')
+      ) {
         const match = catalog.find((item) => item.code.startsWith('M.8.2.2.5'));
         if (match) return match.full;
       }
     }
 
     if (grade === 7) {
-      if (searchSource.includes('açıortay') || searchSource.includes('aciortay')) {
+      if (
+        searchSource.includes('açıortay') ||
+        searchSource.includes('aciortay')
+      ) {
         const match = catalog.find((item) => item.code.startsWith('M.7.3.1.1'));
         if (match) return match.full;
       }
@@ -204,7 +230,11 @@ export const resolveWorksheetOutcome = (
         const match = catalog.find((item) => item.code.startsWith('M.7.1.3.5'));
         if (match) return match.full;
       }
-      if (searchSource.includes('çember') || searchSource.includes('cember') || searchSource.includes('daire')) {
+      if (
+        searchSource.includes('çember') ||
+        searchSource.includes('cember') ||
+        searchSource.includes('daire')
+      ) {
         const match = catalog.find((item) => item.code.startsWith('M.7.3.3.1'));
         if (match) return match.full;
       }
@@ -216,7 +246,9 @@ export const resolveWorksheetOutcome = (
 
     if (grade === 6) {
       if (
-        (searchSource.includes('dörtgen') || searchSource.includes('dortgen') || searchSource.includes('çokgen')) &&
+        (searchSource.includes('dörtgen') ||
+          searchSource.includes('dortgen') ||
+          searchSource.includes('çokgen')) &&
         (searchSource.includes('açı') || searchSource.includes('aci'))
       ) {
         const match = catalog.find((item) => item.code.startsWith('MAT.6.3.4'));
@@ -227,7 +259,8 @@ export const resolveWorksheetOutcome = (
     if (grade === 5) {
       if (
         (searchSource.includes('kesir') || searchSource.includes('ondalık')) &&
-        (searchSource.includes('karşılaştırma') || searchSource.includes('sıralama'))
+        (searchSource.includes('karşılaştırma') ||
+          searchSource.includes('sıralama'))
       ) {
         const match = catalog.find((item) => item.code.startsWith('MAT.5.1.4'));
         if (match) return match.full;
@@ -253,7 +286,10 @@ export const resolveWorksheetOutcome = (
 
     // 4. Strip hour suffixes (e.g. "(5 Saat)") and check catalog
     if (rawOutcome) {
-      const cleanOutcome = rawOutcome.replace(/\s*\(\s*\d+\s*Saat\s*\)/gi, '').trim().toLocaleLowerCase('tr');
+      const cleanOutcome = rawOutcome
+        .replace(/\s*\(\s*\d+\s*Saat\s*\)/gi, '')
+        .trim()
+        .toLocaleLowerCase('tr');
       const cleanMatch = catalog.find(
         (item) =>
           item.full.toLocaleLowerCase('tr').startsWith(cleanOutcome) ||
@@ -302,7 +338,9 @@ export const getWorksheetOutcomeCatalogIndex = (
     return directIdx;
   }
 
-  const codeMatch = outcome.match(/(MAT\.\d+\.\d+\.\d+|M\.\d+\.\d+\.\d+\.\d+)/i);
+  const codeMatch = outcome.match(
+    /(MAT\.\d+\.\d+\.\d+|M\.\d+\.\d+\.\d+\.\d+)/i,
+  );
   if (codeMatch) {
     const code = codeMatch[1].toUpperCase();
     const codeIdx = catalog.findIndex(
@@ -341,14 +379,24 @@ export const sortWorksheetDocuments = (
       ...right,
       grade: right.grade,
     });
-    const leftOutcomeIdx = getWorksheetOutcomeCatalogIndex(leftGrade, leftOutcome);
-    const rightOutcomeIdx = getWorksheetOutcomeCatalogIndex(rightGrade, rightOutcome);
+    const leftOutcomeIdx = getWorksheetOutcomeCatalogIndex(
+      leftGrade,
+      leftOutcome,
+    );
+    const rightOutcomeIdx = getWorksheetOutcomeCatalogIndex(
+      rightGrade,
+      rightOutcome,
+    );
     const leftOrder = getWorksheetOrder(left);
     const rightOrder = getWorksheetOrder(right);
 
     if (sortBy === 'newest') {
-      const leftTime = left.created_at ? new Date(left.created_at).getTime() : 0;
-      const rightTime = right.created_at ? new Date(right.created_at).getTime() : 0;
+      const leftTime = left.created_at
+        ? new Date(left.created_at).getTime()
+        : 0;
+      const rightTime = right.created_at
+        ? new Date(right.created_at).getTime()
+        : 0;
 
       // 60 saniyeden fazla fark varsa doğrudan yüklenme tarihine göre (en yeni üstte) sırala
       if (Math.abs(rightTime - leftTime) > 60_000) {
@@ -356,7 +404,11 @@ export const sortWorksheetDocuments = (
       }
 
       // Aynı toplu yüklemede eklenen testlerde ileri hafta/kazanım ve yüksek test numarası üstte olsun
-      if (leftOutcomeIdx !== rightOutcomeIdx && leftOutcomeIdx < 9999 && rightOutcomeIdx < 9999) {
+      if (
+        leftOutcomeIdx !== rightOutcomeIdx &&
+        leftOutcomeIdx < 9999 &&
+        rightOutcomeIdx < 9999
+      ) {
         return rightOutcomeIdx - leftOutcomeIdx;
       }
 
@@ -377,7 +429,8 @@ export const sortWorksheetDocuments = (
     }
 
     const gradeDiff =
-      getComparableGradeNumber(leftGrade) - getComparableGradeNumber(rightGrade);
+      getComparableGradeNumber(leftGrade) -
+      getComparableGradeNumber(rightGrade);
     if (gradeDiff !== 0) {
       return gradeDiff;
     }
@@ -403,4 +456,3 @@ export const sortWorksheetDocuments = (
 
     return left.title.localeCompare(right.title, 'tr');
   });
-

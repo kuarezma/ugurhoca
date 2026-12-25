@@ -8,6 +8,7 @@ import {
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ContentsPage from './ContentsPage';
+import { buildWorksheetTopicPlan } from '@/features/content/worksheet-topic-plan';
 import {
   loadContentDocuments,
   loadWorksheetDocumentsByGrade,
@@ -474,20 +475,88 @@ describe('ContentsPage static feed and client filters', () => {
     );
   });
 
-  it('normal görünümde sınıf seçildiğinde URL parametresini senkron tutar', async () => {
-    const { container } = render(<ContentsPage />);
+  it('sınıf seçilince yaprak testleri konu bölümleriyle açar', async () => {
+    vi.mocked(loadWorksheetDocumentsByGrade).mockResolvedValue([
+      {
+        id: 'topic-doc',
+        title: '7. Sınıf Matematik - Yansıma Dönüşümü - Yaprak Test 01',
+        type: 'yaprak-test',
+        grade: [7],
+        description:
+          '__WS_META__{"order":1,"outcome":"MAT.7.3.1. Yansıma"}\nTest',
+      },
+    ]);
+    render(
+      <ContentsPage
+        worksheetTopicPlan={buildWorksheetTopicPlan(
+          new Date('2026-12-25T09:00:00Z'),
+        )}
+      />,
+    );
 
-    fireEvent.click(await screen.findByRole('button', { name: '6. Sınıf' }));
-    expect(window.location.search).toContain('grade=6');
+    fireEvent.click(await screen.findByRole('button', { name: '7. Sınıf' }));
+
+    expect(window.location.search).toBe('?type=yaprak-test&grade=7');
     expect(
-      container.querySelector('img[src*="grade-6-math.webp"]'),
+      await screen.findByRole('heading', { name: 'Yansıma Dönüşümü' }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('navigation', { name: 'Konu sırası' }),
+    ).toBeInTheDocument();
+  });
+
+  it('türsüz sınıf bağlantısı konu görünümüyle açılır, "Tüm Türler" sınıfı korur', async () => {
+    navigation.params = new URLSearchParams('grade=7');
+    window.history.replaceState({}, '', '/icerikler?grade=7');
+    const { rerender } = render(<ContentsPage />);
+    await waitFor(() =>
+      expect(loadWorksheetDocumentsByGrade).toHaveBeenCalledWith(7),
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Tüm Türler' }));
+    expect(window.location.search).toBe('?grade=7&type=all');
+    navigation.params = new URLSearchParams(window.location.search);
+    rerender(<ContentsPage />);
+    await waitFor(() =>
+      expect(loadContentDocuments).toHaveBeenLastCalledWith(
+        1,
+        5,
+        7,
+        'all',
+        expect.any(Object),
+      ),
+    );
+  });
+
+  it('arama sürerken sınıf seçimi bütün türlerde kalır', async () => {
+    render(<ContentsPage />);
+    fireEvent.change(await screen.findByPlaceholderText('İçerik ara...'), {
+      target: { value: 'deneme' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: '6. Sınıf' }));
+    expect(window.location.search).toBe('?grade=6&type=all');
+    expect(loadWorksheetDocumentsByGrade).not.toHaveBeenCalled();
+  });
+
+  it('kutudan silinen arama, sınıf seçilince adresten de kalkar', async () => {
+    navigation.params = new URLSearchParams('q=deneme');
+    window.history.replaceState({}, '', '/icerikler?q=deneme');
+    render(<ContentsPage initialSearchParams="q=deneme" />);
+    fireEvent.change(await screen.findByPlaceholderText('İçerik ara...'), {
+      target: { value: '' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: '6. Sınıf' }));
+    expect(window.location.search).toBe('?type=yaprak-test&grade=6');
+  });
+
+  it('konu sırası olmayan sınıfta düz liste ve sınıf adresi korunur', async () => {
+    render(<ContentsPage />);
+    fireEvent.click(await screen.findByRole('button', { name: /Lise & YKS/ }));
+    fireEvent.click(screen.getByRole('button', { name: '9. Sınıf' }));
+    expect(window.location.search).toBe('?grade=9');
 
     fireEvent.click(screen.getByRole('button', { name: 'Tüm Sınıflar' }));
     expect(window.location.search).not.toContain('grade=');
-    expect(
-      container.querySelector('img[src*="hero-math-studio.webp"]'),
-    ).toBeInTheDocument();
   });
 
   it('boş sonuçta "Tüm sınıflardaki içerikleri göster" URLdeki grade parametresini temizler', async () => {

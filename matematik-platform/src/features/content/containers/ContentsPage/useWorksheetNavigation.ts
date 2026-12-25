@@ -1,4 +1,3 @@
-import type { ContentGradeFilter } from '@/features/content/types';
 import type { ContentDocument } from '@/types';
 import type { Dispatch, SetStateAction, RefObject } from 'react';
 import { useEffect, useCallback, useRef, startTransition } from 'react';
@@ -25,7 +24,6 @@ type UseWorksheetNavigationProps = {
   >;
   selectedWorksheetGrade: WorksheetGradeSelection | null;
   setSelectedType: Dispatch<SetStateAction<string>>;
-  setSelectedGrade: Dispatch<SetStateAction<ContentGradeFilter>>;
   appliedWorksheetLinkRef: RefObject<string | null>;
   worksheetGradeFromUrl: string | null;
   worksheetOutcomeFromUrl: string | null;
@@ -43,7 +41,6 @@ export function useWorksheetNavigation({
   ensureWorksheetOutcomeCatalog,
   selectedWorksheetGrade,
   setSelectedType,
-  setSelectedGrade,
   appliedWorksheetLinkRef,
   worksheetGradeFromUrl,
   worksheetOutcomeFromUrl,
@@ -129,24 +126,23 @@ export function useWorksheetNavigation({
     (type: string) => {
       startTransition(() => {
         setSelectedType(type);
-        if (!isWorksheetType(type)) setSelectedGrade('all');
       });
       const url = new URL(window.location.href);
 
-      if (type === 'all') {
+      // Sınıf seçiliyken türsüz adres konu bölümlerini açar; "Tüm Türler" yazılır.
+      if (type === 'all' && !url.searchParams.has('grade')) {
         url.searchParams.delete('type');
       } else {
         url.searchParams.set('type', type);
       }
 
       if (!isWorksheetType(type)) {
-        url.searchParams.delete('grade');
         url.searchParams.delete('outcome');
       }
 
       window.history.pushState({}, '', url.toString());
     },
-    [setSelectedGrade, setSelectedType],
+    [setSelectedType],
   );
 
   const updateWorksheetBrowserUrl = useCallback(

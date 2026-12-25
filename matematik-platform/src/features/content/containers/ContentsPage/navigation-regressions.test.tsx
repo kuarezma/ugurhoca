@@ -56,7 +56,6 @@ function useWorksheetHarness({
     setWorksheetLoading: setLoading,
     setContentLoadError: setError,
     setSelectedType: setType,
-    setSelectedGrade: vi.fn(),
     isWorksheetBrowser: true,
     ensureWorksheetOutcomeCatalog: ensureCatalog,
     selectedWorksheetGrade: selectedGrade,
