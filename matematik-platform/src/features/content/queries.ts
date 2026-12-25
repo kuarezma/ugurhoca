@@ -222,7 +222,9 @@ export const loadContentDocuments = async (
       ? '"%' + topic.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '%"'
       : null;
     const searchFilter = searchPattern
-      ? 'title.ilike.' + searchPattern + ',description.ilike.' + searchPattern
+      ? ['title', 'description', 'learning_outcome']
+          .map((column) => `${column}.ilike.${searchPattern}`)
+          .join(',')
       : null;
     if (
       typeof gradeFilter === 'number' &&

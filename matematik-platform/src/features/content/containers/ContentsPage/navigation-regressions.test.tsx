@@ -29,6 +29,7 @@ const documentB: ContentDocument = { ...documentA, id: 'b', title: 'Belge B' };
 const ensureCatalog = async () => ({});
 const patch = vi.fn();
 const noDocuments: ContentDocument[] = [];
+const onUrlFiltersChange = vi.fn();
 
 function useWorksheetHarness({
   grade,
@@ -57,6 +58,7 @@ function useWorksheetHarness({
     setContentLoadError: setError,
     setSelectedType: setType,
     isWorksheetBrowser: true,
+    onUrlFiltersChange,
     ensureWorksheetOutcomeCatalog: ensureCatalog,
     selectedWorksheetGrade: selectedGrade,
     worksheetGradeFromUrl: grade,

@@ -1,5 +1,6 @@
 import { WORKSHEET_OUTCOME_CATALOG } from '@/features/content/worksheet-catalog';
 import { CONTENT_TYPE_MAPPING } from '@/features/content/constants';
+import { matchesContentSearchText } from '@/features/content/utils';
 import type { ContentDocument, GradeValue } from '@/types';
 
 export const PRIMARY_CONTENT_GRADES = [5, 6, 7, 8] as const;
@@ -10,6 +11,9 @@ export const WORKSHEET_GRADE_OPTIONS = [
   ...PRIMARY_CONTENT_GRADES,
   ...SECONDARY_CONTENT_GRADES,
 ] as const;
+
+export const isContentGrade = (grade: GradeValue): boolean =>
+  WORKSHEET_GRADE_OPTIONS.some((option) => option === grade);
 
 export const isSecondaryContentGrade = (
   grade: number | string | null | undefined,
@@ -38,15 +42,37 @@ export const isWorksheetType = (type?: string | null) => type === 'yaprak-test';
 export const hasWorksheetTopicOrder = (grade?: string | null): boolean =>
   PRIMARY_CONTENT_GRADES.some((option) => String(option) === grade);
 
-/** Adresteki filtrelerden içerik türü; yalnız sınıf seçiliyse konu bölümleri açılır. */
+/** Arama metni bir sınıf adıyla eşleşiyorsa sınıf kartları süzülür. */
+export const matchesWorksheetGradeLabel = (
+  grade: GradeValue,
+  search: string,
+): boolean =>
+  // "8. Sınıf", "8.sınıf" ve "8 sınıf" aynı sayılır.
+  matchesContentSearchText(
+    grade === 'Mezun' ? 'Mezun' : `${grade} Sınıf`,
+    search.replace(/\./g, ' '),
+  );
+
+/** Sınıf seçilmeden yazılan konu araması bütün yaprak testlerde yapılır. */
+export const isWorksheetTopicSearch = (search: string): boolean => {
+  const trimmed = search.trim();
+  return (
+    Boolean(trimmed) &&
+    !WORKSHEET_GRADE_OPTIONS.some((grade) =>
+      matchesWorksheetGradeLabel(grade, trimmed),
+    )
+  );
+};
+
+/** Adresteki filtrelerden içerik türü; türsüz açılış yaprak testlerdir. */
 export const resolveContentTypeFromParams = (
   params: URLSearchParams,
 ): string => {
   const rawType = params.get('type') || params.get('category');
   if (rawType) return CONTENT_TYPE_MAPPING[rawType] || rawType;
-  return hasWorksheetTopicOrder(params.get('grade')) && !params.get('q')?.trim()
-    ? 'yaprak-test'
-    : 'all';
+  if (params.get('q')?.trim()) return 'all';
+  const grade = params.get('grade');
+  return !grade || hasWorksheetTopicOrder(grade) ? 'yaprak-test' : 'all';
 };
 
 export const normalizeWorksheetOutcome = (value?: string | null) =>

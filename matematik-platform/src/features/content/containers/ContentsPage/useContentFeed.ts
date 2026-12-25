@@ -200,6 +200,8 @@ export function useContentFeed({
 
   useEffect(() => {
     if (isWorksheetBrowser) {
+      // Bırakılan aramanın geç gelen cevabı ya da hatası kartlara yazılmasın.
+      loadRequestIdRef.current += 1;
       setLoading(false);
       return;
     }

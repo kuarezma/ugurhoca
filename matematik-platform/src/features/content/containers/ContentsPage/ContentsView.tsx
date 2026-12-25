@@ -134,10 +134,7 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                         <button
                           key={String(grade)}
                           type="button"
-                          onClick={() => {
-                            props.updateWorksheetBrowserUrl(grade);
-                            void props.loadWorksheetGradeDocuments(grade);
-                          }}
+                          onClick={() => props.handleGradeChange(String(grade))}
                           className={`rounded-3xl border p-5 text-center transition-transform duration-200 hover:-translate-y-1 sm:p-6 backdrop-blur-xl ${WORKSHEET_GRADE_CARD_STYLES[grade].border} ${WORKSHEET_GRADE_CARD_STYLES[grade].surface}`}
                         >
                           <div
@@ -192,10 +189,9 @@ export function ContentsView({ loadMoreRef, ...props }: ContentsViewProps) {
                             <button
                               key={String(grade)}
                               type="button"
-                              onClick={() => {
-                                props.updateWorksheetBrowserUrl(grade);
-                                void props.loadWorksheetGradeDocuments(grade);
-                              }}
+                              onClick={() =>
+                                props.handleGradeChange(String(grade))
+                              }
                               className={`rounded-3xl border p-5 text-center transition-transform duration-200 hover:-translate-y-1 sm:p-6 backdrop-blur-xl ${WORKSHEET_GRADE_CARD_STYLES[grade].border} ${WORKSHEET_GRADE_CARD_STYLES[grade].surface}`}
                             >
                               <div

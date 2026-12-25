@@ -18,6 +18,7 @@ import {
   getWorksheetVisibleDescription,
   isSecondaryContentGrade,
   isWorksheetType,
+  matchesWorksheetGradeLabel,
   resolveWorksheetOutcome,
   sortWorksheetDocuments,
   WORKSHEET_GRADE_OPTIONS,
@@ -97,7 +98,8 @@ const matchesDocumentSearch = (
   ];
 
   return fields.some(
-    (field) => Boolean(field) && matchesContentSearchText(field, normalizedQuery),
+    (field) =>
+      Boolean(field) && matchesContentSearchText(field, normalizedQuery),
   );
 };
 
@@ -163,8 +165,7 @@ export function getContentResults({
       return true;
     }
 
-    const label = grade === 'Mezun' ? 'Mezun' : `${grade}. Sınıf`;
-    return matchesContentSearchText(label, trimmedSearch);
+    return matchesWorksheetGradeLabel(grade, trimmedSearch);
   });
 
   const primaryWorksheetGrades = filteredWorksheetGrades.filter(
@@ -286,11 +287,10 @@ export function getContentResults({
     worksheetSortBy,
   );
 
-  const searchPlaceholder = isWorksheetBrowser
-    ? selectedWorksheetGrade
+  const searchPlaceholder =
+    isWorksheetBrowser && selectedWorksheetGrade
       ? 'Test veya içerik ara...'
-      : 'Sınıf düzeyi ara...'
-    : 'İçerik ara...';
+      : 'İçerik ara...';
 
   const isLocalQuickFilter =
     quickFilter === 'favorites' || quickFilter === 'completed';

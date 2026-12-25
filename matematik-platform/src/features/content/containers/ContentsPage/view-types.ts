@@ -42,8 +42,7 @@ export type ContentsViewProps = {
   setWorksheetSortBy: Dispatch<SetStateAction<ContentSortOrder>>;
   setSortBy: Dispatch<SetStateAction<ContentSortOrder>>;
   setViewMode: Dispatch<SetStateAction<ContentViewMode>>;
-  searchPlaceholder:
-    'Test veya içerik ara...' | 'Sınıf düzeyi ara...' | 'İçerik ara...';
+  searchPlaceholder: 'Test veya içerik ara...' | 'İçerik ara...';
   searchTerm: string;
   worksheetSortBy: ContentSortOrder;
   activeTotalResults: number;

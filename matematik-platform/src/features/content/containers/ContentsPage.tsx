@@ -29,6 +29,7 @@ import type {
 import {
   hasWorksheetTopicOrder,
   isSecondaryContentGrade,
+  isWorksheetTopicSearch,
   isWorksheetType,
   resolveContentTypeFromParams,
 } from '@/features/content/worksheet-display';
@@ -193,6 +194,16 @@ function ContentsPageInner({
       : null,
   );
   const isWorksheetBrowser = isWorksheetType(selectedType);
+  const isWorksheetSearch =
+    isWorksheetBrowser &&
+    !selectedWorksheetGrade &&
+    isWorksheetTopicSearch(searchTerm);
+  // Konu araması sonuçları genel liste görünümünde, bütün sınıflardan gelir.
+  const showsWorksheetHierarchy = isWorksheetBrowser && !isWorksheetSearch;
+  const feedGrade = isWorksheetSearch ? 'all' : selectedGrade;
+  useEffect(() => {
+    if (!isWorksheetSearch) setContentLoadError(null);
+  }, [isWorksheetSearch]);
 
   const {
     ensureWorksheetOutcomeCatalog,
@@ -226,11 +237,14 @@ function ContentsPageInner({
     typeFromUrl,
     selectedType,
     setSelectedType,
-    isWorksheetBrowser,
+    // Yazım sürerken aramasız bütün testler istenmesin.
+    isWorksheetBrowser:
+      isWorksheetBrowser &&
+      !(isWorksheetSearch && isWorksheetTopicSearch(debouncedSearch)),
     quickFilter,
     debouncedSearch,
     sortBy,
-    selectedGrade,
+    selectedGrade: feedGrade,
     setPage,
     hasMore,
     loading,
@@ -260,6 +274,7 @@ function ContentsPageInner({
     worksheetGradeFromUrl,
     worksheetOutcomeFromUrl,
     worksheetLoading,
+    onUrlFiltersChange: handleUrlFiltersChange,
   });
 
   const handledRequestedDocIdRef = useRef<string | null>(null);
@@ -388,6 +403,8 @@ function ContentsPageInner({
             nextGrade === 'Mezun'
               ? 'Mezun'
               : (Number(nextGrade) as WorksheetGradeSelection);
+          // Sınıf adı araması kartı bulmak içindi; testleri süzmesin.
+          if (!isWorksheetTopicSearch(searchTerm)) setSearchTerm('');
           updateWorksheetBrowserUrl(parsedGrade);
           void loadWorksheetGradeDocuments(parsedGrade);
         }
@@ -397,7 +414,8 @@ function ContentsPageInner({
       const url = new URL(window.location.href);
       const isTopicGrade =
         selectedType === 'all' && hasWorksheetTopicOrder(nextGrade);
-      if (isTopicGrade && !searchTerm.trim()) {
+      const choseAllTypes = url.searchParams.get('type') === 'all';
+      if (isTopicGrade && !choseAllTypes && !searchTerm.trim()) {
         const parsedGrade = Number(nextGrade);
         url.searchParams.set('type', 'yaprak-test');
         url.searchParams.set('grade', nextGrade);
@@ -421,6 +439,8 @@ function ContentsPageInner({
 
       if (nextGrade === 'all') {
         url.searchParams.delete('grade');
+        // Türsüz ve sınıfsız adres yaprak testleri açar.
+        url.searchParams.set('type', selectedType);
       } else {
         url.searchParams.set('grade', nextGrade);
         // Arama sürerken bütün türlerde kalınır.
@@ -475,20 +495,20 @@ function ContentsPageInner({
     worksheetOutcomeCatalog,
     worksheetSortBy,
     selectedWorksheetOutcome,
-    isWorksheetBrowser,
+    isWorksheetBrowser: showsWorksheetHierarchy,
     showSecondaryWorksheetGrades,
     user,
   });
 
   const currentFeedKey = buildContentFeedFilterKey({
-    grade: selectedGrade,
+    grade: feedGrade,
     type: selectedType,
     quickFilter,
     searchTerm: debouncedSearch,
     sortBy,
   });
   const isFeedSwitching =
-    !isWorksheetBrowser &&
+    !showsWorksheetHierarchy &&
     !contentLoadError &&
     currentFeedKey !== loadedFeedKey;
 
@@ -499,10 +519,10 @@ function ContentsPageInner({
       profileHref={profileHref}
       user={user}
       selectedType={selectedType}
-      selectedGrade={selectedGrade}
+      selectedGrade={feedGrade}
       handleQuickAddOpen={handleQuickAddOpen}
       contentLoadError={contentLoadError}
-      isWorksheetBrowser={isWorksheetBrowser}
+      isWorksheetBrowser={showsWorksheetHierarchy}
       selectedWorksheetGrade={selectedWorksheetGrade}
       loadWorksheetGradeDocuments={loadWorksheetGradeDocuments}
       loadDocuments={loadDocuments}

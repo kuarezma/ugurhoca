@@ -28,6 +28,7 @@ type UseWorksheetNavigationProps = {
   worksheetGradeFromUrl: string | null;
   worksheetOutcomeFromUrl: string | null;
   worksheetLoading: boolean;
+  onUrlFiltersChange: (params: URLSearchParams) => void;
 };
 
 export function useWorksheetNavigation({
@@ -45,6 +46,7 @@ export function useWorksheetNavigation({
   worksheetGradeFromUrl,
   worksheetOutcomeFromUrl,
   worksheetLoading,
+  onUrlFiltersChange,
 }: UseWorksheetNavigationProps) {
   const inFlightGradeRef = useRef<WorksheetGradeSelection | null>(null);
   const resetWorksheetHierarchy = useCallback(() => {
@@ -129,12 +131,8 @@ export function useWorksheetNavigation({
       });
       const url = new URL(window.location.href);
 
-      // Sınıf seçiliyken türsüz adres konu bölümlerini açar; "Tüm Türler" yazılır.
-      if (type === 'all' && !url.searchParams.has('grade')) {
-        url.searchParams.delete('type');
-      } else {
-        url.searchParams.set('type', type);
-      }
+      // Türsüz adres yaprak testleri açar; "Tüm Türler" de adrese yazılır.
+      url.searchParams.set('type', type);
 
       if (!isWorksheetType(type)) {
         url.searchParams.delete('outcome');
@@ -166,8 +164,10 @@ export function useWorksheetNavigation({
         ? `${String(grade)}:${outcome?.trim() || ''}`
         : null;
       window.history.pushState({}, '', url.toString());
+      // Adres ve seçim aynı anda değişmezse arada sınıf kartları görünür.
+      onUrlFiltersChange(new URLSearchParams(url.search));
     },
-    [appliedWorksheetLinkRef],
+    [appliedWorksheetLinkRef, onUrlFiltersChange],
   );
 
   useEffect(() => {
