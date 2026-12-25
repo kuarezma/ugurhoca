@@ -303,6 +303,26 @@ describe('buildTrackingInsights', () => {
   });
 });
 
+describe('haftalık hedef', () => {
+  const goal = (target: number, week: string): AdminStudyGoalRow => ({
+    target_duration: target,
+    user_id: 'student-1',
+    week_start: week,
+  });
+
+  it('satır sırasından bağımsız olarak bu haftanın hedefini kullanır', () => {
+    const [insight] = build({
+      studyGoals: [goal(300, '2026-04-27'), goal(200, '2026-04-20')],
+    });
+    expect(insight.targetMinutes).toBe(300);
+  });
+
+  it('bu hafta için hedef yoksa geçen haftanınkini değil varsayılanı kullanır', () => {
+    const [insight] = build({ studyGoals: [goal(200, '2026-04-20')] });
+    expect(insight.targetMinutes).toBe(600);
+  });
+});
+
 describe('sortTrackingInsights', () => {
   const names = (
     insights: ReturnType<typeof build>,
@@ -373,6 +393,17 @@ describe('sortTrackingInsights', () => {
       'Zeynep',
       'Mert',
     ]);
+  });
+
+  it('yuvarlamada %100 görünen eksik hedefi tamamlanmış saymaz', () => {
+    const almost = build({
+      studySessions: [
+        session('s1', 'a', '2026-04-28', 600),
+        session('s2', 'e', '2026-04-28', 597),
+      ],
+      students: [student('a', 'Ada'), student('e', 'Ece')],
+    });
+    expect(names(almost, 'weeklyTargetLag')).toEqual(['Ece', 'Ada']);
   });
 
   it('hedefini aşan öğrencileri aynı sırada sayar', () => {

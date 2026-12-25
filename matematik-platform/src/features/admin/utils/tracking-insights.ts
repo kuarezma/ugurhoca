@@ -1,4 +1,5 @@
 import { parseSupportPayload } from '@/features/messages/supportChatUtils';
+import { resolveCurrentGoal } from '@/features/progress/utils';
 import type {
   AdminAssignment,
   AdminNotification,
@@ -129,7 +130,12 @@ export const buildTrackingInsights = ({
     eventsByStudent.set(event.user_id, rows);
   }
 
-  const goalsByStudent = new Map(studyGoals.map((goal) => [goal.user_id, goal]));
+  const goalsByStudent = new Map<string, AdminStudyGoalRow[]>();
+  for (const goal of studyGoals) {
+    const rows = goalsByStudent.get(goal.user_id) ?? [];
+    rows.push(goal);
+    goalsByStudent.set(goal.user_id, rows);
+  }
   const statusesByStudent = new Map(
     adminStatuses.map((status) => [status.student_id, status]),
   );
@@ -171,7 +177,9 @@ export const buildTrackingInsights = ({
     const weeklyMinutes = studentSessions
       .filter((session) => new Date(session.date) >= weekStart)
       .reduce((sum, session) => sum + (session.duration || 0), 0);
-    const targetMinutes = goalsByStudent.get(student.id)?.target_duration ?? 600;
+    const targetMinutes =
+      resolveCurrentGoal(goalsByStudent.get(student.id), now).target_duration ??
+      600;
     const weeklyProgress = Math.round(
       (weeklyMinutes / Math.max(targetMinutes, 1)) * 100,
     );
@@ -277,7 +285,8 @@ const SORT_VALUES: Record<
       : Number.POSITIVE_INFINITY,
   inactiveDays: (insight) => -insight.inactiveDays,
   unreadMessages: (insight) => -insight.unreadMessages,
-  weeklyTargetLag: (insight) => Math.min(insight.weeklyProgress, 100),
+  weeklyTargetLag: (insight) =>
+    Math.min(insight.weeklyMinutes / Math.max(insight.targetMinutes, 1), 1),
   latestQuizPercent: (insight) =>
     insight.latestQuizPercent ?? Number.POSITIVE_INFINITY,
 };
