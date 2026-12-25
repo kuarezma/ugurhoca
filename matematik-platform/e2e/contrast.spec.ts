@@ -285,7 +285,7 @@ async function measureRoute(
       };
     }
 
-    if (new URL(finalUrl).pathname !== targetPath) {
+    if (new URL(finalUrl).pathname !== new URL(requestedUrl).pathname) {
       return {
         route: targetPath,
         theme,
