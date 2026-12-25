@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -6,6 +7,7 @@ import {
   waitFor,
 } from '@testing-library/react';
 import { useState } from 'react';
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LiveLesson } from '@/features/live-lessons/types';
 
@@ -14,13 +16,24 @@ vi.stubEnv('NEXT_PUBLIC_LIVEKIT_URL', 'wss://livekit.example.com');
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@livekit/components-styles', () => ({}));
 vi.mock('@livekit/components-react', () => ({
-  LiveKitRoom: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+  LiveKitRoom: ({
+    audio,
+    children,
+  }: {
+    audio: boolean;
+    children: React.ReactNode;
+  }) => (
+    <div data-testid="oda" data-audio={String(audio)}>
+      {children}
+    </div>
   ),
   RoomAudioRenderer: () => null,
 }));
 vi.mock('@/features/live-lessons/hooks/useParticipantNames', () => ({
-  useParticipantNames: () => ({}),
+  useParticipantNames: () => ({
+    participantNames: {},
+    pendingIdentities: [],
+  }),
 }));
 vi.mock('./DisplaySettingsBridge', () => ({
   DisplaySettingsBridge: () => null,
@@ -54,11 +67,7 @@ vi.mock('./TeacherToolbar', () => ({
   }) => <button onClick={onScreenShareStart}>Ekranı paylaş</button>,
 }));
 vi.mock('../quiz/QuizPanel', () => ({ QuizPanel: () => null }));
-vi.mock('./RoomLobbyPreview', () => ({
-  RoomLobbyPreview: ({ onJoin }: { onJoin: () => void }) => (
-    <button onClick={onJoin}>Katıl</button>
-  ),
-}));
+vi.mock('./StudentEngagementBar', () => ({ StudentEngagementBar: () => null }));
 // Gelen istekleri kendi state'inde tutan gerçek panelin yerine geçer.
 vi.mock('./TeacherModerationPanel', () => ({
   TeacherModerationPanel: function Panel() {
@@ -106,7 +115,7 @@ describe('RoomExperience', () => {
         userId="1"
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Katıl' }));
+    fireEvent.click(screen.getByRole('button', { name: /Derse Katıl/ }));
     await waitFor(() =>
       expect(screen.getByText('Sohbet içeriği')).toBeInTheDocument(),
     );
@@ -135,7 +144,7 @@ describe('RoomExperience', () => {
         userId="1"
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Katıl' }));
+    fireEvent.click(screen.getByRole('button', { name: /Derse Katıl/ }));
     const open = await screen.findByRole('button', { name: 'Ortak tahta' });
     expect(screen.getByText('Ekran paylaşımı alanı')).toBeInTheDocument();
 
@@ -147,5 +156,97 @@ describe('RoomExperience', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ortak tahta' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ekranı paylaş' }));
     expect(screen.getByText('Ekran paylaşımı alanı')).toBeInTheDocument();
+  });
+});
+
+describe('öğretmen onayı bekleyen öğrenci', () => {
+  let access: { body: unknown; status: number };
+  const calls = (path: string) =>
+    vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes(path));
+  const wait = (ms: number) =>
+    act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
+  const studentRole = { role: 'student' as const };
+
+  const join = async () => {
+    render(
+      <RoomExperience
+        displayName="Ada"
+        lesson={lesson}
+        {...studentRole}
+        userId="1"
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Derse Katıl/ }));
+    await wait(0);
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    access = { body: { pending: true }, status: 202 };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        String(url).includes('/api/livekit/token')
+          ? Response.json(access.body, { status: access.status })
+          : Response.json({}),
+      ),
+    );
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('odaya bağlanmadan bekler, onaylanınca kendiliğinden girer', async () => {
+    await join();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Öğretmen onayı bekleniyor',
+    );
+    await wait(7000);
+    expect(screen.queryByTestId('oda')).not.toBeInTheDocument();
+
+    access = { body: { persistToken: 'p', token: 't' }, status: 200 };
+    await wait(3000);
+    expect(screen.getByTestId('oda')).toHaveAttribute('data-audio', 'false');
+    expect(calls('/join')).toHaveLength(1);
+    const asked = calls('/api/livekit/token').length;
+    await wait(10_000);
+    expect(calls('/api/livekit/token')).toHaveLength(asked);
+  });
+
+  it('beklerken geçici hatada vazgeçmez', async () => {
+    await join();
+    access = { body: { error: 'Çok fazla istek.' }, status: 429 };
+    await wait(3000);
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    access = { body: { persistToken: 'p', token: 't' }, status: 200 };
+    await wait(3000);
+    expect(screen.getByTestId('oda')).toBeInTheDocument();
+  });
+
+  it('ders biterse beklemeyi bırakır ve nedenini gösterir', async () => {
+    await join();
+    access = { body: { error: 'Ders aktif değil.' }, status: 404 };
+    await wait(3000);
+    expect(screen.getByText('Ders aktif değil.')).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('vazgeçen öğrenci dersten ayrılır ve artık sormaz', async () => {
+    await join();
+    fireEvent.click(screen.getByRole('button', { name: 'Vazgeç' }));
+    await wait(0);
+    const asked = calls('/api/livekit/token').length;
+    await wait(10_000);
+    expect(calls('/leave')).toHaveLength(1);
+    expect(calls('/api/livekit/token')).toHaveLength(asked);
+  });
+
+  it('katılım kaydı yazılamazsa beklemeye geçmez', async () => {
+    vi.mocked(fetch).mockImplementation(async (url) =>
+      String(url).includes('/join')
+        ? Response.json({ error: 'Katılım kaydedilemedi.' }, { status: 500 })
+        : Response.json({ pending: true }, { status: 202 }),
+    );
+    await join();
+    expect(screen.getByText('Katılım kaydedilemedi.')).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });

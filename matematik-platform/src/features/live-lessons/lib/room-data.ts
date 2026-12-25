@@ -31,16 +31,6 @@ export type RoomDataMessage =
       fromIdentity: string;
     }
   | {
-      kind: 'join_request';
-      fromIdentity: string;
-      displayName: string;
-    }
-  | {
-      kind: 'join_approved';
-      targetIdentity: string;
-      fromIdentity: string;
-    }
-  | {
       kind: 'microphone_permission';
       targetIdentity: string;
       allowed: boolean;
@@ -131,18 +121,6 @@ function isRoomDataMessage(value: unknown): value is RoomDataMessage {
     const v = value as Record<string, unknown>;
     return (
       typeof v.forIdentity === 'string' && typeof v.fromIdentity === 'string'
-    );
-  }
-  if (k === 'join_request') {
-    const v = value as Record<string, unknown>;
-    return (
-      typeof v.fromIdentity === 'string' && typeof v.displayName === 'string'
-    );
-  }
-  if (k === 'join_approved') {
-    const v = value as Record<string, unknown>;
-    return (
-      typeof v.targetIdentity === 'string' && typeof v.fromIdentity === 'string'
     );
   }
   if (k === 'microphone_permission') {

@@ -18,104 +18,23 @@ type Props = {
   identity: string;
   displayName: string;
   lessonId: string;
-  requireStudentApproval: boolean;
-  onLessonUnlocked: () => void;
 };
 
-export function StudentEngagementBar({
-  identity,
-  lessonId,
-  requireStudentApproval,
-  onLessonUnlocked,
-}: Props) {
+export function StudentEngagementBar({ identity, lessonId }: Props) {
   const room = useRoomContext();
   const { isMicrophoneEnabled, localParticipant } = useLocalParticipant();
   const connectionState = useConnectionState(room);
-  const joinSentRef = useRef(false);
-  const skipApprovalUnlockRef = useRef(false);
   const [raised, setRaised] = useState(false);
   const [micAllowed, setMicAllowed] = useState(false);
   const [micBusy, setMicBusy] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
   const [micRequestSent, setMicRequestSent] = useState(false);
-  const [approvalResolved, setApprovalResolved] = useState(
-    !requireStudentApproval,
-  );
   const micAllowedRef = useRef(false);
   // Her izin kararında artar; karar değişmeden önce yola çıkmış sunucu
   // yanıtının yeni kararı ezmesini önler.
   const micDecisionRef = useRef(0);
   const micRestoredRef = useRef(false);
   const micMutedLiveRef = useRef(false);
-
-  const unlockAfterApproval = useCallback(() => {
-    setApprovalResolved(true);
-    onLessonUnlocked();
-  }, [onLessonUnlocked]);
-
-  const checkApprovalStatus = useCallback(async () => {
-    const response = await fetch(
-      `/api/live-lessons/${lessonId}/approval?identity=${encodeURIComponent(identity)}`,
-      { credentials: 'same-origin' },
-    );
-    if (!response.ok) return;
-    const payload = (await response.json().catch(() => null)) as {
-      approved?: boolean;
-    } | null;
-    if (payload?.approved) unlockAfterApproval();
-  }, [identity, lessonId, unlockAfterApproval]);
-
-  useEffect(() => {
-    if (requireStudentApproval) return;
-    if (skipApprovalUnlockRef.current) return;
-    skipApprovalUnlockRef.current = true;
-    unlockAfterApproval();
-  }, [requireStudentApproval, unlockAfterApproval]);
-
-  useEffect(() => {
-    if (!requireStudentApproval) return;
-    if (connectionState !== ConnectionState.Connected) return;
-    if (joinSentRef.current) return;
-    joinSentRef.current = true;
-    void room.localParticipant.publishData(
-      encodeRoomDataMessage({
-        kind: 'join_request',
-        fromIdentity: identity,
-        displayName: 'Öğrenci',
-      }),
-      { reliable: true },
-    );
-  }, [connectionState, identity, requireStudentApproval, room]);
-
-  useEffect(() => {
-    if (!requireStudentApproval) return;
-
-    const onData = (payload: Uint8Array, participant?: Participant) => {
-      const decoded = decodeDataPayload(payload);
-      if (!decoded || decoded.channel !== 'room') return;
-      const msg = decoded.message;
-      if (msg.kind !== 'join_approved') return;
-      if (msg.targetIdentity !== identity) return;
-      if (!participant || participant.isLocal) return;
-      if (msg.fromIdentity !== participant.identity) return;
-      if (!isTeacherIdentity(participant.identity)) return;
-      unlockAfterApproval();
-    };
-
-    room.on(RoomEvent.DataReceived, onData);
-    return () => {
-      room.off(RoomEvent.DataReceived, onData);
-    };
-  }, [identity, requireStudentApproval, room, unlockAfterApproval]);
-
-  useEffect(() => {
-    if (!requireStudentApproval || approvalResolved) return;
-    void checkApprovalStatus();
-    const interval = window.setInterval(() => {
-      void checkApprovalStatus();
-    }, 2000);
-    return () => window.clearInterval(interval);
-  }, [approvalResolved, checkApprovalStatus, requireStudentApproval]);
 
   const setStudentMicrophone = useCallback(
     async (enabled: boolean) => {
@@ -204,7 +123,6 @@ export function StudentEngagementBar({
   }, [applyMicPermission, connectionState, lessonId, micRequestSent]);
 
   useEffect(() => {
-    if (!requireStudentApproval) return;
     const onData = (payload: Uint8Array, participant?: Participant) => {
       const decoded = decodeDataPayload(payload);
       if (!decoded || decoded.channel !== 'room') return;
@@ -220,7 +138,7 @@ export function StudentEngagementBar({
     return () => {
       room.off(RoomEvent.DataReceived, onData);
     };
-  }, [identity, requireStudentApproval, room]);
+  }, [identity, room]);
 
   useEffect(() => {
     const onData = (payload: Uint8Array, participant?: Participant) => {

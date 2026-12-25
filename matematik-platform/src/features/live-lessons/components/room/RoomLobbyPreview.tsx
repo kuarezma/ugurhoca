@@ -26,9 +26,12 @@ type Props = {
   initialMicOn: boolean;
   lesson: LiveLesson;
   onCameraToggle: () => void;
+  onCancelWaiting: () => void;
   onJoin: () => void;
   onMicToggle: () => void;
   role: LiveLessonRole;
+  /** Öğrenci odaya alınmadı, öğretmenin onayını bekliyor. */
+  waitingApproval: boolean;
 };
 
 export function RoomLobbyPreview({
@@ -39,9 +42,11 @@ export function RoomLobbyPreview({
   initialMicOn,
   lesson,
   onCameraToggle,
+  onCancelWaiting,
   onJoin,
   onMicToggle,
   role,
+  waitingApproval,
 }: Props) {
   const [micLevel, setMicLevel] = useState(0);
   const [micTesting, setMicTesting] = useState(false);
@@ -54,10 +59,16 @@ export function RoomLobbyPreview({
   const startMicTest = useCallback(async () => {
     try {
       setMicTesting(true);
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: false,
+      });
       streamRef.current = stream;
 
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
       const ctx = new AudioCtx();
       audioContextRef.current = ctx;
 
@@ -159,12 +170,20 @@ export function RoomLobbyPreview({
             <span>•</span>
             <span className="flex items-center gap-1">
               <Users className="h-3.5 w-3.5 text-slate-400" />
-              <span>Oda: {' '}<strong className="font-mono text-slate-800 dark:text-slate-200">{lesson.room_id}</strong></span>
+              <span>
+                Oda:{' '}
+                <strong className="font-mono text-slate-800 dark:text-slate-200">
+                  {lesson.room_id}
+                </strong>
+              </span>
             </span>
           </div>
 
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Katılımcı: {' '}<strong className="text-slate-900 dark:text-white">{displayName}</strong>
+            Katılımcı:{' '}
+            <strong className="text-slate-900 dark:text-white">
+              {displayName}
+            </strong>
           </p>
         </div>
 
@@ -175,18 +194,27 @@ export function RoomLobbyPreview({
           </h3>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={onMicToggle}
-              className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
-                initialMicOn
-                  ? 'border-brand-primary/40 bg-brand-primary/20 text-tone-success-fg dark:text-brand-primary-soft'
-                  : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {initialMicOn ? (<Mic className="h-4 w-4" /> ): (<MicOff className="h-4 w-4" />)}
-              <span>{initialMicOn ? 'Mikrofon Açık' : 'Mikrofon Kapalı'}</span>
-            </button>
+            {/* Öğrencinin mikrofonunu derste öğretmen açar. */}
+            {isTeacher && (
+              <button
+                type="button"
+                onClick={onMicToggle}
+                className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
+                  initialMicOn
+                    ? 'border-brand-primary/40 bg-brand-primary/20 text-tone-success-fg dark:text-brand-primary-soft'
+                    : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {initialMicOn ? (
+                  <Mic className="h-4 w-4" />
+                ) : (
+                  <MicOff className="h-4 w-4" />
+                )}
+                <span>
+                  {initialMicOn ? 'Mikrofon Açık' : 'Mikrofon Kapalı'}
+                </span>
+              </button>
+            )}
 
             {isTeacher && (
               <button
@@ -198,7 +226,11 @@ export function RoomLobbyPreview({
                     : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {initialCameraOn ? (<Video className="h-4 w-4" /> ): (<VideoOff className="h-4 w-4" />)}
+                {initialCameraOn ? (
+                  <Video className="h-4 w-4" />
+                ) : (
+                  <VideoOff className="h-4 w-4" />
+                )}
                 <span>{initialCameraOn ? 'Kamera Açık' : 'Kamera Kapalı'}</span>
               </button>
             )}
@@ -209,7 +241,9 @@ export function RoomLobbyPreview({
               className="flex items-center gap-1.5 text-xs text-brand-ink hover:underline ml-auto"
             >
               <Volume2 className="h-3.5 w-3.5" />
-              <span>{micTesting ? 'Mikrofon Testini Durdur' : 'Mikrofonunu Test Et'}</span>
+              <span>
+                {micTesting ? 'Mikrofon Testini Durdur' : 'Mikrofonunu Test Et'}
+              </span>
             </button>
           </div>
 
@@ -243,7 +277,9 @@ export function RoomLobbyPreview({
                 {linkCopied ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-accent-success-ink dark:text-emerald-400" />
-                    <span className="text-emerald-700 dark:text-emerald-300">Kopyalandı</span>
+                    <span className="text-emerald-700 dark:text-emerald-300">
+                      Kopyalandı
+                    </span>
                   </>
                 ) : (
                   <>
@@ -254,7 +290,9 @@ export function RoomLobbyPreview({
               </button>
             </div>
             <p className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">
-              {typeof window !== 'undefined' ? `${window.location.origin}/canli-ders/d/${lesson.room_id}` : ''}
+              {typeof window !== 'undefined'
+                ? `${window.location.origin}/canli-ders/d/${lesson.room_id}`
+                : ''}
             </p>
           </div>
         )}
@@ -267,21 +305,43 @@ export function RoomLobbyPreview({
         )}
 
         {/* Ana Katıl Butonu */}
-        <button
-          type="button"
-          onClick={onJoin}
-          disabled={connecting}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-bold shadow-brand-primary/30 transition-all duration-200 active:scale-98 disabled:opacity-50 bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
-        >
-          {connecting ? (
-            <span>Odaya Bağlanılıyor...</span>
-          ) : (
-            <>
-              <Video className="h-5 w-5" />
-              <span>Derse Katıl ve Başla</span>
-            </>
-          )}
-        </button>
+        {waitingApproval ? (
+          <div className="space-y-3 rounded-2xl border border-border bg-card p-5 text-center">
+            <div role="status" className="space-y-2">
+              <Users className="mx-auto h-6 w-6 text-brand-ink" />
+              <p className="text-base font-bold text-foreground">
+                Öğretmen onayı bekleniyor
+              </p>
+              <p className="text-sm text-foreground/70">
+                Öğretmenin onaylayınca derse kendiliğinden gireceksin. Bu
+                sayfayı açık tut.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onCancelWaiting}
+              className="touch-target rounded-xl border border-border px-4 py-2 text-sm font-semibold hover:bg-foreground/5"
+            >
+              Vazgeç
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onJoin}
+            disabled={connecting}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-bold shadow-brand-primary/30 transition-all duration-200 active:scale-98 disabled:opacity-50 bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+          >
+            {connecting ? (
+              <span>Odaya Bağlanılıyor...</span>
+            ) : (
+              <>
+                <Video className="h-5 w-5" />
+                <span>Derse Katıl ve Başla</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

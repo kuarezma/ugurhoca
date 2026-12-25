@@ -14,13 +14,11 @@ import { useLiveQuiz } from '@/features/live-lessons/components/quiz/LiveQuizPro
 type LivePollStudentOverlayProps = {
   hidden?: boolean;
   isTeacher?: boolean;
-  interactionLocked?: boolean;
 };
 
 export function LivePollStudentOverlay({
   hidden = false,
   isTeacher = false,
-  interactionLocked = false,
 }: LivePollStudentOverlayProps) {
   const {
     answers,
@@ -132,9 +130,7 @@ export function LivePollStudentOverlay({
                   <button
                     key={opt + idx}
                     type="button"
-                    disabled={
-                      isTeacher || myChoice !== null || interactionLocked
-                    }
+                    disabled={isTeacher || myChoice !== null}
                     onClick={() =>
                       void sendAnswer(activeQuestion.questionId, idx)
                     }

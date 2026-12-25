@@ -19,7 +19,7 @@ type Props = {
   participantNames?: Record<string, string>;
   lessonId: string;
   teacherIdentity: string;
-  requireStudentApproval: boolean;
+  pendingIdentities: string[];
 };
 
 function displayLabel(p: { name?: string; identity: string }): string {
@@ -31,15 +31,14 @@ export function TeacherModerationPanel({
   participantNames = {},
   lessonId,
   teacherIdentity,
-  requireStudentApproval,
+  pendingIdentities,
 }: Props) {
   const room = useRoomContext();
   const remotes = useRemoteParticipants();
   const { localParticipant } = useLocalParticipant();
 
-  const [pendingJoins, setPendingJoins] = useState<
-    Record<string, { displayName: string }>
-  >({});
+  // Liste birkaç saniyede bir yenilenir; onaylanan öğrenci hemen düşsün.
+  const [approvedIdentities, setApprovedIdentities] = useState<string[]>([]);
   const [raisedHands, setRaisedHands] = useState<
     Record<string, { displayName: string }>
   >({});
@@ -73,16 +72,6 @@ export function TeacherModerationPanel({
       const msg = decoded.message;
       const sender = participant?.identity;
 
-      if (msg.kind === 'join_request') {
-        if (!requireStudentApproval) return;
-        if (!sender || sender !== msg.fromIdentity) return;
-        setPendingJoins((prev) => ({
-          ...prev,
-          [msg.fromIdentity]: { displayName: msg.displayName },
-        }));
-        return;
-      }
-
       if (msg.kind === 'raise_hand') {
         if (!sender || sender !== msg.fromIdentity) return;
         setRaisedHands((prev) => {
@@ -110,7 +99,7 @@ export function TeacherModerationPanel({
     return () => {
       room.off(RoomEvent.DataReceived, onData);
     };
-  }, [requireStudentApproval, room]);
+  }, [room]);
 
   const approveJoin = useCallback(
     async (targetIdentity: string) => {
@@ -128,18 +117,9 @@ export function TeacherModerationPanel({
         setError(payload?.error ?? 'Öğrenci onaylanamadı.');
         return;
       }
-      setPendingJoins((prev) => {
-        const next = { ...prev };
-        delete next[targetIdentity];
-        return next;
-      });
-      await publishRoom({
-        kind: 'join_approved',
-        targetIdentity,
-        fromIdentity: teacherIdentity,
-      });
+      setApprovedIdentities((prev) => [...prev, targetIdentity]);
     },
-    [lessonId, publishRoom, teacherIdentity],
+    [lessonId],
   );
 
   const lowerHand = useCallback(
@@ -274,8 +254,8 @@ export function TeacherModerationPanel({
   }, [localParticipant, remotes, participantNames]);
 
   const pendingEntries = useMemo(
-    () => Object.entries(pendingJoins),
-    [pendingJoins],
+    () => pendingIdentities.filter((id) => !approvedIdentities.includes(id)),
+    [approvedIdentities, pendingIdentities],
   );
   const raisedEntries = useMemo(
     () => Object.entries(raisedHands),
@@ -346,19 +326,19 @@ export function TeacherModerationPanel({
         ))}
       </ul>
 
-      {requireStudentApproval && pendingEntries.length > 0 && (
+      {pendingEntries.length > 0 && (
         <div className="border-t border-border pt-3">
           <p className="mb-2 text-xs font-medium text-foreground/70">
             Onay bekleyenler
           </p>
           <ul className="space-y-2">
-            {pendingEntries.map(([id, v]) => (
+            {pendingEntries.map((id) => (
               <li
                 key={id}
                 className="flex items-center justify-between gap-2 text-xs"
               >
                 <span className="min-w-0 truncate">
-                  {participantNames[id] || v.displayName}
+                  {participantNames[id] || 'Öğrenci'}
                 </span>
                 <button
                   type="button"

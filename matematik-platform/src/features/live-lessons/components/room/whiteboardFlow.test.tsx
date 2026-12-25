@@ -71,7 +71,7 @@ function Client({ identity }: { identity: string }) {
           {role === 'teacher' && (
             <TeacherModerationPanel
               lessonId="lesson"
-              requireStudentApproval={false}
+              pendingIdentities={[]}
               teacherIdentity={identity}
             />
           )}

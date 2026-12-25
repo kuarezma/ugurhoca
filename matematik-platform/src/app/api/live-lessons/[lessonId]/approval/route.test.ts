@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { NextResponse } from 'next/server';
 
 vi.mock('server-only', () => ({}));
 
@@ -8,35 +7,16 @@ const {
   mockIsLiveLessonAdmin,
   mockEnforceRateLimit,
   mockSupabaseFrom,
-  mockUpdateParticipant,
-} = vi.hoisted(() => {
-  const updateParticipantFn = vi.fn();
-  return {
-    mockRequireLiveLessonUser: vi.fn(),
-    mockIsLiveLessonAdmin: vi.fn(),
-    mockEnforceRateLimit: vi.fn(),
-    mockSupabaseFrom: vi.fn(),
-    mockUpdateParticipant: updateParticipantFn,
-  };
-});
-
-vi.mock('livekit-server-sdk', () => ({
-  RoomServiceClient: class {
-    updateParticipant = mockUpdateParticipant;
-  },
+} = vi.hoisted(() => ({
+  mockRequireLiveLessonUser: vi.fn(),
+  mockIsLiveLessonAdmin: vi.fn(),
+  mockEnforceRateLimit: vi.fn(),
+  mockSupabaseFrom: vi.fn(),
 }));
 
 vi.mock('@/features/live-lessons/server/liveLessons', () => ({
   requireLiveLessonUser: mockRequireLiveLessonUser,
   isLiveLessonAdmin: mockIsLiveLessonAdmin,
-}));
-
-vi.mock('@/features/live-lessons/lib/lesson-auth', () => ({
-  getLiveKitServiceHost: vi.fn(() => 'https://livekit.example.com'),
-}));
-
-vi.mock('@/features/live-lessons/lib/lesson-identity', () => ({
-  deriveLiveKitIdentity: vi.fn((role: string, id: string) => `${role}_${id}`),
 }));
 
 vi.mock('@/lib/rate-limit', () => ({
@@ -49,156 +29,12 @@ vi.mock('@/lib/supabase/server', () => ({
   })),
 }));
 
-vi.mock('@/lib/logger', () => ({
-  createLogger: () => ({
-    info: vi.fn(),
-    warn: vi.fn(),
-    error: vi.fn(),
-  }),
-}));
-
-import { GET, POST } from './route';
+import { POST } from './route';
 
 describe('/api/live-lessons/[lessonId]/approval', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockEnforceRateLimit.mockResolvedValue(null);
-  });
-
-  describe('GET', () => {
-    it('oturum açmamış kullanıcı için 401 döner', async () => {
-      mockRequireLiveLessonUser.mockResolvedValue({
-        ok: false,
-        response: NextResponse.json(
-          { error: 'Oturum açmanız gerekiyor.' },
-          { status: 401 },
-        ),
-      });
-
-      const context = { params: Promise.resolve({ lessonId: 'lesson-123' }) };
-      const response = await GET(
-        new Request(
-          'https://ugurhoca.com/api/live-lessons/lesson-123/approval',
-        ),
-        context,
-      );
-
-      expect(response.status).toBe(401);
-    });
-
-    it('rate limit aşıldığında 429 döner', async () => {
-      mockRequireLiveLessonUser.mockResolvedValue({
-        ok: true,
-        user: { id: 'stu-1', name: 'Ahmet', email: 'stu@example.com' },
-      });
-      mockEnforceRateLimit.mockResolvedValue(
-        NextResponse.json({ error: 'Çok fazla istek.' }, { status: 429 }),
-      );
-
-      const context = { params: Promise.resolve({ lessonId: 'lesson-123' }) };
-      const response = await GET(
-        new Request(
-          'https://ugurhoca.com/api/live-lessons/lesson-123/approval',
-        ),
-        context,
-      );
-
-      expect(response.status).toBe(429);
-    });
-
-    it('öğretmen sorguladığında doğrudan approved: true döner', async () => {
-      mockRequireLiveLessonUser.mockResolvedValue({
-        ok: true,
-        user: {
-          id: 'teacher-1',
-          name: 'Uğur Hoca',
-          email: 'admin@ugurhoca.com',
-        },
-      });
-      mockIsLiveLessonAdmin.mockReturnValue(true);
-
-      const context = { params: Promise.resolve({ lessonId: 'lesson-123' }) };
-      const response = await GET(
-        new Request(
-          'https://ugurhoca.com/api/live-lessons/lesson-123/approval',
-        ),
-        context,
-      );
-
-      expect(response.status).toBe(200);
-      const data = await response.json();
-      expect(data).toEqual({ approved: true });
-    });
-
-    it('öğrenci henüz onaylanmamışsa approved: false döner', async () => {
-      mockRequireLiveLessonUser.mockResolvedValue({
-        ok: true,
-        user: { id: 'stu-1', name: 'Ahmet', email: 'stu@example.com' },
-      });
-      mockIsLiveLessonAdmin.mockReturnValue(false);
-
-      mockSupabaseFrom.mockReturnValue({
-        select: vi.fn().mockReturnValue({
-          eq: vi.fn().mockReturnValue({
-            eq: vi.fn().mockReturnValue({
-              order: vi.fn().mockReturnValue({
-                limit: vi.fn().mockResolvedValue({
-                  data: [],
-                  error: null,
-                }),
-              }),
-            }),
-          }),
-        }),
-      });
-
-      const context = { params: Promise.resolve({ lessonId: 'lesson-123' }) };
-      const response = await GET(
-        new Request(
-          'https://ugurhoca.com/api/live-lessons/lesson-123/approval',
-        ),
-        context,
-      );
-
-      expect(response.status).toBe(200);
-      const data = await response.json();
-      expect(data).toEqual({ approved: false });
-    });
-
-    it('öğrenci onay olayı mevcutsa approved: true döner', async () => {
-      mockRequireLiveLessonUser.mockResolvedValue({
-        ok: true,
-        user: { id: 'stu-1', name: 'Ahmet', email: 'stu@example.com' },
-      });
-      mockIsLiveLessonAdmin.mockReturnValue(false);
-
-      mockSupabaseFrom.mockReturnValue({
-        select: vi.fn().mockReturnValue({
-          eq: vi.fn().mockReturnValue({
-            eq: vi.fn().mockReturnValue({
-              order: vi.fn().mockReturnValue({
-                limit: vi.fn().mockResolvedValue({
-                  data: [{ payload: { target_identity: 'student_stu-1' } }],
-                  error: null,
-                }),
-              }),
-            }),
-          }),
-        }),
-      });
-
-      const context = { params: Promise.resolve({ lessonId: 'lesson-123' }) };
-      const response = await GET(
-        new Request(
-          'https://ugurhoca.com/api/live-lessons/lesson-123/approval',
-        ),
-        context,
-      );
-
-      expect(response.status).toBe(200);
-      const data = await response.json();
-      expect(data).toEqual({ approved: true });
-    });
   });
 
   describe('POST', () => {
@@ -305,10 +141,7 @@ describe('/api/live-lessons/[lessonId]/approval', () => {
       expect(data.error).toBe('Öğrenci onayı kaydedilemedi.');
     });
 
-    it('öğretmen geçerli öğrenciyi onayladığında olayı kaydeder, LiveKit izinlerini yükseltir ve 200 döner', async () => {
-      process.env.LIVEKIT_API_KEY = 'test-key';
-      process.env.LIVEKIT_API_SECRET = 'test-secret';
-
+    it('öğretmen geçerli öğrenciyi onayladığında olayı kaydeder ve 200 döner', async () => {
       mockRequireLiveLessonUser.mockResolvedValue({
         ok: true,
         user: {
@@ -365,16 +198,6 @@ describe('/api/live-lessons/[lessonId]/approval', () => {
           payload: expect.objectContaining({
             target_identity: 'student_stu-99',
           }),
-        }),
-      );
-      expect(mockUpdateParticipant).toHaveBeenCalledWith(
-        'room-123',
-        'student_stu-99',
-        undefined,
-        expect.objectContaining({
-          canPublish: true,
-          canPublishData: true,
-          canSubscribe: true,
         }),
       );
     });

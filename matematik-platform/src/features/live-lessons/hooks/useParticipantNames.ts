@@ -2,10 +2,24 @@
 
 import { useEffect, useState } from 'react';
 
-export function useParticipantNames(lessonId: string, enabled: boolean) {
+type LessonParticipants = {
+  participantNames: Record<string, string>;
+  /** Derse girmek için öğretmen onayı bekleyen öğrenciler. */
+  pendingIdentities: string[];
+};
+
+const EMPTY: LessonParticipants = {
+  participantNames: {},
+  pendingIdentities: [],
+};
+
+export function useParticipantNames(
+  lessonId: string,
+  enabled: boolean,
+): LessonParticipants {
   const [names, setNames] = useState<{
     lessonId: string;
-    values: Record<string, string>;
+    values: LessonParticipants;
   } | null>(null);
   useEffect(() => {
     if (!enabled) return;
@@ -24,14 +38,14 @@ export function useParticipantNames(lessonId: string, enabled: boolean) {
         if (!response.ok) return;
         const payload = await response.json();
         if (!controller.signal.aborted)
-          setNames({ lessonId, values: payload.participantNames });
+          setNames({ lessonId, values: { ...EMPTY, ...payload } });
       } catch {
         // Bağlantı kesilirse mevcut adları koru; sonraki yenileme yeniden dener.
       } finally {
         if (!controller.signal.aborted)
           timer = window.setTimeout(() => {
             void refresh();
-          }, 5000);
+          }, 3000);
       }
     };
     void refresh();
@@ -40,5 +54,5 @@ export function useParticipantNames(lessonId: string, enabled: boolean) {
       window.clearTimeout(timer);
     };
   }, [enabled, lessonId]);
-  return enabled && names?.lessonId === lessonId ? names.values : {};
+  return enabled && names?.lessonId === lessonId ? names.values : EMPTY;
 }

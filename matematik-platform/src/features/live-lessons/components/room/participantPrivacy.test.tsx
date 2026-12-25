@@ -15,7 +15,6 @@ import { WhiteboardProvider } from './WhiteboardProvider';
 import { LiveQuizProvider } from '../quiz/LiveQuizProvider';
 import { QuizPanel } from '../quiz/QuizPanel';
 import { encodeQuizMessage } from '@/features/live-lessons/lib/quiz-messages';
-import { encodeRoomDataMessage } from '@/features/live-lessons/lib/room-data';
 
 const { room, participant, listeners } = vi.hoisted(() => {
   const listeners = new Map<string, Set<(...args: unknown[]) => void>>();
@@ -81,29 +80,18 @@ afterEach(() => {
 });
 
 describe('Canlı ders istemcisi ad gizliliği', () => {
-  it('katılma, el kaldırma ve mikrofon isteğinde gerçek ad yayınlamaz', async () => {
+  it('el kaldırma ve mikrofon isteğinde gerçek ad yayınlamaz', async () => {
     render(
       <StudentEngagementBar
         identity="student_a"
         displayName="Ada Gerçek"
         lessonId="lesson"
-        requireStudentApproval
-        onLessonUnlocked={vi.fn()}
       />,
-    );
-    await waitFor(() =>
-      expect(packets()).toContainEqual(
-        expect.objectContaining({
-          kind: 'join_request',
-          displayName: 'Öğrenci',
-        }),
-      ),
     );
     fireEvent.click(screen.getByRole('button', { name: 'El kaldır' }));
     fireEvent.click(screen.getByRole('button', { name: 'Mikrofon izni iste' }));
-    await waitFor(() => expect(packets()).toHaveLength(3));
+    await waitFor(() => expect(packets()).toHaveLength(2));
     expect(packets().map((p) => p.kind)).toEqual([
-      'join_request',
       'raise_hand',
       'microphone_request',
     ]);
@@ -175,19 +163,37 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
         <TeacherModerationPanel
           lessonId="lesson"
           teacherIdentity="teacher_1"
-          requireStudentApproval
+          pendingIdentities={['student_b']}
           participantNames={{ student_b: 'Bora Gerçek' }}
         />
       </WhiteboardProvider>,
     );
-    receive(
-      encodeRoomDataMessage({
-        kind: 'join_request',
-        fromIdentity: 'student_b',
-        displayName: 'Öğrenci',
-      }),
-      'student_b',
-    );
     expect(screen.getAllByText('Bora Gerçek')).toHaveLength(2);
+  });
+  it('onaylanan öğrenci bekleyenler listesinden hemen düşer', async () => {
+    render(
+      <WhiteboardProvider
+        {...{ role: 'teacher' as const }}
+        identity="teacher_1"
+        roomId="room-1"
+      >
+        <TeacherModerationPanel
+          lessonId="lesson"
+          teacherIdentity="teacher_1"
+          pendingIdentities={['student_c']}
+          participantNames={{ student_c: 'Can Gerçek' }}
+        />
+      </WhiteboardProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Onayla' }));
+    await waitFor(() =>
+      expect(screen.queryByText('Can Gerçek')).not.toBeInTheDocument(),
+    );
+    expect(fetch).toHaveBeenCalledWith(
+      '/api/live-lessons/lesson/approval',
+      expect.objectContaining({
+        body: JSON.stringify({ targetIdentity: 'student_c' }),
+      }),
+    );
   });
 });

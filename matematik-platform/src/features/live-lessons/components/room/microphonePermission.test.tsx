@@ -92,8 +92,6 @@ describe('öğrenci mikrofon izni', () => {
       displayName="Test"
       identity="student_a"
       lessonId="lesson-1"
-      onLessonUnlocked={() => {}}
-      requireStudentApproval={false}
     />
   );
 
@@ -282,7 +280,7 @@ describe('öğretmen mikrofon kararı', () => {
       >
         <TeacherModerationPanel
           lessonId="lesson-1"
-          requireStudentApproval={false}
+          pendingIdentities={[]}
           teacherIdentity="teacher_1"
         />
       </WhiteboardProvider>,
