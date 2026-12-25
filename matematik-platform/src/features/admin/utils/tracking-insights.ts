@@ -105,7 +105,8 @@ export const buildTrackingInsights = ({
 }: BuildTrackingInsightsInput): TrackingInsight[] => {
   const submissionsByStudent = new Map<string, Set<string>>();
   for (const submission of submissions) {
-    const set = submissionsByStudent.get(submission.student_id) ?? new Set<string>();
+    const set =
+      submissionsByStudent.get(submission.student_id) ?? new Set<string>();
     set.add(submission.assignment_id);
     submissionsByStudent.set(submission.student_id, set);
   }
@@ -191,12 +192,16 @@ export const buildTrackingInsights = ({
       ...submissions
         .filter((submission) => submission.student_id === student.id)
         .map((submission) => submission.submitted_at || null),
-      ...(eventsByStudent.get(student.id) ?? []).map((event) => event.created_at),
+      ...(eventsByStudent.get(student.id) ?? []).map(
+        (event) => event.created_at,
+      ),
     ].filter(Boolean) as string[];
     const lastActivityAt =
       candidateDates.sort(
         (left, right) => new Date(right).getTime() - new Date(left).getTime(),
-      )[0] || student.created_at || null;
+      )[0] ||
+      student.created_at ||
+      null;
     const inactiveDays = getDaysSince(lastActivityAt, now);
     const status = statusesByStudent.get(student.id) ?? null;
     const studentPlans = plansByStudent.get(student.id) ?? [];
@@ -254,8 +259,12 @@ export const buildTrackingDashboard = (insights: TrackingInsight[]) => {
   const activeToday = insights.filter(
     (insight) => insight.activityStatus === 'today',
   ).length;
-  const inactive = insights.filter((insight) => insight.inactiveDays >= 7).length;
-  const highRisk = insights.filter((insight) => insight.riskLevel === 'high').length;
+  const inactive = insights.filter(
+    (insight) => insight.inactiveDays >= 7,
+  ).length;
+  const highRisk = insights.filter(
+    (insight) => insight.riskLevel === 'high',
+  ).length;
   const unreadMessages = insights.reduce(
     (sum, insight) => sum + insight.unreadMessages,
     0,
