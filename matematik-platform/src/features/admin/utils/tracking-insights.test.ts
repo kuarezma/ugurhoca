@@ -12,6 +12,8 @@ import type {
 import {
   buildTrackingDashboard,
   buildTrackingInsights,
+  sortTrackingInsights,
+  type TrackingSortOption,
 } from '@/features/admin/utils/tracking-insights';
 
 const now = new Date('2026-04-30T12:00:00Z');
@@ -298,5 +300,106 @@ describe('buildTrackingInsights', () => {
       expect(result).toHaveLength(12);
       expect(result).not.toContain('Yeni Etiket');
     });
+  });
+});
+
+describe('sortTrackingInsights', () => {
+  const names = (
+    insights: ReturnType<typeof build>,
+    option: TrackingSortOption,
+  ) =>
+    sortTrackingInsights(insights, option).map(
+      (insight) => insight.student.name,
+    );
+
+  const insights = build({
+    notifications: [
+      notification('m1', 'ceren'),
+      notification('m2', 'ceren'),
+      notification('m3', 'bora'),
+    ],
+    quizResults: [
+      quizResult('q1', 'ayse', 8, '2026-04-29T10:00:00Z'),
+      quizResult('q2', 'bora', 5, '2026-04-20T10:00:00Z'),
+    ],
+    studySessions: [
+      session('s1', 'ayse', '2026-04-30', 100),
+      session('s2', 'bora', '2026-04-20', 30),
+      session('s3', 'ceren', '2026-04-28', 500),
+    ],
+    students: [
+      student('ceren', 'Ceren'),
+      student('bora', 'Bora'),
+      student('ayse', 'Ayşe'),
+    ],
+  });
+
+  it.each([
+    ['risk', ['Bora', 'Ayşe', 'Ceren']],
+    ['lastActivity', ['Ayşe', 'Ceren', 'Bora']],
+    ['inactiveDays', ['Bora', 'Ceren', 'Ayşe']],
+    ['unreadMessages', ['Ceren', 'Bora', 'Ayşe']],
+    ['weeklyTargetLag', ['Bora', 'Ayşe', 'Ceren']],
+    ['latestQuizPercent', ['Bora', 'Ayşe', 'Ceren']],
+  ] as const)('%s seçeneğine göre sıralar', (option, expected) => {
+    expect(names(insights, option)).toEqual(expected);
+  });
+
+  it('gelen listeyi değiştirmez', () => {
+    const before = [...insights];
+    sortTrackingInsights(insights, 'unreadMessages');
+    expect(insights).toEqual(before);
+  });
+
+  it('hiç etkinliği olmayanları kendi içinde ada göre dizer', () => {
+    const idle = build({
+      studySessions: [session('s1', 'aktif', '2026-04-30', 10)],
+      students: [
+        student('z', 'Zeynep'),
+        student('aktif', 'Mert'),
+        student('c', 'Çınar'),
+        student('d', 'Deniz'),
+      ],
+    });
+    expect(names(idle, 'lastActivity')).toEqual([
+      'Mert',
+      'Çınar',
+      'Deniz',
+      'Zeynep',
+    ]);
+    expect(names(idle, 'inactiveDays')).toEqual([
+      'Çınar',
+      'Deniz',
+      'Zeynep',
+      'Mert',
+    ]);
+  });
+
+  it('hedefini aşan öğrencileri aynı sırada sayar', () => {
+    const done = build({
+      studySessions: [
+        session('s1', 'z', '2026-04-28', 1200),
+        session('s2', 'a', '2026-04-28', 700),
+      ],
+      students: [student('z', 'Zeynep'), student('a', 'Ali')],
+    });
+    expect(names(done, 'weeklyTargetLag')).toEqual(['Ali', 'Zeynep']);
+  });
+
+  it('eşitlikte önce riske, sonra favoriye, sonra ada bakar', () => {
+    const tied = build({
+      adminStatuses: [
+        { labels: [], status: 'risk', student_id: 'riskli' },
+      ],
+      studySessions: ['ali', 'fav', 'riskli'].map((id) =>
+        session(id, id, '2026-04-30', 600),
+      ),
+      students: [
+        student('ali', 'Ali'),
+        { ...student('fav', 'Veli'), is_favorite: true },
+        student('riskli', 'Yusuf'),
+      ],
+    });
+    expect(names(tied, 'unreadMessages')).toEqual(['Yusuf', 'Veli', 'Ali']);
   });
 });

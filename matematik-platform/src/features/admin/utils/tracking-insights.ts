@@ -255,6 +255,53 @@ export const buildTrackingDashboard = (insights: TrackingInsight[]) => {
   return { activeToday, highRisk, inactive, unreadMessages };
 };
 
+export type TrackingSortOption =
+  | 'risk'
+  | 'lastActivity'
+  | 'inactiveDays'
+  | 'unreadMessages'
+  | 'weeklyTargetLag'
+  | 'latestQuizPercent';
+
+const RISK_ORDER = { high: 0, medium: 1, low: 2 };
+
+// Küçük değer listede önce gelir.
+const SORT_VALUES: Record<
+  TrackingSortOption,
+  (insight: TrackingInsight) => number
+> = {
+  risk: (insight) => RISK_ORDER[insight.riskLevel],
+  lastActivity: (insight) =>
+    insight.lastActivityAt
+      ? -new Date(insight.lastActivityAt).getTime()
+      : Number.POSITIVE_INFINITY,
+  inactiveDays: (insight) => -insight.inactiveDays,
+  unreadMessages: (insight) => -insight.unreadMessages,
+  weeklyTargetLag: (insight) => Math.min(insight.weeklyProgress, 100),
+  latestQuizPercent: (insight) =>
+    insight.latestQuizPercent ?? Number.POSITIVE_INFINITY,
+};
+
+// Sonsuz değerlerin farkı NaN olduğu için çıkarma yerine karşılaştırma yapılır.
+const compareNumbers = (left: number, right: number) =>
+  left === right ? 0 : left < right ? -1 : 1;
+
+export const sortTrackingInsights = (
+  insights: TrackingInsight[],
+  option: TrackingSortOption,
+): TrackingInsight[] =>
+  [...insights].sort(
+    (left, right) =>
+      compareNumbers(SORT_VALUES[option](left), SORT_VALUES[option](right)) ||
+      compareNumbers(SORT_VALUES.risk(left), SORT_VALUES.risk(right)) ||
+      Number(Boolean(right.student.is_favorite)) -
+        Number(Boolean(left.student.is_favorite)) ||
+      (left.student.name || '').localeCompare(
+        right.student.name || '',
+        'tr-TR',
+      ),
+  );
+
 export type FollowUpFilter = 'all' | 'overdue' | 'today' | 'upcoming' | 'any';
 
 export const matchesFollowUpFilter = (

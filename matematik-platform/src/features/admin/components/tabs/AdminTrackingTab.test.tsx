@@ -347,4 +347,57 @@ describe('K3.2 takip arayüzü', () => {
       ).toEqual(['0', '0', '%0', '0', '0 dk']);
     }
   });
+
+  it('seçilen sıralamayı filtre sıfırlansa da korur ve toplu plana aynı sırayı verir', () => {
+    const onBulkCreateWeeklyPlan = vi.fn();
+    const students = ['Ada', 'Ece'].map((name) => ({
+      ...baseProps.students[0],
+      id: name,
+      name,
+    }));
+    render(
+      <AdminTrackingTab
+        {...baseProps}
+        students={students}
+        onBulkCreateWeeklyPlan={onBulkCreateWeeklyPlan}
+        quizResults={[
+          ['Ada', 9],
+          ['Ece', 7],
+        ].map(([user, score]) => ({
+          id: `q-${user}`,
+          user_id: String(user),
+          score: Number(score),
+          total_questions: 10,
+          completed_at: new Date().toISOString(),
+        }))}
+      />,
+    );
+    const order = () =>
+      screen
+        .getAllByRole('article')
+        .map((card) => within(card).getByRole('heading').textContent);
+    const sort = screen.getByRole('combobox', { name: 'Sıralama' });
+    expect(sort).toHaveValue('risk');
+    expect(order()).toEqual(['Ada', 'Ece']);
+
+    fireEvent.change(sort, { target: { value: 'latestQuizPercent' } });
+    expect(order()).toEqual(['Ece', 'Ada']);
+    expect(
+      screen.queryByRole('button', { name: 'Filtreyi Sıfırla' }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Öğrenci ara' }), {
+      target: { value: 'a' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Filtreyi Sıfırla' }));
+    expect(sort).toHaveValue('latestQuizPercent');
+    expect(order()).toEqual(['Ece', 'Ada']);
+
+    fireEvent.click(screen.getByRole('button', { name: /Toplu Plan Ata/ }));
+    expect(
+      onBulkCreateWeeklyPlan.mock.calls[0][0].map(
+        (student: { name: string }) => student.name,
+      ),
+    ).toEqual(['Ece', 'Ada']);
+  });
 });
