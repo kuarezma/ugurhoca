@@ -54,6 +54,7 @@ export function RoomLobbyPreview({
   const audioContextRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
   // Mikrofon Testi
   const startMicTest = useCallback(async () => {
@@ -63,6 +64,11 @@ export function RoomLobbyPreview({
         audio: true,
         video: false,
       });
+      // Tarayıcı izni, öğrenci derse alındıktan sonra da onaylanabilir.
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
 
       const AudioCtx =
@@ -111,7 +117,9 @@ export function RoomLobbyPreview({
   }, []);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       stopMicTest();
     };
   }, [stopMicTest]);
@@ -134,6 +142,11 @@ export function RoomLobbyPreview({
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
           <Link
             href="/canli-ders"
+            onClick={(event) => {
+              if (!waitingApproval) return;
+              event.preventDefault();
+              onCancelWaiting();
+            }}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
           >
             <ArrowLeft className="h-4 w-4" />

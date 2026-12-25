@@ -239,6 +239,33 @@ describe('öğretmen onayı bekleyen öğrenci', () => {
     expect(calls('/api/livekit/token')).toHaveLength(asked);
   });
 
+  it('beklerken ders listesine dönen öğrenci bekleyenlerden düşer', async () => {
+    await join();
+    fireEvent.click(screen.getByRole('link', { name: /Ders Listesine Dön/ }));
+    await wait(0);
+    expect(calls('/leave')).toHaveLength(1);
+  });
+
+  it('mikrofon testi izni derse girdikten sonra verilirse mikrofonu kapatır', async () => {
+    let allow!: (stream: MediaStream) => void;
+    const stop = vi.fn();
+    vi.stubGlobal('navigator', {
+      mediaDevices: {
+        getUserMedia: () =>
+          new Promise<MediaStream>((resolve) => (allow = resolve)),
+      },
+    });
+    await join();
+    fireEvent.click(screen.getByRole('button', { name: /Mikrofonunu Test/ }));
+    access = { body: { persistToken: 'p', token: 't' }, status: 200 };
+    await wait(3000);
+    expect(screen.getByTestId('oda')).toBeInTheDocument();
+    await act(async () =>
+      allow({ getTracks: () => [{ stop }] } as unknown as MediaStream),
+    );
+    expect(stop).toHaveBeenCalled();
+  });
+
   it('katılım kaydı yazılamazsa beklemeye geçmez', async () => {
     vi.mocked(fetch).mockImplementation(async (url) =>
       String(url).includes('/join')
