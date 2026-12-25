@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import ContentsPage from '@/features/content/containers/ContentsPage';
-import {
-  CONTENT_PAGE_SIZE,
-  CONTENT_TYPE_MAPPING,
-} from '@/features/content/constants';
+import { CONTENT_PAGE_SIZE } from '@/features/content/constants';
 import {
   loadInitialContentDocuments,
   loadInitialWorksheetDocuments,
 } from '@/features/content/server';
 import { normalizeContentGrade } from '@/features/content/utils';
-import { isWorksheetType } from '@/features/content/worksheet-display';
+import {
+  isWorksheetType,
+  resolveContentTypeFromParams,
+} from '@/features/content/worksheet-display';
 import { buildWorksheetTopicPlan } from '@/features/content/worksheet-topic-plan';
 import { createPageMetadata } from '@/lib/site-metadata';
 
@@ -33,12 +33,12 @@ export default async function IceriklerPage({
   searchParams,
 }: IceriklerPageProps) {
   const resolvedSearchParams = (await searchParams) || {};
-  const rawType =
-    getSingleParam(resolvedSearchParams.type) ||
-    getSingleParam(resolvedSearchParams.category);
-  const initialType = rawType
-    ? CONTENT_TYPE_MAPPING[rawType] || rawType
-    : 'all';
+  const initialSearchParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(resolvedSearchParams)) {
+    const single = getSingleParam(value);
+    if (single !== undefined) initialSearchParams.set(key, single);
+  }
+  const initialType = resolveContentTypeFromParams(initialSearchParams);
   const rawGrade = getSingleParam(resolvedSearchParams.grade);
   const initialGrade = rawGrade ? normalizeContentGrade(rawGrade) : 'all';
 
@@ -47,12 +47,6 @@ export default async function IceriklerPage({
     worksheetBrowser && initialGrade !== 'all'
       ? await loadInitialWorksheetDocuments(initialGrade)
       : { count: 0, documents: [], isHydrated: false };
-  const initialSearchParams = new URLSearchParams();
-  for (const [key, value] of Object.entries(resolvedSearchParams)) {
-    const single = getSingleParam(value);
-    if (single !== undefined) initialSearchParams.set(key, single);
-  }
-
   const initialData = worksheetBrowser
     ? { count: 0, documents: [], isHydrated: false }
     : await loadInitialContentDocuments(

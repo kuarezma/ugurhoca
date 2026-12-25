@@ -1,4 +1,5 @@
 import { WORKSHEET_OUTCOME_CATALOG } from '@/features/content/worksheet-catalog';
+import { CONTENT_TYPE_MAPPING } from '@/features/content/constants';
 import type { ContentDocument, GradeValue } from '@/types';
 
 export const PRIMARY_CONTENT_GRADES = [5, 6, 7, 8] as const;
@@ -32,6 +33,21 @@ type WorksheetMetadata = {
 };
 
 export const isWorksheetType = (type?: string | null) => type === 'yaprak-test';
+
+/** Konu sırası olan sınıflar (5–8). */
+export const hasWorksheetTopicOrder = (grade?: string | null): boolean =>
+  PRIMARY_CONTENT_GRADES.some((option) => String(option) === grade);
+
+/** Adresteki filtrelerden içerik türü; yalnız sınıf seçiliyse konu bölümleri açılır. */
+export const resolveContentTypeFromParams = (
+  params: URLSearchParams,
+): string => {
+  const rawType = params.get('type') || params.get('category');
+  if (rawType) return CONTENT_TYPE_MAPPING[rawType] || rawType;
+  return hasWorksheetTopicOrder(params.get('grade')) && !params.get('q')?.trim()
+    ? 'yaprak-test'
+    : 'all';
+};
 
 export const normalizeWorksheetOutcome = (value?: string | null) =>
   value?.trim().replace(/\s+/g, ' ') || '';
