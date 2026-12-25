@@ -166,6 +166,9 @@ describe('WeekVisual', () => {
     return (ratio: number) => act(async () => report(ratio));
   };
 
+  const loadPicture = (alt: string) =>
+    act(async () => fireEvent.load(screen.getByAltText(alt)));
+
   afterEach(() => {
     vi.unstubAllGlobals();
     Reflect.deleteProperty(navigator, 'connection');
@@ -177,6 +180,9 @@ describe('WeekVisual', () => {
     const see = stubVisibility();
     const { rerender } = render(<WeekVisual scene="aci5" alt="Açı" />);
     await see(1);
+    expect(fetchMock).not.toHaveBeenCalled();
+    await loadPicture('Açı');
+    await see(1);
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
       ...animationRequest('aci5'),
     );
@@ -186,6 +192,7 @@ describe('WeekVisual', () => {
     );
 
     rerender(<WeekVisual scene="cizim5" alt="Çizim" />);
+    await loadPicture('Çizim');
     await see(1);
     expect(fetchMock).toHaveBeenLastCalledWith(...animationRequest('cizim5'));
   });
@@ -195,9 +202,23 @@ describe('WeekVisual', () => {
     stubMotion(false);
     const see = stubVisibility();
     render(<WeekVisual scene="aci5" alt="Açı" />);
+    await loadPicture('Açı');
     await see(0.1);
     expect(fetchMock).not.toHaveBeenCalled();
 
+    await see(1);
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('erken elle oynatılan animasyonu yükleme bitince yeniden başlatmaz', async () => {
+    const fetchMock = stubFetch();
+    stubMotion(false);
+    const see = stubVisibility();
+    render(<WeekVisual scene="aci5" alt="Açı" />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Oynat' }));
+    });
+    await loadPicture('Açı');
     await see(1);
     expect(fetchMock).toHaveBeenCalledOnce();
   });
@@ -212,6 +233,7 @@ describe('WeekVisual', () => {
     await act(async () => {
       render(<WeekVisual scene="aci5" alt="Açı" />);
     });
+    await loadPicture('Açı');
     expect(fetchMock).not.toHaveBeenCalled();
 
     await act(async () => {

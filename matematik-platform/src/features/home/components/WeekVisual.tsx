@@ -29,6 +29,8 @@ function prefersLessData(): boolean {
 export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
   const [animationUrl, setAnimationUrl] = useState<string | null>(null);
   const [hasPlayed, setHasPlayed] = useState(false);
+  const [loadedScene, setLoadedScene] = useState<string | null>(null);
+  const requestedScene = useRef<string | null>(null);
   const files = useRef(new Map<string, Blob>());
   const request = useRef(0);
   const timer = useRef<number | null>(null);
@@ -44,6 +46,7 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
   const play = useCallback(async () => {
     stop();
     if (prefersReducedMotion()) return;
+    requestedScene.current = scene;
     const current = request.current;
     try {
       let file = files.current.get(scene);
@@ -65,10 +68,18 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
 
   useEffect(() => {
     stop();
+    requestedScene.current = null;
+  }, [scene, stop]);
+
+  useEffect(() => {
     const element = root.current;
-    if (!element || prefersLessData()) return;
+    // Hareketli dosya, ilk sabit kare yüklenmeden ağda yarışmasın.
+    if (loadedScene !== scene || !element || prefersLessData()) return;
+    const autoPlay = () => {
+      if (requestedScene.current !== scene) void play();
+    };
     if (typeof IntersectionObserver === 'undefined') {
-      void play();
+      autoPlay();
       return;
     }
     // Oturum beklenirken gizli ya da ekran dışında kalan görsel boşa oynamasın.
@@ -76,13 +87,13 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
       (entries) => {
         if (!entries.some((entry) => entry.intersectionRatio >= 0.5)) return;
         observer.disconnect();
-        void play();
+        autoPlay();
       },
       { threshold: 0.5 },
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [scene, play, stop]);
+  }, [loadedScene, scene, play]);
 
   useEffect(() => stop, [stop]);
 
@@ -98,12 +109,15 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
     >
       <div className="relative aspect-[5/4]">
         <Image
+          key={scene}
           src={imageSrc(scene)}
           alt={alt}
           width={1200}
           height={960}
           sizes="(min-width: 1024px) 520px, (min-width: 640px) 420px, 272px"
-          priority
+          preload
+          fetchPriority="high"
+          onLoad={() => setLoadedScene(scene)}
           onClick={() => void play()}
           // Geçiş yalnız kaybolurken: bitişte sabit kare anında geri gelir.
           className={`size-full cursor-pointer object-contain ${
