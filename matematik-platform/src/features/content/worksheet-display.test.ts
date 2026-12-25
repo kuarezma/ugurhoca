@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { resolveContentTypeFromParams } from './worksheet-display';
+import {
+  isWorksheetTopicSearch,
+  resolveContentTypeFromParams,
+} from './worksheet-display';
 
 describe('resolveContentTypeFromParams', () => {
   it.each([
@@ -18,5 +21,18 @@ describe('resolveContentTypeFromParams', () => {
     expect(resolveContentTypeFromParams(new URLSearchParams(query))).toBe(
       expected,
     );
+  });
+});
+
+describe('isWorksheetTopicSearch', () => {
+  it.each([
+    ['', false],
+    ['8', false],
+    ['8 sınıf', false],
+    ['8.sınıf', false],
+    ['mezun', false],
+    ['kesir', true],
+  ])('"%s" konu araması mı: %s', (search, expected) => {
+    expect(isWorksheetTopicSearch(search)).toBe(expected);
   });
 });

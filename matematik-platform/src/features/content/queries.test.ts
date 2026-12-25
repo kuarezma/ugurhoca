@@ -21,14 +21,17 @@ describe('content queries', () => {
   });
 
   it.each([
-    ['a,b', '(title.ilike."%a,b%",description.ilike."%a,b%")'],
+    [
+      'a,b',
+      '(title.ilike."%a,b%",description.ilike."%a,b%",learning_outcome.ilike."%a,b%")',
+    ],
     [
       'Kesirler (1, 2)',
-      '(title.ilike."%Kesirler (1, 2)%",description.ilike."%Kesirler (1, 2)%")',
+      '(title.ilike."%Kesirler (1, 2)%",description.ilike."%Kesirler (1, 2)%",learning_outcome.ilike."%Kesirler (1, 2)%")',
     ],
     [
       '"kesir" \\ oran',
-      '(title.ilike."%\\"kesir\\" \\\\ oran%",description.ilike."%\\"kesir\\" \\\\ oran%")',
+      '(title.ilike."%\\"kesir\\" \\\\ oran%",description.ilike."%\\"kesir\\" \\\\ oran%",learning_outcome.ilike."%\\"kesir\\" \\\\ oran%")',
     ],
   ])(
     'özel karakterli aramayı tek filtre değeri olarak gönderir: %s',

@@ -778,6 +778,9 @@ describe('ContentsPage static feed and client filters', () => {
 
     it('sınıf kartlarını gösterir ve bütün içerikleri yüklemez', async () => {
       await openBare();
+      expect(
+        screen.getByText('Sınıfını seç ya da bütün testlerde konu ara'),
+      ).toBeInTheDocument();
       expect(loadContentDocuments).not.toHaveBeenCalled();
     });
 
@@ -836,6 +839,50 @@ describe('ContentsPage static feed and client filters', () => {
       expect(
         screen.getByPlaceholderText('Test veya içerik ara...'),
       ).toHaveValue('kesir');
+    });
+
+    it('sınıf adı aranıp karta basılınca arama temizlenir', async () => {
+      await openBare();
+      search('8. Sınıf');
+      fireEvent.click(screen.getByRole('button', { name: '8. Sınıf' }));
+      expect(
+        screen.getByPlaceholderText('Test veya içerik ara...'),
+      ).toHaveValue('');
+    });
+
+    it('silinen aramanın geç gelen hatası kartlarda görünmez', async () => {
+      let failSearch: (error: Error) => void = () => undefined;
+      vi.mocked(loadContentDocuments).mockImplementation(
+        () =>
+          new Promise((_resolve, reject) => {
+            failSearch = reject;
+          }),
+      );
+      await openBare();
+      search('kesir');
+      await waitFor(() => expect(loadContentDocuments).toHaveBeenCalled());
+      search('');
+      await act(async () => failSearch(new Error('Timeout')));
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('arama silinince kartlarda önceki arama hatası kalmaz', async () => {
+      vi.mocked(loadContentDocuments).mockRejectedValue(new Error('Timeout'));
+      await openBare();
+      search('kesir');
+      await screen.findByRole('alert');
+      search('');
+      await waitFor(() =>
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument(),
+      );
+    });
+
+    it('açıkça seçilen "Tüm Türler" sınıf seçilince korunur', async () => {
+      await openBare();
+      fireEvent.click(screen.getByRole('button', { name: 'Tüm Türler' }));
+      fireEvent.click(await screen.findByRole('button', { name: '6. Sınıf' }));
+      expect(window.location.search).toBe('?type=all&grade=6');
+      expect(loadWorksheetDocumentsByGrade).not.toHaveBeenCalled();
     });
 
     it('"Tüm Türler" seçimi adrese yazılır ve bütün içerikler açık kalır', async () => {

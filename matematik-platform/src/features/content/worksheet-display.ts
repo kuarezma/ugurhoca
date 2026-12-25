@@ -47,9 +47,10 @@ export const matchesWorksheetGradeLabel = (
   grade: GradeValue,
   search: string,
 ): boolean =>
+  // "8. Sınıf", "8.sınıf" ve "8 sınıf" aynı sayılır.
   matchesContentSearchText(
-    grade === 'Mezun' ? 'Mezun' : `${grade}. Sınıf`,
-    search,
+    grade === 'Mezun' ? 'Mezun' : `${grade} Sınıf`,
+    search.replace(/\./g, ' '),
   );
 
 /** Sınıf seçilmeden yazılan konu araması bütün yaprak testlerde yapılır. */

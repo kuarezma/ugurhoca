@@ -201,6 +201,9 @@ function ContentsPageInner({
   // Konu araması sonuçları genel liste görünümünde, bütün sınıflardan gelir.
   const showsWorksheetHierarchy = isWorksheetBrowser && !isWorksheetSearch;
   const feedGrade = isWorksheetSearch ? 'all' : selectedGrade;
+  useEffect(() => {
+    if (!isWorksheetSearch) setContentLoadError(null);
+  }, [isWorksheetSearch]);
 
   const {
     ensureWorksheetOutcomeCatalog,
@@ -400,6 +403,8 @@ function ContentsPageInner({
             nextGrade === 'Mezun'
               ? 'Mezun'
               : (Number(nextGrade) as WorksheetGradeSelection);
+          // Sınıf adı araması kartı bulmak içindi; testleri süzmesin.
+          if (!isWorksheetTopicSearch(searchTerm)) setSearchTerm('');
           updateWorksheetBrowserUrl(parsedGrade);
           void loadWorksheetGradeDocuments(parsedGrade);
         }
@@ -409,7 +414,8 @@ function ContentsPageInner({
       const url = new URL(window.location.href);
       const isTopicGrade =
         selectedType === 'all' && hasWorksheetTopicOrder(nextGrade);
-      if (isTopicGrade && !searchTerm.trim()) {
+      const choseAllTypes = url.searchParams.get('type') === 'all';
+      if (isTopicGrade && !choseAllTypes && !searchTerm.trim()) {
         const parsedGrade = Number(nextGrade);
         url.searchParams.set('type', 'yaprak-test');
         url.searchParams.set('grade', nextGrade);

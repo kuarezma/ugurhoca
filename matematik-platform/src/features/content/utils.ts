@@ -161,7 +161,9 @@ export const getContentPageDescription = (
   }
 
   if (selectedGrade === 'all') {
-    return 'Seçili kategoride, tüm sınıflardaki içerikler';
+    return selectedType === 'yaprak-test'
+      ? 'Sınıfını seç ya da bütün testlerde konu ara'
+      : 'Seçili kategoride, tüm sınıflardaki içerikler';
   }
 
   return selectedGrade === 'Mezun'
