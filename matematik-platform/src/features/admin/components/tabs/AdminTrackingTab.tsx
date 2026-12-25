@@ -20,6 +20,8 @@ import {
   matchesFollowUpFilter,
   buildTrackingDashboard,
   buildTrackingInsights,
+  sortTrackingInsights,
+  type TrackingSortOption,
 } from '@/features/admin/utils/tracking-insights';
 import type {
   AdminAssignment,
@@ -95,6 +97,7 @@ export default function AdminTrackingTab({
   const [followUpFilter, setFollowUpFilter] = useState<
     Exclude<FollowUpFilter, 'any'> | 'scheduled'
   >('all');
+  const [sortOption, setSortOption] = useState<TrackingSortOption>('risk');
   const hasActiveFilters = Boolean(
     searchQuery ||
     labelFilter ||
@@ -166,57 +169,41 @@ export default function AdminTrackingTab({
     const normalizedQuery = searchQuery.trim().toLocaleLowerCase('tr-TR');
     const normalizedLabel = labelFilter.trim().toLocaleLowerCase('tr-TR');
 
-    return insights
-      .filter((insight) => {
-        const matchesSearch =
-          !normalizedQuery ||
-          (insight.student.name || '')
-            .toLocaleLowerCase('tr-TR')
-            .includes(normalizedQuery);
-        const matchesRisk =
-          riskFilter === 'all' || insight.riskLevel === riskFilter;
-        const matchesActivity =
-          activityFilter === 'all' || insight.activityStatus === activityFilter;
-        const matchesGrade =
-          gradeFilter === 'all' ||
-          String(insight.student.grade) === gradeFilter;
-        const matchesFavorite =
-          favoriteFilter === 'all' || Boolean(insight.student.is_favorite);
-        const matchesLabel =
-          !normalizedLabel ||
-          (insight.status?.labels || []).some((label) =>
-            label.toLocaleLowerCase('tr-TR').includes(normalizedLabel),
-          );
-
-        return (
-          matchesFollowUpFilter(
-            insight,
-            followUpFilter === 'scheduled' ? 'any' : followUpFilter,
-          ) &&
-          matchesSearch &&
-          matchesRisk &&
-          matchesActivity &&
-          matchesGrade &&
-          matchesFavorite &&
-          matchesLabel
+    const visibleInsights = insights.filter((insight) => {
+      const matchesSearch =
+        !normalizedQuery ||
+        (insight.student.name || '')
+          .toLocaleLowerCase('tr-TR')
+          .includes(normalizedQuery);
+      const matchesRisk =
+        riskFilter === 'all' || insight.riskLevel === riskFilter;
+      const matchesActivity =
+        activityFilter === 'all' || insight.activityStatus === activityFilter;
+      const matchesGrade =
+        gradeFilter === 'all' || String(insight.student.grade) === gradeFilter;
+      const matchesFavorite =
+        favoriteFilter === 'all' || Boolean(insight.student.is_favorite);
+      const matchesLabel =
+        !normalizedLabel ||
+        (insight.status?.labels || []).some((label) =>
+          label.toLocaleLowerCase('tr-TR').includes(normalizedLabel),
         );
-      })
-      .sort((left, right) => {
-        const riskOrder = { high: 0, medium: 1, low: 2 };
-        const riskDelta =
-          riskOrder[left.riskLevel] - riskOrder[right.riskLevel];
-        if (riskDelta !== 0) return riskDelta;
 
-        const favoriteDelta =
-          Number(Boolean(right.student.is_favorite)) -
-          Number(Boolean(left.student.is_favorite));
-        if (favoriteDelta !== 0) return favoriteDelta;
+      return (
+        matchesFollowUpFilter(
+          insight,
+          followUpFilter === 'scheduled' ? 'any' : followUpFilter,
+        ) &&
+        matchesSearch &&
+        matchesRisk &&
+        matchesActivity &&
+        matchesGrade &&
+        matchesFavorite &&
+        matchesLabel
+      );
+    });
 
-        return (left.student.name || '').localeCompare(
-          right.student.name || '',
-          'tr-TR',
-        );
-      });
+    return sortTrackingInsights(visibleInsights, sortOption);
   }, [
     followUpFilter,
     activityFilter,
@@ -226,6 +213,7 @@ export default function AdminTrackingTab({
     labelFilter,
     riskFilter,
     searchQuery,
+    sortOption,
   ]);
 
   const dashboard = useMemo(() => buildTrackingDashboard(insights), [insights]);
@@ -438,9 +426,21 @@ export default function AdminTrackingTab({
               value={labelFilter}
               onChange={(event) => setLabelFilter(event.target.value)}
               placeholder="Etiket"
-              className="w-full rounded-xl border border-border-default bg-surface-2 py-2.5 pl-10 pr-3 text-sm text-primary placeholder:text-tertiary outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 lg:w-36"
+              className="w-full rounded-xl border border-border-default bg-surface-2 py-2.5 pl-10 pr-3 text-sm text-primary placeholder:text-tertiary outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
             />
           </label>
+          <Select
+            aria-label="Sıralama"
+            value={sortOption}
+            onChange={(value) => setSortOption(value as TrackingSortOption)}
+          >
+            <option value="risk">Sırala: Risk önceliği</option>
+            <option value="lastActivity">Sırala: En son aktif olan</option>
+            <option value="inactiveDays">Sırala: En uzun süredir pasif</option>
+            <option value="unreadMessages">Sırala: Okunmamış mesaj</option>
+            <option value="weeklyTargetLag">Sırala: Hedefin gerisinde</option>
+            <option value="latestQuizPercent">Sırala: En düşük son test</option>
+          </Select>
         </div>
         {hasActiveFilters && (
           <button

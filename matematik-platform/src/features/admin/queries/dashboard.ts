@@ -145,6 +145,7 @@ export const loadAdminDashboardData = async (
     supabase
       .from('study_goals')
       .select('user_id, target_duration, week_start')
+      .order('week_start', { ascending: false })
       .limit(ADMIN_USERS_QUERY_LIMIT),
     supabase
       .from('student_admin_statuses')

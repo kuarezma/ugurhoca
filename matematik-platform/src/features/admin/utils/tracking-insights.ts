@@ -1,4 +1,6 @@
 import { parseSupportPayload } from '@/features/messages/supportChatUtils';
+import { resolveCurrentGoal } from '@/features/progress/utils';
+import { toLocalDateKey } from '@/lib/localDate';
 import type {
   AdminAssignment,
   AdminNotification,
@@ -103,7 +105,8 @@ export const buildTrackingInsights = ({
 }: BuildTrackingInsightsInput): TrackingInsight[] => {
   const submissionsByStudent = new Map<string, Set<string>>();
   for (const submission of submissions) {
-    const set = submissionsByStudent.get(submission.student_id) ?? new Set<string>();
+    const set =
+      submissionsByStudent.get(submission.student_id) ?? new Set<string>();
     set.add(submission.assignment_id);
     submissionsByStudent.set(submission.student_id, set);
   }
@@ -129,7 +132,12 @@ export const buildTrackingInsights = ({
     eventsByStudent.set(event.user_id, rows);
   }
 
-  const goalsByStudent = new Map(studyGoals.map((goal) => [goal.user_id, goal]));
+  const goalsByStudent = new Map<string, AdminStudyGoalRow[]>();
+  for (const goal of studyGoals) {
+    const rows = goalsByStudent.get(goal.user_id) ?? [];
+    rows.push(goal);
+    goalsByStudent.set(goal.user_id, rows);
+  }
   const statusesByStudent = new Map(
     adminStatuses.map((status) => [status.student_id, status]),
   );
@@ -171,7 +179,9 @@ export const buildTrackingInsights = ({
     const weeklyMinutes = studentSessions
       .filter((session) => new Date(session.date) >= weekStart)
       .reduce((sum, session) => sum + (session.duration || 0), 0);
-    const targetMinutes = goalsByStudent.get(student.id)?.target_duration ?? 600;
+    const targetMinutes =
+      resolveCurrentGoal(goalsByStudent.get(student.id), now).target_duration ??
+      600;
     const weeklyProgress = Math.round(
       (weeklyMinutes / Math.max(targetMinutes, 1)) * 100,
     );
@@ -182,17 +192,21 @@ export const buildTrackingInsights = ({
       ...submissions
         .filter((submission) => submission.student_id === student.id)
         .map((submission) => submission.submitted_at || null),
-      ...(eventsByStudent.get(student.id) ?? []).map((event) => event.created_at),
+      ...(eventsByStudent.get(student.id) ?? []).map(
+        (event) => event.created_at,
+      ),
     ].filter(Boolean) as string[];
     const lastActivityAt =
       candidateDates.sort(
         (left, right) => new Date(right).getTime() - new Date(left).getTime(),
-      )[0] || student.created_at || null;
+      )[0] ||
+      student.created_at ||
+      null;
     const inactiveDays = getDaysSince(lastActivityAt, now);
     const status = statusesByStudent.get(student.id) ?? null;
     const studentPlans = plansByStudent.get(student.id) ?? [];
     const currentWeekPlan = studentPlans.find(
-      (plan) => plan.week_start === weekStart.toISOString().slice(0, 10),
+      (plan) => plan.week_start === toLocalDateKey(weekStart),
     );
 
     const riskReasons: string[] = [];
@@ -245,8 +259,12 @@ export const buildTrackingDashboard = (insights: TrackingInsight[]) => {
   const activeToday = insights.filter(
     (insight) => insight.activityStatus === 'today',
   ).length;
-  const inactive = insights.filter((insight) => insight.inactiveDays >= 7).length;
-  const highRisk = insights.filter((insight) => insight.riskLevel === 'high').length;
+  const inactive = insights.filter(
+    (insight) => insight.inactiveDays >= 7,
+  ).length;
+  const highRisk = insights.filter(
+    (insight) => insight.riskLevel === 'high',
+  ).length;
   const unreadMessages = insights.reduce(
     (sum, insight) => sum + insight.unreadMessages,
     0,
@@ -254,6 +272,54 @@ export const buildTrackingDashboard = (insights: TrackingInsight[]) => {
 
   return { activeToday, highRisk, inactive, unreadMessages };
 };
+
+export type TrackingSortOption =
+  | 'risk'
+  | 'lastActivity'
+  | 'inactiveDays'
+  | 'unreadMessages'
+  | 'weeklyTargetLag'
+  | 'latestQuizPercent';
+
+const RISK_ORDER = { high: 0, medium: 1, low: 2 };
+
+// Küçük değer listede önce gelir.
+const SORT_VALUES: Record<
+  TrackingSortOption,
+  (insight: TrackingInsight) => number
+> = {
+  risk: (insight) => RISK_ORDER[insight.riskLevel],
+  lastActivity: (insight) =>
+    insight.lastActivityAt
+      ? -new Date(insight.lastActivityAt).getTime()
+      : Number.POSITIVE_INFINITY,
+  inactiveDays: (insight) => -insight.inactiveDays,
+  unreadMessages: (insight) => -insight.unreadMessages,
+  weeklyTargetLag: (insight) =>
+    Math.min(insight.weeklyMinutes / Math.max(insight.targetMinutes, 1), 1),
+  latestQuizPercent: (insight) =>
+    insight.latestQuizPercent ?? Number.POSITIVE_INFINITY,
+};
+
+// Sonsuz değerlerin farkı NaN olduğu için çıkarma yerine karşılaştırma yapılır.
+const compareNumbers = (left: number, right: number) =>
+  left === right ? 0 : left < right ? -1 : 1;
+
+export const sortTrackingInsights = (
+  insights: TrackingInsight[],
+  option: TrackingSortOption,
+): TrackingInsight[] =>
+  [...insights].sort(
+    (left, right) =>
+      compareNumbers(SORT_VALUES[option](left), SORT_VALUES[option](right)) ||
+      compareNumbers(SORT_VALUES.risk(left), SORT_VALUES.risk(right)) ||
+      Number(Boolean(right.student.is_favorite)) -
+        Number(Boolean(left.student.is_favorite)) ||
+      (left.student.name || '').localeCompare(
+        right.student.name || '',
+        'tr-TR',
+      ),
+  );
 
 export type FollowUpFilter = 'all' | 'overdue' | 'today' | 'upcoming' | 'any';
 

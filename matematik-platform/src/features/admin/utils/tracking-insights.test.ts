@@ -12,6 +12,8 @@ import type {
 import {
   buildTrackingDashboard,
   buildTrackingInsights,
+  sortTrackingInsights,
+  type TrackingSortOption,
 } from '@/features/admin/utils/tracking-insights';
 
 const now = new Date('2026-04-30T12:00:00Z');
@@ -82,17 +84,19 @@ const notification = (
   user_id: 'admin-1',
 });
 
-const build = (overrides: {
-  adminStatuses?: StudentAdminStatus[];
-  assignments?: AdminAssignment[];
-  notifications?: AdminNotification[];
-  quizResults?: AdminQuizResultRow[];
-  studyGoals?: AdminStudyGoalRow[];
-  studySessions?: AdminStudySessionRow[];
-  students?: AdminUser[];
-  submissions?: AdminSubmission[];
-  weeklyPlans?: StudentWeeklyPlan[];
-} = {}) =>
+const build = (
+  overrides: {
+    adminStatuses?: StudentAdminStatus[];
+    assignments?: AdminAssignment[];
+    notifications?: AdminNotification[];
+    quizResults?: AdminQuizResultRow[];
+    studyGoals?: AdminStudyGoalRow[];
+    studySessions?: AdminStudySessionRow[];
+    students?: AdminUser[];
+    submissions?: AdminSubmission[];
+    weeklyPlans?: StudentWeeklyPlan[];
+  } = {},
+) =>
   buildTrackingInsights({
     activityEvents: [],
     adminStatuses: overrides.adminStatuses ?? [],
@@ -114,7 +118,9 @@ describe('buildTrackingInsights', () => {
     const [insight] = build({
       assignments: [assignment('assignment-1', '2026-04-20T12:00:00Z')],
       notifications: [notification('message-1', 'student-1')],
-      quizResults: [quizResult('result-1', 'student-1', 4, '2026-04-10T10:00:00Z')],
+      quizResults: [
+        quizResult('result-1', 'student-1', 4, '2026-04-10T10:00:00Z'),
+      ],
       studyGoals: [
         {
           target_duration: 600,
@@ -231,10 +237,30 @@ describe('buildTrackingInsights', () => {
       // now: 2026-04-30T12:00:00Z, todayStart: 2026-04-30T00:00:00Z
       const insights = build({
         adminStatuses: [
-          { student_id: 's-overdue', status: 'watch', follow_up_at: '2026-04-29T10:00:00Z', labels: [] },
-          { student_id: 's-today', status: 'contact_needed', follow_up_at: '2026-04-30T15:00:00Z', labels: [] },
-          { student_id: 's-upcoming', status: 'watch', follow_up_at: '2026-05-02T10:00:00Z', labels: [] },
-          { student_id: 's-none', status: 'normal', follow_up_at: null, labels: [] },
+          {
+            student_id: 's-overdue',
+            status: 'watch',
+            follow_up_at: '2026-04-29T10:00:00Z',
+            labels: [],
+          },
+          {
+            student_id: 's-today',
+            status: 'contact_needed',
+            follow_up_at: '2026-04-30T15:00:00Z',
+            labels: [],
+          },
+          {
+            student_id: 's-upcoming',
+            status: 'watch',
+            follow_up_at: '2026-05-02T10:00:00Z',
+            labels: [],
+          },
+          {
+            student_id: 's-none',
+            status: 'normal',
+            follow_up_at: null,
+            labels: [],
+          },
         ],
         students: [
           student('s-overdue', 'Gecikmiş Öğrenci'),
@@ -244,9 +270,13 @@ describe('buildTrackingInsights', () => {
         ],
       });
 
-      const overdueInsight = insights.find((i) => i.student.id === 's-overdue')!;
+      const overdueInsight = insights.find(
+        (i) => i.student.id === 's-overdue',
+      )!;
       const todayInsight = insights.find((i) => i.student.id === 's-today')!;
-      const upcomingInsight = insights.find((i) => i.student.id === 's-upcoming')!;
+      const upcomingInsight = insights.find(
+        (i) => i.student.id === 's-upcoming',
+      )!;
       const noneInsight = insights.find((i) => i.student.id === 's-none')!;
 
       expect(overdueInsight.followUpStatus).toBe('overdue');
@@ -256,10 +286,15 @@ describe('buildTrackingInsights', () => {
     });
 
     it('filters insights based on FollowUpFilter criteria', async () => {
-      const { matchesFollowUpFilter } = await import('@/features/admin/utils/tracking-insights');
+      const { matchesFollowUpFilter } =
+        await import('@/features/admin/utils/tracking-insights');
 
-      const mockInsight = (followUpStatus: 'overdue' | 'today' | 'upcoming' | 'none') =>
-        ({ followUpStatus }) as ReturnType<typeof buildTrackingInsights>[number];
+      const mockInsight = (
+        followUpStatus: 'overdue' | 'today' | 'upcoming' | 'none',
+      ) =>
+        ({ followUpStatus }) as ReturnType<
+          typeof buildTrackingInsights
+        >[number];
 
       const overdue = mockInsight('overdue');
       const today = mockInsight('today');
@@ -286,17 +321,158 @@ describe('buildTrackingInsights', () => {
 
   describe('appendUniqueStudentLabel', () => {
     it('appends trimmed new label without duplicates case-insensitively and respects 12 limit', async () => {
-      const { appendUniqueStudentLabel } = await import('@/features/admin/utils/tracking-insights');
+      const { appendUniqueStudentLabel } =
+        await import('@/features/admin/utils/tracking-insights');
 
-      expect(appendUniqueStudentLabel(['LGS', 'Deneme'], 'Ödev')).toEqual(['LGS', 'Deneme', 'Ödev']);
-      expect(appendUniqueStudentLabel(['LGS', 'Deneme'], ' lgs ')).toEqual(['LGS', 'Deneme']);
+      expect(appendUniqueStudentLabel(['LGS', 'Deneme'], 'Ödev')).toEqual([
+        'LGS',
+        'Deneme',
+        'Ödev',
+      ]);
+      expect(appendUniqueStudentLabel(['LGS', 'Deneme'], ' lgs ')).toEqual([
+        'LGS',
+        'Deneme',
+      ]);
       expect(appendUniqueStudentLabel(['LGS'], '   ')).toEqual(['LGS']);
       expect(appendUniqueStudentLabel(null, 'Hedef')).toEqual(['Hedef']);
 
-      const twelveLabels = Array.from({ length: 12 }, (_, i) => `Etiket-${i + 1}`);
+      const twelveLabels = Array.from(
+        { length: 12 },
+        (_, i) => `Etiket-${i + 1}`,
+      );
       const result = appendUniqueStudentLabel(twelveLabels, 'Yeni Etiket');
       expect(result).toHaveLength(12);
       expect(result).not.toContain('Yeni Etiket');
     });
+  });
+});
+
+describe('haftalık hedef', () => {
+  const goal = (target: number, week: string): AdminStudyGoalRow => ({
+    target_duration: target,
+    user_id: 'student-1',
+    week_start: week,
+  });
+
+  it('satır sırasından bağımsız olarak bu haftanın hedefini kullanır', () => {
+    const [insight] = build({
+      studyGoals: [goal(300, '2026-04-27'), goal(200, '2026-04-20')],
+    });
+    expect(insight.targetMinutes).toBe(300);
+  });
+
+  it('bu hafta için hedef yoksa geçen haftanınkini değil varsayılanı kullanır', () => {
+    const [insight] = build({ studyGoals: [goal(200, '2026-04-20')] });
+    expect(insight.targetMinutes).toBe(600);
+  });
+});
+
+describe('sortTrackingInsights', () => {
+  const names = (
+    insights: ReturnType<typeof build>,
+    option: TrackingSortOption,
+  ) =>
+    sortTrackingInsights(insights, option).map(
+      (insight) => insight.student.name,
+    );
+
+  const insights = build({
+    notifications: [
+      notification('m1', 'ceren'),
+      notification('m2', 'ceren'),
+      notification('m3', 'bora'),
+    ],
+    quizResults: [
+      quizResult('q1', 'ayse', 8, '2026-04-29T10:00:00Z'),
+      quizResult('q2', 'bora', 5, '2026-04-20T10:00:00Z'),
+    ],
+    studySessions: [
+      session('s1', 'ayse', '2026-04-30', 100),
+      session('s2', 'bora', '2026-04-20', 30),
+      session('s3', 'ceren', '2026-04-28', 500),
+    ],
+    students: [
+      student('ceren', 'Ceren'),
+      student('bora', 'Bora'),
+      student('ayse', 'Ayşe'),
+    ],
+  });
+
+  it.each([
+    ['risk', ['Bora', 'Ayşe', 'Ceren']],
+    ['lastActivity', ['Ayşe', 'Ceren', 'Bora']],
+    ['inactiveDays', ['Bora', 'Ceren', 'Ayşe']],
+    ['unreadMessages', ['Ceren', 'Bora', 'Ayşe']],
+    ['weeklyTargetLag', ['Bora', 'Ayşe', 'Ceren']],
+    ['latestQuizPercent', ['Bora', 'Ayşe', 'Ceren']],
+  ] as const)('%s seçeneğine göre sıralar', (option, expected) => {
+    expect(names(insights, option)).toEqual(expected);
+  });
+
+  it('gelen listeyi değiştirmez', () => {
+    const before = [...insights];
+    sortTrackingInsights(insights, 'unreadMessages');
+    expect(insights).toEqual(before);
+  });
+
+  it('hiç etkinliği olmayanları kendi içinde ada göre dizer', () => {
+    const idle = build({
+      studySessions: [session('s1', 'aktif', '2026-04-30', 10)],
+      students: [
+        student('z', 'Zeynep'),
+        student('aktif', 'Mert'),
+        student('c', 'Çınar'),
+        student('d', 'Deniz'),
+      ],
+    });
+    expect(names(idle, 'lastActivity')).toEqual([
+      'Mert',
+      'Çınar',
+      'Deniz',
+      'Zeynep',
+    ]);
+    expect(names(idle, 'inactiveDays')).toEqual([
+      'Çınar',
+      'Deniz',
+      'Zeynep',
+      'Mert',
+    ]);
+  });
+
+  it('yuvarlamada %100 görünen eksik hedefi tamamlanmış saymaz', () => {
+    const almost = build({
+      studySessions: [
+        session('s1', 'a', '2026-04-28', 600),
+        session('s2', 'e', '2026-04-28', 597),
+      ],
+      students: [student('a', 'Ada'), student('e', 'Ece')],
+    });
+    expect(names(almost, 'weeklyTargetLag')).toEqual(['Ece', 'Ada']);
+  });
+
+  it('hedefini aşan öğrencileri aynı sırada sayar', () => {
+    const done = build({
+      studySessions: [
+        session('s1', 'z', '2026-04-28', 1200),
+        session('s2', 'a', '2026-04-28', 700),
+      ],
+      students: [student('z', 'Zeynep'), student('a', 'Ali')],
+    });
+    expect(names(done, 'weeklyTargetLag')).toEqual(['Ali', 'Zeynep']);
+  });
+
+  it('eşitlikte önce riske, sonra favoriye, sonra ada bakar', () => {
+    const tied = build({
+      adminStatuses: [{ labels: [], status: 'risk', student_id: 'riskli' }],
+      studySessions: ['ali', 'fav', 'riskli'].map((id) =>
+        session(id, id, '2026-04-30', 600),
+      ),
+      students: [
+        student('ali', 'Ali'),
+        { ...student('fav', 'Veli'), is_favorite: true },
+        student('riskli', 'Yusuf'),
+      ],
+    });
+    expect(names(tied, 'unreadMessages')).toEqual(['Yusuf', 'Veli', 'Ali']);
   });
 });
