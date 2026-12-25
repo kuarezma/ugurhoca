@@ -1,5 +1,6 @@
 import { parseSupportPayload } from '@/features/messages/supportChatUtils';
 import { resolveCurrentGoal } from '@/features/progress/utils';
+import { toLocalDateKey } from '@/lib/localDate';
 import type {
   AdminAssignment,
   AdminNotification,
@@ -200,7 +201,7 @@ export const buildTrackingInsights = ({
     const status = statusesByStudent.get(student.id) ?? null;
     const studentPlans = plansByStudent.get(student.id) ?? [];
     const currentWeekPlan = studentPlans.find(
-      (plan) => plan.week_start === weekStart.toISOString().slice(0, 10),
+      (plan) => plan.week_start === toLocalDateKey(weekStart),
     );
 
     const riskReasons: string[] = [];

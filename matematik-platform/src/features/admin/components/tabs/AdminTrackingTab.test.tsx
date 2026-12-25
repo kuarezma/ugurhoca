@@ -27,7 +27,10 @@ const baseProps: ComponentProps<typeof AdminTrackingTab> = {
   weeklyPlans: [],
 };
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllEnvs();
+});
 
 describe('AdminTrackingTab', () => {
   const mockStudents = [
@@ -346,6 +349,28 @@ describe('K3.2 takip arayüzü', () => {
           .map((el) => el.textContent),
       ).toEqual(['0', '0', '%0', '0', '0 dk']);
     }
+  });
+
+  it('pazartesi tarihiyle kaydedilen haftalık planı Türkiye saatinde gösterir', () => {
+    vi.stubEnv('TZ', 'Europe/Istanbul');
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-11-11T09:00:00Z'));
+    render(
+      <AdminTrackingTab
+        {...baseProps}
+        weeklyPlans={[
+          {
+            id: 'plan-1',
+            student_id: 's1',
+            status: 'active',
+            target_minutes: 450,
+            title: 'Haftalık plan',
+            week_start: '2026-11-09',
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByText('Hazır')).toBeInTheDocument();
   });
 
   it('seçilen sıralamayı filtre sıfırlansa da korur ve toplu plana aynı sırayı verir', () => {
