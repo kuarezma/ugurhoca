@@ -11,6 +11,7 @@ import { ConnectionState, RoomEvent } from 'livekit-client';
 import { StudentEngagementBar } from './StudentEngagementBar';
 import { LivePollStudentOverlay } from './LivePollStudentOverlay';
 import { TeacherModerationPanel } from './TeacherModerationPanel';
+import { WhiteboardProvider } from './WhiteboardProvider';
 import { LiveQuizProvider } from '../quiz/LiveQuizProvider';
 import { QuizPanel } from '../quiz/QuizPanel';
 import { encodeQuizMessage } from '@/features/live-lessons/lib/quiz-messages';
@@ -166,12 +167,18 @@ describe('Canlı ders istemcisi ad gizliliği', () => {
   });
   it('öğretmen katılımcı ve onay listelerinde gerçek adları görür', () => {
     render(
-      <TeacherModerationPanel
-        lessonId="lesson"
-        teacherIdentity="teacher_1"
-        requireStudentApproval
-        participantNames={{ student_b: 'Bora Gerçek' }}
-      />,
+      <WhiteboardProvider
+        {...{ role: 'teacher' as const }}
+        identity="teacher_1"
+        roomId="room-1"
+      >
+        <TeacherModerationPanel
+          lessonId="lesson"
+          teacherIdentity="teacher_1"
+          requireStudentApproval
+          participantNames={{ student_b: 'Bora Gerçek' }}
+        />
+      </WhiteboardProvider>,
     );
     receive(
       encodeRoomDataMessage({

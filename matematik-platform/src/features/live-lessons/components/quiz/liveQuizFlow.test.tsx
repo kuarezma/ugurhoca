@@ -5,18 +5,23 @@ import {
   render,
   within,
 } from '@testing-library/react';
-import { ConnectionState, RoomEvent } from 'livekit-client';
+import { ConnectionState } from 'livekit-client';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LiveLessonDisplaySettings } from '@/features/live-lessons/lib/room-data';
+import {
+  createRoom,
+  network,
+  resetNetwork,
+  traffic,
+  type FakeRoom,
+} from '@/features/live-lessons/testing/fake-room';
 import { DisplaySettingsBridge } from '../room/DisplaySettingsBridge';
 import { LivePollStudentOverlay } from '../room/LivePollStudentOverlay';
 import { TeacherToolbar } from '../room/TeacherToolbar';
+import { WhiteboardProvider } from '../room/WhiteboardProvider';
 import { LiveQuizProvider } from './LiveQuizProvider';
 import { QuizPanel } from './QuizPanel';
-
-type Handler = (...args: unknown[]) => void;
-type FakeRoom = ReturnType<typeof createRoom>;
 
 const { RoomContext, showToast } = await vi.hoisted(async () => {
   const { createContext } = await import('react');
@@ -41,66 +46,6 @@ vi.mock('@/features/live-lessons/components/TeacherQuestionPoolModal', () => ({
   TeacherQuestionPoolModal: () => null,
 }));
 
-// Odadaki herkesi birbirine bağlayan küçük bir LiveKit taklidi: mesaj
-// gönderene geri dönmez, hedef verilmişse yalnız hedefe gider.
-const network = new Map<string, FakeRoom>();
-let packets: { from: string; message: Record<string, unknown> }[] = [];
-let dropNext: string | null = null;
-
-function createRoom(identity: string) {
-  const handlers = new Set<Handler>();
-  return {
-    handlers,
-    localParticipant: {
-      identity,
-      isScreenShareEnabled: false,
-      publishData: vi.fn(
-        async (
-          payload: Uint8Array,
-          options?: { destinationIdentities?: string[] },
-        ) => {
-          const message = JSON.parse(new TextDecoder().decode(payload));
-          packets.push({ from: identity, message });
-          if (dropNext === message.kind) {
-            dropNext = null;
-            return;
-          }
-          const targets = options?.destinationIdentities;
-          network.forEach((room, target) => {
-            if (target === identity) return;
-            if (targets && !targets.includes(target)) return;
-            if (room.state !== ConnectionState.Connected) return;
-            room.handlers.forEach((handler) =>
-              handler(
-                payload,
-                { identity, isLocal: false },
-                undefined,
-                undefined,
-                undefined,
-                identity,
-              ),
-            );
-          });
-        },
-      ),
-    },
-    off: (event: string, handler: Handler) => {
-      if (event === RoomEvent.DataReceived) handlers.delete(handler);
-    },
-    on: (event: string, handler: Handler) => {
-      if (event === RoomEvent.DataReceived) handlers.add(handler);
-    },
-    get remoteParticipants() {
-      return new Map(
-        [...network.keys()]
-          .filter((key) => key !== identity)
-          .map((key) => [key, { identity: key }]),
-      );
-    },
-    state: ConnectionState.Connected as ConnectionState,
-  };
-}
-
 const defaults: LiveLessonDisplaySettings = {
   cameraPlacement: 'side',
   cameraSize: 'medium',
@@ -121,23 +66,25 @@ function Client({
   const role = identity.startsWith('teacher_') ? 'teacher' : 'student';
   return (
     <RoomContext.Provider value={network.get(identity)}>
-      <LiveQuizProvider
-        identity={identity}
-        persistToken={`token-${identity}`}
-        role={role}
-        roomId="room-1"
-      >
-        <DisplaySettingsBridge
+      <WhiteboardProvider identity={identity} role={role} roomId="room-1">
+        <LiveQuizProvider
           identity={identity}
-          onSettingsChange={setSettings}
+          persistToken={`token-${identity}`}
           role={role}
-          settings={settings}
-        />
-        <output>{settings.cameraSize}</output>
-        {role === 'teacher' && <TeacherToolbar />}
-        {showPanel && <QuizPanel role={role} />}
-        <LivePollStudentOverlay isTeacher={role === 'teacher'} />
-      </LiveQuizProvider>
+          roomId="room-1"
+        >
+          <DisplaySettingsBridge
+            identity={identity}
+            onSettingsChange={setSettings}
+            role={role}
+            settings={settings}
+          />
+          <output>{settings.cameraSize}</output>
+          {role === 'teacher' && <TeacherToolbar />}
+          {showPanel && <QuizPanel role={role} />}
+          <LivePollStudentOverlay isTeacher={role === 'teacher'} />
+        </LiveQuizProvider>
+      </WhiteboardProvider>
     </RoomContext.Provider>
   );
 }
@@ -189,7 +136,7 @@ const answer = (from: string, questionId: string, choiceIndex = 0) =>
     questionId,
   });
 const questionIds = () =>
-  packets
+  traffic.packets
     .filter(({ message }) => message.kind === 'question')
     .map(({ message }) => message.questionId as string);
 const persisted = () =>
@@ -202,9 +149,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
   showToast.mockClear();
-  network.clear();
-  packets = [];
-  dropNext = null;
+  resetNetwork();
 });
 afterEach(() => {
   cleanup();
@@ -239,6 +184,16 @@ describe('hızlı anket', () => {
     await click(teacher, quickPoll);
     expect(showToast).toHaveBeenLastCalledWith('error', 'Anket gönderilemedi.');
     expect(teacher.ui.getByText(/Katılım: 1 Öğrenci/)).toBeInTheDocument();
+  });
+
+  it('bağlanmadan basılırsa gönderilmez ama bağlanınca gönderilebilir', async () => {
+    const teacher = await join('teacher_1');
+    const student = await join('student_a');
+    teacher.room.state = ConnectionState.Connecting;
+    await click(teacher, /Hızlı Anket/);
+    teacher.room.state = ConnectionState.Connected;
+    await click(teacher, /Hızlı Anket/);
+    expect(student.ui.getAllByRole('button').length).toBeGreaterThan(0);
   });
 
   it('soru ve cevap birer kez kaydedilir', async () => {
@@ -335,9 +290,9 @@ describe('zamanlama', () => {
       option.click();
     });
     expect(student.ui.getByText('Yeni soru')).toBeInTheDocument();
-    expect(packets.some(({ message }) => message.kind === 'answer')).toBe(
-      false,
-    );
+    expect(
+      traffic.packets.some(({ message }) => message.kind === 'answer'),
+    ).toBe(false);
   });
 
   it('bitirme mesajı yoldayken katılan öğrenciye kapanan soru gönderilmez', async () => {
@@ -371,7 +326,9 @@ describe('zamanlama', () => {
       fromIdentity: _from,
       kind: _kind,
       ...question
-    } = packets.find(({ message }) => message.kind === 'question')!.message;
+    } = traffic.packets.find(
+      ({ message }) => message.kind === 'question',
+    )!.message;
     await click(student, 'A');
     await send('teacher_1', {
       answers: { student_b: 1 },
@@ -388,7 +345,7 @@ describe('zamanlama', () => {
     await join('teacher_1');
     await join('student_a');
     await wait(5000);
-    packets = [];
+    traffic.packets = [];
     for (let i = 0; i < 5; i += 1) {
       await send('student_a', {
         fromIdentity: 'student_a',
@@ -396,7 +353,7 @@ describe('zamanlama', () => {
       });
     }
     expect(
-      packets.filter(({ message }) => message.kind === 'room_state'),
+      traffic.packets.filter(({ message }) => message.kind === 'room_state'),
     ).toHaveLength(1);
   });
 });
@@ -447,22 +404,22 @@ describe('derse sonradan giren öğrenci', () => {
     async (kind) => {
       const teacher = await join('teacher_1');
       await click(teacher, quickPoll);
-      dropNext = kind;
+      traffic.dropNext = kind;
       const student = await join('student_a');
       expect(student.ui.queryByText(pollText)).not.toBeInTheDocument();
       await wait(3000);
       expect(student.ui.getByText(pollText)).toBeInTheDocument();
-      const count = packets.length;
+      const count = traffic.packets.length;
       await wait(60_000);
-      expect(packets).toHaveLength(count);
+      expect(traffic.packets).toHaveLength(count);
     },
   );
 
   it('öğretmenden önce gelirse bekler, öğretmen gelince ister', async () => {
     const student = await join('student_a');
     await wait(60_000);
-    expect(packets).toHaveLength(0);
-    dropNext = 'display_settings';
+    expect(traffic.packets).toHaveLength(0);
+    traffic.dropNext = 'display_settings';
     await join('teacher_1', { initialSettings: large });
     await wait(3000);
     expect(student.ui.getByText('large')).toBeInTheDocument();
@@ -480,7 +437,7 @@ describe('derse sonradan giren öğrenci', () => {
       replies.map(([, options]) => options?.destinationIdentities),
     ).toEqual([['student_a'], ['student_b']]);
     expect(
-      packets.filter(
+      traffic.packets.filter(
         ({ from, message }) =>
           from !== 'teacher_1' && message.kind === 'room_state',
       ),

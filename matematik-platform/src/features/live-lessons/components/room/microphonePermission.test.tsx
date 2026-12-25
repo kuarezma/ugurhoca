@@ -10,6 +10,7 @@ import { ConnectionState, RoomEvent } from 'livekit-client';
 import { encodeRoomDataMessage } from '@/features/live-lessons/lib/room-data';
 import { StudentEngagementBar } from './StudentEngagementBar';
 import { TeacherModerationPanel } from './TeacherModerationPanel';
+import { WhiteboardProvider } from './WhiteboardProvider';
 
 const { connection, listeners, participant, room } = vi.hoisted(() => {
   const listeners = new Map<string, Set<(...args: unknown[]) => void>>();
@@ -274,11 +275,17 @@ describe('öğrenci mikrofon izni', () => {
 describe('öğretmen mikrofon kararı', () => {
   const panel = () =>
     render(
-      <TeacherModerationPanel
-        lessonId="lesson-1"
-        requireStudentApproval={false}
-        teacherIdentity="teacher_1"
-      />,
+      <WhiteboardProvider
+        {...{ role: 'teacher' as const }}
+        identity="teacher_1"
+        roomId="room-1"
+      >
+        <TeacherModerationPanel
+          lessonId="lesson-1"
+          requireStudentApproval={false}
+          teacherIdentity="teacher_1"
+        />
+      </WhiteboardProvider>,
     );
   const click = (name: string) =>
     fireEvent.click(screen.getByRole('button', { name }));

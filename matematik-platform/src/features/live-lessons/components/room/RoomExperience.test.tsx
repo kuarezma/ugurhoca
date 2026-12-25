@@ -37,10 +37,22 @@ vi.mock('../quiz/LiveQuizProvider', () => ({
   LiveQuizProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
 vi.mock('./RemoteScreenShareView', () => ({
-  RemoteScreenShareView: () => null,
+  RemoteScreenShareView: () => <p>Ekran paylaşımı alanı</p>,
+}));
+vi.mock('./WhiteboardProvider', () => ({
+  WhiteboardProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+vi.mock('./WhiteboardCanvas', () => ({
+  WhiteboardCanvas: () => <p>Ortak tahta alanı</p>,
 }));
 vi.mock('./TeacherCameraView', () => ({ TeacherCameraView: () => null }));
-vi.mock('./TeacherToolbar', () => ({ TeacherToolbar: () => null }));
+vi.mock('./TeacherToolbar', () => ({
+  TeacherToolbar: ({
+    onScreenShareStart,
+  }: {
+    onScreenShareStart: () => void;
+  }) => <button onClick={onScreenShareStart}>Ekranı paylaş</button>,
+}));
 vi.mock('../quiz/QuizPanel', () => ({ QuizPanel: () => null }));
 vi.mock('./RoomLobbyPreview', () => ({
   RoomLobbyPreview: ({ onJoin }: { onJoin: () => void }) => (
@@ -112,5 +124,28 @@ describe('RoomExperience', () => {
     expect(screen.queryByText('Yüzen anket')).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('Katılımcılar'));
     expect(screen.getByText('Bekleyen istek: 1')).toBeInTheDocument();
+  });
+
+  it('öğretmen ortak tahtayı açar, kapatır; ekran paylaşınca paylaşım görünür', async () => {
+    render(
+      <RoomExperience
+        displayName="Öğretmen"
+        lesson={lesson}
+        {...teacherRole}
+        userId="1"
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Katıl' }));
+    const open = await screen.findByRole('button', { name: 'Ortak tahta' });
+    expect(screen.getByText('Ekran paylaşımı alanı')).toBeInTheDocument();
+
+    fireEvent.click(open);
+    expect(screen.getByText('Ortak tahta alanı')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Tahtayı kapat' }));
+    expect(screen.getByText('Ekran paylaşımı alanı')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ortak tahta' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ekranı paylaş' }));
+    expect(screen.getByText('Ekran paylaşımı alanı')).toBeInTheDocument();
   });
 });
