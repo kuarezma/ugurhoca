@@ -37,6 +37,10 @@ import { WhiteboardCanvas } from '@/features/live-lessons/components/room/Whiteb
 import { WhiteboardProvider } from '@/features/live-lessons/components/room/WhiteboardProvider';
 import { useParticipantNames } from '@/features/live-lessons/hooks/useParticipantNames';
 import { deriveLiveKitIdentity } from '@/features/live-lessons/lib/lesson-identity';
+import {
+  requestLessonAccess,
+  type LessonAccess,
+} from '@/features/live-lessons/lib/lesson-access-request';
 import type { LiveLessonDisplaySettings } from '@/features/live-lessons/lib/room-data';
 import type { LiveLesson, LiveLessonRole } from '@/features/live-lessons/types';
 
@@ -44,8 +48,7 @@ const ScratchpadModal = dynamic(() => import('@/components/ScratchpadModal'), {
   ssr: false,
 });
 
-const requireStudentApproval =
-  process.env.NEXT_PUBLIC_REQUIRE_STUDENT_APPROVAL !== 'false';
+const APPROVAL_POLL_MS = 3000;
 
 const defaultDisplaySettings: LiveLessonDisplaySettings = {
   cameraPlacement: 'side',
@@ -72,7 +75,10 @@ export function RoomExperience({
   teacherProof,
   userId,
 }: Props) {
-  const participantNames = useParticipantNames(lesson.id, role === 'teacher');
+  const { participantNames, pendingIdentities } = useParticipantNames(
+    lesson.id,
+    role === 'teacher',
+  );
   const roomId = lesson.room_id;
   const router = useRouter();
   const [identity] = useState(() => deriveLiveKitIdentity(role, userId));
@@ -82,9 +88,7 @@ export function RoomExperience({
   const [roomError, setRoomError] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [lessonUnlocked, setLessonUnlocked] = useState(
-    () => role === 'teacher' || !requireStudentApproval,
-  );
+  const [waitingApproval, setWaitingApproval] = useState(false);
   const [displaySettings, setDisplaySettings] = useState(
     defaultDisplaySettings,
   );
@@ -100,10 +104,6 @@ export function RoomExperience({
 
   const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const serverUrl = process.env.NEXT_PUBLIC_LIVEKIT_URL;
-
-  const unlockLesson = useCallback(() => {
-    setLessonUnlocked(true);
-  }, []);
 
   useEffect(
     () => () => {
@@ -148,6 +148,28 @@ export function RoomExperience({
     }
   }, []);
 
+  const requestAccess = useCallback(
+    () =>
+      requestLessonAccess({
+        identity,
+        lessonId: lesson.id,
+        role,
+        roomName: roomId,
+        ...(teacherProof ? { teacherProof } : {}),
+      }),
+    [identity, lesson.id, role, roomId, teacherProof],
+  );
+
+  const applyAccess = useCallback((access: LessonAccess) => {
+    setWaitingApproval(access.kind === 'pending');
+    if (access.kind === 'granted') {
+      setPersistToken(access.persistToken);
+      setToken(access.token);
+    } else if (access.kind !== 'pending') {
+      setError(access.error);
+    }
+  }, []);
+
   const joinRoom = useCallback(async () => {
     if (!serverUrl) {
       setError('NEXT_PUBLIC_LIVEKIT_URL tanımlı değil.');
@@ -156,41 +178,46 @@ export function RoomExperience({
     setError(null);
     setConnecting(true);
     try {
-      await fetch(`/api/live-lessons/${lesson.id}/join`, {
+      const joined = await fetch(`/api/live-lessons/${lesson.id}/join`, {
         credentials: 'same-origin',
         method: 'POST',
       });
-
-      const res = await fetch('/api/livekit/token', {
-        body: JSON.stringify({
-          identity,
-          lessonId: lesson.id,
-          role,
-          roomName: roomId,
-          ...(teacherProof ? { teacherProof } : {}),
-        }),
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        method: 'POST',
-      });
-      const data = (await res.json()) as {
-        error?: string;
-        persistToken?: string;
-        token?: string;
-      };
-      if (!res.ok || !data.token || !data.persistToken) {
-        setError(data.error ?? 'Derse bağlanılamadı.');
+      // Öğretmen bekleyenleri bu kayıttan görür.
+      if (!joined.ok && role === 'student') {
+        const payload = (await joined.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setError(payload?.error ?? 'Derse bağlanılamadı.');
         return;
       }
-      setPersistToken(data.persistToken);
-      setLessonUnlocked(role === 'teacher' || !requireStudentApproval);
-      setToken(data.token);
+      applyAccess(await requestAccess());
     } catch {
       setError('Ağ hatası — tekrar deneyin.');
     } finally {
       setConnecting(false);
     }
-  }, [identity, lesson.id, role, roomId, serverUrl, teacherProof]);
+  }, [applyAccess, lesson.id, requestAccess, role, serverUrl]);
+
+  // Onay bekleyen öğrenci odada değildir; onaylandığını sunucuya sorarak öğrenir.
+  useEffect(() => {
+    if (!waitingApproval) return;
+    let cancelled = false;
+    let timer: number;
+    const ask = async () => {
+      const access = await requestAccess();
+      if (cancelled) return;
+      if (access.kind === 'granted' || access.kind === 'denied') {
+        applyAccess(access);
+      } else {
+        timer = window.setTimeout(() => void ask(), APPROVAL_POLL_MS);
+      }
+    };
+    timer = window.setTimeout(() => void ask(), APPROVAL_POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [applyAccess, requestAccess, waitingApproval]);
 
   const studentShareUrl = useMemo(() => {
     if (typeof window === 'undefined') return '';
@@ -211,6 +238,7 @@ export function RoomExperience({
 
   const leaveLesson = useCallback(async () => {
     setLeaving(true);
+    setWaitingApproval(false);
     try {
       await fetch(`/api/live-lessons/${lesson.id}/leave`, {
         credentials: 'same-origin',
@@ -246,7 +274,9 @@ export function RoomExperience({
         onCameraToggle={() => setInitialCameraOn((v) => !v)}
         onJoin={() => void joinRoom()}
         onMicToggle={() => setInitialMicOn((v) => !v)}
+        onCancelWaiting={() => void leaveLesson()}
         role={role}
+        waitingApproval={waitingApproval}
       />
     );
   }
@@ -256,14 +286,13 @@ export function RoomExperience({
       serverUrl={serverUrl}
       token={token}
       connect
-      audio={initialMicOn}
+      audio={role === 'teacher' && initialMicOn}
       video={initialCameraOn}
       className="flex min-h-screen min-h-dvh flex-col bg-background text-foreground select-none"
       onDisconnected={() => {
         setToken(null);
         setPersistToken(null);
         setRoomError(null);
-        setLessonUnlocked(role === 'teacher' || !requireStudentApproval);
       }}
       onError={(event) => setRoomError(event.message)}
     >
@@ -274,7 +303,7 @@ export function RoomExperience({
           role={role}
           roomId={roomId}
         >
-          {(role === 'teacher' || lessonUnlocked) && <RoomAudioRenderer />}
+          <RoomAudioRenderer />
           <DisplaySettingsBridge
             identity={identity}
             onSettingsChange={setDisplaySettings}
@@ -422,33 +451,8 @@ export function RoomExperience({
 
           {/* Ana Gövde: Sol Ekran Paylaşımı + Sağ Sekmeli Panel */}
           <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-2 lg:flex-row lg:gap-3 lg:p-3">
-            {role === 'student' &&
-              requireStudentApproval &&
-              !lessonUnlocked && (
-                <div className="absolute inset-2 z-20 flex items-center justify-center rounded-2xl bg-background/95 p-6 text-center backdrop-blur-md lg:inset-3 shadow-2xl">
-                  <div className="max-w-sm space-y-3">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary/10 text-brand-ink">
-                      <Users className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-base font-bold text-foreground">
-                      Öğretmen Onayı Bekleniyor
-                    </h3>
-                    <p className="text-xs leading-relaxed text-foreground/70">
-                      Öğretmeniniz derse girişinizi onayladığında ekran ve ses
-                      otomatik olarak açılacaktır. Lütfen bekleyin.
-                    </p>
-                  </div>
-                </div>
-              )}
-
             {/* Sol Alan: Ekran Paylaşımı */}
-            <div
-              className={`relative flex min-h-[45vh] min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-black/95 shadow-inner lg:min-h-0 ${
-                role === 'student' && requireStudentApproval && !lessonUnlocked
-                  ? 'pointer-events-none opacity-30'
-                  : ''
-              }`}
-            >
+            <div className="relative flex min-h-[45vh] min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-black/95 shadow-inner lg:min-h-0">
               <div className="relative flex min-h-0 flex-1">
                 {whiteboardOpen ? (
                   <WhiteboardCanvas role={role} />
@@ -562,7 +566,7 @@ export function RoomExperience({
                       participantNames={participantNames}
                       teacherIdentity={identity}
                       lessonId={lesson.id}
-                      requireStudentApproval={requireStudentApproval}
+                      pendingIdentities={pendingIdentities}
                     />
                   </div>
                 )}
@@ -582,15 +586,7 @@ export function RoomExperience({
                 )}
 
                 {activeTab === 'quiz' && (
-                  <QuizPanel
-                    participantNames={participantNames}
-                    role={role}
-                    interactionLocked={
-                      role === 'student' &&
-                      requireStudentApproval &&
-                      !lessonUnlocked
-                    }
-                  />
+                  <QuizPanel participantNames={participantNames} role={role} />
                 )}
 
                 {activeTab === 'settings' && role === 'teacher' && (
@@ -608,9 +604,7 @@ export function RoomExperience({
             <StudentEngagementBar
               identity={identity}
               displayName={displayName.trim()}
-              requireStudentApproval={requireStudentApproval}
               lessonId={lesson.id}
-              onLessonUnlocked={unlockLesson}
             />
           )}
 
@@ -619,7 +613,6 @@ export function RoomExperience({
             // Öğretmen Quiz sekmesindeyken aynı sonuçlar orada; pencere üstünü örtmesin.
             hidden={role === 'teacher' && activeTab === 'quiz'}
             isTeacher={role === 'teacher'}
-            interactionLocked={requireStudentApproval && !lessonUnlocked}
           />
 
           {/* Matematik Karalama Tahtası Modalı */}

@@ -5,6 +5,10 @@ import {
   isLiveLessonAdmin,
   requireLiveLessonUser,
 } from '@/features/live-lessons/server/liveLessons';
+import {
+  isStudentApprovalRequired,
+  JOIN_APPROVED_EVENT,
+} from '@/features/live-lessons/server/studentApproval';
 import { deriveLiveKitIdentity } from '@/features/live-lessons/lib/lesson-identity';
 
 export const runtime = 'nodejs';
@@ -29,17 +33,28 @@ async function getParticipantNames(context: RouteContext) {
   );
   if (limited) return limited;
   const { lessonId } = await context.params;
-  const { data, error } = await createServiceRoleClient()
-    .from('live_lesson_participants')
-    .select('user_id, user_name, role')
-    .eq('lesson_id', lessonId);
-  if (error) {
+  const supabase = createServiceRoleClient();
+  const [{ data, error }, { data: approvals, error: approvalsError }] =
+    await Promise.all([
+      supabase
+        .from('live_lesson_participants')
+        .select('user_id, user_name, role, left_at')
+        .eq('lesson_id', lessonId)
+        .order('joined_at', { ascending: true }),
+      supabase
+        .from('live_lesson_events')
+        .select('payload')
+        .eq('lesson_id', lessonId)
+        .eq('event_type', JOIN_APPROVED_EVENT),
+    ]);
+  if (error || approvalsError) {
     return NextResponse.json(
       { error: 'Katılımcı adları alınamadı.' },
       { status: 500 },
     );
   }
   const participantNames: Record<string, string> = {};
+  const waiting = new Set<string>();
   for (const row of data || []) {
     if (!row.user_id) continue;
     const identity = deriveLiveKitIdentity(
@@ -47,8 +62,18 @@ async function getParticipantNames(context: RouteContext) {
       row.user_id,
     );
     participantNames[identity] = row.user_name;
+    // Her giriş yeni satır açar; öğrencinin durumunu son satır belirler.
+    if (row.role !== 'teacher' && !row.left_at) waiting.add(identity);
+    else waiting.delete(identity);
   }
-  return NextResponse.json({ participantNames });
+  for (const event of approvals || []) {
+    const payload = event.payload as Record<string, unknown> | null;
+    waiting.delete(String(payload?.target_identity));
+  }
+  return NextResponse.json({
+    participantNames,
+    pendingIdentities: isStudentApprovalRequired() ? [...waiting] : [],
+  });
 }
 
 export async function GET(_request: Request, context: RouteContext) {

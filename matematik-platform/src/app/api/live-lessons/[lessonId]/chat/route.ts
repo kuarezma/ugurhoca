@@ -7,6 +7,7 @@ import {
   isLiveLessonAdmin,
   requireLiveLessonUser,
 } from '@/features/live-lessons/server/liveLessons';
+import { isStudentApproved } from '@/features/live-lessons/server/studentApproval';
 import type { VerifiedServerUser } from '@/lib/auth-verify.server';
 import type { LiveLessonChatMessage } from '@/features/live-lessons/types';
 import type { LiveLesson } from '@/features/live-lessons/types';
@@ -72,6 +73,16 @@ async function getMessages(_request: Request, context: RouteContext) {
     );
   }
 
+  if (
+    !isLiveLessonAdmin(auth.user) &&
+    !(await isStudentApproved(lessonId, auth.user.id))
+  ) {
+    return NextResponse.json(
+      { error: 'Öğretmen onayı bekleniyor.' },
+      { status: 403 },
+    );
+  }
+
   const { data } = await supabase
     .from('live_lesson_chat_messages')
     .select('*')
@@ -127,6 +138,15 @@ async function postMessage(request: Request, context: RouteContext) {
   ) {
     return NextResponse.json(
       { error: 'Bu dersin sohbetine mesaj gönderme yetkiniz yok.' },
+      { status: 403 },
+    );
+  }
+  if (
+    !isLiveLessonAdmin(auth.user) &&
+    !(await isStudentApproved(lessonId, auth.user.id))
+  ) {
+    return NextResponse.json(
+      { error: 'Öğretmen onayı bekleniyor.' },
       { status: 403 },
     );
   }

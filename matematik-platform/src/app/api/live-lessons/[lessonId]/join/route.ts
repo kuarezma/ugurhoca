@@ -66,13 +66,22 @@ export async function POST(_request: Request, context: RouteContext) {
     );
   }
 
-  await supabase.from('live_lesson_participants').insert({
-    lesson_id: lessonId,
-    microphone_allowed: role === 'teacher',
-    role,
-    user_id: auth.user.id,
-    user_name: auth.user.name,
-  });
+  const { error: joinError } = await supabase
+    .from('live_lesson_participants')
+    .insert({
+      lesson_id: lessonId,
+      microphone_allowed: role === 'teacher',
+      role,
+      user_id: auth.user.id,
+      user_name: auth.user.name,
+    });
+  // Öğretmen bekleyenleri bu kayıttan görür; yazılamazsa öğrenci boşuna bekler.
+  if (joinError && role === 'student') {
+    return NextResponse.json(
+      { error: 'Katılım kaydedilemedi. Lütfen tekrar deneyin.' },
+      { status: 500 },
+    );
+  }
 
   if (role === 'teacher' && lesson.status === 'scheduled') {
     await supabase

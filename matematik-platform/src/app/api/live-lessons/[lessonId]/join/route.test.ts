@@ -259,6 +259,37 @@ describe('POST /api/live-lessons/[lessonId]/join', () => {
     });
   });
 
+  it('öğrencinin kaydı yazılamazsa hata döner; yoksa öğretmen onu hiç görmez', async () => {
+    mockRequireLiveLessonUser.mockResolvedValue({
+      ok: true,
+      user: { id: 'stu-1', name: 'Ahmet', email: 'stu@example.com' },
+    });
+    mockIsLiveLessonAdmin.mockReturnValue(false);
+    mockCanUserAccessLiveLesson.mockReturnValue(true);
+    mockSupabaseFrom.mockImplementation((table: string) =>
+      table === 'live_lessons'
+        ? {
+            select: () => ({
+              eq: () => ({
+                single: async () => ({
+                  data: { id: 'lesson-123', status: 'active' },
+                  error: null,
+                }),
+              }),
+            }),
+          }
+        : { insert: async () => ({ error: { message: 'db detail' } }) },
+    );
+    const response = await POST(
+      new Request('https://ugurhoca.com/api/live-lessons/lesson-123/join', {
+        method: 'POST',
+      }),
+      { params: Promise.resolve({ lessonId: 'lesson-123' }) },
+    );
+    expect(response.status).toBe(500);
+    expect(await response.text()).not.toContain('db detail');
+  });
+
   it('öğretmen katıldığında planlanmış dersi aktife çeker ve mikrofon izni verir', async () => {
     const teacherUser = {
       id: 'teacher-1',

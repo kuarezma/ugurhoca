@@ -7,6 +7,7 @@ import {
   isLiveLessonAdmin,
   requireLiveLessonUser,
 } from '@/features/live-lessons/server/liveLessons';
+import { isStudentApproved } from '@/features/live-lessons/server/studentApproval';
 import { deriveLiveKitIdentity } from '@/features/live-lessons/lib/lesson-identity';
 import type { LiveLesson } from '@/features/live-lessons/types';
 import {
@@ -15,13 +16,6 @@ import {
 } from '@/features/live-lessons/lib/lesson-auth';
 
 export const runtime = 'nodejs';
-
-// RoomExperience.tsx'teki aynı adlı sabitle birebir aynı olmalı: ikisi de
-// öğrencinin bekleme odasında mı yoksa yayın yapabilir mi olduğuna karar
-// verir. Buradaki karar otoritatiftir (LiveKit izni); istemcideki yalnızca
-// arayüzü kilitler.
-const requireStudentApproval =
-  process.env.NEXT_PUBLIC_REQUIRE_STUDENT_APPROVAL !== 'false';
 
 type Body = {
   identity: string;
@@ -46,7 +40,9 @@ export async function POST(request: Request) {
   const apiSecret = process.env.LIVEKIT_API_SECRET;
   if (!apiKey || !apiSecret) {
     return NextResponse.json(
-      { error: 'Sunucuda LIVEKIT_API_KEY ve LIVEKIT_API_SECRET tanımlı değil.' },
+      {
+        error: 'Sunucuda LIVEKIT_API_KEY ve LIVEKIT_API_SECRET tanımlı değil.',
+      },
       { status: 500 },
     );
   }
@@ -60,7 +56,10 @@ export async function POST(request: Request) {
     body.identity.length > 128 ||
     (body.role !== 'teacher' && body.role !== 'student')
   ) {
-    return NextResponse.json({ error: 'Geçersiz ders bağlantısı.' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Geçersiz ders bağlantısı.' },
+      { status: 400 },
+    );
   }
 
   const supabase = createServiceRoleClient();
@@ -81,43 +80,38 @@ export async function POST(request: Request) {
   const identity = deriveLiveKitIdentity(role, auth.user.id);
 
   if (body.role === 'teacher' && !isAdmin) {
-    return NextResponse.json({ error: 'Öğretmen yetkisi doğrulanamadı.' }, { status: 403 });
+    return NextResponse.json(
+      { error: 'Öğretmen yetkisi doğrulanamadı.' },
+      { status: 403 },
+    );
   }
-  if (role === 'student' && !canUserAccessLiveLesson(lesson as LiveLesson, auth.user)) {
-    return NextResponse.json({ error: 'Bu ders size açık değil.' }, { status: 403 });
+  if (
+    role === 'student' &&
+    !canUserAccessLiveLesson(lesson as LiveLesson, auth.user)
+  ) {
+    return NextResponse.json(
+      { error: 'Bu ders size açık değil.' },
+      { status: 403 },
+    );
   }
 
-  // Öğretmen onayı zorunluysa, öğrenci daha önce onaylanmış mı diye kontrol
-  // edilir (ör. sayfayı yenileyip yeniden bağlanıyor olabilir). Onaylanmamış
-  // öğrenciye canPublish: false verilir — bekleme odası artık yalnızca bir
-  // arayüz durumu değil, gerçek bir LiveKit yayın kısıtlaması. Öğrenci yine
-  // de odaya katılıp izleyebilir ve join_request veri mesajını gönderebilir
-  // (canPublishData açık kalır); onay POST'unda RoomServiceClient ile
-  // izin anlık olarak yükseltilir.
-  let canPublish = true;
-  if (role === 'student' && requireStudentApproval) {
-    const { data: approvalEvents } = await supabase
-      .from('live_lesson_events')
-      .select('payload')
-      .eq('lesson_id', body.lessonId)
-      .eq('event_type', 'join_approved')
-      .order('created_at', { ascending: false })
-      .limit(200);
-
-    canPublish = (approvalEvents || []).some((event) => {
-      const payload = event.payload as Record<string, unknown> | null;
-      return payload?.target_identity === identity;
-    });
+  // Onaysız öğrenci odaya hiç alınmaz. LiveKit'in izleme izni yalnız ses ve
+  // görüntüyü keser; quiz ve tahta mesajları odadaki herkese ulaşır.
+  if (
+    role === 'student' &&
+    !(await isStudentApproved(body.lessonId, auth.user.id))
+  ) {
+    return NextResponse.json({ pending: true }, { status: 202 });
   }
 
   const token = new AccessToken(apiKey, apiSecret, {
     identity,
-    name: role === 'teacher' ? (auth.user.name || 'Öğretmen') : 'Öğrenci',
+    name: role === 'teacher' ? auth.user.name || 'Öğretmen' : 'Öğrenci',
     ttl: role === 'teacher' ? '3h' : '2h',
   });
 
   const grant: VideoGrant = {
-    canPublish,
+    canPublish: true,
     canPublishData: true,
     canSubscribe: true,
     room: body.roomName,

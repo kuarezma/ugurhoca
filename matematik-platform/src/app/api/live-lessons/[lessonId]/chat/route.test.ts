@@ -38,11 +38,13 @@ const student: VerifiedServerUser = {
 };
 
 let targetGrade: string;
+let approved = true;
 let messages: unknown[] = [];
 
 beforeEach(() => {
   vi.clearAllMocks();
   messages = [];
+  approved = true;
   mockFrom.mockImplementation((table: string) => {
     if (table === 'live_lessons') {
       return {
@@ -58,6 +60,17 @@ beforeEach(() => {
           }),
         }),
       };
+    }
+    if (table === 'live_lesson_events') {
+      const query = {
+        select: () => query,
+        eq: () => query,
+        limit: async () => ({
+          data: approved ? [{ id: 'approval' }] : [],
+          error: null,
+        }),
+      };
+      return query;
     }
     return {
       select: () => ({
@@ -121,6 +134,23 @@ describe.each(['5', '7'])('%s. sınıf sohbeti', (grade) => {
       expect(response.status).toBe(403);
       expect(mockFrom).not.toHaveBeenCalledWith('live_lesson_chat_messages');
       expect(mockInsert).not.toHaveBeenCalled();
+    },
+  );
+});
+
+describe('öğretmen onayı', () => {
+  it.each(['GET', 'POST'] as const)(
+    'onay bekleyen öğrenci %s için 403 alır',
+    async (method) => {
+      targetGrade = '8';
+      approved = false;
+      mockGetUser.mockResolvedValue(student);
+      const response = await (method === 'GET' ? GET : POST)(
+        request(method),
+        context(),
+      );
+      expect(response.status).toBe(403);
+      expect(mockFrom).not.toHaveBeenCalledWith('live_lesson_chat_messages');
     },
   );
 });

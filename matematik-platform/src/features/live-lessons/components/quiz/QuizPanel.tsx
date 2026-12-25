@@ -13,11 +13,9 @@ function csvCell(value: string): string {
 export function QuizPanel({
   participantNames = {},
   role,
-  interactionLocked = false,
 }: {
   participantNames?: Record<string, string>;
   role: 'teacher' | 'student';
-  interactionLocked?: boolean;
 }) {
   const {
     answers,
@@ -151,17 +149,6 @@ export function QuizPanel({
     URL.revokeObjectURL(url);
     flashExportHint('CSV indirildi.');
   }, [active, buildQuestionCsv, flashExportHint]);
-
-  if (role === 'student' && interactionLocked) {
-    return (
-      <aside className="flex w-full shrink-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 md:w-80">
-        <h2 className="text-sm font-semibold">Soru</h2>
-        <p className="text-sm text-foreground/70">
-          Öğretmen onayından sonra canlı sorulara katılabilirsiniz.
-        </p>
-      </aside>
-    );
-  }
 
   if (role === 'teacher') {
     return (
