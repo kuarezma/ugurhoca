@@ -29,6 +29,7 @@ import type {
 import {
   hasWorksheetTopicOrder,
   isSecondaryContentGrade,
+  isWorksheetTopicSearch,
   isWorksheetType,
   resolveContentTypeFromParams,
 } from '@/features/content/worksheet-display';
@@ -193,6 +194,13 @@ function ContentsPageInner({
       : null,
   );
   const isWorksheetBrowser = isWorksheetType(selectedType);
+  const isWorksheetSearch =
+    isWorksheetBrowser &&
+    !selectedWorksheetGrade &&
+    isWorksheetTopicSearch(searchTerm);
+  // Konu araması sonuçları genel liste görünümünde, bütün sınıflardan gelir.
+  const showsWorksheetHierarchy = isWorksheetBrowser && !isWorksheetSearch;
+  const feedGrade = isWorksheetSearch ? 'all' : selectedGrade;
 
   const {
     ensureWorksheetOutcomeCatalog,
@@ -226,11 +234,14 @@ function ContentsPageInner({
     typeFromUrl,
     selectedType,
     setSelectedType,
-    isWorksheetBrowser,
+    // Yazım sürerken aramasız bütün testler istenmesin.
+    isWorksheetBrowser:
+      isWorksheetBrowser &&
+      !(isWorksheetSearch && isWorksheetTopicSearch(debouncedSearch)),
     quickFilter,
     debouncedSearch,
     sortBy,
-    selectedGrade,
+    selectedGrade: feedGrade,
     setPage,
     hasMore,
     loading,
@@ -260,6 +271,7 @@ function ContentsPageInner({
     worksheetGradeFromUrl,
     worksheetOutcomeFromUrl,
     worksheetLoading,
+    onUrlFiltersChange: handleUrlFiltersChange,
   });
 
   const handledRequestedDocIdRef = useRef<string | null>(null);
@@ -421,6 +433,8 @@ function ContentsPageInner({
 
       if (nextGrade === 'all') {
         url.searchParams.delete('grade');
+        // Türsüz ve sınıfsız adres yaprak testleri açar.
+        url.searchParams.set('type', selectedType);
       } else {
         url.searchParams.set('grade', nextGrade);
         // Arama sürerken bütün türlerde kalınır.
@@ -475,20 +489,20 @@ function ContentsPageInner({
     worksheetOutcomeCatalog,
     worksheetSortBy,
     selectedWorksheetOutcome,
-    isWorksheetBrowser,
+    isWorksheetBrowser: showsWorksheetHierarchy,
     showSecondaryWorksheetGrades,
     user,
   });
 
   const currentFeedKey = buildContentFeedFilterKey({
-    grade: selectedGrade,
+    grade: feedGrade,
     type: selectedType,
     quickFilter,
     searchTerm: debouncedSearch,
     sortBy,
   });
   const isFeedSwitching =
-    !isWorksheetBrowser &&
+    !showsWorksheetHierarchy &&
     !contentLoadError &&
     currentFeedKey !== loadedFeedKey;
 
@@ -499,10 +513,10 @@ function ContentsPageInner({
       profileHref={profileHref}
       user={user}
       selectedType={selectedType}
-      selectedGrade={selectedGrade}
+      selectedGrade={feedGrade}
       handleQuickAddOpen={handleQuickAddOpen}
       contentLoadError={contentLoadError}
-      isWorksheetBrowser={isWorksheetBrowser}
+      isWorksheetBrowser={showsWorksheetHierarchy}
       selectedWorksheetGrade={selectedWorksheetGrade}
       loadWorksheetGradeDocuments={loadWorksheetGradeDocuments}
       loadDocuments={loadDocuments}

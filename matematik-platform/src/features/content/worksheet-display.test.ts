@@ -3,7 +3,10 @@ import { resolveContentTypeFromParams } from './worksheet-display';
 
 describe('resolveContentTypeFromParams', () => {
   it.each([
-    ['', 'all'],
+    ['', 'yaprak-test'],
+    ['id=belge-1', 'yaprak-test'],
+    ['q=kesir', 'all'],
+    ['type=all', 'all'],
     ['grade=7', 'yaprak-test'],
     ['grade=9', 'all'],
     ['grade=Mezun', 'all'],

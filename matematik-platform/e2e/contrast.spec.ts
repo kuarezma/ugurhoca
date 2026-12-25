@@ -71,6 +71,7 @@ const ROUTES: RouteDefinition[] = [
   { path: '/giris' },
   { path: '/gizlilik' },
   { path: '/icerikler' },
+  { path: '/icerikler?type=all' },
   { path: '/icerikler/[slug]', dynamicContentDetail: true },
   { path: '/ilerleme', authRedirectAllowed: true },
   { path: '/iletisim' },
@@ -126,7 +127,7 @@ async function resolveContentDetailPath(
   page: Page,
   baseURL: string,
 ): Promise<string | null> {
-  await page.goto(new URL('/icerikler', baseURL).toString(), {
+  await page.goto(new URL('/icerikler?type=all', baseURL).toString(), {
     waitUntil: 'domcontentloaded',
     timeout: 30_000,
   });
@@ -168,7 +169,7 @@ async function measureRoute(
           reason:
             'İçerik listesinde ölçülecek herkese açık /icerikler/[slug] bağlantısı bulunamadı.',
           skipAllowed: true,
-          requestedUrl: new URL('/icerikler', baseURL).toString(),
+          requestedUrl: new URL('/icerikler?type=all', baseURL).toString(),
           finalUrl: page.url(),
         };
       }
@@ -179,7 +180,7 @@ async function measureRoute(
         theme,
         status: 'failed',
         reason: `Dinamik içerik rotası çözümlenemedi: ${errorMessage(error)}`,
-        requestedUrl: new URL('/icerikler', baseURL).toString(),
+        requestedUrl: new URL('/icerikler?type=all', baseURL).toString(),
         finalUrl: page.url(),
       };
     }

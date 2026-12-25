@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import ContentsPage from '@/features/content/containers/ContentsPage';
 import { CONTENT_PAGE_SIZE } from '@/features/content/constants';
 import {
@@ -7,10 +8,12 @@ import {
 } from '@/features/content/server';
 import { normalizeContentGrade } from '@/features/content/utils';
 import {
+  isContentGrade,
   isWorksheetType,
   resolveContentTypeFromParams,
 } from '@/features/content/worksheet-display';
 import { buildWorksheetTopicPlan } from '@/features/content/worksheet-topic-plan';
+import { getServerAuthSnapshot } from '@/lib/auth-snapshot.server';
 import { createPageMetadata } from '@/lib/site-metadata';
 
 export const metadata: Metadata = createPageMetadata({
@@ -26,6 +29,9 @@ type IceriklerPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
+// Bunlardan biri varsa öğrenci belirli bir görünümü ya da belgeyi açıyordur.
+const VIEW_PARAMS = ['type', 'category', 'grade', 'q', 'outcome', 'id', 'doc'];
+
 const getSingleParam = (value?: string | string[]) =>
   Array.isArray(value) ? value[0] : value;
 
@@ -37,6 +43,13 @@ export default async function IceriklerPage({
   for (const [key, value] of Object.entries(resolvedSearchParams)) {
     const single = getSingleParam(value);
     if (single !== undefined) initialSearchParams.set(key, single);
+  }
+  if (!VIEW_PARAMS.some((key) => initialSearchParams.has(key))) {
+    // İmzasız çerez yalnız açılış sınıfını seçer; yetki kararı değildir.
+    const viewer = await getServerAuthSnapshot();
+    if (viewer && !viewer.isAdmin && isContentGrade(viewer.grade)) {
+      redirect(`/icerikler?grade=${viewer.grade}`);
+    }
   }
   const initialType = resolveContentTypeFromParams(initialSearchParams);
   const rawGrade = getSingleParam(resolvedSearchParams.grade);

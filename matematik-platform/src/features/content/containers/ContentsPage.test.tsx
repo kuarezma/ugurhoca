@@ -59,6 +59,11 @@ vi.mock('@/features/content/hooks/useContentCompletion', () => ({
   }),
 }));
 
+const openAllTypes = () => {
+  navigation.params = new URLSearchParams('type=all');
+  window.history.replaceState({}, '', '/icerikler?type=all');
+};
+
 describe('ContentsPage static feed and client filters', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -232,8 +237,9 @@ describe('ContentsPage static feed and client filters', () => {
       'all',
     ],
   ] as const)(
-    'tüm kullanıcılar için varsayılan olarak tüm içerikleri gösterir: %j',
+    '"Tüm Türler" adresi tüm kullanıcılara tüm içerikleri gösterir: %j',
     async (user, text, grade) => {
+      openAllTypes();
       vi.mocked(resolveContentUser).mockResolvedValue(user as never);
       render(<ContentsPage />);
       expect(await screen.findByText(text)).toBeInTheDocument();
@@ -314,6 +320,7 @@ describe('ContentsPage static feed and client filters', () => {
   );
 
   it('beğeniyi geri almak sayaç rotasına ikinci bir +1 göndermez', async () => {
+    openAllTypes();
     vi.mocked(updateDocumentMetric).mockResolvedValue(undefined);
     render(
       <ContentsPage
@@ -341,6 +348,7 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('SSR sorgusu başarısızsa boş seed kullanmadan içerikleri yeniden çeker', async () => {
+    openAllTypes();
     vi.mocked(loadContentDocuments).mockResolvedValue({
       count: 1,
       documents: [
@@ -384,15 +392,14 @@ describe('ContentsPage static feed and client filters', () => {
     rerender(<ContentsPage />);
     await waitFor(() =>
       expect(
-        screen.getByText('Tüm sınıflar için içerikler'),
+        screen.getByRole('heading', { name: '5. Sınıf' }),
       ).toBeInTheDocument(),
     );
-    expect(
-      screen.queryByText('8. sınıf için tüm içerikler'),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/8\. sınıf için/)).not.toBeInTheDocument();
   });
 
   it('kaynak hatasında beklemeyi bitirir ve yeniden deneme sunar', async () => {
+    openAllTypes();
     vi.mocked(loadContentDocuments)
       .mockRejectedValueOnce(new Error('Timeout'))
       .mockResolvedValueOnce({
@@ -418,6 +425,7 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('tür sekmesi değiştiğinde gecikmeli useSearchParams eski türe geri döndürmez', async () => {
+    openAllTypes();
     vi.mocked(resolveContentUser).mockResolvedValue({
       id: 'admin',
       grade: 8,
@@ -450,6 +458,7 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('önizleme modalı açılıp kapandığında ?id= parametresini temizler', async () => {
+    openAllTypes();
     render(
       <ContentsPage
         initialDocuments={[
@@ -529,12 +538,13 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('arama sürerken sınıf seçimi bütün türlerde kalır', async () => {
+    openAllTypes();
     render(<ContentsPage />);
     fireEvent.change(await screen.findByPlaceholderText('İçerik ara...'), {
       target: { value: 'deneme' },
     });
     fireEvent.click(screen.getByRole('button', { name: '6. Sınıf' }));
-    expect(window.location.search).toBe('?grade=6&type=all');
+    expect(window.location.search).toBe('?type=all&grade=6');
     expect(loadWorksheetDocumentsByGrade).not.toHaveBeenCalled();
   });
 
@@ -550,13 +560,14 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('konu sırası olmayan sınıfta düz liste ve sınıf adresi korunur', async () => {
+    openAllTypes();
     render(<ContentsPage />);
     fireEvent.click(await screen.findByRole('button', { name: /Lise & YKS/ }));
     fireEvent.click(screen.getByRole('button', { name: '9. Sınıf' }));
-    expect(window.location.search).toBe('?grade=9');
+    expect(window.location.search).toBe('?type=all&grade=9');
 
     fireEvent.click(screen.getByRole('button', { name: 'Tüm Sınıflar' }));
-    expect(window.location.search).not.toContain('grade=');
+    expect(window.location.search).toBe('?type=all');
   });
 
   it('boş sonuçta "Tüm sınıflardaki içerikleri göster" URLdeki grade parametresini temizler', async () => {
@@ -625,6 +636,7 @@ describe('ContentsPage static feed and client filters', () => {
   });
 
   it('genel listede sayfalanmış gerçek toplamı ve gösterileni gösterir', async () => {
+    openAllTypes();
     const firstPageDocs = Array.from({ length: 5 }, (_, idx) => ({
       id: `doc-${idx + 1}`,
       title: `Genel İçerik ${idx + 1}`,
@@ -752,5 +764,103 @@ describe('ContentsPage static feed and client filters', () => {
         expect.objectContaining({ searchTerm: '' }),
       ),
     );
+  });
+
+  describe('sınıf seçilmeden açılan yaprak testler', () => {
+    const openBare = async () => {
+      render(<ContentsPage initialType="yaprak-test" />);
+      return screen.findByRole('heading', { name: '7. Sınıf' });
+    };
+    const search = (value: string) =>
+      fireEvent.change(screen.getByPlaceholderText('İçerik ara...'), {
+        target: { value },
+      });
+
+    it('sınıf kartlarını gösterir ve bütün içerikleri yüklemez', async () => {
+      await openBare();
+      expect(loadContentDocuments).not.toHaveBeenCalled();
+    });
+
+    it('konu aramasını bütün sınıfların yaprak testlerinde yapar', async () => {
+      vi.mocked(loadContentDocuments).mockResolvedValue({
+        count: 1,
+        documents: [
+          {
+            id: 'kesir-1',
+            title: 'Kesirler - Yaprak Test 01',
+            type: 'yaprak-test',
+            grade: [5],
+          },
+        ],
+      });
+      await openBare();
+      search('kesir');
+      expect(
+        await screen.findByRole('heading', {
+          name: /Kesirler - Yaprak Test 01/,
+        }),
+      ).toBeInTheDocument();
+      expect(loadContentDocuments).toHaveBeenLastCalledWith(
+        1,
+        5,
+        'all',
+        'yaprak-test',
+        expect.objectContaining({ searchTerm: 'kesir' }),
+      );
+
+      search('');
+      expect(
+        await screen.findByRole('heading', { name: '7. Sınıf' }),
+      ).toBeInTheDocument();
+    });
+
+    it('sınıf adı araması kartları süzer', async () => {
+      await openBare();
+      search('8. Sınıf');
+      expect(
+        screen.getByRole('heading', { name: '8. Sınıf' }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole('heading', { name: '7. Sınıf' }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('arama sonucundan sınıf seçilince aramayla o sınıfın testleri açılır', async () => {
+      await openBare();
+      search('kesir');
+      fireEvent.click(await screen.findByRole('button', { name: '6. Sınıf' }));
+      expect(window.location.search).toBe('?type=yaprak-test&grade=6');
+      await waitFor(() =>
+        expect(loadWorksheetDocumentsByGrade).toHaveBeenCalledWith(6),
+      );
+      expect(
+        screen.getByPlaceholderText('Test veya içerik ara...'),
+      ).toHaveValue('kesir');
+    });
+
+    it('"Tüm Türler" seçimi adrese yazılır ve bütün içerikler açık kalır', async () => {
+      await openBare();
+      fireEvent.click(screen.getByRole('button', { name: 'Tüm Türler' }));
+      expect(window.location.search).toBe('?type=all');
+      await waitFor(() =>
+        expect(loadContentDocuments).toHaveBeenLastCalledWith(
+          1,
+          5,
+          'all',
+          'all',
+          expect.any(Object),
+        ),
+      );
+    });
+  });
+
+  it('düz listede "Tüm Sınıflar" seçilince bütün türler açık kalır', async () => {
+    navigation.params = new URLSearchParams('grade=9');
+    window.history.replaceState({}, '', '/icerikler?grade=9');
+    render(<ContentsPage initialGrade={9} initialSearchParams="grade=9" />);
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Tüm Sınıflar' }),
+    );
+    expect(window.location.search).toBe('?type=all');
   });
 });
