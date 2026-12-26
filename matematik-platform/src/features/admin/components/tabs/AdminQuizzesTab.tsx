@@ -47,11 +47,13 @@ export default function AdminQuizzesTab({
           <p className="text-slate-500 dark:text-slate-400">Henüz test yok</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 ${openId ? 'items-start' : ''}`}
+        >
           {rows.map((quiz, index) => (
             <div
               key={quiz.id}
-              className={`glass rounded-2xl p-4 sm:p-6 animate-slide-up border border-slate-200/80 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-white/20 transition-all duration-300 card-hover flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-sm dark:shadow-none ${openId === quiz.id ? 'md:col-span-2 lg:col-span-3' : ''}`}
+              className="glass rounded-2xl p-4 sm:p-6 animate-slide-up border border-slate-200/80 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-white/20 transition-all duration-300 card-hover flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-sm dark:shadow-none"
               style={{ animationDelay: `${index * 50}ms` }}
             >
               <div>
