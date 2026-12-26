@@ -9,6 +9,19 @@ export const WEEK_ANIMATION_MS = 1600;
 const imageSrc = (scene: string) => `/images/konular/${scene}.webp`;
 const animationSrc = (scene: string) => `/images/konular/${scene}-hareket.webp`;
 
+// Yalnız kaynak karelerinden üretilip doğrulanmış mobil dosyalar.
+const mobileAnimationScenes = new Set(['veri6']);
+
+function preferredAnimationSrc(scene: string): string {
+  if (
+    mobileAnimationScenes.has(scene) &&
+    window.matchMedia?.('(max-width: 639px)').matches
+  ) {
+    return `/images/konular/${scene}-hareket-mobil.webp`;
+  }
+  return animationSrc(scene);
+}
+
 function prefersReducedMotion(): boolean {
   return Boolean(
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
@@ -46,13 +59,22 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
     if (prefersReducedMotion()) return;
     const current = request.current;
     try {
-      let file = files.current.get(scene);
+      const src = preferredAnimationSrc(scene);
+      const fallbackSrc = animationSrc(scene);
+      let file = files.current.get(src);
       if (!file) {
         // Düşük öncelik: sayfanın geri kalanının önüne geçmesin.
-        const response = await fetch(animationSrc(scene), { priority: 'low' });
+        let response = await fetch(src, { priority: 'low' });
+        if (
+          !response.ok &&
+          src !== fallbackSrc &&
+          current === request.current
+        ) {
+          response = await fetch(fallbackSrc, { priority: 'low' });
+        }
         if (!response.ok) return;
         file = await response.blob();
-        files.current.set(scene, file);
+        files.current.set(src, file);
       }
       // Bu arada başka konu seçildiyse eski animasyonu gösterme.
       if (current !== request.current) return;

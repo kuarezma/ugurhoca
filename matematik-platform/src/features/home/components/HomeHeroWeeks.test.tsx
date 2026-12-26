@@ -137,10 +137,12 @@ describe('WeekVisual', () => {
     URL.revokeObjectURL = vi.fn();
     return fetchMock;
   };
-  const stubMotion = (reduce: boolean) =>
+  const stubMotion = (reduce: boolean, mobile = false) =>
     vi.stubGlobal(
       'matchMedia',
-      vi.fn(() => ({ matches: reduce })),
+      vi.fn((query: string) => ({
+        matches: query === '(max-width: 639px)' ? mobile : reduce,
+      })),
     );
 
   const animationRequest = (scene: string) =>
@@ -188,6 +190,48 @@ describe('WeekVisual', () => {
     rerender(<WeekVisual scene="cizim5" alt="Çizim" />);
     await see(1);
     expect(fetchMock).toHaveBeenLastCalledWith(...animationRequest('cizim5'));
+  });
+
+  it('dar ekranda yalnız mevcut hafif veri6 animasyonunu seçer, tekrar için önbelleğe alır', async () => {
+    const fetchMock = stubFetch();
+    stubMotion(false, true);
+    const see = stubVisibility();
+    const { rerender } = render(<WeekVisual scene="veri6" alt="Veri" />);
+    await see(1);
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+      '/images/konular/veri6-hareket-mobil.webp',
+      { priority: 'low' },
+    );
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Oynat' }));
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    rerender(<WeekVisual scene="aci5" alt="Açı" />);
+    await see(1);
+    expect(fetchMock).toHaveBeenLastCalledWith(...animationRequest('aci5'));
+  });
+
+  it('geniş ekranda özgün animasyonu kullanır', async () => {
+    const fetchMock = stubFetch();
+    stubMotion(false);
+    const see = stubVisibility();
+    render(<WeekVisual scene="veri6" alt="Veri" />);
+    await see(1);
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+      ...animationRequest('veri6'),
+    );
+  });
+
+  it('mobil dosya yoksa özgün animasyonla oynatmayı korur', async () => {
+    const fetchMock = stubFetch();
+    fetchMock.mockResolvedValueOnce({ ok: false });
+    stubMotion(false, true);
+    const see = stubVisibility();
+    render(<WeekVisual scene="veri6" alt="Veri" />);
+    await see(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenLastCalledWith(...animationRequest('veri6'));
+    expect(screen.getByTestId('week-animation')).toBeInTheDocument();
   });
 
   it('görsel yeterince görünmeden animasyonu başlatmaz', async () => {

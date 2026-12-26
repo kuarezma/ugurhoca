@@ -1,5 +1,5 @@
 """Ana sayfa 3B görselleri. Kullanım:
-blender --background --factory-startup --python sahneler.py -- <çıktı> <sabit|hareket> [sahne ...]
+blender --background --factory-startup --python sahneler.py -- <çıktı> <sabit|hareket|hareket-mobil> [sahne ...]
 Bütün sahneler aynı ışık ve malzemeyi kullanır (görsel tutarlılık).
 Sayılar matematiksel içerikten gelir; elle değiştirirken sahne açıklamalarını koruyun.
 """
@@ -194,7 +194,7 @@ for ad in (ARGS[2:] or SAHNELER):
         if ad in IKONLAR:
             continue
         sc.cycles.samples = 40
-        sc.render.resolution_x, sc.render.resolution_y = 720, 576
+        sc.render.resolution_x, sc.render.resolution_y = (540, 432) if KIP == 'hareket-mobil' else (720, 576)
         sc.render.image_settings.file_format = 'PNG'
         gecici = tempfile.mkdtemp(prefix=f'{ad}-')
         kareler = []
@@ -205,6 +205,6 @@ for ad in (ARGS[2:] or SAHNELER):
             temizle(sc.render.filepath, 'PNG')
             kareler.append(sc.render.filepath)
         komut = ['/opt/homebrew/bin/img2webp', '-loop', '1', '-lossy', '-q', '78', '-d', str(round(1000 * SURE / KARE))]
-        subprocess.run(komut + kareler + ['-o', f'{OUT}/{ad}-hareket.webp'], check=True, capture_output=True)
+        subprocess.run(komut + kareler + ['-o', f'{OUT}/{ad}-{KIP}.webp'], check=True, capture_output=True)
         shutil.rmtree(gecici)
     print('TAMAM', ad, flush=True)
