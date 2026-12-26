@@ -2,12 +2,16 @@
 
 import { useState } from 'react';
 import { EmbedPreviewFrame } from '@/components/EmbedPreviewFrame';
+import { PdfSolver, type PdfInkProps } from '@/components/ink/PdfSolver';
+import { resolvePdfSource } from '@/lib/ink/ink';
 import type { ScratchpadDocumentContext } from './types';
 
 type ScratchpadDocumentPanelProps = {
   documentContext: ScratchpadDocumentContext;
   expanded: boolean;
-  onToggleExpanded: () => void;
+  onToggleExpanded?: () => void;
+  /** Verilirse desteklenen PDF'lerin üzerine yazılabilir. */
+  ink?: PdfInkProps;
 };
 
 const buttonClass =
@@ -17,9 +21,14 @@ export function ScratchpadDocumentPanel({
   documentContext,
   expanded,
   onToggleExpanded,
+  ink,
 }: ScratchpadDocumentPanelProps) {
   const [showAnswerKey, setShowAnswerKey] = useState(false);
-  const { title, fileUrl, driveId, answerKeyText } = documentContext;
+  const [solverFailed, setSolverFailed] = useState(false);
+  const { title, fileUrl, driveId, answerKeyText, documentId } =
+    documentContext;
+  const solverSource = ink ? resolvePdfSource(fileUrl, documentId) : null;
+  const solvable = solverSource && !solverFailed;
   // Yalnız web adreslerini göm; javascript:, data: vb. şemaları kabul etme.
   let safeFileUrl: string | null = null;
   try {
@@ -42,49 +51,55 @@ export function ScratchpadDocumentPanel({
     safeFileUrl && /\.pdf(?:[?#]|$)|application\/pdf/i.test(safeFileUrl);
   const previewUrl = drivePreview || (isPdf ? safeFileUrl : null);
 
+  const actions = (
+    <>
+      {onToggleExpanded && (
+        <button
+          type="button"
+          onClick={onToggleExpanded}
+          aria-pressed={expanded}
+          className={`${buttonClass} hidden md:block`}
+        >
+          {expanded ? 'Dokümanı daralt' : 'Dokümanı genişlet'}
+        </button>
+      )}
+      {answerKeyText && (
+        <button
+          type="button"
+          onClick={() => setShowAnswerKey((value) => !value)}
+          aria-expanded={showAnswerKey}
+          aria-controls="scratchpad-answer-key"
+          className={buttonClass}
+        >
+          {showAnswerKey ? 'Cevap anahtarını gizle' : 'Cevap anahtarını göster'}
+        </button>
+      )}
+      {(drivePreview || safeFileUrl) && (
+        <a
+          href={drivePreview || safeFileUrl!}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonClass}
+        >
+          Ayrı sekmede aç
+        </a>
+      )}
+    </>
+  );
+
   return (
     <section
       aria-label="Doküman"
       className="flex h-full min-h-0 flex-col bg-surface-1 text-primary"
     >
-      <div className="shrink-0 border-b border-border-default p-3">
-        <h2 className="mb-2 truncate text-sm font-bold" title={title}>
-          {title}
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onToggleExpanded}
-            aria-pressed={expanded}
-            className={`${buttonClass} hidden md:block`}
-          >
-            {expanded ? 'Dokümanı daralt' : 'Dokümanı genişlet'}
-          </button>
-          {answerKeyText && (
-            <button
-              type="button"
-              onClick={() => setShowAnswerKey((value) => !value)}
-              aria-expanded={showAnswerKey}
-              aria-controls="scratchpad-answer-key"
-              className={buttonClass}
-            >
-              {showAnswerKey
-                ? 'Cevap anahtarını gizle'
-                : 'Cevap anahtarını göster'}
-            </button>
-          )}
-          {(drivePreview || safeFileUrl) && (
-            <a
-              href={drivePreview || safeFileUrl!}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass}
-            >
-              Ayrı sekmede aç
-            </a>
-          )}
+      {!solvable && (
+        <div className="shrink-0 border-b border-border-default p-3">
+          <h2 className="mb-2 truncate text-sm font-bold" title={title}>
+            {title}
+          </h2>
+          <div className="flex flex-wrap gap-2">{actions}</div>
         </div>
-      </div>
+      )}
       {showAnswerKey && answerKeyText && (
         <div
           id="scratchpad-answer-key"
@@ -98,31 +113,51 @@ export function ScratchpadDocumentPanel({
           </pre>
         </div>
       )}
-      {previewUrl && (
-        <p className="shrink-0 px-3 py-2 text-xs text-secondary">
-          PDF görünmüyorsa ayrı sekmede açabilirsin. Çizimler bu sayfa açıkken
-          saklanır.
-        </p>
-      )}
-      {previewUrl ? (
-        <EmbedPreviewFrame
-          src={previewUrl}
-          title={`${title} — PDF önizleme`}
-          wrapperClassName="relative min-h-0 w-full flex-1 overflow-hidden bg-surface-2"
-          className="h-full w-full border-0"
-          sandbox={
-            drivePreview
-              ? 'allow-scripts allow-same-origin allow-popups'
-              : 'allow-same-origin'
-          }
-          allowFullScreen
+      {solvable ? (
+        <PdfSolver
+          src={solverSource}
+          title={title}
+          onFail={() => setSolverFailed(true)}
+          actions={actions}
+          note="Yazdıkların kaydedilmez; saklamak için “Çözümü indir”."
+          {...ink!}
         />
       ) : (
-        <p className="p-4 text-sm text-secondary">
-          {safeFileUrl
-            ? 'Bu dosya burada önizlenemiyor. Ayrı sekmede açarak görüntüleyebilirsin.'
-            : 'Bu içerik için görüntülenebilir bir doküman bulunamadı.'}
-        </p>
+        <>
+          {solverFailed && (
+            <p
+              role="status"
+              className="shrink-0 px-3 py-2 text-xs text-secondary"
+            >
+              Bu dosyanın üzerine yazma açılamadı; önizleme gösteriliyor.
+            </p>
+          )}
+          {previewUrl && (
+            <p className="shrink-0 px-3 py-2 text-xs text-secondary">
+              PDF görünmüyorsa ayrı sekmede açabilirsin.
+            </p>
+          )}
+          {previewUrl ? (
+            <EmbedPreviewFrame
+              src={previewUrl}
+              title={`${title} — PDF önizleme`}
+              wrapperClassName="relative min-h-0 w-full flex-1 overflow-hidden bg-surface-2"
+              className="h-full w-full border-0"
+              sandbox={
+                drivePreview
+                  ? 'allow-scripts allow-same-origin allow-popups'
+                  : 'allow-same-origin'
+              }
+              allowFullScreen
+            />
+          ) : (
+            <p className="p-4 text-sm text-secondary">
+              {safeFileUrl
+                ? 'Bu dosya burada önizlenemiyor. Ayrı sekmede açarak görüntüleyebilirsin.'
+                : 'Bu içerik için görüntülenebilir bir doküman bulunamadı.'}
+            </p>
+          )}
+        </>
       )}
     </section>
   );

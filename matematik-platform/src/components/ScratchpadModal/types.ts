@@ -25,12 +25,7 @@ export type ScratchpadModalProps = {
 export type ToolType = 'pen' | 'highlighter' | 'line' | 'eraser';
 
 export type BackgroundPattern =
-  | 'dark'
-  | 'grid'
-  | 'dot'
-  | 'lined'
-  | 'isometric'
-  | 'coordinate';
+  'dark' | 'grid' | 'dot' | 'lined' | 'isometric' | 'coordinate';
 
 export const PATTERN_NAMES: Record<BackgroundPattern, string> = {
   grid: 'Kareli',
@@ -57,6 +52,7 @@ export const LIGHT_PALETTE = [
   { id: 'red', label: 'Kırmızı Kalem', value: '#dc2626' },
   { id: 'emerald', label: 'Zümrüt Yeşili', value: '#16a34a' },
   { id: 'purple', label: 'Mor Kalem', value: '#7c3aed' },
+  { id: 'yellow', label: 'Sarı', value: '#facc15' },
 ];
 
 export function hexToRgba(hex: string, alpha: number): string {

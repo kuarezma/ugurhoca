@@ -1,14 +1,12 @@
+import type { InkStamp } from '@/lib/ink/ink';
+
 export function drawCoordinatePlaneOnCanvas(
-  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
   color: string,
   lineWidth: number,
-  onAfterDraw: () => void,
 ) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width;
-  const height = rect.height;
   const cx = Math.round(width / 2);
   const cy = Math.round(height / 2);
 
@@ -73,20 +71,15 @@ export function drawCoordinatePlaneOnCanvas(
   // Orijin
   ctx.fillText('0', cx - 12, cy + 14);
   ctx.restore();
-  onAfterDraw();
 }
 
 export function drawNumberLineOnCanvas(
-  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
   color: string,
   lineWidth: number,
-  onAfterDraw: () => void,
 ) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width;
-  const height = rect.height;
   const cx = Math.round(width / 2);
   const cy = Math.round(height / 2);
 
@@ -123,21 +116,16 @@ export function drawNumberLineOnCanvas(
     ctx.fillText(String(i), x - (i < 0 ? 8 : 4), cy + 22);
   }
   ctx.restore();
-  onAfterDraw();
 }
 
 export function drawGeometricShapeOnCanvas(
-  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
   shape: 'triangle' | 'circle' | 'rectangle',
   color: string,
   lineWidth: number,
-  onAfterDraw: () => void,
 ) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width;
-  const height = rect.height;
   const cx = Math.round(width / 2);
   const cy = Math.round(height / 2);
 
@@ -223,5 +211,16 @@ export function drawGeometricShapeOnCanvas(
   }
 
   ctx.restore();
-  onAfterDraw();
+}
+
+export function drawStamp(ctx: CanvasRenderingContext2D, stamp: InkStamp) {
+  const { shape, color, width, size } = stamp;
+  const draw = [ctx, size.width, size.height] as const;
+  if (shape === 'coordinate') {
+    drawCoordinatePlaneOnCanvas(...draw, color, width);
+  } else if (shape === 'numberline') {
+    drawNumberLineOnCanvas(...draw, color, width);
+  } else {
+    drawGeometricShapeOnCanvas(...draw, shape, color, width);
+  }
 }
