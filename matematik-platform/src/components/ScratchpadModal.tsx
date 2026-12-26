@@ -1,31 +1,21 @@
 'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccessibleModal } from '@/hooks/useAccessibleModal';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import ProtractorOverlay from '@/components/ProtractorOverlay';
+import { useInk } from '@/components/ink/useInk';
 import { createLogger } from '@/lib/logger';
+import { hasInk, type InkItem, type InkShape } from '@/lib/ink/ink';
 
 import {
-  hexToRgba,
   type ToolType,
   type BackgroundPattern,
   type ScratchpadQuestionContext,
   type ScratchpadDocumentContext,
   type ScratchpadModalProps,
 } from './ScratchpadModal/types';
-import { drawBackground } from './ScratchpadModal/canvasBackgrounds';
-import {
-  drawCoordinatePlaneOnCanvas,
-  drawNumberLineOnCanvas,
-  drawGeometricShapeOnCanvas,
-} from './ScratchpadModal/geometricTools';
+import { BoardSurface } from './ScratchpadModal/BoardSurface';
 import { ScratchpadQuestionPanel } from './ScratchpadModal/ScratchpadQuestionPanel';
 import { ScratchpadDocumentPanel } from './ScratchpadModal/ScratchpadDocumentPanel';
 import { ScratchpadToolbar } from './ScratchpadModal/ScratchpadToolbar';
@@ -38,7 +28,8 @@ export type {
 };
 
 const log = createLogger('scratchpad-modal');
-const scratchpadCache = new Map<string, ImageData>();
+const toggleClass =
+  'rounded-lg border border-border-default px-3 py-2 text-xs font-semibold hover:bg-surface-2';
 
 export default function ScratchpadModal({
   isOpen,
@@ -50,20 +41,17 @@ export default function ScratchpadModal({
   const modalRef = useAccessibleModal<HTMLDivElement>(isOpen, onClose, {
     enableHistoryBack: false,
   });
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [isLight, setIsLight] = useState(false);
+  const exportRef = useRef<(() => string | null) | null>(null);
+  // Doküman varken beyaz zemin ve koyu mürekkep: PDF'te sarı kalem okunmaz.
+  const [isLight, setIsLight] = useState(Boolean(documentContext));
   const [activeTool, setActiveTool] = useState<ToolType>('pen');
-  const [color, setColor] = useState('#facc15');
+  const [penColor, setPenColor] = useState(
+    documentContext ? '#1e3a8a' : '#facc15',
+  );
+  const [highlighterColor, setHighlighterColor] = useState('#facc15');
   const [lineWidth, setLineWidth] = useState(3);
   const [backgroundPattern, setBackgroundPattern] =
     useState<BackgroundPattern>('grid');
-  const [isDrawing, setIsDrawing] = useState(false);
-  const [lineStart, setLineStart] = useState<{ x: number; y: number } | null>(
-    null,
-  );
-  const [preLineState, setPreLineState] = useState<ImageData | null>(null);
-  const [history, setHistory] = useState<ImageData[]>([]);
-  const [redoHistory, setRedoHistory] = useState<ImageData[]>([]);
   const [showQuestionPanel, setShowQuestionPanel] = useState(
     Boolean(questionContext),
   );
@@ -73,15 +61,40 @@ export default function ScratchpadModal({
   const [showProtractor, setShowProtractor] = useState(false);
   const [showPatternMenu, setShowPatternMenu] = useState(false);
   const [showShapesMenu, setShowShapesMenu] = useState(false);
+  const [stampRequest, setStampRequest] = useState<InkShape | null>(null);
+  const clearStampRequest = useCallback(() => setStampRequest(null), []);
 
   const [showDocument, setShowDocument] = useState(true);
+  const [showBoard, setShowBoard] = useState(!documentContext);
   const [documentExpanded, setDocumentExpanded] = useState(false);
+  const [lastSurface, setLastSurface] = useState<'board' | 'pdf'>(
+    documentContext ? 'pdf' : 'board',
+  );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
 
   const cacheKey = documentContext
-    ? 'doc-scratchpad-' + (documentContext.documentId || documentContext.title)
+    ? 'doc-scratchpad-' +
+      (documentContext.documentId ||
+        documentContext.fileUrl ||
+        documentContext.title)
     : questionContext?.questionId || 'default-scratchpad';
+
+  const [board, dispatchBoard] = useInk('board:' + cacheKey);
+  const [sheet, dispatchSheet] = useInk('pdf:' + cacheKey);
+  const documentVisible = Boolean(documentContext && showDocument);
+  const boardVisible = !documentContext || showBoard;
+  const surface = !documentVisible
+    ? 'board'
+    : !boardVisible
+      ? 'pdf'
+      : lastSurface;
+  const active = surface === 'pdf' ? sheet : board;
+  const dispatchActive = surface === 'pdf' ? dispatchSheet : dispatchBoard;
+
+  const color = activeTool === 'highlighter' ? highlighterColor : penColor;
+  const setColor =
+    activeTool === 'highlighter' ? setHighlighterColor : setPenColor;
 
   const toggleFullscreen = async () => {
     setFullscreenError('');
@@ -118,12 +131,12 @@ export default function ScratchpadModal({
   }, [isOpen, modalRef]);
 
   useEffect(() => {
-    if (isLight && color === '#f8fafc') {
-      setColor('#0f172a');
-    } else if (!isLight && color === '#0f172a') {
-      setColor('#f8fafc');
+    if (isLight && penColor === '#f8fafc') {
+      setPenColor('#0f172a');
+    } else if (!isLight && penColor === '#0f172a') {
+      setPenColor('#f8fafc');
     }
-  }, [isLight, color]);
+  }, [isLight, penColor]);
 
   useEffect(() => {
     if (isOpen) {
@@ -144,205 +157,29 @@ export default function ScratchpadModal({
     });
   };
 
-  const setupCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    const dpr = window.devicePixelRatio || 1;
-
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    drawBackground(ctx, rect.width, rect.height, backgroundPattern, isLight);
-    const cached = scratchpadCache.get(cacheKey);
-    if (cached) {
-      // Panel ve tam ekran boyutu değişse de çizimin tamamını koru.
-      const snapshot = document.createElement('canvas');
-      snapshot.width = cached.width;
-      snapshot.height = cached.height;
-      const snapshotContext = snapshot.getContext('2d');
-      if (snapshotContext) {
-        snapshotContext.putImageData(cached, 0, 0);
-        ctx.drawImage(snapshot, 0, 0, rect.width, rect.height);
-      }
-    }
-    try {
-      const initial = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      setHistory([initial]);
-      setRedoHistory([]);
-    } catch (e) {
-      log.warn('Canvas initial state yakalanamadı', { error: e });
-    }
-  }, [backgroundPattern, isLight, cacheKey]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const timer = setTimeout(setupCanvas, 60);
-    const observer = new ResizeObserver(setupCanvas);
-    if (canvasRef.current?.parentElement) {
-      observer.observe(canvasRef.current.parentElement);
-    }
-    window.addEventListener('resize', setupCanvas);
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-      window.removeEventListener('resize', setupCanvas);
-    };
-  }, [isOpen, setupCanvas]);
-
-  const saveState = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    try {
-      const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      scratchpadCache.set(cacheKey, img);
-      setHistory((prev) => [...prev.slice(-25), img]);
-      setRedoHistory([]);
-    } catch (e) {
-      log.warn('Canvas state kaydedilemedi', { error: e });
-    }
-  }, [cacheKey]);
-
-  const handlePointerDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    canvas.setPointerCapture(e.pointerId);
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    if (activeTool === 'line') {
-      setIsDrawing(true);
-      setLineStart({ x, y });
-      try {
-        setPreLineState(ctx.getImageData(0, 0, canvas.width, canvas.height));
-      } catch {}
-      return;
-    }
-
-    setIsDrawing(true);
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-
-    if (activeTool === 'eraser') {
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = isLight ? '#ffffff' : '#090d16';
-      ctx.lineWidth = lineWidth * 5;
-    } else if (activeTool === 'highlighter') {
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = hexToRgba(color, 0.35);
-      ctx.lineWidth = lineWidth * 3.5;
-    } else {
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = color;
-      ctx.lineWidth = lineWidth;
-    }
+  const commitBoard = (item: InkItem) => {
+    setLastSurface('board');
+    dispatchBoard({ type: 'add', item });
   };
 
-  const handlePointerMove = (e: ReactPointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawing) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    if (activeTool === 'line' && lineStart && preLineState) {
-      ctx.putImageData(preLineState, 0, 0);
-      ctx.beginPath();
-      ctx.moveTo(lineStart.x, lineStart.y);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = lineWidth;
-      ctx.stroke();
-      return;
-    }
-
-    ctx.lineTo(x, y);
-    ctx.stroke();
-  };
-
-  const handlePointerUp = (e: ReactPointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawing) return;
-    const canvas = canvasRef.current;
-    if (canvas && canvas.hasPointerCapture(e.pointerId)) {
-      canvas.releasePointerCapture(e.pointerId);
-    }
-    setIsDrawing(false);
-    setLineStart(null);
-    setPreLineState(null);
-    saveState();
-  };
-
-  const handleUndo = useCallback(() => {
-    if (history.length <= 1) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const current = history[history.length - 1];
-    const prev = history[history.length - 2];
-    ctx.putImageData(prev, 0, 0);
-    setRedoHistory((r) => [current, ...r]);
-    setHistory((h) => {
-      const next = h.slice(0, -1);
-      if (cacheKey && next.length > 0) {
-        scratchpadCache.set(cacheKey, next[next.length - 1]);
-      }
-      return next;
-    });
-  }, [history, cacheKey]);
-
-  const handleRedo = useCallback(() => {
-    if (redoHistory.length === 0) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const next = redoHistory[0];
-    ctx.putImageData(next, 0, 0);
-    setHistory((h) => {
-      const updated = [...h, next];
-      if (cacheKey) {
-        scratchpadCache.set(cacheKey, next);
-      }
-      return updated;
-    });
-    setRedoHistory((r) => r.slice(1));
-  }, [redoHistory, cacheKey]);
-
+  const handleUndo = useCallback(
+    () => dispatchActive({ type: 'undo' }),
+    [dispatchActive],
+  );
+  const handleRedo = useCallback(
+    () => dispatchActive({ type: 'redo' }),
+    [dispatchActive],
+  );
   const handleClear = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    drawBackground(ctx, rect.width, rect.height, backgroundPattern, isLight);
-    saveState();
+    if (hasInk(active.items)) {
+      dispatchActive({ type: 'add', item: { kind: 'clear' } });
+    }
   };
 
   const handleExportPNG = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
     try {
-      const dataUrl = canvas.toDataURL('image/png');
+      const dataUrl = exportRef.current?.();
+      if (!dataUrl) return;
       const link = document.createElement('a');
       link.download = `ugur-hoca-karalama-${Date.now()}.png`;
       link.href = dataUrl;
@@ -352,15 +189,22 @@ export default function ScratchpadModal({
     }
   };
 
-  // Kısayollar: Ctrl+Z, Ctrl+Y
+  const drawShape = (shape: InkShape) => {
+    setShowBoard(true);
+    setLastSurface('board');
+    setStampRequest(shape);
+  };
+
+  // Kısayollar: Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && key === 'z') {
         e.preventDefault();
         if (e.shiftKey) handleRedo();
         else handleUndo();
-      } else if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
+      } else if ((e.ctrlKey || e.metaKey) && key === 'y') {
         e.preventDefault();
         handleRedo();
       }
@@ -368,29 +212,6 @@ export default function ScratchpadModal({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, handleUndo, handleRedo]);
-
-  const handleDrawCoordinatePlane = () => {
-    if (!canvasRef.current) return;
-    drawCoordinatePlaneOnCanvas(canvasRef.current, color, lineWidth, saveState);
-  };
-
-  const handleDrawNumberLine = () => {
-    if (!canvasRef.current) return;
-    drawNumberLineOnCanvas(canvasRef.current, color, lineWidth, saveState);
-  };
-
-  const handleDrawGeometricShape = (
-    shape: 'triangle' | 'circle' | 'rectangle',
-  ) => {
-    if (!canvasRef.current) return;
-    drawGeometricShapeOnCanvas(
-      canvasRef.current,
-      shape,
-      color,
-      lineWidth,
-      saveState,
-    );
-  };
 
   if (!isOpen) return null;
 
@@ -436,7 +257,7 @@ export default function ScratchpadModal({
             </div>
           )}
         >
-          <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border-default bg-surface-1 px-3 py-2 text-primary">
+          <div className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-border-default bg-surface-1 px-3 py-2 text-primary [&>*]:shrink-0">
             <button
               type="button"
               onClick={() => void toggleFullscreen()}
@@ -446,16 +267,31 @@ export default function ScratchpadModal({
               {isFullscreen ? 'Tam ekrandan çık' : 'Tam ekran aç'}
             </button>
             {documentContext && (
-              <button
-                type="button"
-                onClick={() => setShowDocument((value) => !value)}
-                aria-pressed={showDocument}
-                className="rounded-lg border border-border-default px-3 py-2 text-xs font-semibold hover:bg-surface-2"
-              >
-                {showDocument
-                  ? 'Dokümanı gizle / Tahtayı göster'
-                  : 'Dokümanı göster'}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (showDocument) setShowBoard(true);
+                    setShowDocument(!showDocument);
+                  }}
+                  aria-pressed={showDocument}
+                  className={toggleClass}
+                >
+                  {showDocument ? 'Dokümanı gizle' : 'Dokümanı göster'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (showBoard) setShowDocument(true);
+                    else setLastSurface('board');
+                    setShowBoard(!showBoard);
+                  }}
+                  aria-pressed={showBoard}
+                  className={toggleClass}
+                >
+                  {showBoard ? 'Karalama alanını kapat' : 'Karalama alanı aç'}
+                </button>
+              </>
             )}
             {fullscreenError && (
               <p role="status" className="text-xs text-secondary">
@@ -481,35 +317,48 @@ export default function ScratchpadModal({
             setShowShapesMenu={setShowShapesMenu}
             showProtractor={showProtractor}
             setShowProtractor={setShowProtractor}
-            historyLength={history.length}
-            redoHistoryLength={redoHistory.length}
+            historyLength={active.items.length + 1}
+            redoHistoryLength={active.redo.length}
             onUndo={handleUndo}
             onRedo={handleRedo}
             onClear={handleClear}
-            onExport={handleExportPNG}
+            onExport={boardVisible ? handleExportPNG : undefined}
             onToggleLight={() => setIsLight((prev) => !prev)}
             onClose={onClose}
+            boardVisible={boardVisible}
             questionContext={questionContext}
             showQuestionPanel={showQuestionPanel}
             setShowQuestionPanel={setShowQuestionPanel}
-            onDrawCoordinatePlane={handleDrawCoordinatePlane}
-            onDrawNumberLine={handleDrawNumberLine}
-            onDrawGeometricShape={handleDrawGeometricShape}
+            onDrawCoordinatePlane={() => drawShape('coordinate')}
+            onDrawNumberLine={() => drawShape('numberline')}
+            onDrawGeometricShape={drawShape}
           />
 
           {/* Gövde: Soru Bölmesi + Çizim Alanı */}
           <div className="relative flex min-h-0 flex-1 overflow-hidden">
             {documentContext && (
               <div
-                className={`${showDocument ? 'block' : 'hidden'} w-full shrink-0 border-r border-border-default ${documentExpanded ? 'md:w-2/3' : 'md:w-1/2'}`}
+                className={`${!showDocument ? 'hidden' : boardVisible ? `hidden shrink-0 border-r border-border-default md:block ${documentExpanded ? 'md:w-2/3' : 'md:w-1/2'}` : 'block'} min-w-0 ${boardVisible ? '' : 'w-full'}`}
               >
                 <ScratchpadDocumentPanel
                   key={cacheKey}
                   documentContext={documentContext}
                   expanded={documentExpanded}
-                  onToggleExpanded={() =>
-                    setDocumentExpanded((value) => !value)
+                  onToggleExpanded={
+                    boardVisible
+                      ? () => setDocumentExpanded((value) => !value)
+                      : undefined
                   }
+                  ink={{
+                    items: sheet.items,
+                    tool: activeTool,
+                    color,
+                    lineWidth,
+                    onCommit: (item) => {
+                      setLastSurface('pdf');
+                      dispatchSheet({ type: 'add', item });
+                    },
+                  }}
                 />
               </div>
             )}
@@ -521,28 +370,32 @@ export default function ScratchpadModal({
               onToggleEliminateOption={toggleEliminateOption}
             />
 
-            {/* Canvas Çizim Alanı */}
+            {/* Karalama alanı */}
             <div
-              className={`relative min-w-0 flex-1 cursor-crosshair touch-none transition-colors ${documentContext && showDocument ? 'hidden md:block' : ''} ${
+              className={`${boardVisible ? 'block' : 'hidden'} relative min-w-0 flex-1 transition-colors ${
                 isLight ? 'bg-white' : 'bg-[#090d16]'
               }`}
             >
-              <canvas
-                ref={canvasRef}
-                aria-label="İşlem tahtası çizim alanı"
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                className="h-full w-full block"
-              />
-
-              <ProtractorOverlay
-                isOpen={showProtractor}
-                onClose={() => setShowProtractor(false)}
+              <BoardSurface
+                cacheKey={cacheKey}
+                items={board.items}
+                tool={activeTool}
+                color={color}
+                lineWidth={lineWidth}
+                pattern={backgroundPattern}
                 isLight={isLight}
+                stampRequest={stampRequest}
+                onStampDone={clearStampRequest}
+                onCommit={commitBoard}
+                exportRef={exportRef}
               />
             </div>
+
+            <ProtractorOverlay
+              isOpen={showProtractor}
+              onClose={() => setShowProtractor(false)}
+              isLight={isLight}
+            />
           </div>
         </ErrorBoundary>
       </div>

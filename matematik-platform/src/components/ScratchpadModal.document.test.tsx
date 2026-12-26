@@ -64,74 +64,41 @@ describe('ScratchpadModal document workspace', () => {
     vi.unstubAllGlobals();
   });
 
-  it('restores the right document drawing after resize and reopen without leaking to another document', async () => {
-    const image = {
-      width: 600,
-      height: 400,
-      data: new Uint8ClampedArray(),
-    } as ImageData;
-    const ctx = {
-      scale: vi.fn(),
-      fillRect: vi.fn(),
-      beginPath: vi.fn(),
-      moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      stroke: vi.fn(),
-      getImageData: vi.fn(() => image),
-      putImageData: vi.fn(),
-      drawImage: vi.fn(),
-    };
-    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
-      ctx as unknown as CanvasRenderingContext2D,
-    );
+  it('keeps undo and the drawing across resize and reopen, per document', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     vi.spyOn(
       HTMLCanvasElement.prototype,
       'getBoundingClientRect',
     ).mockReturnValue({ width: 600, height: 400, left: 0, top: 0 } as DOMRect);
-    Object.defineProperty(HTMLCanvasElement.prototype, 'setPointerCapture', {
-      configurable: true,
-      value: vi.fn(),
-    });
-    Object.defineProperty(HTMLCanvasElement.prototype, 'hasPointerCapture', {
-      configurable: true,
-      value: () => false,
-    });
     const props = {
       isOpen: true,
       onClose: vi.fn(),
       documentContext: { documentId: 'cache-test-a', title: 'A' },
     };
+    const undo = () => screen.getByTitle('Geri al');
     const view = render(<ScratchpadModal {...props} />);
-    await waitFor(() => expect(ctx.getImageData).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole('button', { name: 'Karalama alanı aç' }));
+    expect(undo()).toBeDisabled();
     const canvas = screen.getByLabelText('İşlem tahtası çizim alanı');
     fireEvent.pointerDown(canvas, { clientX: 20, clientY: 20, pointerId: 1 });
     fireEvent.pointerMove(canvas, { clientX: 40, clientY: 40, pointerId: 1 });
     fireEvent.pointerUp(canvas, { pointerId: 1 });
+    expect(undo()).toBeEnabled();
     fireEvent(window, new Event('resize'));
-    expect(ctx.drawImage).toHaveBeenCalled();
+    expect(undo()).toBeEnabled();
     view.unmount();
-    ctx.drawImage.mockClear();
-    ctx.putImageData.mockClear();
+
     const reopened = render(<ScratchpadModal {...props} />);
-    await waitFor(() =>
-      expect(ctx.putImageData).toHaveBeenCalledWith(image, 0, 0),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Karalama alanı aç' }));
+    expect(undo()).toBeEnabled();
     reopened.unmount();
-    ctx.drawImage.mockClear();
-    const other = render(
+
+    render(
       <ScratchpadModal
         {...props}
         documentContext={{ documentId: 'cache-test-b', title: 'B' }}
       />,
     );
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 90));
-    });
-    expect(ctx.drawImage).not.toHaveBeenCalled();
-    other.unmount();
-    delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>)
-      .setPointerCapture;
-    delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>)
-      .hasPointerCapture;
+    expect(undo()).toBeDisabled();
   });
 });

@@ -44,9 +44,11 @@ type ScratchpadToolbarProps = {
   onUndo: () => void;
   onRedo: () => void;
   onClear: () => void;
-  onExport: () => void;
+  onExport?: () => void;
   onToggleLight: () => void;
   onClose: () => void;
+  /** Zemin ve tahta rengi yalnız karalama alanı açıkken anlamlı. */
+  boardVisible?: boolean;
   questionContext?: ScratchpadQuestionContext;
   showQuestionPanel: boolean;
   setShowQuestionPanel: (fn: (v: boolean) => boolean) => void;
@@ -80,6 +82,7 @@ export function ScratchpadToolbar({
   onExport,
   onToggleLight,
   onClose,
+  boardVisible = true,
   questionContext,
   showQuestionPanel,
   setShowQuestionPanel,
@@ -227,13 +230,15 @@ export function ScratchpadToolbar({
         />
 
         {/* Arka Plan Deseni */}
-        <ScratchpadPatternSelector
-          isLight={isLight}
-          backgroundPattern={backgroundPattern}
-          setBackgroundPattern={setBackgroundPattern}
-          showPatternMenu={showPatternMenu}
-          setShowPatternMenu={setShowPatternMenu}
-        />
+        {boardVisible && (
+          <ScratchpadPatternSelector
+            isLight={isLight}
+            backgroundPattern={backgroundPattern}
+            setBackgroundPattern={setBackgroundPattern}
+            showPatternMenu={showPatternMenu}
+            setShowPatternMenu={setShowPatternMenu}
+          />
+        )}
 
         {/* Geri / İleri */}
         <div
@@ -249,7 +254,7 @@ export function ScratchpadToolbar({
             disabled={historyLength <= 1}
             title="Geri al"
             aria-label="Geri al"
-            className="p-1.5 rounded-lg disabled:opacity-30 hover:bg-white/10 transition"
+            className={`p-1.5 rounded-lg disabled:opacity-30 transition ${isLight ? 'text-slate-700 hover:bg-slate-200' : 'text-[#cbd5e1] hover:bg-white/10'}`}
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -259,7 +264,7 @@ export function ScratchpadToolbar({
             disabled={redoHistoryLength === 0}
             title="İleri al"
             aria-label="İleri al"
-            className="p-1.5 rounded-lg disabled:opacity-30 hover:bg-white/10 transition"
+            className={`p-1.5 rounded-lg disabled:opacity-30 transition ${isLight ? 'text-slate-700 hover:bg-slate-200' : 'text-[#cbd5e1] hover:bg-white/10'}`}
           >
             <RotateCw className="h-3.5 w-3.5" />
           </button>
@@ -277,35 +282,39 @@ export function ScratchpadToolbar({
         </button>
 
         {/* Dışa Aktar */}
-        <button
-          type="button"
-          onClick={onExport}
-          title="Çizimi PNG Olarak İndir"
-          aria-label="Çizimi PNG Olarak İndir"
-          className={`hidden sm:inline-flex p-1.5 rounded-xl border transition ${
-            isLight
-              ? 'border-slate-200 text-slate-600 hover:bg-slate-100'
-              : 'border-white/10 text-slate-300 hover:bg-white/10'
-          }`}
-        >
-          <Download className="h-3.5 w-3.5" />
-        </button>
+        {onExport && (
+          <button
+            type="button"
+            onClick={onExport}
+            title="Çizimi PNG Olarak İndir"
+            aria-label="Çizimi PNG Olarak İndir"
+            className={`hidden sm:inline-flex p-1.5 rounded-xl border transition ${
+              isLight
+                ? 'border-slate-200 text-slate-600 hover:bg-slate-100'
+                : 'border-white/10 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            <Download className="h-3.5 w-3.5" />
+          </button>
+        )}
 
         {/* Aydınlık/Karanlık Tahta Modu Toggle */}
-        <button
-          type="button"
-          onClick={onToggleLight}
-          title={
-            isLight ? 'Karanlık Tahtaya Geç' : 'Aydınlık Beyaz Tahtaya Geç'
-          }
-          className={`p-1.5 rounded-xl border text-xs font-bold transition ${
-            isLight
-              ? 'border-slate-200 bg-white text-slate-800 hover:bg-slate-100'
-              : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
-          }`}
-        >
-          {isLight ? '🌙' : '☀️'}
-        </button>
+        {boardVisible && (
+          <button
+            type="button"
+            onClick={onToggleLight}
+            title={
+              isLight ? 'Karanlık Tahtaya Geç' : 'Aydınlık Beyaz Tahtaya Geç'
+            }
+            className={`p-1.5 rounded-xl border text-xs font-bold transition ${
+              isLight
+                ? 'border-slate-200 bg-white text-slate-800 hover:bg-slate-100'
+                : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            {isLight ? '🌙' : '☀️'}
+          </button>
+        )}
 
         {/* Kapat */}
         <button
