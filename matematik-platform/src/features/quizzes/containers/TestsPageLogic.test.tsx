@@ -197,6 +197,8 @@ describe('quiz completion and offline ownership', () => {
       localStorage.getItem('ugurhoca_pending_quiz_results:user-a') || '[]',
     );
     expect(pending.answers).toEqual({ q2: 1 });
+    // Saat bitişte yazılmazsa toplu gönderimde denemeler aynı zamanı alır.
+    expect(Date.parse(pending.completed_at)).not.toBeNaN();
   });
 
   it('does not flush another user’s queued results on reconnect', async () => {

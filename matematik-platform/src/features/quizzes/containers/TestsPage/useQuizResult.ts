@@ -201,6 +201,7 @@ export function useQuizResult({
           total_questions: quizQuestions.length,
           answers: answersById,
           time_spent: timeSpent,
+          completed_at: new Date().toISOString(),
         });
         const queued = storage.setItem(
           'ugurhoca_pending_quiz_results',

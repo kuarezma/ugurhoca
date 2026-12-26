@@ -62,12 +62,19 @@ export default function QuizMostMissedPanel({ quizId }: { quizId: string }) {
       ) : (
         <>
           {report.students === 0 ? (
-            <p className="text-secondary">
-              Bu testi henüz giriş yapan bir öğrenci baştan sona çözmedi.
-            </p>
+            report.skipped === 0 && (
+              <p className="text-secondary">
+                Bu testi henüz giriş yapan bir öğrenci baştan sona çözmedi.
+              </p>
+            )
           ) : (
             <>
               <p className="font-bold text-primary">{`${report.students} öğrenci`}</p>
+              {report.items.length === 0 && (
+                <p className="text-secondary">
+                  Bu testte sayılacak çoktan seçmeli soru yok.
+                </p>
+              )}
               <ol className="space-y-2">
                 {report.items.map((item) => (
                   <li

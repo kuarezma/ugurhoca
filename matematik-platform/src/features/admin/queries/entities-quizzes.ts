@@ -1,4 +1,5 @@
 import { decodeQuizMediaExplanation } from '@/lib/quiz-media';
+import { getClientSession } from '@/lib/auth-client';
 import { supabase } from '@/lib/supabase/client';
 import type { AdminQuiz, AdminQuizQuestion } from '@/features/admin/types';
 import {
@@ -82,7 +83,7 @@ export const loadAdminQuizQuestions = async (quizId: string) => {
 
 /** Öğrenci kimlikleri bu işlevin dışına çıkmaz; yalnız sayım döner. */
 export const loadQuizMostMissed = async (quizId: string) => {
-  const [questions, results] = await Promise.all([
+  const [questions, results, session] = await Promise.all([
     supabase
       .from('quiz_questions')
       .select('*')
@@ -100,11 +101,16 @@ export const loadQuizMostMissed = async (quizId: string) => {
       // Sayım eksik kayıtla yanıltır: sınır koymadan bütün sayfalar alınır.
       Number.POSITIVE_INFINITY,
     ),
+    getClientSession(),
   ]);
 
   if (questions.error || !results.data) {
     throw new Error('Sonuçlar yüklenemedi.');
   }
 
-  return buildMostMissed(questions.data as AttemptQuestion[], results.data);
+  // Yöneticinin testi denemesi öğrenci sonucu değildir.
+  return buildMostMissed(
+    questions.data as AttemptQuestion[],
+    results.data.filter((row) => row.user_id !== session?.user.id),
+  );
 };

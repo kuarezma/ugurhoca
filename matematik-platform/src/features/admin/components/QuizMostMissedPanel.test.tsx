@@ -4,6 +4,9 @@ import { supabase } from '@/lib/supabase/client';
 import QuizMostMissedPanel from './QuizMostMissedPanel';
 
 vi.mock('@/lib/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('@/lib/auth-client', () => ({
+  getClientSession: vi.fn().mockResolvedValue({ user: { id: 'yonetici' } }),
+}));
 
 const questions = [1, 2].map((no) => ({
   id: `q${no}`,
@@ -22,6 +25,7 @@ const rows = (count: number, answers: (i: number) => object, offset = 0) =>
 
 const range = vi.fn();
 const select = vi.fn();
+let questionRows: object[] = questions;
 
 function mockResults(...pages: { data: unknown; error: unknown }[]) {
   range.mockReset();
@@ -35,7 +39,7 @@ function mockResults(...pages: { data: unknown; error: unknown }[]) {
       eq: () => query,
       order: () =>
         table === 'quiz_questions'
-          ? Promise.resolve({ data: questions, error: null })
+          ? Promise.resolve({ data: questionRows, error: null })
           : ordered,
     };
     const ordered = { order: () => ({ range }) };
@@ -48,7 +52,28 @@ const note =
   'Yalnız giriş yapan öğrencilerin ilk denemesi. Misafirler dahil değil.';
 
 describe('QuizMostMissedPanel', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    questionRows = questions;
+  });
+
+  it('yöneticinin kendi denemesini saymaz', async () => {
+    const own = { ...rows(1, () => ({ q1: 0 }))[0], user_id: 'yonetici' };
+    mockResults(ok([own, ...rows(1, () => ({ q1: 1, q2: 1 }))]));
+    render(<QuizMostMissedPanel quizId="quiz-1" />);
+
+    expect(await screen.findByText('1 öğrenci')).toBeInTheDocument();
+  });
+
+  it('çoktan seçmeli soru yoksa bunu söyler', async () => {
+    questionRows = questions.map((q) => ({ ...q, question_type: 'drawing' }));
+    mockResults(ok(rows(1, () => ({}))));
+    render(<QuizMostMissedPanel quizId="quiz-1" />);
+
+    expect(
+      await screen.findByText('Bu testte sayılacak çoktan seçmeli soru yok.'),
+    ).toBeInTheDocument();
+  });
 
   it('5 öğrenciden azsa yüzde yerine sayı yazar, kimlik göstermez', async () => {
     mockResults(ok(rows(3, (i) => (i < 2 ? { q2: 0 } : { q1: 1, q2: 1 }))));
@@ -96,6 +121,7 @@ describe('QuizMostMissedPanel', () => {
     expect(
       await screen.findByText('1 öğrencinin kaydı eski biçimde; sayılmadı.'),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/henüz giriş yapan/)).not.toBeInTheDocument();
   });
 
   it('kayıt sınırını aşınca sonraki sayfayı da alır', async () => {
