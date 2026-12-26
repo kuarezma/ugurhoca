@@ -1,7 +1,8 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
+import { uuid_ossp } from '@electric-sql/pglite/contrib/uuid_ossp';
 
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const scripts = [
@@ -55,6 +56,30 @@ try {
   }
 } finally {
   await database.close();
+}
+
+// Test sonucu tetikleyicisi: gerçek ACL, RLS ve profil korumaları için tam
+// zincir üzerinde çalışır.
+const quizTopicDatabase = new PGlite({ extensions: { uuid_ossp } });
+try {
+  const migrations = (
+    await readdir(resolve(projectRoot, 'supabase/migrations'))
+  )
+    .filter((file) => file.endsWith('.sql'))
+    .sort()
+    .map((file) => `supabase/migrations/${file}`);
+  for (const relativePath of [
+    'supabase/tests/fixtures/supabase_platform.sql',
+    ...migrations,
+    'supabase/tests/quiz_result_topic.sql',
+  ]) {
+    await quizTopicDatabase.exec(
+      await readFile(resolve(projectRoot, relativePath), 'utf8'),
+    );
+  }
+  process.stdout.write('OK supabase/tests/quiz_result_topic.sql\n');
+} finally {
+  await quizTopicDatabase.close();
 }
 
 // Minimal gizlilik fixture’ından bağımsız, boş veritabanında tam zincir.
