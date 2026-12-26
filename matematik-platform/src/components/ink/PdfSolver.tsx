@@ -79,6 +79,8 @@ export function PdfSolver({
     void (async () => {
       try {
         // "legacy" derleme eski akıllı tahta tarayıcılarında da çalışır.
+        // Sürüm 5.4'e sabit: 5.6.83–6.2.107 açıklı (GHSA-hq66-cqwq-w95j),
+        // yamalı 6.x ise daha yeni tarayıcı istiyor.
         const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
         pdfjs.GlobalWorkerOptions.workerSrc = new URL(
           'pdfjs-dist/legacy/build/pdf.worker.min.mjs',
