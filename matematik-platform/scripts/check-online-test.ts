@@ -28,7 +28,9 @@ function packDirs(root: string): string[] {
     .filter(
       (entry) =>
         entry.isDirectory() &&
-        existsSync(path.join(root, entry.name, 'quiz.json')),
+        readdirSync(path.join(root, entry.name)).some(
+          (file) => file === 'quiz.json' || file.endsWith('.zip'),
+        ),
     )
     .map((entry) => path.join(root, entry.name));
 }
@@ -37,6 +39,11 @@ async function checkPack(dir: string, seen: Map<string, string>) {
   const name = path.basename(dir);
   const errors: string[] = [];
   const fail = (message: string) => errors.push(`${name}: ${message}`);
+
+  if (!existsSync(path.join(dir, 'quiz.json'))) {
+    fail('quiz.json yok');
+    return errors;
+  }
 
   const zips = readdirSync(dir).filter((file) => file.endsWith('.zip'));
   if (zips.length !== 1) {
@@ -70,14 +77,10 @@ async function checkPack(dir: string, seen: Map<string, string>) {
     meta?: Record<string, unknown>;
     questions?: unknown[];
   };
+  // Ham alanlar denetlenir: okuyucu boş cevabı A'ya, nesneyi metne çevirir.
   const parsed = quizImportSchema.safeParse({
     meta: raw.meta,
-    questions: importResult.valid.map((question) => ({
-      correct_index: question.correct_index,
-      explanation: question.explanation,
-      options: question.options,
-      question: question.question,
-    })),
+    questions: raw.questions,
   });
   if (!parsed.success) {
     parsed.error.issues.forEach((issue) =>

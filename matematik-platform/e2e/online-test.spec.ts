@@ -29,11 +29,16 @@ async function mockQuiz(page: Page, { active = true } = {}) {
     window.localStorage.setItem('ugur_welcome_tour_v1_seen', '1');
     window.localStorage.setItem('ugurhoca:cookie-consent', 'accepted');
   });
-  await page.route('**/rest/v1/quizzes**', (route) =>
-    route.fulfill({
-      json: active ? [{ id: QUIZ_ID, title: 'Deneme testi' }] : [],
-    }),
-  );
+  // Yanıt sorgudaki süzgece bağlı: is_active filtresi bozulursa test kırmızı olur.
+  await page.route('**/rest/v1/quizzes**', (route) => {
+    const wanted = new URL(route.request().url()).searchParams.get('is_active');
+    return route.fulfill({
+      json:
+        wanted === `eq.${active}`
+          ? [{ id: QUIZ_ID, title: 'Deneme testi' }]
+          : [],
+    });
+  });
   await page.route('**/rest/v1/quiz_questions**', (route) =>
     route.fulfill({ json: [question(1), question(2), question(3)] }),
   );
@@ -72,9 +77,16 @@ test.describe('Girişsiz sitede çözme', () => {
 
   test('pasif testin sorularını göstermez', async ({ page }) => {
     await mockQuiz(page, { active: false });
+    const questionRequests: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/rest/v1/quiz_questions')) {
+        questionRequests.push(request.url());
+      }
+    });
     await page.goto(`/test-coz/${QUIZ_ID}`);
 
     await expect(page.getByText('Bu test bulunamadı.')).toBeVisible();
     await expect(page.getByText('1. deneme sorusu')).toHaveCount(0);
+    expect(questionRequests).toEqual([]);
   });
 });

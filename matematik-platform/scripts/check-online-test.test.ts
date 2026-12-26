@@ -85,6 +85,16 @@ const broken: [string, (pack: Pack) => void, RegExp][] = [
     /yığıl/,
   ],
   ['süre yok', (p) => delete p.meta.time_limit, /time_limit/],
+  [
+    'boş doğru cevap',
+    (p) => (p.questions[0].correct_index = null),
+    /correct_index/,
+  ],
+  [
+    'metin olmayan çözüm',
+    (p) => (p.questions[0].explanation = {}),
+    /explanation/,
+  ],
 ];
 
 describe('checkOnlineTestDir', () => {
@@ -118,6 +128,17 @@ describe('checkOnlineTestDir', () => {
     await writePack(goodPack(), { dir: path.join(root, '6') });
     await writePack(goodPack(), { dir: path.join(root, 'kopya') });
     expect((await checkOnlineTestDir(root)).join()).toMatch(/aynı soru/i);
+  });
+
+  it("quiz.json'u eksik olan alt paketi atlamaz", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'online-test-'));
+    roots.push(root);
+    await writePack(goodPack(), { dir: path.join(root, '6') });
+    mkdirSync(path.join(root, '7'));
+    writeFileSync(path.join(root, '7', '7-sinif.zip'), 'x');
+    expect((await checkOnlineTestDir(root)).join()).toMatch(
+      /7: quiz\.json yok/,
+    );
   });
 
   it('boş ya da olmayan klasörde kırmızı olur', async () => {

@@ -87,6 +87,21 @@ function Option({
   );
 }
 
+function SaveNote({ quizId }: { quizId: string }) {
+  return (
+    <p className="text-sm text-secondary">
+      Sonucun kaydedilmez. Kaydetmek için{' '}
+      <SafeLink
+        href={`/testler?quizId=${quizId}`}
+        className="font-bold text-accent-fg underline"
+      >
+        giriş yap
+      </SafeLink>
+      .
+    </p>
+  );
+}
+
 function QuestionBody({ question }: { question: QuizQuestion }) {
   return (
     <>
@@ -194,16 +209,7 @@ function Solver({
         >
           Yeniden çöz
         </button>
-        <p className="text-sm text-secondary">
-          Sonucun kaydedilmez. Kaydetmek için{' '}
-          <SafeLink
-            href={`/testler?quizId=${quizId}`}
-            className="font-bold text-accent-fg underline"
-          >
-            giriş yap
-          </SafeLink>
-          .
-        </p>
+        <SaveNote quizId={quizId} />
       </section>
     );
   }
@@ -213,6 +219,8 @@ function Solver({
 
   return (
     <section className="space-y-5">
+      {/* Kaydedilmeyeceği, testi çözmeden önce bilinmeli. */}
+      {current === 0 && <SaveNote quizId={quizId} />}
       <h2
         ref={headingRef}
         tabIndex={-1}

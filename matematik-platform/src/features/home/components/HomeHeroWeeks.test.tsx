@@ -138,11 +138,13 @@ describe('HomeHeroSection sitede çöz', () => {
   const renderCard = async (
     user: React.ComponentProps<typeof HomeHeroSection>['user'],
     quizzes: Record<string, { id: string; no: number }>,
+    summary?: React.ComponentProps<typeof HomeHeroSection>['summary'],
   ) => {
     await act(async () => {
       render(
         <HomeHeroSection
           user={user}
+          summary={summary}
           weeklyPlan={plan}
           worksheetsPromise={Promise.resolve({ [key]: [] })}
           quizzesPromise={Promise.resolve(quizzes)}
@@ -166,6 +168,41 @@ describe('HomeHeroSection sitede çöz', () => {
   it('sınıfı seçilmemiş öğrenciyi kayıtsız sayfaya götürür', async () => {
     await renderCard({ ...student, grade: undefined as never }, quizzes);
     expect(link()).toHaveAttribute('href', '/test-coz/quiz-6');
+  });
+
+  const summary = {
+    authenticated: true as const,
+    userId: student.id,
+    grade: 6,
+    primaryAssignment: null,
+    activePendingCount: 0,
+    staleOverdueCount: 0,
+    returnedAssignment: null,
+    unreadSharedDocsCount: 0,
+  };
+
+  it('doğrulanmış sınıfı boşsa görüntüleme varsayılanına güvenmez', async () => {
+    await renderCard(student, quizzes, { ...summary, grade: null });
+    expect(link()).toHaveAttribute('href', '/test-coz/quiz-6');
+  });
+
+  it('bekleyen ödevi olan öğrenciye haftanın testini yine gösterir', async () => {
+    await renderCard(student, quizzes, {
+      ...summary,
+      primaryAssignment: {
+        id: 'a1',
+        title: 'Bekleyen ödev',
+        description: 'Ödev açıklaması',
+        unitOrTopic: 'Kesirler',
+        dueAt: null,
+        badgeLabel: 'Ödev',
+        isOverdue: false,
+        href: '/odevler?assignmentId=a1',
+      },
+      activePendingCount: 1,
+    });
+    expect(screen.getByRole('link', { name: 'Ödevi aç' })).toBeVisible();
+    expect(link()).toHaveAttribute('href', '/testler?quizId=quiz-6');
   });
 
   it('konunun testi yoksa düğme göstermez', async () => {

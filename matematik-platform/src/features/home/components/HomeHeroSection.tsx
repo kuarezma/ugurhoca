@@ -530,12 +530,14 @@ export function HomeHeroSection({
     : (curriculum.periodBadgeLabel ?? 'HAFTANIN KONUSU');
   const worksheetTopicKey = worksheetKey(activeGrade, curriculum.topic);
   const examHref = `/icerikler?type=sinav&grade=${activeGrade}`;
+  // Görüntüleme varsayılanı (5) değil doğrulanmış sınıf: kayıtlı sayfa ona göre süzer.
+  const verifiedGrade = studentSummary ? studentSummary.grade : user?.grade;
   const onlineTest = quizzesPromise ? (
     <Suspense fallback={null}>
       <OnlineTestLink
         promise={quizzesPromise}
         topicKey={worksheetTopicKey}
-        recorded={isAdmin || (Boolean(user) && studentGrade === activeGrade)}
+        recorded={isAdmin || (Boolean(user) && verifiedGrade === activeGrade)}
       />
     </Suspense>
   ) : null;
@@ -729,25 +731,31 @@ export function HomeHeroSection({
           </div>
 
           {assignment && (
-            <SafeLink href={curriculumHref} className={rowClass}>
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-bg text-accent-fg">
-                <Ruler className="size-5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold text-secondary">
-                  {curriculumPeriod}
-                  {curriculum.shortDateLabel &&
-                    ` · ${curriculum.shortDateLabel}`}
-                </span>{' '}
-                <span className="block break-words font-display text-base font-bold text-primary">
-                  {curriculum.topic}
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <SafeLink
+                href={curriculumHref}
+                className={`${rowClass} sm:min-w-0 sm:flex-1`}
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-bg text-accent-fg">
+                  <Ruler className="size-5" aria-hidden="true" />
                 </span>
-              </span>
-              <ArrowRight
-                className="size-5 shrink-0 text-accent-fg"
-                aria-hidden="true"
-              />
-            </SafeLink>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold text-secondary">
+                    {curriculumPeriod}
+                    {curriculum.shortDateLabel &&
+                      ` · ${curriculum.shortDateLabel}`}
+                  </span>{' '}
+                  <span className="block break-words font-display text-base font-bold text-primary">
+                    {curriculum.topic}
+                  </span>
+                </span>
+                <ArrowRight
+                  className="size-5 shrink-0 text-accent-fg"
+                  aria-hidden="true"
+                />
+              </SafeLink>
+              {onlineTest}
+            </div>
           )}
           {returnedAssignment && (
             <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border border-border-subtle bg-surface-1 px-4 py-2">

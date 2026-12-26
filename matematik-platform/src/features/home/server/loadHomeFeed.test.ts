@@ -25,6 +25,7 @@ import {
   loadActiveQuizCount,
   loadInitialHomeFeed,
   loadRecentHomeDocuments,
+  loadWeeklyQuizzes,
 } from './loadHomeFeed';
 
 vi.mock('@/lib/env.server', () => ({
@@ -377,5 +378,28 @@ describe('loadActiveQuizCount', () => {
 
     vi.doUnmock('@/lib/env.server');
     vi.resetModules();
+  });
+});
+
+describe('loadWeeklyQuizzes', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    cacheStore.clear();
+  });
+
+  it('yalnız etkin testleri ister', async () => {
+    const eq = vi.fn(() => ({
+      order: () => ({
+        limit: () => ({
+          abortSignal: () => Promise.resolve({ data: [], error: null }),
+        }),
+      }),
+    }));
+    mockFrom.mockReturnValue({ select: () => ({ eq }) });
+
+    await loadWeeklyQuizzes();
+
+    expect(mockFrom).toHaveBeenCalledWith('quizzes');
+    expect(eq).toHaveBeenCalledWith('is_active', true);
   });
 });

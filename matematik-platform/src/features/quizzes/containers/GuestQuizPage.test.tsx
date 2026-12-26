@@ -69,6 +69,11 @@ describe('GuestQuizPage', () => {
   it('doğru, yanlış ve boşu sayar, yalnız yanlış ve boşun çözümünü gösterir, hiçbir şey yazmaz', async () => {
     render(<GuestQuizPage quizId={quizId} />);
     await screen.findByText('1. soru metni');
+    // Kaydedilmeyeceği testi çözmeden önce bilinmeli.
+    expect(screen.getByRole('link', { name: 'giriş yap' })).toHaveAttribute(
+      'href',
+      `/testler?quizId=${quizId}`,
+    );
 
     pick('iki');
     next();
