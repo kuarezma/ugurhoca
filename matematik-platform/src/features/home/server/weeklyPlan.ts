@@ -7,6 +7,7 @@ import type {
   PlanGrade,
   PlanTopic,
   PlanWorksheet,
+  WeeklyQuizzes,
   WeeklyPlan,
   WeeklyWorksheets,
 } from '@/features/home/weekly-plan-types';
@@ -15,7 +16,10 @@ import {
   matchesCurriculumDocument,
   type CurriculumDocument,
 } from '@/features/content/curriculum-coverage';
-import { worksheetKey } from '@/features/home/weekly-plan-types';
+import {
+  parseOnlineTestTitle,
+  worksheetKey,
+} from '@/features/home/weekly-plan-types';
 import curriculumRows from './weeklyCurriculumData.json';
 import { resolvePeriod, toIstanbulIsoDate } from './weeklyCurriculum';
 import { weeklyScenes } from './weeklyScenes';
@@ -140,6 +144,29 @@ export function buildWeeklyWorksheets(
       if (found.length > 0 || isKnownEmpty) {
         result[worksheetKey(grade, topic)] = found;
       }
+    }
+  }
+  return result;
+}
+
+export type OnlineTestRow = { id: string; title: string; grade: number };
+
+/** `rows` en yeniden eskiye gelir; konu başına en küçük numaralı test kalır. */
+export function buildWeeklyQuizzes(
+  rows: readonly OnlineTestRow[],
+): WeeklyQuizzes {
+  const result: WeeklyQuizzes = {};
+  for (const row of rows) {
+    const parsed = parseOnlineTestTitle(row.title);
+    if (!parsed || parsed.grade !== row.grade) continue;
+    const isPlanTopic = curriculumRows.some(
+      (entry) => entry.grade === parsed.grade && entry.topic === parsed.topic,
+    );
+    if (!isPlanTopic) continue;
+    const key = worksheetKey(parsed.grade, parsed.topic);
+    const current = result[key];
+    if (!current || parsed.no < current.no) {
+      result[key] = { id: row.id, no: parsed.no };
     }
   }
   return result;

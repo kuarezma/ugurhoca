@@ -23,6 +23,7 @@ import {
   type PlanPeriod,
   type PlanWorksheet,
   type WeeklyPlan,
+  type WeeklyQuizzes,
   type WeeklyWorksheets,
 } from '@/features/home/weekly-plan-types';
 import type { AppUser } from '@/types';
@@ -45,6 +46,7 @@ type HomeHeroSectionProps = {
   /** Verilirse kart, hafta çizgisiyle bütün ders haftalarını gezdirir. */
   weeklyPlan?: WeeklyPlan;
   worksheetsPromise?: Promise<WeeklyWorksheets>;
+  quizzesPromise?: Promise<WeeklyQuizzes>;
   summary?: AuthenticatedHomeSummary | null;
   summaryStatus?: HomeSummaryStatus;
   hasAuthHint?: boolean;
@@ -112,6 +114,8 @@ const primaryLinkClass =
   'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-action-primary-bg px-5 py-3 font-display font-bold text-action-primary-fg shadow-[0_4px_0_var(--action-primary-edge)] transition-colors hover:bg-action-primary-hover sm:w-auto';
 const chipLinkClass =
   'inline-flex min-h-11 flex-1 sm:flex-none items-center justify-center rounded-2xl border border-border-default bg-surface-1 px-4 text-sm font-bold text-primary transition-colors hover:bg-surface-2';
+const onlineTestClass =
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-border-strong bg-surface-1 px-5 py-3 font-display font-bold text-accent-fg transition-colors hover:bg-surface-2 sm:w-auto';
 const returnLabels: Record<PlanPeriod, string> = {
   current: 'Bu haftaya dön',
   upcoming: 'Sıradaki haftaya dön',
@@ -189,20 +193,54 @@ function SearchWorksheetsLink({ href }: { href: string }) {
   );
 }
 
+/** `recorded`: sınıfı uyan hesap, sonucu kaydeden testler sayfasına gider. */
+function OnlineTestLink({
+  promise,
+  topicKey,
+  recorded,
+}: {
+  promise: Promise<WeeklyQuizzes>;
+  topicKey: string;
+  recorded: boolean;
+}) {
+  const quiz = use(promise)[topicKey];
+  if (!quiz) return null;
+  const href = recorded ? `/testler?quizId=${quiz.id}` : `/test-coz/${quiz.id}`;
+
+  return (
+    <SafeLink href={href} className={onlineTestClass}>
+      <ClipboardCheck className="size-5 shrink-0" aria-hidden="true" />
+      Sitede çöz
+    </SafeLink>
+  );
+}
+
 function WorksheetLinks({
   worksheets,
   searchHref,
+  onlineTest,
 }: {
   worksheets?: readonly PlanWorksheet[];
   searchHref: string;
+  onlineTest?: ReactNode;
 }) {
-  if (!worksheets) return <SearchWorksheetsLink href={searchHref} />;
+  if (!worksheets) {
+    return (
+      <>
+        <SearchWorksheetsLink href={searchHref} />
+        {onlineTest}
+      </>
+    );
+  }
   const [first, ...rest] = worksheets;
   if (!first) {
     return (
-      <p className="inline-flex min-h-[48px] items-center font-bold text-secondary">
-        Bu konunun testi hazırlanıyor
-      </p>
+      <>
+        {onlineTest}
+        <p className="inline-flex min-h-[48px] items-center font-bold text-secondary">
+          Bu konunun testi hazırlanıyor
+        </p>
+      </>
     );
   }
   const shown = rest.slice(0, worksheetButtonLimit - 1);
@@ -213,6 +251,7 @@ function WorksheetLinks({
         Yaprak test {first.no}’{numberSuffixes[first.no] ?? 'i'} aç
         <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
       </SafeLink>
+      {onlineTest}
       {shown.map((item) => (
         <SafeLink key={item.no} href={item.href} className={chipLinkClass}>
           Test {item.no}
@@ -231,15 +270,18 @@ function ResolvedWorksheetLinks({
   promise,
   topicKey,
   searchHref,
+  onlineTest,
 }: {
   promise: Promise<WeeklyWorksheets>;
   topicKey: string;
   searchHref: string;
+  onlineTest?: ReactNode;
 }) {
   return (
     <WorksheetLinks
       worksheets={use(promise)[topicKey]}
       searchHref={searchHref}
+      onlineTest={onlineTest}
     />
   );
 }
@@ -378,6 +420,7 @@ export function HomeHeroSection({
   weeklyItems,
   weeklyPlan,
   worksheetsPromise,
+  quizzesPromise,
   summary,
   summaryStatus,
   hasAuthHint,
@@ -487,6 +530,15 @@ export function HomeHeroSection({
     : (curriculum.periodBadgeLabel ?? 'HAFTANIN KONUSU');
   const worksheetTopicKey = worksheetKey(activeGrade, curriculum.topic);
   const examHref = `/icerikler?type=sinav&grade=${activeGrade}`;
+  const onlineTest = quizzesPromise ? (
+    <Suspense fallback={null}>
+      <OnlineTestLink
+        promise={quizzesPromise}
+        topicKey={worksheetTopicKey}
+        recorded={isAdmin || (Boolean(user) && studentGrade === activeGrade)}
+      />
+    </Suspense>
+  ) : null;
   const tools = [
     {
       label: 'LGS Puan',
@@ -630,10 +682,14 @@ export function HomeHeroSection({
                             promise={worksheetsPromise}
                             topicKey={worksheetTopicKey}
                             searchHref={curriculumHref}
+                            onlineTest={onlineTest}
                           />
                         </Suspense>
                       ) : (
-                        <SearchWorksheetsLink href={curriculumHref} />
+                        <>
+                          <SearchWorksheetsLink href={curriculumHref} />
+                          {onlineTest}
+                        </>
                       )}
                       <SafeLink
                         href={topicsHref}

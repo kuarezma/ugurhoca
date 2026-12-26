@@ -8,6 +8,7 @@ import {
   loadActiveQuizCount,
   loadInitialHomeFeed,
   loadRecentHomeDocuments,
+  loadWeeklyQuizzes,
   loadWeeklyWorksheets,
 } from '@/features/home/server/loadHomeFeed';
 import { resolveWeeklyCurriculumForDate } from '@/features/home/server/weeklyCurriculum';
@@ -50,6 +51,7 @@ export default function Home() {
   const activeQuizCountPromise = loadActiveQuizCount();
   const weeklyPlan = buildWeeklyPlan(new Date());
   const worksheetsPromise = loadWeeklyWorksheets();
+  const quizzesPromise = loadWeeklyQuizzes();
 
   return (
     <HomePage
@@ -57,6 +59,7 @@ export default function Home() {
       weeklyItems={weeklyCurriculum.items}
       weeklyPlan={weeklyPlan}
       worksheetsPromise={worksheetsPromise}
+      quizzesPromise={quizzesPromise}
       weeklyCurriculumSlot={
         <HomeWeeklyCurriculumSection
           items={weeklyCurriculum.items}

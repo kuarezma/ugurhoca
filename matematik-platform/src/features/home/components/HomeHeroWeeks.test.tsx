@@ -126,6 +126,54 @@ describe('HomeHeroSection hafta çizgisi', () => {
   });
 });
 
+describe('HomeHeroSection sitede çöz', () => {
+  const key = worksheetKey(6, '6. sınıf konu 4');
+  const student = {
+    id: 'u1',
+    name: 'Öğrenci',
+    email: 'ogrenci@example.com',
+    grade: 6,
+    isAdmin: false,
+  };
+  const renderCard = async (
+    user: React.ComponentProps<typeof HomeHeroSection>['user'],
+    quizzes: Record<string, { id: string; no: number }>,
+  ) => {
+    await act(async () => {
+      render(
+        <HomeHeroSection
+          user={user}
+          weeklyPlan={plan}
+          worksheetsPromise={Promise.resolve({ [key]: [] })}
+          quizzesPromise={Promise.resolve(quizzes)}
+        />,
+      );
+    });
+  };
+  const link = () => screen.queryByRole('link', { name: 'Sitede çöz' });
+  const quizzes = { [key]: { id: 'quiz-6', no: 1 } };
+
+  it('misafiri kayıtsız çözme sayfasına götürür, yaprak testi yokken de görünür', async () => {
+    await renderCard(null, quizzes);
+    expect(link()).toHaveAttribute('href', '/test-coz/quiz-6');
+  });
+
+  it('sınıfı uyan öğrenciyi sonucu kaydeden testler sayfasına götürür', async () => {
+    await renderCard(student, quizzes);
+    expect(link()).toHaveAttribute('href', '/testler?quizId=quiz-6');
+  });
+
+  it('sınıfı seçilmemiş öğrenciyi kayıtsız sayfaya götürür', async () => {
+    await renderCard({ ...student, grade: undefined as never }, quizzes);
+    expect(link()).toHaveAttribute('href', '/test-coz/quiz-6');
+  });
+
+  it('konunun testi yoksa düğme göstermez', async () => {
+    await renderCard(null, {});
+    expect(link()).not.toBeInTheDocument();
+  });
+});
+
 describe('WeekVisual', () => {
   const stubFetch = () => {
     const fetchMock = vi.fn().mockResolvedValue({

@@ -25,6 +25,7 @@ import { HomeSupportSection } from '@/features/home/components/HomeSupportSectio
 import { useHomePageData } from '@/features/home/hooks/useHomePageData';
 import type {
   WeeklyPlan,
+  WeeklyQuizzes,
   WeeklyWorksheets,
 } from '@/features/home/weekly-plan-types';
 import { ActiveLiveLessonBadge } from '@/features/live-lessons/components/ActiveLiveLessonBadge';
@@ -139,6 +140,7 @@ type HomePageProps = {
   weeklyPlan?: WeeklyPlan;
   /** Haftalık konuların yaprak test bağlantıları; ilk HTML bunu beklemez. */
   worksheetsPromise?: Promise<WeeklyWorksheets>;
+  quizzesPromise?: Promise<WeeklyQuizzes>;
 };
 
 export default function HomePage({
@@ -150,6 +152,7 @@ export default function HomePage({
   weeklyItems,
   weeklyPlan,
   worksheetsPromise,
+  quizzesPromise,
 }: HomePageProps) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -250,6 +253,7 @@ export default function HomePage({
             weeklyItems={weeklyItems}
             weeklyPlan={weeklyPlan}
             worksheetsPromise={worksheetsPromise}
+            quizzesPromise={quizzesPromise}
             summary={summary}
             summaryStatus={summaryStatus}
             hasAuthHint={hasAuthHint}

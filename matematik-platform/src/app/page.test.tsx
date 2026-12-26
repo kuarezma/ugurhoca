@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   loadRecentHomeDocuments: vi.fn(),
   loadActiveQuizCount: vi.fn(),
   loadWeeklyWorksheets: vi.fn(),
+  loadWeeklyQuizzes: vi.fn(),
 }));
 
 vi.mock('@/features/home/server/loadHomeFeed', () => ({
@@ -13,6 +14,7 @@ vi.mock('@/features/home/server/loadHomeFeed', () => ({
   loadRecentHomeDocuments: mocks.loadRecentHomeDocuments,
   loadActiveQuizCount: mocks.loadActiveQuizCount,
   loadWeeklyWorksheets: mocks.loadWeeklyWorksheets,
+  loadWeeklyQuizzes: mocks.loadWeeklyQuizzes,
 }));
 
 vi.mock('@/features/home/server/weeklyPlan', () => ({
@@ -40,6 +42,7 @@ describe('Home server page', () => {
     mocks.loadRecentHomeDocuments.mockReturnValue(neverResolving);
     mocks.loadActiveQuizCount.mockReturnValue(neverResolving);
     mocks.loadWeeklyWorksheets.mockReturnValue(neverResolving);
+    mocks.loadWeeklyQuizzes.mockReturnValue(neverResolving);
 
     const element = Home();
 
