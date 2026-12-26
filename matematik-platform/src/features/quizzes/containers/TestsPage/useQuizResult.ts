@@ -148,6 +148,11 @@ export function useQuizResult({
     if (!user || !selectedQuiz || !startTime) return;
     const score = calculateScore();
     const timeSpent = Math.round((Date.now() - startTime) / 1000);
+    // Kayıtta anahtar soru kimliğidir; sıra numarası yalnız ekran durumunda kalır.
+    const answersById: Record<string, number> = {};
+    quizQuestions.forEach((q, i) => {
+      if (answers[i] !== undefined) answersById[q.id] = answers[i];
+    });
 
     try {
       const { error: saveError } = await supabase.from('quiz_results').insert([
@@ -156,7 +161,7 @@ export function useQuizResult({
           quiz_id: selectedQuiz.id,
           score,
           total_questions: quizQuestions.length,
-          answers,
+          answers: answersById,
           time_spent: timeSpent,
         },
       ]);
@@ -194,7 +199,7 @@ export function useQuizResult({
           quiz_id: selectedQuiz.id,
           score,
           total_questions: quizQuestions.length,
-          answers,
+          answers: answersById,
           time_spent: timeSpent,
         });
         const queued = storage.setItem(
