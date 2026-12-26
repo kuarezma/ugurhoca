@@ -301,7 +301,7 @@ export function GuestQuizPage({ quizId }: { quizId: string }) {
         if (!cancelled) setState(next);
       })
       .catch((error: unknown) => {
-        log.warn('Test yüklenemedi', error);
+        log.warn('Test yüklenemedi', { error });
         if (!cancelled) setState({ status: 'error' });
       });
     return () => {
