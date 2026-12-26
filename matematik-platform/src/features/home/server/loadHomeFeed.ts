@@ -7,8 +7,16 @@ import { resolveYandexPublicDownloadUrl } from '@/lib/yandex-public-download';
 import { createLogger } from '@/lib/logger';
 import type { HomeInitialFeed } from '@/features/home/home-initial-feed';
 import type { Announcement, ContentDocument } from '@/types';
-import type { WeeklyWorksheets } from '@/features/home/weekly-plan-types';
-import { buildWeeklyWorksheets, type WorksheetRow } from './weeklyPlan';
+import type {
+  WeeklyQuizzes,
+  WeeklyWorksheets,
+} from '@/features/home/weekly-plan-types';
+import {
+  buildWeeklyQuizzes,
+  buildWeeklyWorksheets,
+  type OnlineTestRow,
+  type WorksheetRow,
+} from './weeklyPlan';
 
 const log = createLogger('home:load-feed');
 
@@ -231,6 +239,42 @@ export async function loadWeeklyWorksheets(): Promise<WeeklyWorksheets> {
     return await getCachedWeeklyWorksheets();
   } catch {
     log.warn('Haftalık yaprak testler yüklenemedi');
+    return {};
+  }
+}
+
+async function fetchWeeklyQuizzesStrict(): Promise<WeeklyQuizzes> {
+  const supabase = createCachedPublicSupabaseClient('home-weekly-quizzes');
+  const { data, error } = await supabase
+    .from('quizzes')
+    .select('id,title,grade')
+    .eq('is_active', true)
+    .order('created_at', { ascending: false })
+    .limit(1000)
+    .abortSignal(AbortSignal.timeout(ANNOUNCEMENTS_QUERY_TIMEOUT_MS));
+
+  if (error || !Array.isArray(data)) {
+    throw new Error(error?.message || 'Haftalık testler alınamadı');
+  }
+
+  return buildWeeklyQuizzes(data as OnlineTestRow[]);
+}
+
+const getCachedWeeklyQuizzes = unstable_cache(
+  fetchWeeklyQuizzesStrict,
+  ['home-weekly-quizzes-v1'],
+  { revalidate: 300, tags: ['home-weekly-quizzes'] },
+);
+
+export async function loadWeeklyQuizzes(): Promise<WeeklyQuizzes> {
+  if (!hasSupabasePublicEnv()) {
+    return {};
+  }
+
+  try {
+    return await getCachedWeeklyQuizzes();
+  } catch {
+    log.warn('Haftalık testler yüklenemedi');
     return {};
   }
 }

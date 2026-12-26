@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { z } from 'zod';
-import type { ParsedQuizBundle } from '@/lib/question-import';
+import { resolveAsset, type ParsedQuizBundle } from '@/lib/question-import';
 import { encodeQuizMediaExplanation } from '@/lib/quiz-media';
 import { quizImportSchema } from '@/lib/route-schemas';
 
@@ -210,7 +210,10 @@ const ensureQuizImageBucket = async (supabase: SupabaseClient) => {
   }
 };
 
-const isMissingQuizMediaColumnsError = (error: { code?: string; message?: string }) =>
+const isMissingQuizMediaColumnsError = (error: {
+  code?: string;
+  message?: string;
+}) =>
   error.code === 'PGRST204' &&
   (error.message?.includes('question_image_url') ||
     error.message?.includes('option_image_urls'));
@@ -224,8 +227,8 @@ const uploadAssetAndGetPublicUrl = async (
   slot: string,
   uploadedPaths: string[],
 ) => {
-  const asset =
-    assetFiles.get(fileName) || assetFiles.get(`images/${fileName}`);
+  // Önizlemeyle aynı çözümleyici: önizlemede geçen yol kayıtta da bulunur.
+  const asset = resolveAsset(assetFiles, fileName);
 
   if (!asset) {
     throw new Error(`Görsel bulunamadı: ${fileName}`);

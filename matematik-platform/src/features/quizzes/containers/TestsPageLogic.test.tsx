@@ -77,12 +77,15 @@ const user = {
   grade: 8,
   isAdmin: false,
 };
-const mountResumedQuiz = async (timeLeft = 600) => {
+const mountResumedQuiz = async (
+  timeLeft = 600,
+  answers: Record<number, number> = { 0: 0 },
+) => {
   saveQuizDraft({
     quizId: quiz.id,
     quizTitle: quiz.title,
     currentQuestion: 1,
-    answers: { 0: 0 },
+    answers,
     flaggedQuestions: [],
     questionTimes: {},
     startTime: Date.now() - 10000,
@@ -175,6 +178,25 @@ describe('quiz completion and offline ownership', () => {
       ),
     ).toHaveLength(1);
     expect(localStorage.getItem('ugurhoca_pending_quiz_results')).toBeNull();
+  });
+
+  it('sonucu cevapları soru kimliğiyle kaydeder', async () => {
+    await mountResumedQuiz(600, { 0: 0, 1: 1 });
+    finishTwice();
+    await waitFor(() => expect(mocks.insert).toHaveBeenCalled());
+    expect(mocks.insert.mock.calls[0][0][0].answers).toEqual({ q1: 0, q2: 1 });
+  });
+
+  it('boş bırakılan ilk soruyu atlayıp bekleyen kayıtta da kimlik kullanır', async () => {
+    mocks.insert.mockResolvedValue({ error: new Error('offline') });
+    await mountResumedQuiz(600, { 1: 1 });
+    finishTwice();
+    await waitFor(() => expect(mocks.showToast).toHaveBeenCalled());
+    expect(mocks.insert.mock.calls[0][0][0].answers).toEqual({ q2: 1 });
+    const [pending] = JSON.parse(
+      localStorage.getItem('ugurhoca_pending_quiz_results:user-a') || '[]',
+    );
+    expect(pending.answers).toEqual({ q2: 1 });
   });
 
   it('does not flush another user’s queued results on reconnect', async () => {

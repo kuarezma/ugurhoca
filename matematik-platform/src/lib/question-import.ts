@@ -561,7 +561,7 @@ const createAssetPreviewUrls = (
   return previewUrls;
 };
 
-const resolveAsset = (
+export const resolveAsset = (
   assetFiles: Map<string, QuizBundleAsset>,
   fileName: string,
 ) => {

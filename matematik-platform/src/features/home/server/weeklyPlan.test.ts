@@ -1,3 +1,4 @@
+import { worksheetKey } from '@/features/home/weekly-plan-types';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -5,7 +6,11 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 
 import curriculumRows from './weeklyCurriculumData.json';
-import { buildWeeklyPlan, buildWeeklyWorksheets } from './weeklyPlan';
+import {
+  buildWeeklyPlan,
+  buildWeeklyQuizzes,
+  buildWeeklyWorksheets,
+} from './weeklyPlan';
 import { weeklyScenes } from './weeklyScenes';
 
 const grades = [5, 6, 7, 8] as const;
@@ -144,5 +149,36 @@ describe('buildWeeklyPlan', () => {
     ]);
     expect(worksheets['7|Yansıma Dönüşümü']).toEqual([]);
     expect(worksheets).not.toHaveProperty('8|Üçgenler');
+  });
+});
+
+describe('buildWeeklyQuizzes', () => {
+  const topic = 'Kategorik ve Nicel (Kesikli) Veri Dağılımları';
+  const key = worksheetKey(6, topic);
+  const row = (id: string, title: string, grade = 6) => ({ id, title, grade });
+  const title = (no: number) =>
+    `6. Sınıf Matematik - ${topic} - Çevrim İçi Test ${no}`;
+
+  it('konunun en küçük numaralı testini seçer', () => {
+    expect(
+      buildWeeklyQuizzes([row('b', title(2)), row('a', title(1))])[key],
+    ).toEqual({ id: 'a', no: 1 });
+  });
+
+  it('aynı numara iki kez yüklendiyse en yenisini (ilk satırı) alır', () => {
+    expect(
+      buildWeeklyQuizzes([row('yeni', title(1)), row('eski', title(1))])[key],
+    ).toEqual({ id: 'yeni', no: 1 });
+  });
+
+  it('sınıfı uyuşmayan, konusu tanınmayan ve biçimi farklı başlığı atlar', () => {
+    expect(
+      buildWeeklyQuizzes([
+        row('a', title(1), 7),
+        row('b', '6. Sınıf Matematik - Uydurma Konu - Çevrim İçi Test 1'),
+        row('c', `6. Sınıf Matematik - ${topic} - Yaprak Test 1`),
+        row('d', 'PDF Test Import'),
+      ]),
+    ).toEqual({});
   });
 });
