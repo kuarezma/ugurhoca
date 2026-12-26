@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { CheckCircle2, Trash2, Printer } from 'lucide-react';
+import QuizMostMissedPanel from '@/features/admin/components/QuizMostMissedPanel';
 import type { AdminQuiz } from '@/features/admin/types';
 import { useAdminPagedRows } from '@/features/admin/hooks/useAdminPagedRows';
 
@@ -21,6 +23,7 @@ export default function AdminQuizzesTab({
 }: AdminQuizzesTabProps) {
   const { error, loading, page, pageSize, retry, rows, setPage, total } =
     useAdminPagedRows<AdminQuiz>('quizzes', quizzes);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -48,7 +51,7 @@ export default function AdminQuizzesTab({
           {rows.map((quiz, index) => (
             <div
               key={quiz.id}
-              className="glass rounded-2xl p-4 sm:p-6 animate-slide-up border border-slate-200/80 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-white/20 transition-all duration-300 card-hover flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-sm dark:shadow-none"
+              className={`glass rounded-2xl p-4 sm:p-6 animate-slide-up border border-slate-200/80 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-white/20 transition-all duration-300 card-hover flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-sm dark:shadow-none ${openId === quiz.id ? 'md:col-span-2 lg:col-span-3' : ''}`}
               style={{ animationDelay: `${index * 50}ms` }}
             >
               <div>
@@ -112,6 +115,15 @@ export default function AdminQuizzesTab({
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
+              <button
+                type="button"
+                aria-expanded={openId === quiz.id}
+                onClick={() => setOpenId(openId === quiz.id ? null : quiz.id)}
+                className="btn-secondary mt-3 w-full text-sm"
+              >
+                En çok yanlış yapılanlar
+              </button>
+              {openId === quiz.id && <QuizMostMissedPanel quizId={quiz.id} />}
             </div>
           ))}
         </div>

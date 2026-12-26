@@ -1,6 +1,12 @@
 import { decodeQuizMediaExplanation } from '@/lib/quiz-media';
 import { supabase } from '@/lib/supabase/client';
 import type { AdminQuiz, AdminQuizQuestion } from '@/features/admin/types';
+import {
+  buildMostMissed,
+  type AttemptQuestion,
+  type AttemptRow,
+} from '@/features/quizzes/lib/mostMissed';
+import { loadAllAdminRows } from './shared';
 
 export const createAdminQuiz = async (quiz: {
   description?: string | null;
@@ -72,4 +78,33 @@ export const loadAdminQuizQuestions = async (quizId: string) => {
         question.question_image_url || media.question_image_url,
     };
   });
+};
+
+/** Öğrenci kimlikleri bu işlevin dışına çıkmaz; yalnız sayım döner. */
+export const loadQuizMostMissed = async (quizId: string) => {
+  const [questions, results] = await Promise.all([
+    supabase
+      .from('quiz_questions')
+      .select('*')
+      .eq('quiz_id', quizId)
+      .order('question_order', { ascending: true }),
+    loadAllAdminRows<AttemptRow>(
+      (from, to) =>
+        supabase
+          .from('quiz_results')
+          .select('user_id,answers,total_questions,completed_at')
+          .eq('quiz_id', quizId)
+          .order('completed_at', { ascending: true })
+          .order('id', { ascending: true })
+          .range(from, to),
+      // Sayım eksik kayıtla yanıltır: sınır koymadan bütün sayfalar alınır.
+      Number.POSITIVE_INFINITY,
+    ),
+  ]);
+
+  if (questions.error || !results.data) {
+    throw new Error('Sonuçlar yüklenemedi.');
+  }
+
+  return buildMostMissed(questions.data as AttemptQuestion[], results.data);
 };

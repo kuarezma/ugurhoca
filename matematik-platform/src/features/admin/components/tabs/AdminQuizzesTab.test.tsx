@@ -43,4 +43,45 @@ describe('AdminQuizzesTab', () => {
     fireEvent.click(printBtn);
     expect(onPrintWorksheet).toHaveBeenCalledWith(mockQuiz);
   });
+
+  it('en çok yanlış yapılanları yalnız tıklanınca yükler ve kapatır', async () => {
+    const tables: string[] = [];
+    const list = {
+      select: vi.fn().mockReturnThis(),
+      order: vi.fn().mockReturnThis(),
+      range: vi
+        .fn()
+        .mockResolvedValue({ data: [mockQuiz], count: 1, error: null }),
+    };
+    const pending = {
+      select: () => pending,
+      eq: () => pending,
+      order: () => pending,
+      range: () => new Promise(() => {}),
+    };
+    vi.mocked(supabase.from).mockImplementation((table: string) => {
+      tables.push(table);
+      return (table === 'quizzes' ? list : pending) as never;
+    });
+
+    render(
+      <AdminQuizzesTab
+        onAddQuestion={vi.fn()}
+        onDeleteQuiz={vi.fn()}
+        onEditQuiz={vi.fn()}
+        quizzes={[mockQuiz]}
+      />,
+    );
+    const button = await screen.findByRole('button', {
+      name: 'En çok yanlış yapılanlar',
+    });
+    expect(tables).not.toContain('quiz_results');
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(tables).toContain('quiz_results');
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
 });
