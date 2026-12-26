@@ -10,12 +10,15 @@ SET search_path = public
 AS $$
 DECLARE
     q_title TEXT;
+    q_grade INTEGER;
     q_topic TEXT;
+    q_names TEXT[];
+    existing_topic TEXT;
     old_mastery INTEGER;
     new_mastery INTEGER;
 BEGIN
     -- 1. Quiz başlığını bul
-    SELECT title INTO q_title FROM public.quizzes WHERE id = NEW.quiz_id;
+    SELECT title, grade INTO q_title, q_grade FROM public.quizzes WHERE id = NEW.quiz_id;
 
     -- 2. Konuyu başlıktan tahmin et; tanınmazsa NULL kalır
     IF q_title ILIKE '%üslü%' THEN q_topic := 'Üslü İfadeler';
@@ -25,8 +28,27 @@ BEGIN
     ELSIF q_title ILIKE '%veri%' THEN q_topic := 'Veri Analizi';
     ELSIF q_title ILIKE '%üçgen%' THEN q_topic := 'Üçgenler';
     -- Eskiden varsayılan dal üzerinden doğru yazılan gerçek konu
-    ELSIF q_title ILIKE '%doğrusal denklem%' THEN q_topic := 'Doğrusal Denklemler';
+    -- 8. sınıfta "Denklemler" (yükleme şablonunun başlığı) de aynı konudur
+    ELSIF q_title ILIKE '%doğrusal denklem%'
+        OR (q_grade = 8 AND q_title ILIKE '%denklem%') THEN q_topic := 'Doğrusal Denklemler';
     END IF;
+
+    -- Aynı konuda müfredat adıyla açılmış satır varsa ona yazılır; ilerleme
+    -- ekranı eşdeğer adlardan yalnız en yüksek puanlıyı gösterir. Adlar
+    -- src/features/progress/topics-2026.json ile aynıdır.
+    q_names := ARRAY[q_topic] || CASE
+        WHEN q_topic = 'Olasılık' AND q_grade = 7 THEN ARRAY['Teorik Olasılık']
+        WHEN q_topic = 'Olasılık' AND q_grade = 8 THEN ARRAY['Basit Olayların Olma Olasılığı']
+        WHEN q_topic = 'Veri Analizi' AND q_grade = 6 THEN ARRAY['Kategorik ve Nicel (Kesikli) Veri Dağılımları']
+        WHEN q_topic = 'Veri Analizi' AND q_grade = 7 THEN ARRAY['Kategorik ve Nicel (Sürekli) Veri Dağılımları']
+        WHEN q_topic = 'Çarpanlar ve Katlar' AND q_grade = 6 THEN ARRAY['Bir Doğal Sayının Çarpanları ve Katları']
+        ELSE '{}'::text[]
+    END;
+    SELECT topic INTO existing_topic FROM public.user_progress
+    WHERE user_id = NEW.user_id AND topic = ANY(q_names)
+    ORDER BY mastery_level DESC, practice_count DESC
+    LIMIT 1;
+    q_topic := COALESCE(existing_topic, q_topic);
 
     -- 3. Study Session (1 soru = ortalama 2 dakika)
     INSERT INTO public.study_sessions (user_id, activity_type, duration, topics)

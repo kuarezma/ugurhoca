@@ -108,6 +108,31 @@ SELECT pg_temp.expect_eq('bilinen başlıklar kendi konusuna yazılır',
 SELECT pg_temp.expect_eq('ara verilince seri 1 olur',
   (SELECT current_streak::text FROM public.profiles WHERE id = '61000000-0000-4000-8000-00000000000c'), '1');
 
+-- 3b. Eşdeğer adlı satır ve şablon başlığı, öğrenci D ---------------------
+INSERT INTO auth.users (id, email) VALUES
+  ('61000000-0000-4000-8000-00000000000d', 'konu-d@example.com');
+INSERT INTO public.profiles (id, email, name, grade) VALUES
+  ('61000000-0000-4000-8000-00000000000d', 'konu-d@example.com', 'Konu D', 8)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.user_progress (user_id, topic, mastery_level, practice_count, last_practiced) VALUES
+  ('61000000-0000-4000-8000-00000000000d', 'Basit Olayların Olma Olasılığı', 40, 3, '2026-11-01 10:00:00+00'),
+  ('61000000-0000-4000-8000-00000000000d', 'Kategorik ve Nicel (Kesikli) Veri Dağılımları', 10, 1, '2026-11-01 10:00:00+00');
+INSERT INTO public.quizzes (id, title, grade, difficulty, time_limit) VALUES
+  ('61000000-0000-4000-8000-000000000010', '8. Sınıf Denklemler Testi', 8, 'Orta', 20);
+SELECT set_config('request.jwt.claims',
+  '{"sub":"61000000-0000-4000-8000-00000000000d","email":"konu-d@example.com","role":"authenticated"}', true);
+SET LOCAL ROLE authenticated;
+INSERT INTO public.quiz_results (user_id, quiz_id, score, total_questions, answers, time_spent) VALUES
+  ('61000000-0000-4000-8000-00000000000d', '61000000-0000-4000-8000-000000000002', 80, 10, '{}', 300),
+  ('61000000-0000-4000-8000-00000000000d', '61000000-0000-4000-8000-000000000003', 50, 10, '{}', 300),
+  ('61000000-0000-4000-8000-00000000000d', '61000000-0000-4000-8000-000000000010', 100, 10, '{}', 300);
+RESET ROLE;
+
+SELECT pg_temp.expect_eq('eşdeğer adlı mevcut satıra yazılır, ikinci satır açılmaz',
+  (SELECT string_agg(concat_ws('|', topic, mastery_level, practice_count), ',' ORDER BY topic COLLATE "C")
+   FROM public.user_progress WHERE user_id = '61000000-0000-4000-8000-00000000000d'),
+  'Basit Olayların Olma Olasılığı|56|4,Doğrusal Denklemler|20|1,Kategorik ve Nicel (Kesikli) Veri Dağılımları|20|2');
+
 -- 4. Yetki sözleşmesi ------------------------------------------------------
 SELECT pg_temp.expect_eq('SECURITY DEFINER, search_path ve sahip',
   (SELECT concat_ws('|', prosecdef, array_to_string(proconfig, ','),
