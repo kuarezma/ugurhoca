@@ -23,7 +23,9 @@ describe('AdminQuizzesTab', () => {
     const query = {
       select: vi.fn().mockReturnThis(),
       order: vi.fn().mockReturnThis(),
-      range: vi.fn().mockResolvedValue({ data: [mockQuiz], count: 1, error: null }),
+      range: vi
+        .fn()
+        .mockResolvedValue({ data: [mockQuiz], count: 1, error: null }),
     };
     vi.mocked(supabase.from).mockReturnValue(query as never);
 
@@ -37,7 +39,9 @@ describe('AdminQuizzesTab', () => {
       />,
     );
 
-    expect(await screen.findByText('8. Sınıf Üslü Sayılar')).toBeInTheDocument();
+    expect(
+      await screen.findByText('8. Sınıf Üslü Sayılar'),
+    ).toBeInTheDocument();
 
     const printBtn = screen.getByTitle('A4 Yaprak Test Yazdır / İndir');
     fireEvent.click(printBtn);

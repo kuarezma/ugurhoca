@@ -28,19 +28,28 @@ export default function AdminQuizzesTab({
   return (
     <div className="space-y-6 animate-fade-up">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Testler</h2>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
+          Testler
+        </h2>
         <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base">
           Matematik testlerini yönet
         </p>
       </div>
 
       {error ? (
-        <div className="rounded-2xl border border-border-subtle bg-surface-1 p-6 text-center text-secondary" role="alert">
+        <div
+          className="rounded-2xl border border-border-subtle bg-surface-1 p-6 text-center text-secondary"
+          role="alert"
+        >
           <p>Testler yüklenemedi.</p>
-          <button className="btn-secondary mt-3" onClick={retry} type="button">Yeniden dene</button>
+          <button className="btn-secondary mt-3" onClick={retry} type="button">
+            Yeniden dene
+          </button>
         </div>
       ) : loading ? (
-        <p className="p-6 text-center text-secondary" role="status">Testler yükleniyor...</p>
+        <p className="p-6 text-center text-secondary" role="status">
+          Testler yükleniyor...
+        </p>
       ) : rows.length === 0 ? (
         <div className="glass rounded-2xl p-8 sm:p-12 text-center border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-900/60">
           <CheckCircle2 className="w-16 h-16 mx-auto mb-4 text-slate-400" />
@@ -63,7 +72,9 @@ export default function AdminQuizzesTab({
                       {quiz.title}
                     </h3>
                     <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold text-cyan-600 dark:text-cyan-300">{quiz.grade}. Sınıf</span>
+                      <span className="font-semibold text-cyan-600 dark:text-cyan-300">
+                        {quiz.grade}. Sınıf
+                      </span>
                       <span>•</span>
                       <span>{quiz.difficulty}</span>
                       <span>•</span>
@@ -135,10 +146,29 @@ export default function AdminQuizzesTab({
         </div>
       )}
       {!error && !loading && total > pageSize && (
-        <nav aria-label="Test sayfaları" className="flex items-center justify-center gap-3 text-sm text-secondary">
-          <button className="btn-secondary" disabled={page === 0} onClick={() => setPage(page - 1)} type="button">Önceki</button>
-          <span>{page + 1} / {Math.ceil(total / pageSize)}</span>
-          <button className="btn-secondary" disabled={(page + 1) * pageSize >= total} onClick={() => setPage(page + 1)} type="button">Sonraki</button>
+        <nav
+          aria-label="Test sayfaları"
+          className="flex items-center justify-center gap-3 text-sm text-secondary"
+        >
+          <button
+            className="btn-secondary"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+            type="button"
+          >
+            Önceki
+          </button>
+          <span>
+            {page + 1} / {Math.ceil(total / pageSize)}
+          </span>
+          <button
+            className="btn-secondary"
+            disabled={(page + 1) * pageSize >= total}
+            onClick={() => setPage(page + 1)}
+            type="button"
+          >
+            Sonraki
+          </button>
         </nav>
       )}
     </div>
