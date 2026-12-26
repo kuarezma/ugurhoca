@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Trash2, Printer } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Trash2, Printer } from 'lucide-react';
 import QuizMostMissedPanel from '@/features/admin/components/QuizMostMissedPanel';
 import type { AdminQuiz } from '@/features/admin/types';
 import { useAdminPagedRows } from '@/features/admin/hooks/useAdminPagedRows';
@@ -121,9 +121,13 @@ export default function AdminQuizzesTab({
                 type="button"
                 aria-expanded={openId === quiz.id}
                 onClick={() => setOpenId(openId === quiz.id ? null : quiz.id)}
-                className="btn-secondary mt-3 w-full text-sm"
+                className="btn-secondary mt-3 flex w-full items-center justify-center gap-2 text-sm"
               >
                 En çok yanlış yapılanlar
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 transition-transform ${openId === quiz.id ? 'rotate-180' : ''}`}
+                />
               </button>
               {openId === quiz.id && <QuizMostMissedPanel quizId={quiz.id} />}
             </div>
