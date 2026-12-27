@@ -8,9 +8,9 @@ import {
 
 
 describe('content category constants', () => {
-  it('merges trial exam and exam categories under Deneme-Sınav', () => {
+  it('merges trial exam and exam categories under Yazılı', () => {
     expect(CONTENT_TYPE_OPTIONS).toContainEqual({
-      label: 'Deneme-Sınav',
+      label: 'Yazılı',
       value: 'deneme-sinav',
     });
     expect(CONTENT_TYPE_OPTIONS).not.toContainEqual({
@@ -25,11 +25,11 @@ describe('content category constants', () => {
     expect(CONTENT_TYPE_MAPPING.deneme).toBe('deneme-sinav');
     expect(CONTENT_TYPE_MAPPING.sinav).toBe('deneme-sinav');
     expect(CONTENT_TYPE_MAPPING.test).toBe('deneme-sinav');
-    expect(getContentTypeLabel('deneme')).toBe('Deneme-Sınav');
-    expect(getContentTypeLabel('sinav')).toBe('Deneme-Sınav');
+    expect(getContentTypeLabel('deneme')).toBe('Yazılı');
+    expect(getContentTypeLabel('sinav')).toBe('Yazılı');
   });
 
-  it('queries old and new document types for Deneme-Sınav', () => {
+  it('queries old and new document types for Yazılı', () => {
     expect(getContentTypeQueryTypes('deneme-sinav')).toEqual([
       'deneme',
       'sinav',

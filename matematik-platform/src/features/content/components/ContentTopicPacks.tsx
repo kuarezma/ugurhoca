@@ -256,7 +256,7 @@ export default function ContentTopicPacks({
                     {group.testsCount > 0 && (
                       <span className="flex items-center gap-1">
                         <BookOpen className="h-3.5 w-3.5 text-accent-success-ink dark:text-emerald-400" />
-                        {group.testsCount} Deneme
+                        {group.testsCount} Yazılı
                       </span>
                     )}
                   </div>

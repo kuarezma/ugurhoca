@@ -59,7 +59,7 @@ export const HOME_CATEGORIES: HomeCategory[] = [
     href: '/icerikler?type=deneme-sinav',
     icon: ClipboardList,
     id: 'deneme-sinav',
-    title: 'Deneme-Sınav',
+    title: 'Yazılı',
   },
   {
     bgColor: 'bg-yellow-500/10',
