@@ -174,7 +174,7 @@ test.describe('4. İçerik Arama/Filtreleme, Destek Sohbeti ve Yasal Sayfalar', 
         .getByRole('button', { name: /Filtre ve Sıralama Seçenekleri/i })
         .click();
     }
-    const exams = page.getByRole('button', { name: /Denemeler/i });
+    const exams = page.getByRole('button', { name: /Yazılılar/i });
     const allTypes = page.getByRole('button', { name: 'Tüm Türler' });
     await expect(exams).toHaveAttribute('aria-pressed', 'true');
     await expect(
