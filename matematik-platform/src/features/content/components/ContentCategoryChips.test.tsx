@@ -42,6 +42,42 @@ describe('ContentCategoryChips', () => {
     expect(onSelectGrade).toHaveBeenCalledWith('12');
   });
 
+  it.each([
+    ['sinav', /Denemeler/i],
+    ['deneme', /Denemeler/i],
+    ['test', /Denemeler/i],
+    ['deneme-sinav', /Denemeler/i],
+    ['deneme-sinavi', /Denemeler/i],
+    ['ders-notlari', /Ders Notları/i],
+    ['ders-notu', /Ders Notları/i],
+    ['writing', /Ders Notları/i],
+    ['video', /Videolar/i],
+    ['ders-videolari', /Videolar/i],
+    ['worksheet', /Yaprak Testler/i],
+    ['yaprak-test', /Yaprak Testler/i],
+    ['all', /Tüm Türler/i],
+  ])('marks the correct category for URL type %s', (type, label) => {
+    const onSelectType = vi.fn();
+    render(
+      <ContentCategoryChips
+        selectedGrade="6"
+        selectedType={type}
+        onSelectGrade={vi.fn()}
+        onSelectType={onSelectType}
+      />,
+    );
+    expect(screen.getByRole('button', { name: label })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: '6. Sınıf' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(onSelectType).not.toHaveBeenCalled();
+  });
+
   it('auto-expands secondary grades when a high school grade is selected or content exists', () => {
     render(
       <ContentCategoryChips

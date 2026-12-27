@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { CONTENT_TYPE_MAPPING } from '@/features/content/constants';
 import { isSecondaryContentGrade } from '@/features/content/worksheet-display';
 
 type ContentCategoryChipsProps = {
@@ -50,6 +51,7 @@ export function ContentCategoryChips({
   isLight: _isLight = false,
 }: ContentCategoryChipsProps) {
   const [secondaryExpanded, setSecondaryExpanded] = useState(false);
+  const normalizedType = CONTENT_TYPE_MAPPING[selectedType] || selectedType;
   const isSecondaryGradeActive = isSecondaryContentGrade(selectedGrade);
   const showSecondaryGrades =
     secondaryExpanded || isSecondaryGradeActive || hasSecondaryGradeContent;
@@ -128,7 +130,8 @@ export function ContentCategoryChips({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {TYPE_OPTIONS.map((t) => {
-            const isSelected = selectedType === t.id;
+            const isSelected =
+              normalizedType === (CONTENT_TYPE_MAPPING[t.id] || t.id);
             return (
               <button
                 key={t.id}
