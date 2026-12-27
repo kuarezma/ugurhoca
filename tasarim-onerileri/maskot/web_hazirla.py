@@ -11,6 +11,20 @@ POZLAR = {'selam': 'waving', 'dusunen': 'thinking', 'kutlama': 'celebrate',
 BOY = 720
 
 
+def golgeyi_sondur(kare: Image.Image) -> Image.Image:
+    """Yarı saydam koyu pikseller (gölge) görselin kenarına varmadan sıfırlanır."""
+    n, serit = kare.width, kare.width * 0.07
+    px = kare.load()
+    for y in range(n):
+        for x in range(n):
+            uzaklik = min(x, y, n - 1 - x, n - 1 - y)
+            if uzaklik < serit:
+                r, g, b, a = px[x, y]
+                if max(r, g, b) < 60 and a < 237:
+                    px[x, y] = (r, g, b, round(a * uzaklik / serit))
+    return kare
+
+
 def hazirla(kaynak: Path, hedef: Path) -> None:
     img = Image.open(kaynak).convert('RGBA')
     # kare, görünür piksellere göre ortalanır ama asıl görüntüden kesilir:
@@ -19,7 +33,7 @@ def hazirla(kaynak: Path, hedef: Path) -> None:
     kenar = round(max(x1 - x0, y1 - y0) * 1.03)
     kare = Image.new('RGBA', (kenar, kenar), (0, 0, 0, 0))
     kare.paste(img, ((kenar - x0 - x1) // 2, (kenar - y0 - y1) // 2))
-    kare.resize((BOY, BOY), Image.LANCZOS).save(hedef, quality=88, method=6)
+    golgeyi_sondur(kare).resize((BOY, BOY), Image.LANCZOS).save(hedef, quality=88, method=6)
 
 
 if __name__ == '__main__':
