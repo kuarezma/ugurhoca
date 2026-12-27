@@ -135,7 +135,7 @@ export function ChallengePageContainer({
                 pose="celebrate"
                 size={140}
                 className="animate-float-y"
-                ariaLabel="Meydan okuma maskotu Pi"
+                ariaLabel="Meydan okuma maskotu uğur böceği"
               />
             </div>
           </div>

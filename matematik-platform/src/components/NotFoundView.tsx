@@ -13,7 +13,7 @@ export function NotFoundView() {
           <Mascot
             pose="confused"
             size={160}
-            ariaLabel="Kafası karışmış maskot Pi"
+            ariaLabel="Kafası karışmış uğur böceği maskotu"
           />
         </div>
         <p className="font-display text-[8rem] leading-none font-black sm:text-[10rem] text-blue-700 dark:text-blue-300">
