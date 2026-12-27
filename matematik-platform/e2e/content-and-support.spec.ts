@@ -165,6 +165,32 @@ test.describe('4. İçerik Arama/Filtreleme, Destek Sohbeti ve Yasal Sayfalar', 
     await expect(searchInput).toHaveValue('Çarpanlar');
   });
 
+  test('eski sınav bağlantısı doğru filtreyi seçer ve geri dönüşte korur', async ({
+    page,
+  }) => {
+    await page.goto('/icerikler?type=sinav&grade=6&q=Veri');
+    if ((page.viewportSize()?.width ?? 1280) < 768) {
+      await page
+        .getByRole('button', { name: /Filtre ve Sıralama Seçenekleri/i })
+        .click();
+    }
+    const exams = page.getByRole('button', { name: /Denemeler/i });
+    const allTypes = page.getByRole('button', { name: 'Tüm Türler' });
+    await expect(exams).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.getByRole('button', { name: '6. Sınıf' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByPlaceholder(/İçerik ara/i)).toHaveValue('Veri');
+    await allTypes.click();
+    await expect(allTypes).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/[?&]type=all(?:&|$)/);
+    await expect(page).toHaveURL(/[?&]grade=6(?:&|$)/);
+    await expect(page).toHaveURL(/[?&]q=Veri(?:&|$)/);
+    await page.goBack();
+    await expect(exams).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/[?&]type=sinav(?:&|$)/);
+  });
+
   test('/icerikler araması sayfa hazır olur olmaz yazılan metni silmez', async ({
     page,
   }) => {
