@@ -106,7 +106,7 @@ export function QuizResultsView({
             <Mascot
               pose={mascotPose}
               size={140}
-              ariaLabel="Test sonucu maskot tepkisi"
+              ariaLabel="Test sonucuna tepki veren uğur böceği maskotu"
             />
           </div>
 

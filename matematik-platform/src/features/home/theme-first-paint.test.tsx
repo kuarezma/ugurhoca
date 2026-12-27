@@ -55,7 +55,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('@/components/Mascot', () => ({
-  Mascot: () => <div data-testid="mascot">Pi</div>,
+  Mascot: () => <div data-testid="mascot">Maskot</div>,
 }));
 
 vi.mock('@/components/Toast', () => ({
