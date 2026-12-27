@@ -20,14 +20,14 @@ type MascotProps = {
 };
 
 /**
- * Sitenin maskotu: 3B uğur böceği. Görseller Blender'dan gelir
+ * Sitenin maskotu Benek: 3B uğur böceği. Görseller Blender'dan gelir
  * (tasarim-onerileri/maskot/maskot.py); her poz için kare bir dosya vardır.
  */
 export function Mascot({
   pose = 'waving',
   size = 160,
   className,
-  ariaLabel = 'Uğur Hoca maskotu uğur böceği',
+  ariaLabel = 'Uğur Hoca maskotu Benek',
 }: MascotProps) {
   return (
     <Image
