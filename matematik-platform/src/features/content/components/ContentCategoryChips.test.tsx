@@ -43,11 +43,11 @@ describe('ContentCategoryChips', () => {
   });
 
   it.each([
-    ['sinav', /Denemeler/i],
-    ['deneme', /Denemeler/i],
-    ['test', /Denemeler/i],
-    ['deneme-sinav', /Denemeler/i],
-    ['deneme-sinavi', /Denemeler/i],
+    ['sinav', /Yazılılar/i],
+    ['deneme', /Yazılılar/i],
+    ['test', /Yazılılar/i],
+    ['deneme-sinav', /Yazılılar/i],
+    ['deneme-sinavi', /Yazılılar/i],
     ['ders-notlari', /Ders Notları/i],
     ['ders-notu', /Ders Notları/i],
     ['writing', /Ders Notları/i],

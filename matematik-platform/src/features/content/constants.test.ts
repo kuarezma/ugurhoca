@@ -6,7 +6,6 @@ import {
   getContentTypeQueryTypes,
 } from '@/features/content/constants';
 
-
 describe('content category constants', () => {
   it('merges trial exam and exam categories under Yazılı', () => {
     expect(CONTENT_TYPE_OPTIONS).toContainEqual({
@@ -54,4 +53,3 @@ describe('content category constants', () => {
     expect(ids).toContain('likes');
   });
 });
-
