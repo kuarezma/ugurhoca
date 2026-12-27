@@ -36,7 +36,7 @@ const TYPE_OPTIONS: { id: string; label: string; emoji?: string }[] = [
   { id: 'all', label: 'Tüm Türler' },
   { id: 'yaprak-test', label: 'Yaprak Testler', emoji: '📄' },
   { id: 'ders-notu', label: 'Ders Notları', emoji: '📚' },
-  { id: 'deneme-sinavi', label: 'Denemeler', emoji: '⏱️' },
+  { id: 'deneme-sinavi', label: 'Yazılılar', emoji: '⏱️' },
   { id: 'video', label: 'Videolar', emoji: '🎬' },
 ];
 

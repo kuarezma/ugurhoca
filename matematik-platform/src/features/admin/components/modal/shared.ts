@@ -15,7 +15,7 @@ export const DOCUMENT_CATEGORY_OPTIONS = [
   { label: "Kitaplar", value: "kitaplar" },
   { label: "Yaprak Test", value: "yaprak-test" },
   { label: "Ders Videoları", value: "ders-videolari" },
-  { label: "Deneme-Sınav", value: "deneme-sinav" },
+  { label: "Yazılı", value: "deneme-sinav" },
   { label: "Programlar", value: "programlar" },
 ] as const;
 

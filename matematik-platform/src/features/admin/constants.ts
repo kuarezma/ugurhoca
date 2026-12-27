@@ -19,9 +19,9 @@ export const ADMIN_DOCUMENT_TYPE_LABELS: Record<string, string> = {
   kitaplar: "Kitaplar",
   "yaprak-test": "Yaprak Test",
   "ders-videolari": "Ders Videoları",
-  "deneme-sinav": "Deneme-Sınav",
-  deneme: "Deneme-Sınav",
-  sinav: "Deneme-Sınav",
+  "deneme-sinav": "Yazılı",
+  deneme: "Yazılı",
+  sinav: "Yazılı",
   oyunlar: "Oyun",
   programlar: "Programlar",
 };

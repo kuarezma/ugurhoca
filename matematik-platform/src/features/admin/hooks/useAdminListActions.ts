@@ -243,7 +243,7 @@ export function useAdminListActions({
 
   const handleRefreshDocumentCategories = async () => {
     const confirmed = await confirmAdminAction(
-      'Eski içeriklerin kategori türlerini güncellemek istediğinize emin misiniz?\n\n• worksheet → Yaprak Test\n• test → Deneme-Sınav\n• deneme → Deneme-Sınav\n• sinav → Deneme-Sınav\n• game → Oyunlar\n• document → Yaprak Test\n• writing → Ders Notları\n• ders-notuari-kitaplar → Ders Notları',
+      'Eski içeriklerin kategori türlerini güncellemek istediğinize emin misiniz?\n\n• worksheet → Yaprak Test\n• test → Yazılı\n• deneme → Yazılı\n• sinav → Yazılı\n• game → Oyunlar\n• document → Yaprak Test\n• writing → Ders Notları\n• ders-notuari-kitaplar → Ders Notları',
     );
     if (!confirmed) {
       return;

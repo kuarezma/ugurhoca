@@ -10,7 +10,7 @@ export const CONTENT_TYPE_OPTIONS = [
   { value: 'kitaplar', label: 'Kitaplar' },
   { value: 'yaprak-test', label: 'Yaprak Test' },
   { value: 'ders-videolari', label: 'Ders Videoları' },
-  { value: 'deneme-sinav', label: 'Deneme-Sınav' },
+  { value: 'deneme-sinav', label: 'Yazılı' },
   { value: 'oyunlar', label: 'Oyunlar' },
   { value: 'programlar', label: 'Programlar' },
 ] as const;
@@ -92,7 +92,7 @@ export const getContentTypeLabel = (type: string) => {
     case 'ders-videolari':
       return 'Ders Videoları';
     case 'deneme-sinav':
-      return 'Deneme-Sınav';
+      return 'Yazılı';
     case 'oyunlar':
       return 'Oyun';
     case 'programlar':

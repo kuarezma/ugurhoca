@@ -132,7 +132,7 @@ export const getContentPageTitle = (selectedType: string) => {
     case 'deneme-sinav':
     case 'deneme':
     case 'sinav':
-      return 'Deneme-Sınav';
+      return 'Yazılı';
     case 'oyunlar':
       return 'Oyunlar';
     case 'ders-notlari':
