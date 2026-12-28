@@ -26,4 +26,4 @@ blender --background --factory-startup --python blender_sinav5.py -- /tmp/sinav5
 python3 yazili_typst_uret.py sinav_5_tum.json /tmp/sinav5/assets /tmp/sinav5/out_pdf
 ```
 
-> Not: Öğrenci nüshalarında kesikli veya dolgulu kutu kullanılmaz; yalnızca temiz beyaz yazım alanı bırakılır. Tüm PDF ve veritabanı alanları gizlilik filtresinden (müdür adı, özel ders ve öğrenci/veli kişisel verisi içermez) geçirilmiştir.
+> Not: Öğrenci nüshalarında kesikli veya dolgulu kutu kullanılmaz; yalnızca temiz beyaz yazım alanı bırakılır. Tüm PDF ve veritabanı alanları yayın öncesi `pdftotext` tabanlı gizlilik filtresinden geçirilmiştir.
