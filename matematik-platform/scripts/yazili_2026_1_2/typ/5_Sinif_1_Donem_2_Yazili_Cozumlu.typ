@@ -30,6 +30,7 @@
 #let kesir(pay, payda, renk: rgb("#0F172A"), boyut: 0.88em) = box(baseline: 30%, inset: (x: 1.1pt))[
   #table(
     columns: (auto,),
+    rows: auto,
     inset: (x: 1.8pt, y: 1.3pt),
     align: center + horizon,
     stroke: (col, row) => if row == 0 { (bottom: 0.78pt + renk) } else { none },

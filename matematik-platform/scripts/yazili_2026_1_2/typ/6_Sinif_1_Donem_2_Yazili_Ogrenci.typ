@@ -30,6 +30,7 @@
 #let kesir(pay, payda, renk: rgb("#0F172A"), boyut: 0.88em) = box(baseline: 30%, inset: (x: 1.1pt))[
   #table(
     columns: (auto,),
+    rows: auto,
     inset: (x: 1.8pt, y: 1.3pt),
     align: center + horizon,
     stroke: (col, row) => if row == 0 { (bottom: 0.78pt + renk) } else { none },
@@ -106,7 +107,7 @@
     #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* 5,308 sayısını kesirlerden yararlanarak basamak değerlerine göre çözümleyiniz.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* 5,308 sayısındaki 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Deftere yazılan sayıda 8 rakamının basamak değeri nasıl değişmiştir? Bu hata, kütlenin gerçek değerinden büyük mü küçük mü yazılmasına neden olmuştur? Açıklayınız.]
-  #v(24mm)
+  #v(23mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -118,15 +119,19 @@
   [#box(fill: tema_acik, stroke: 0.6pt + tema_kenar, radius: 3pt, inset: (x: 2.2mm, y: 0.7mm))[#text(font: font_baslik, size: 7.8pt, weight: 800, fill: tema)[15 Puan]]]
 )
   #v(0.8mm)
-  Bir atölyede üretilen fındık ezmesi farklı denemelerde özdeş kaplara eşit olarak ve hiç artmayacak biçimde paylaştırılıyor. İlk denemenin sonucu aşağıdaki tabloda verilmiştir.
+  #grid(columns: (1fr, 19%), gutter: 2.5mm, align: (left + top, center + horizon),
+    [Bir atölyede üretilen fındık ezmesi farklı denemelerde özdeş kaplara eşit olarak ve hiç artmayacak biçimde paylaştırılıyor. İlk denemenin sonucu aşağıdaki tabloda verilmiştir.],
+    [#image("../assets/g6_s2_findik_kaplari_3d.png", width: 100%)]
+  )
   #v(1.2mm)
 #align(center)[
   #text(font: font_baslik, weight: 800, size: 8.1pt, fill: rgb("#3730A3"))[Fındık Ezmesi Paylaştırma ve Ondalık Gösterim Tablosu]
   #v(1.2mm)
   #table(
     columns: (auto, auto, auto, auto, auto, auto),
+    rows: (auto, 29pt, 29pt, 29pt, 29pt),
     align: center + horizon,
-    inset: (x: 9pt, y: 4.6pt),
+    inset: (x: 9pt, y: 5.4pt),
     stroke: 0.6pt + rgb("#94A3B8"),
     table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Ezme (kg)]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Kap sayısı]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Bölme]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Kesir]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Ondalık]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Gösterim türü]],
     [#text(size: 7.9pt)[3]], [#text(size: 7.9pt)[8]], [#text(size: 7.9pt)[3 ÷ 8]], [#text(size: 7.9pt)[#kesir([3], [8], renk: rgb("#0F172A"))]], [#text(size: 7.9pt)[0,375]], [#text(size: 7.9pt)[Sonlu]], [#text(size: 7.9pt)[5]], [#text(size: 7.9pt)[4]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[2]], [#text(size: 7.9pt)[3]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[7]], [#text(size: 7.9pt)[6]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[#h(16pt)]]
@@ -136,7 +141,7 @@
     #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Tablodaki boş yerleri doldurunuz (kesirleri sadeleştirmeyiniz; devirli gösterimlerde devreden rakamın üzerine çizgi koyunuz).]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Tablodaki örüntüden yararlanarak a ÷ b işlemini kesir olarak ifade eden genel kuralı yazınız (b sayısı hangi değeri alamaz?). Ayrıca bölme işleminde ondalık gösterimin ne zaman sonlu, ne zaman devirli olduğunu gözlemlerinize dayanarak açıklayınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* 17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız.]
-  #v(22mm)
+  #v(18mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -175,13 +180,17 @@
   [#box(fill: tema_acik, stroke: 0.6pt + tema_kenar, radius: 3pt, inset: (x: 2.2mm, y: 0.7mm))[#text(font: font_baslik, size: 7.8pt, weight: 800, fill: tema)[15 Puan]]]
 )
   #v(0.8mm)
-  Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın #kesir([2], [7], renk: rgb("#0F172A")) kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.
-  
-  #v(0.3mm)
-    #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?]
+  #grid(columns: (1fr, 17%), gutter: 3mm, align: (left + top, center + horizon),
+    [
+      Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın #kesir([2], [7], renk: rgb("#0F172A")) kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.
+      #v(0.45mm)
+        #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Dinlendirme tankına kaç litre zeytinyağı aktarılmıştır?]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Şişeleme işlemi için kaç şişe kullanılmıştır?]
-  #v(22mm)
+    ],
+    [#image("../assets/g6_s4_zeytinyagi_3d.png", width: 100%)]
+  )
+  #v(16mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -193,13 +202,17 @@
   [#box(fill: tema_acik, stroke: 0.6pt + tema_kenar, radius: 3pt, inset: (x: 2.2mm, y: 0.7mm))[#text(font: font_baslik, size: 7.8pt, weight: 800, fill: tema)[15 Puan]]]
 )
   #v(0.8mm)
-  Kıyıdaki eski bir deniz fenerinin bakımını yapan ekip; fenerin birkaç kilometre ötedeki limana uzaklığını, fener kulesinin yüksekliğini ve fener camının hassas kalınlığını ölçecektir. Ekibin elinde ayrıca bağlama işlerinde kullanılacak 12 m 6 dm uzunluğunda bir halat vardır.
-  
-  #v(0.3mm)
-    #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.]
-  #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Aşağıdaki dönüşümleri yapınız:  2,45 km = ……… m    •    186 cm = ……… m    •    7 mm = ……… cm]
+  #grid(columns: (1fr, 17%), gutter: 3mm, align: (left + top, center + horizon),
+    [
+      Kıyıdaki eski bir deniz fenerinin bakımını yapan ekip; fenerin birkaç kilometre ötedeki limana uzaklığını, fener kulesinin yüksekliğini ve fener camının hassas kalınlığını ölçecektir. Ekibin elinde ayrıca bağlama işlerinde kullanılacak 12 m 6 dm uzunluğunda bir halat vardır.
+      #v(0.45mm)
+        #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.]
+  #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Aşağıdaki dönüşümleri yapınız:  2,45 km = ……………………… m   •   186 cm = ……………………… m   •   7 mm = ……………………… cm]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?]
-  #v(19mm)
+    ],
+    [#image("../assets/g6_s5_deniz_feneri_3d.png", width: 100%)]
+  )
+  #v(14mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -222,8 +235,9 @@
   #v(1.2mm)
   #table(
     columns: (140pt, 140pt),
+    rows: (auto, 14pt, 14pt, 14pt, 14pt, 14pt, 14pt),
     align: center + horizon,
-    inset: (x: 7pt, y: 4.6pt),
+    inset: (x: 7pt, y: 5.4pt),
     stroke: 0.6pt + rgb("#94A3B8"),
     table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Görülen meteor sayısı]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt, fill: rgb("#3730A3"))[Öğrenci sayısı (sıklık)]],
     [#text(size: 7.9pt)[2]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[3]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[4]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[5]], [#text(size: 7.9pt)[#h(16pt)]], [#text(size: 7.9pt)[6]], [#text(size: 7.9pt)[#h(16pt)]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt)[Toplam]], table.cell(fill: rgb("#EEF2FF"))[#text(weight: 800, size: 7.9pt)[#h(16pt)]]
@@ -233,7 +247,7 @@
     #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Her iki sorudan elde edilecek verinin türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* 1\. soruya verilen yanıtlara göre yukarıdaki sıklık tablosunu tamamlayınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?]
-  #v(16mm)
+  #v(13mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -257,7 +271,7 @@
       #image("../assets/g6_s7_sutun_grafigi.svg", width: 100%)
     ]
   )
-  #v(16mm)
+  #v(14mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)

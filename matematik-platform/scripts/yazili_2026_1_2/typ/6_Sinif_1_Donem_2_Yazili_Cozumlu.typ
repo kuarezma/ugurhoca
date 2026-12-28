@@ -30,6 +30,7 @@
 #let kesir(pay, payda, renk: rgb("#0F172A"), boyut: 0.88em) = box(baseline: 30%, inset: (x: 1.1pt))[
   #table(
     columns: (auto,),
+    rows: auto,
     inset: (x: 1.8pt, y: 1.3pt),
     align: center + horizon,
     stroke: (col, row) => if row == 0 { (bottom: 0.78pt + renk) } else { none },
@@ -150,6 +151,7 @@
   #v(1.2mm)
   #table(
     columns: (auto, auto, auto, auto, auto, auto),
+    rows: (auto, auto, auto, auto, auto),
     align: center + horizon,
     inset: (x: 9pt, y: 3.4pt),
     stroke: 0.6pt + rgb("#94A3B8"),
@@ -252,7 +254,7 @@
   [#box(fill: tema_acik, stroke: 0.6pt + tema_kenar, radius: 3pt, inset: (x: 2.2mm, y: 0.7mm))[#text(font: font_baslik, size: 7.8pt, weight: 800, fill: tema)[15 Puan]]]
 )
   #v(0.55mm)
-  #text(size: 7.4pt)[Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın #kesir([2], [7], renk: rgb("#0F172A")) kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.]
+  #text(size: 7.4pt)[Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın #kesir([2], [7], renk: rgb("#0F172A")) kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.]
   
   #v(0.2mm)
   #text(size: 7.25pt)[  #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?]
@@ -298,7 +300,7 @@
   
   #v(0.2mm)
   #text(size: 7.25pt)[  #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.]
-  #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Aşağıdaki dönüşümleri yapınız:  2,45 km = ……… m    •    186 cm = ……… m    •    7 mm = ……… cm]
+  #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Aşağıdaki dönüşümleri yapınız:  2,45 km = ……………………… m   •   186 cm = ……………………… m   •   7 mm = ……………………… cm]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.2mm))[
@@ -357,6 +359,7 @@
   #v(1.2mm)
   #table(
     columns: (140pt, 140pt),
+    rows: (auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
     inset: (x: 7pt, y: 3.4pt),
     stroke: 0.6pt + rgb("#94A3B8"),

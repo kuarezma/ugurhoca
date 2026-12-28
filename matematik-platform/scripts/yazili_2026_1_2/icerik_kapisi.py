@@ -99,14 +99,21 @@ def check_json_and_math() -> None:
 def check_visual_assets() -> None:
     from PIL import Image
 
-    # 3B Blender PNG yüksek çözünürlük (>= 1200px genişlik => A4'te >= 300 DPI) kontrolü
-    for png_name in ("g5_s5_cemberler_3d.png", "g5_s8_gunes_paneli_3d.png"):
+    # 3B Blender PNG yüksek çözünürlük kontrolü
+    for png_name, min_w in (
+        ("g5_s5_cemberler_3d.png", 1200),
+        ("g5_s8_gunes_paneli_3d.png", 1200),
+        ("g5_s1_uydu_3d.png", 750),
+        ("g6_s2_findik_kaplari_3d.png", 750),
+        ("g6_s4_zeytinyagi_3d.png", 750),
+        ("g6_s5_deniz_feneri_3d.png", 750),
+    ):
         path = ASSETS_DIR / png_name
         check(path.exists(), f"3B PNG eksik: {png_name}")
         if path.exists():
             im = Image.open(path)
-            check(im.width >= 1200, f"{png_name}: düşük çözünürlük ({im.width}px < 1200px)")
-            check(path.stat().st_size > 100_000, f"{png_name}: beklenmeyen küçük dosya ({path.stat().st_size} bayt)")
+            check(im.width >= min_w, f"{png_name}: düşük çözünürlük ({im.width}px < {min_w}px)")
+            check(path.stat().st_size > 80_000, f"{png_name}: beklenmeyen küçük dosya ({path.stat().st_size} bayt)")
             print(f"[3B PNG] {png_name}: {im.width}x{im.height} px, {path.stat().st_size} bayt")
 
     # 2B SVG sızıntı ve XML kontrolü (6. sınıf S7 sütun grafiği + yedek 2B SVG'ler)

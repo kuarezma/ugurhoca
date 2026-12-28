@@ -30,6 +30,7 @@
 #let kesir(pay, payda, renk: rgb("#0F172A"), boyut: 0.88em) = box(baseline: 30%, inset: (x: 1.1pt))[
   #table(
     columns: (auto,),
+    rows: auto,
     inset: (x: 1.8pt, y: 1.3pt),
     align: center + horizon,
     stroke: (col, row) => if row == 0 { (bottom: 0.78pt + renk) } else { none },
@@ -100,13 +101,17 @@
   [#box(fill: tema_acik, stroke: 0.6pt + tema_kenar, radius: 3pt, inset: (x: 2.2mm, y: 0.7mm))[#text(font: font_baslik, size: 7.8pt, weight: 800, fill: tema)[10 Puan]]]
 )
   #v(0.8mm)
-  Bir uzay gözlemevi, iki uydunun bugüne kadar aldığı yolu kaydetmiştir. Birinci uydu 307 046 590 kilometre, ikinci uydu altmış iki milyon dokuz bin dört yüz on sekiz kilometre yol almıştır. Aşağıdaki soruları cevaplayınız.
-  
-  #v(0.3mm)
-    #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Birinci uydunun aldığı yolu gösteren sayının okunuşunu yazınız.]
+  #grid(columns: (1fr, 17%), gutter: 3mm, align: (left + top, center + horizon),
+    [
+      Bir uzay gözlemevi, iki uydunun bugüne kadar aldığı yolu kaydetmiştir. Birinci uydu 307 046 590 kilometre, ikinci uydu altmış iki milyon dokuz bin dört yüz on sekiz kilometre yol almıştır. Aşağıdaki soruları cevaplayınız.
+      #v(0.45mm)
+        #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Birinci uydunun aldığı yolu gösteren sayının okunuşunu yazınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* İkinci uydunun aldığı yolu rakamlarla yazınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Bu kod numarasını gerekçesiyle bulunuz.]
-  #v(22mm)
+    ],
+    [#image("../assets/g5_s1_uydu_3d.png", width: 100%)]
+  )
+  #v(26mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -124,7 +129,7 @@
     #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* 8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Sayıda iki tane 6 rakamı vardır. Bu rakamların basamak değerlerini yazarak büyüklüklerini karşılaştırınız (büyük olanın küçük olanın kaç katı olduğunu belirtiniz).]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Sayıyı çözümleyiniz.]
-  #v(26mm)
+  #v(30mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -141,7 +146,7 @@
   #v(0.3mm)
     #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Tesise gelen plastik ve cam atıkların kütlelerini ayrı ayrı bulunuz.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Tesis o gün hedefine ulaşmış mıdır? Hedefin kaç kilogram altında veya üstünde kaldığını işlemlerle gösteriniz.]
-  #v(32mm)
+  #v(36mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)
@@ -159,7 +164,7 @@
     #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*a)* Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Bölme işleminin kalanını yorumlayarak açıklayınız.]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*b)* Bu sayıda otobüs kiralandığında toplam kaç yolcu koltuğu boş kalır?]
   #block(inset: (left: 1.5mm, top: 0.65mm, bottom: 0.15mm))[*c)* Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz.]
-  #v(32mm)
+  #v(36mm)
 ]
 #line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
 #v(1.6mm)

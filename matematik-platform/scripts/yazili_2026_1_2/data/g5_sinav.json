@@ -21,6 +21,7 @@
         "c) Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Bu kod numarasını gerekçesiyle bulunuz."
       ],
       "svg_spec": null,
+      "dekor_3d": "g5_s1_uydu_3d.png",
       "tablo_spec": null,
       "islem_alani_mm": 19,
       "cevap": "a) Üç yüz yedi milyon kırk altı bin beş yüz doksan; b) 62 009 418; c) 2 035 698",
@@ -31,10 +32,22 @@
         "Kalan 8 ve 9 rakamlarından sayının çift olması için birler basamağına yalnızca 8 gelebilir. Dolayısıyla en küçük çift sayı 2 035 698'dir."
       ],
       "puanlama_baremi": [
-        {"kriter": "Birinci sayının okunuşunu eksiksiz ve doğru yazar.", "puan": 3},
-        {"kriter": "İkinci sayıyı binler bölüğündeki sıfırlara dikkat ederek 62 009 418 olarak yazar.", "puan": 3},
-        {"kriter": "0'ı başa getirmeden ilk beş basamağı 20356 olacak şekilde sıralar.", "puan": 2},
-        {"kriter": "Birler basamağına 8'i koyma gerekçesini belirterek 2 035 698 sonucunu bulur.", "puan": 2}
+        {
+          "kriter": "Birinci sayının okunuşunu eksiksiz ve doğru yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "İkinci sayıyı binler bölüğündeki sıfırlara dikkat ederek 62 009 418 olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "0'ı başa getirmeden ilk beş basamağı 20356 olacak şekilde sıralar.",
+          "puan": 2
+        },
+        {
+          "kriter": "Birler basamağına 8'i koyma gerekçesini belirterek 2 035 698 sonucunu bulur.",
+          "puan": 2
+        }
       ]
     },
     {
@@ -59,10 +72,22 @@
         "Çözümleme: (4 × 10 000 000) + (6 × 1 000 000) + (2 × 100 000) + (8 × 10 000) + (6 × 1 000) + (7 × 100) + (1 × 10) + (3 × 1)."
       ],
       "puanlama_baremi": [
-        {"kriter": "8 rakamının basamak adını, basamak değerini ve sayı değerini doğru yazar (her biri 1 puan).", "puan": 3},
-        {"kriter": "6 rakamlarının basamak değerlerini 6 000 000 ve 6 000 olarak yazar.", "puan": 2},
-        {"kriter": "Büyük olanın küçük olanın 1 000 katı olduğunu belirtir.", "puan": 1},
-        {"kriter": "Sayıyı oluşturan sekiz terimin tamamını doğru çözümler (her iki doğru terim 1 puan).", "puan": 4}
+        {
+          "kriter": "8 rakamının basamak adını, basamak değerini ve sayı değerini doğru yazar (her biri 1 puan).",
+          "puan": 3
+        },
+        {
+          "kriter": "6 rakamlarının basamak değerlerini 6 000 000 ve 6 000 olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "Büyük olanın küçük olanın 1 000 katı olduğunu belirtir.",
+          "puan": 1
+        },
+        {
+          "kriter": "Sayıyı oluşturan sekiz terimin tamamını doğru çözümler (her iki doğru terim 1 puan).",
+          "puan": 4
+        }
       ]
     },
     {
@@ -87,11 +112,26 @@
         "3 863 < 4 000 olduğundan hedefe ulaşılamamıştır. Fark: 4 000 − 3 863 = 137 kg altındadır."
       ],
       "puanlama_baremi": [
-        {"kriter": "Plastiğin kütlesini 760 kg olarak bulur.", "puan": 3},
-        {"kriter": "Camın kütlesini 1 855 kg olarak bulur.", "puan": 4},
-        {"kriter": "Üç atığın toplam kütlesini 3 863 kg olarak bulur.", "puan": 4},
-        {"kriter": "Hedefe ulaşılamadığını belirtir.", "puan": 2},
-        {"kriter": "Hedefin 137 kg altında kalındığını işlemle gösterir.", "puan": 2}
+        {
+          "kriter": "Plastiğin kütlesini 760 kg olarak bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "Camın kütlesini 1 855 kg olarak bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "Üç atığın toplam kütlesini 3 863 kg olarak bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "Hedefe ulaşılamadığını belirtir.",
+          "puan": 2
+        },
+        {
+          "kriter": "Hedefin 137 kg altında kalındığını işlemle gösterir.",
+          "puan": 2
+        }
       ]
     },
     {
@@ -118,11 +158,26 @@
         "13 650 < 15 000 olduğundan bütçe yeterlidir. Artan para: 15 000 − 13 650 = 1 350 TL."
       ],
       "puanlama_baremi": [
-        {"kriter": "Bölme işlemini doğru yaparak bölüm 13, kalan 42 bulur.", "puan": 4},
-        {"kriter": "Kalan 42 kişi için bir otobüs daha gerektiğini açıklayıp 14 otobüs sonucuna ulaşır.", "puan": 3},
-        {"kriter": "Boş kalan koltuk sayısını 4 olarak bulur.", "puan": 3},
-        {"kriter": "Toplam kirayı 13 650 TL olarak hesaplar.", "puan": 3},
-        {"kriter": "Bütçenin yeterli olduğunu ve 1 350 TL arttığını yazar.", "puan": 2}
+        {
+          "kriter": "Bölme işlemini doğru yaparak bölüm 13, kalan 42 bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "Kalan 42 kişi için bir otobüs daha gerektiğini açıklayıp 14 otobüs sonucuna ulaşır.",
+          "puan": 3
+        },
+        {
+          "kriter": "Boş kalan koltuk sayısını 4 olarak bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "Toplam kirayı 13 650 TL olarak hesaplar.",
+          "puan": 3
+        },
+        {
+          "kriter": "Bütçenin yeterli olduğunu ve 1 350 TL arttığını yazar.",
+          "puan": 2
+        }
       ]
     },
     {
@@ -159,11 +214,26 @@
         "Kenar uzunlukları 7 km, 9 km ve 12 km'dir. Üç kenar da birbirinden farklı olduğundan ABC üçgeni çeşitkenardır."
       ],
       "puanlama_baremi": [
-        {"kriter": "|AC| = 7 km ve |BC| = 9 km değerlerini doğru yazar.", "puan": 3},
-        {"kriter": "Çember üzerindeki noktanın merkeze uzaklığının yarıçapa eşit olduğunu açıklar.", "puan": 3},
-        {"kriter": "Çevre uzunluğunu kullanarak |AB| = 12 km sonucunu işlemle bulur.", "puan": 5},
-        {"kriter": "Üçgenin çeşitkenar olduğunu belirtir.", "puan": 2},
-        {"kriter": "Üç kenar uzunluğunun birbirinden farklı olduğunu gerekçe gösterir.", "puan": 2}
+        {
+          "kriter": "|AC| = 7 km ve |BC| = 9 km değerlerini doğru yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "Çember üzerindeki noktanın merkeze uzaklığının yarıçapa eşit olduğunu açıklar.",
+          "puan": 3
+        },
+        {
+          "kriter": "Çevre uzunluğunu kullanarak |AB| = 12 km sonucunu işlemle bulur.",
+          "puan": 5
+        },
+        {
+          "kriter": "Üçgenin çeşitkenar olduğunu belirtir.",
+          "puan": 2
+        },
+        {
+          "kriter": "Üç kenar uzunluğunun birbirinden farklı olduğunu gerekçe gösterir.",
+          "puan": 2
+        }
       ]
     },
     {
@@ -189,11 +259,26 @@
         "3. çizimde yarıçaplar 5 cm ve 9 cm olarak kaldığında ikizkenar üçgen için merkezler arası uzaklık yarıçaplardan birine eşit olmalıdır: 5 cm (5, 5, 9 cm) veya 9 cm (5, 9, 9 cm). İki durumda da çemberler iki noktada kesişir (pergel çizimiyle de doğrulanabilir)."
       ],
       "puanlama_baremi": [
-        {"kriter": "1. çizimin kenarlarını ve eşkenar üçgen olduğunu yazar.", "puan": 2},
-        {"kriter": "2. çizimin kenarlarını ve ikizkenar üçgen olduğunu yazar.", "puan": 2},
-        {"kriter": "3. çizimin kenarlarını ve çeşitkenar üçgen olduğunu yazar.", "puan": 2},
-        {"kriter": "Merkezler arası uzaklığın 5 cm veya 9 cm olabileceğini bulur (her değer 1 puan).", "puan": 2},
-        {"kriter": "İkizkenarlık için bu uzaklığın yarıçaplardan birine eşit olması gerektiğini açıklar.", "puan": 2}
+        {
+          "kriter": "1. çizimin kenarlarını ve eşkenar üçgen olduğunu yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "2. çizimin kenarlarını ve ikizkenar üçgen olduğunu yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "3. çizimin kenarlarını ve çeşitkenar üçgen olduğunu yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "Merkezler arası uzaklığın 5 cm veya 9 cm olabileceğini bulur (her değer 1 puan).",
+          "puan": 2
+        },
+        {
+          "kriter": "İkizkenarlık için bu uzaklığın yarıçaplardan birine eşit olması gerektiğini açıklar.",
+          "puan": 2
+        }
       ]
     },
     {
@@ -218,10 +303,22 @@
         "Uzun kenarla eşleşen tek çift: kısa kenar 4 m, uzun kenar 9 m'dir (4 × 2 + 1 = 9)."
       ],
       "puanlama_baremi": [
-        {"kriter": "Bir kısa ve bir uzun kenar toplamını 13 m olarak bulur.", "puan": 1},
-        {"kriter": "Altı kenar çiftini doğru ve eksiksiz yazar (her çift 1 puan).", "puan": 6},
-        {"kriter": "Şartı sağlayan kenarları 4 m ve 9 m olarak belirler.", "puan": 2},
-        {"kriter": "4 × 2 + 1 = 9 işlemini göstererek seçimini gerekçelendirir.", "puan": 1}
+        {
+          "kriter": "Bir kısa ve bir uzun kenar toplamını 13 m olarak bulur.",
+          "puan": 1
+        },
+        {
+          "kriter": "Altı kenar çiftini doğru ve eksiksiz yazar (her çift 1 puan).",
+          "puan": 6
+        },
+        {
+          "kriter": "Şartı sağlayan kenarları 4 m ve 9 m olarak belirler.",
+          "puan": 2
+        },
+        {
+          "kriter": "4 × 2 + 1 = 9 işlemini göstererek seçimini gerekçelendirir.",
+          "puan": 1
+        }
       ]
     },
     {
@@ -230,7 +327,7 @@
       "kazanim_kodu": "MAT.5.4.2",
       "kazanim_adi": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
       "konu": "Birim karelerle dikdörtgenin alanı",
-      "metin": "Şekildeki kareli zemin, bir güneş enerjisi santralinde panel döşenecek dikdörtgen biçimindeki alanı göstermektedir. Her birim karenin alanı 1\u00a0m²'dir ve her birim kareye bir panel yerleştirilecektir. K ve L ile gösterilen boyalı bölgelere paneller döşenmiştir, diğer birim kareler boştur.",
+      "metin": "Şekildeki kareli zemin, bir güneş enerjisi santralinde panel döşenecek dikdörtgen biçimindeki alanı göstermektedir. Her birim karenin alanı 1 m²'dir ve her birim kareye bir panel yerleştirilecektir. K ve L ile gösterilen boyalı bölgelere paneller döşenmiştir, diğer birim kareler boştur.",
       "alt_maddeler": [
         "a) Zeminin tamamının alanı kaç metrekaredir? Birim kareleri tek tek saymadan nasıl bulduğunuzu gösteriniz.",
         "b) K ve L bölgelerinin alanlarını bularak karşılaştırınız. Hangi bölgenin alanı kaç metrekare fazladır?",
@@ -243,8 +340,26 @@
         "sutun": 12,
         "birim_kare_alani": "1 m²",
         "bolgeler": [
-          {"etiket": "K", "r0": 0, "c0": 0, "satir": 4, "sutun": 5, "renk": "#CCFBF1", "kenar": "#0F766E", "desen": "cizgi"},
-          {"etiket": "L", "r0": 4, "c0": 5, "satir": 3, "sutun": 7, "renk": "#E0E7FF", "kenar": "#3730A3", "desen": "nokta"}
+          {
+            "etiket": "K",
+            "r0": 0,
+            "c0": 0,
+            "satir": 4,
+            "sutun": 5,
+            "renk": "#CCFBF1",
+            "kenar": "#0F766E",
+            "desen": "cizgi"
+          },
+          {
+            "etiket": "L",
+            "r0": 4,
+            "c0": 5,
+            "satir": 3,
+            "sutun": 7,
+            "renk": "#E0E7FF",
+            "kenar": "#3730A3",
+            "desen": "nokta"
+          }
         ]
       },
       "tablo_spec": null,
@@ -257,12 +372,30 @@
         "1. yol: Döşenen panel 20 + 21 = 41'dir; gereken 84 − 41 = 43 paneldir. 2. yol: Boş iki dikdörtgen (4 × 7) + (3 × 5) = 28 + 15 = 43 paneldir."
       ],
       "puanlama_baremi": [
-        {"kriter": "Satır ve sütun sayılarını çarparak zeminin alanını 84 m² bulur.", "puan": 4},
-        {"kriter": "K bölgesinin alanını 20 m² olarak bulur.", "puan": 2},
-        {"kriter": "L bölgesinin alanını 21 m² olarak bulur.", "puan": 2},
-        {"kriter": "L bölgesinin 1 m² fazla olduğunu belirtir.", "puan": 2},
-        {"kriter": "Döşenen toplam 41 paneli veya boş dikdörtgen alanlarını (28 ve 15) doğru hesaplar.", "puan": 2},
-        {"kriter": "Gereken panel sayısını 43 olarak bulur.", "puan": 3}
+        {
+          "kriter": "Satır ve sütun sayılarını çarparak zeminin alanını 84 m² bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "K bölgesinin alanını 20 m² olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "L bölgesinin alanını 21 m² olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "L bölgesinin 1 m² fazla olduğunu belirtir.",
+          "puan": 2
+        },
+        {
+          "kriter": "Döşenen toplam 41 paneli veya boş dikdörtgen alanlarını (28 ve 15) doğru hesaplar.",
+          "puan": 2
+        },
+        {
+          "kriter": "Gereken panel sayısını 43 olarak bulur.",
+          "puan": 3
+        }
       ]
     }
   ]

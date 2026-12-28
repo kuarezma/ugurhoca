@@ -101,8 +101,9 @@ def render_tablo(spec: dict, theme: str, light: str, border: str, compact: bool 
     else:
         col_def = ", ".join(["1fr"] * n_cols)
     inset_x = "9pt" if n_cols >= 5 else "7pt"
-    inset_y = "3.4pt" if compact else "4.6pt"
+    inset_y = "3.4pt" if compact else "5.4pt"
     size = "7.3pt" if compact else "7.9pt"
+    min_row_h = "29pt" if (not compact and n_cols >= 5) else ("14pt" if not compact else "auto")
     header_cells = ", ".join(
         f'table.cell(fill: rgb("{light}"))[#text(weight: 800, size: {size}, fill: rgb("{theme}"))[{fmt_text(c, theme)}]]'
         for c in cols
@@ -125,6 +126,7 @@ def render_tablo(spec: dict, theme: str, light: str, border: str, compact: bool 
   #v(1.2mm)
   #table(
     columns: ({col_def}),
+    rows: (auto, {", ".join([min_row_h] * len(rows))}),
     align: center + horizon,
     inset: (x: {inset_x}, y: {inset_y}),
     stroke: 0.6pt + rgb("#94A3B8"),
@@ -179,6 +181,7 @@ def typst_preamble(data: dict, is_solution: bool) -> str:
 #let kesir(pay, payda, renk: rgb("#0F172A"), boyut: 0.88em) = box(baseline: 30%, inset: (x: 1.1pt))[
   #table(
     columns: (auto,),
+    rows: auto,
     inset: (x: 1.8pt, y: 1.3pt),
     align: center + horizon,
     stroke: (col, row) => if row == 0 {{ (bottom: 0.78pt + renk) }} else {{ none }},
@@ -261,6 +264,7 @@ def render_question_block(data: dict, s: dict, is_solution: bool, blank_mm: floa
     border = data["renk_kenar"]
 
     svg_spec = s.get("svg_spec")
+    dekor_3d = s.get("dekor_3d")
     tablo_spec = s.get("tablo_spec")
     no = s["no"]
     puan = s["puan"]
@@ -326,6 +330,41 @@ def render_question_block(data: dict, s: dict, is_solution: bool, blank_mm: floa
     [
       #image("../assets/{svg_spec["dosya"]}", width: 100%){cap_line}
     ]
+  )
+  #v({space_mm}mm)
+]
+#line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
+#v(1.6mm)
+'''
+        # İlgi çekici 3B dekoratif vinyet (veri taşımaz, çocukların dikkatini çeker; tablo varsa üstte metinle yan yana!)
+        if dekor_3d and not svg_spec:
+            w_dekor = "19%" if tablo_spec else "17%"
+            if tablo_spec:
+                return f'''#block(breakable: false, width: 100%)[
+  {badge}
+  #v(0.8mm)
+  #grid(columns: (1fr, {w_dekor}), gutter: 2.5mm, align: (left + top, center + horizon),
+    [{body_text}],
+    [#image("../assets/{dekor_3d}", width: 100%)]
+  )
+  {visual_block}
+  #v(0.3mm)
+  {alt_lines}
+  #v({space_mm}mm)
+]
+#line(length: 100%, stroke: 0.4pt + rgb("#E2E8F0"))
+#v(1.6mm)
+'''
+            return f'''#block(breakable: false, width: 100%)[
+  {badge}
+  #v(0.8mm)
+  #grid(columns: (1fr, {w_dekor}), gutter: 3mm, align: (left + top, center + horizon),
+    [
+      {body_text}
+      #v(0.45mm)
+      {alt_lines}
+    ],
+    [#image("../assets/{dekor_3d}", width: 100%)]
   )
   #v({space_mm}mm)
 ]
@@ -457,14 +496,14 @@ def main() -> None:
             "json": DATA_DIR / "g5_sinav.json",
             "prefix": "5_Sinif_1_Donem_2_Yazili",
             "student_split": 4,
-            "student_blanks": {1: 22, 2: 26, 3: 32, 4: 32, 5: 18, 6: 22, 7: 30, 8: 18},
+            "student_blanks": {1: 26, 2: 30, 3: 36, 4: 36, 5: 18, 6: 22, 7: 30, 8: 18},
             "sol_splits": [3, 5],
         },
         {
             "json": DATA_DIR / "g6_sinav.json",
             "prefix": "6_Sinif_1_Donem_2_Yazili",
             "student_split": 3,
-            "student_blanks": {1: 24, 2: 22, 3: 30, 4: 22, 5: 19, 6: 16, 7: 16},
+            "student_blanks": {1: 23, 2: 18, 3: 30, 4: 16, 5: 14, 6: 13, 7: 14},
             "sol_splits": [2, 5],
         },
     ]

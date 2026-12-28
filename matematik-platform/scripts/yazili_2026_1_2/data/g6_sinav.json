@@ -59,6 +59,7 @@
           ["7", "6", "", "", "", ""]
         ]
       },
+      "dekor_3d": "g6_s2_findik_kaplari_3d.png",
       "svg_spec": null,
       "islem_alani_mm": 22,
       "cevap": "a) Satır 2: 5÷4, [[kesir:5:4]], 1,25, Sonlu; Satır 3: 2÷3, [[kesir:2:3]], 0,[[devirli:6]], Devirli; Satır 4: 7÷6, [[kesir:7:6]], 1,1[[devirli:6]], Devirli; b) a ÷ b = [[kesir:a:b]] (b ≠ 0); kalan 0 olursa sonlu, kalan sürekli tekrar ederse devirli; c) [[kesir:17:5]] = [[tam_kesir:3:2:5]] = 3,4 kg",
@@ -114,13 +115,14 @@
       "kazanim_kodu": "MAT.6.1.7",
       "kazanim_adi": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
       "konu": "Kalanın kesri ile ilgili çok adımlı problem",
-      "metin": "Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın [[kesir:2:7]] kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.",
+      "metin": "Bir zeytinyağı işliğinde bir günde 150\u00a0L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın [[kesir:2:7]] kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25\u00a0L yağ alan şişelere tam dolu olarak konulmuştur.",
       "alt_maddeler": [
         "a) Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?",
         "b) Dinlendirme tankına kaç litre zeytinyağı aktarılmıştır?",
         "c) Şişeleme işlemi için kaç şişe kullanılmıştır?"
       ],
       "tablo_spec": null,
+      "dekor_3d": "g6_s4_zeytinyagi_3d.png",
       "svg_spec": null,
       "islem_alani_mm": 28,
       "cevap": "a) 105 L; b) 30 L; c) 60 şişe",
@@ -146,10 +148,11 @@
       "metin": "Kıyıdaki eski bir deniz fenerinin bakımını yapan ekip; fenerin birkaç kilometre ötedeki limana uzaklığını, fener kulesinin yüksekliğini ve fener camının hassas kalınlığını ölçecektir. Ekibin elinde ayrıca bağlama işlerinde kullanılacak 12 m 6 dm uzunluğunda bir halat vardır.",
       "alt_maddeler": [
         "a) Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.",
-        "b) Aşağıdaki dönüşümleri yapınız:  2,45 km = ……… m    •    186 cm = ……… m    •    7 mm = ……… cm",
+        "b) Aşağıdaki dönüşümleri yapınız:  2,45\u00a0km = ………………………\u00a0m   •   186\u00a0cm = ………………………\u00a0m   •   7\u00a0mm = ………………………\u00a0cm",
         "c) Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?"
       ],
       "tablo_spec": null,
+      "dekor_3d": "g6_s5_deniz_feneri_3d.png",
       "svg_spec": null,
       "islem_alani_mm": 27,
       "cevap": "a) Liman uzaklığı: km, kule yüksekliği: m, cam kalınlığı: mm; b) 2 450 m; 1,86 m; 0,7 cm; c) 15 parça",
