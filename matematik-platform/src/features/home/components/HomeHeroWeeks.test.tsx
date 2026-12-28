@@ -231,7 +231,10 @@ describe('WeekVisual', () => {
     );
 
   const animationRequest = (scene: string) =>
-    [`/images/konular/${scene}-hareket.webp`, { priority: 'low' }] as const;
+    [
+      `/images/konular/${scene}-hareket.webp`,
+      { priority: 'low', signal: expect.any(AbortSignal) },
+    ] as const;
 
   /** Ortamdaki sahte gözlemci bildirim vermez; görünme oranını test bildirir. */
   const stubVisibility = () => {
@@ -285,7 +288,7 @@ describe('WeekVisual', () => {
     await see(1);
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
       '/images/konular/veri6-hareket-mobil.webp',
-      { priority: 'low' },
+      { priority: 'low', signal: expect.any(AbortSignal) },
     );
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Oynat' }));
@@ -317,6 +320,52 @@ describe('WeekVisual', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenLastCalledWith(...animationRequest('veri6'));
     expect(screen.getByTestId('week-animation')).toBeInTheDocument();
+  });
+
+  it('konu değişince indirilmekte olan eski animasyonu iptal eder', async () => {
+    const fetchMock = stubFetch();
+    fetchMock.mockImplementationOnce(() => new Promise(() => {}));
+    stubMotion(false);
+    const see = stubVisibility();
+    const { rerender } = render(<WeekVisual scene="aci5" alt="Açı" />);
+    await see(1);
+    const signal = fetchMock.mock.calls[0]?.[1]?.signal as AbortSignal;
+    expect(signal).toBeDefined();
+    expect(signal.aborted).toBe(false);
+
+    rerender(<WeekVisual scene="cizim5" alt="Çizim" />);
+    expect(signal.aborted).toBe(true);
+    await see(1);
+    expect(screen.getByTestId('week-animation')).toBeInTheDocument();
+  });
+
+  it('aynı animasyon indirilirken oynata tekrar basmak yeni istek açmaz', async () => {
+    const fetchMock = stubFetch();
+    fetchMock.mockImplementationOnce(() => new Promise(() => {}));
+    stubMotion(false);
+    const see = stubVisibility();
+    render(<WeekVisual scene="aci5" alt="Açı" />);
+    await see(1);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Oynat' }));
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('görsel kaldırılırken devam eden dosya indirmesini iptal eder', async () => {
+    const fetchMock = stubFetch();
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      blob: () => new Promise(() => {}),
+    });
+    stubMotion(false);
+    const see = stubVisibility();
+    const { unmount } = render(<WeekVisual scene="aci5" alt="Açı" />);
+    await see(1);
+    const signal = fetchMock.mock.calls[0]?.[1]?.signal as AbortSignal;
+    expect(signal).toBeDefined();
+    unmount();
+    expect(signal.aborted).toBe(true);
   });
 
   it('görsel yeterince görünmeden animasyonu başlatmaz', async () => {

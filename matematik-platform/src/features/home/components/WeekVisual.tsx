@@ -44,36 +44,50 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
   const [hasPlayed, setHasPlayed] = useState(false);
   const files = useRef(new Map<string, Blob>());
   const request = useRef(0);
+  const pending = useRef<{ src: string; controller: AbortController } | null>(
+    null,
+  );
   const timer = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
   const stop = useCallback(() => {
     request.current += 1;
+    pending.current?.controller.abort();
+    pending.current = null;
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = null;
     setAnimationUrl(null);
   }, []);
 
   const play = useCallback(async () => {
+    if (prefersReducedMotion()) {
+      stop();
+      return;
+    }
+    const src = preferredAnimationSrc(scene);
+    // İlk indirme tamamlanmadan yeniden oynatma aynı dosyayı ikinci kez istemesin.
+    if (pending.current?.src === src) return;
     stop();
-    if (prefersReducedMotion()) return;
     const current = request.current;
+    const controller = new AbortController();
     try {
-      const src = preferredAnimationSrc(scene);
       const fallbackSrc = animationSrc(scene);
       let file = files.current.get(src);
       if (!file) {
         // Düşük öncelik: sayfanın geri kalanının önüne geçmesin.
-        let response = await fetch(src, { priority: 'low' });
+        pending.current = { src, controller };
+        const options = { priority: 'low', signal: controller.signal } as const;
+        let response = await fetch(src, options);
         if (
           !response.ok &&
           src !== fallbackSrc &&
           current === request.current
         ) {
-          response = await fetch(fallbackSrc, { priority: 'low' });
+          response = await fetch(fallbackSrc, options);
         }
-        if (!response.ok) return;
+        if (!response.ok || controller.signal.aborted) return;
         file = await response.blob();
+        if (controller.signal.aborted) return;
         files.current.set(src, file);
       }
       // Bu arada başka konu seçildiyse eski animasyonu gösterme.
@@ -82,6 +96,8 @@ export function WeekVisual({ scene, alt }: { scene: string; alt: string }) {
       setAnimationUrl(URL.createObjectURL(file));
     } catch {
       // Animasyon inmezse sabit görsel kalır.
+    } finally {
+      if (pending.current?.controller === controller) pending.current = null;
     }
   }, [scene, stop]);
 
