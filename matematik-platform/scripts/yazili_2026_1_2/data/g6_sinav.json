@@ -1,0 +1,259 @@
+{
+  "sinif": 6,
+  "donem": "1. Dönem 2. Yazılı",
+  "egitim_yili": "2026–2027",
+  "senaryo": "MEB Senaryo 1",
+  "toplam_puan": 100,
+  "renk_tema": "#3730A3",
+  "renk_acik": "#EEF2FF",
+  "renk_kenar": "#C7D2FE",
+  "sorular": [
+    {
+      "no": 1,
+      "puan": 10,
+      "kazanim_kodu": "MAT.6.1.5",
+      "kazanim_adi": "Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme",
+      "konu": "Ondalık gösterimlerde basamak değeri ve çözümleme",
+      "metin": "Bir botanik laboratuvarında hassas terazide tartılan tohum örneğinin kütlesi 5,308 gramdır. Laboratuvar görevlisi bu değeri deftere yanlışlıkla 5,38 gram olarak yazmıştır.",
+      "alt_maddeler": [
+        "a) 5,308 sayısını kesirlerden yararlanarak basamak değerlerine göre çözümleyiniz.",
+        "b) 5,308 sayısındaki 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.",
+        "c) Deftere yazılan sayıda 8 rakamının basamak değeri nasıl değişmiştir? Bu hata, kütlenin gerçek değerinden büyük mü küçük mü yazılmasına neden olmuştur? Açıklayınız."
+      ],
+      "tablo_spec": null,
+      "svg_spec": null,
+      "islem_alani_mm": 26,
+      "cevap": "a) (5 × 1) + (3 × [[kesir:1:10]]) + (0 × [[kesir:1:100]]) + (8 × [[kesir:1:1000]]) (veya 5 + [[kesir:3:10]] + [[kesir:8:1000]]); b) [[kesir:3:10]] ve [[kesir:8:1000]]; c) [[kesir:8:1000]] iken [[kesir:8:100]] olmuştur; gerçek değerinden büyük yazılmıştır.",
+      "cozum_adimlari": [
+        "5,308 sayısında 5 birler, 3 onda birler, 0 yüzde birler, 8 binde birler basamağındadır.",
+        "Çözümleme: (5 × 1) + (3 × [[kesir:1:10]]) + (0 × [[kesir:1:100]]) + (8 × [[kesir:1:1000]]) veya kısaca 5 + [[kesir:3:10]] + [[kesir:8:1000]].",
+        "3 rakamının basamak değeri [[kesir:3:10]], 8 rakamının basamak değeri [[kesir:8:1000]]'dir.",
+        "5,38 sayısında 8 rakamı yüzde birler basamağına geçtiği için değeri [[kesir:8:100]] olur. 5,380 > 5,308 olduğundan kütle gerçek değerinden büyük yazılmıştır."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) Sayıyı kesirlerle doğru çözümler (0'lı terimi atlayan 5 + [[kesir:3:10]] + [[kesir:8:1000]] gösterimi de tam puan alır).", "puan": 4},
+        {"kriter": "b) 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazar (her biri 1 puan).", "puan": 2},
+        {"kriter": "c) 8 rakamının basamak değerinin [[kesir:8:1000]]'den [[kesir:8:100]]'e çıktığını belirtir.", "puan": 2},
+        {"kriter": "c) Kütlenin gerçek değerinden büyük yazıldığını gerekçesiyle açıklar.", "puan": 2}
+      ]
+    },
+    {
+      "no": 2,
+      "puan": 15,
+      "kazanim_kodu": "MAT.6.1.6",
+      "kazanim_adi": "Kesir ve bölme işlemi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme",
+      "konu": "Kesir–bölme ilişkisi, sonlu ve devirli ondalık gösterimler",
+      "metin": "Bir atölyede üretilen fındık ezmesi farklı denemelerde özdeş kaplara eşit olarak ve hiç artmayacak biçimde paylaştırılıyor. İlk denemenin sonucu aşağıdaki tabloda verilmiştir.",
+      "alt_maddeler": [
+        "a) Tablodaki boş yerleri doldurunuz (kesirleri sadeleştirmeyiniz; devirli gösterimlerde devreden rakamın üzerine çizgi koyunuz).",
+        "b) Tablodaki örüntüden yararlanarak a ÷ b işlemini kesir olarak ifade eden genel kuralı yazınız (b sayısı hangi değeri alamaz?). Ayrıca bölme işleminde ondalık gösterimin ne zaman sonlu, ne zaman devirli olduğunu gözlemlerinize dayanarak açıklayınız.",
+        "c) 17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız."
+      ],
+      "tablo_spec": {
+        "baslik": "Fındık Ezmesi Paylaştırma ve Ondalık Gösterim Tablosu",
+        "sutunlar": ["Ezme (kg)", "Kap sayısı", "Bölme", "Kesir", "Ondalık", "Gösterim türü"],
+        "satirlar": [
+          ["3", "8", "3 ÷ 8", "[[kesir:3:8]]", "0,375", "Sonlu"],
+          ["5", "4", "", "", "", ""],
+          ["2", "3", "", "", "", ""],
+          ["7", "6", "", "", "", ""]
+        ]
+      },
+      "svg_spec": null,
+      "islem_alani_mm": 22,
+      "cevap": "a) Satır 2: 5÷4, [[kesir:5:4]], 1,25, Sonlu; Satır 3: 2÷3, [[kesir:2:3]], 0,[[devirli:6]], Devirli; Satır 4: 7÷6, [[kesir:7:6]], 1,1[[devirli:6]], Devirli; b) a ÷ b = [[kesir:a:b]] (b ≠ 0); kalan 0 olursa sonlu, kalan sürekli tekrar ederse devirli; c) [[kesir:17:5]] = [[tam_kesir:3:2:5]] = 3,4 kg",
+      "cozum_adimlari": [
+        "5 ÷ 4 = [[kesir:5:4]] = 1,25 (kalan 0 olur, sonlu ondalık gösterim).",
+        "2 ÷ 3 = [[kesir:2:3]] = 0,[[devirli:6]] (kalan 2 sürekli tekrar eder, devirli ondalık gösterim).",
+        "7 ÷ 6 = [[kesir:7:6]] = 1,1[[devirli:6]] (kalan 4 sürekli tekrar eder, devirli ondalık gösterim).",
+        "Genel kural: Bölünen paya, bölen paydaya yazılır: a ÷ b = [[kesir:a:b]]. Sıfıra bölme tanımsız olduğundan b ≠ 0 olmalıdır. Bölmede kalan 0'a ulaşıyorsa sonlu, aynı kalan tekrar ediyorsa devirli gösterim elde edilir (paydanın asal çarpanları yalnızca 2 ve/veya 5 ise sonlu olduğuna dayanan doğru açıklamalar da kabul edilir).",
+        "17 ÷ 5 = [[kesir:17:5]] = [[tam_kesir:3:2:5]] = 3,4 kg."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) Tablodaki üç boş satırı tüm sütunlarıyla doğru doldurur (her satır 2 puan).", "puan": 6},
+        {"kriter": "b) a ÷ b = [[kesir:a:b]] genel kuralını yazar ve b ≠ 0 şartını belirtir.", "puan": 3},
+        {"kriter": "b) Sonlu ve devirli gösterimin oluşma koşulunu tablo gözlemiyle doğru açıklar.", "puan": 2},
+        {"kriter": "c) [[kesir:17:5]], [[tam_kesir:3:2:5]] ve 3,4 kg gösterimlerinin tamamını doğru yazar (kesirler 1+1, ondalık 2 puan).", "puan": 4}
+      ]
+    },
+    {
+      "no": 3,
+      "puan": 15,
+      "kazanim_kodu": "MAT.6.1.7",
+      "kazanim_adi": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+      "konu": "İndirim, artış ve bütçe problemi",
+      "metin": "Bir yüzme kulübü, malzeme alımı için 1 500 TL bütçe ayırmıştır. Etiket fiyatı 80 TL olan bonelere %15 indirim yapılmıştır. Fiyatı 122,50 TL olan yüzücü gözlüklerine ise fiyatının [[kesir:1:10]] kadarı zam gelmiştir. Kulüp önce 12 bone almış, kalan parayla da alabileceği en fazla sayıda gözlük almıştır.",
+      "alt_maddeler": [
+        "a) Bir bonenin indirimli fiyatını ve bir gözlüğün zamlı fiyatını bulunuz.",
+        "b) 12 bone alındıktan sonra kulübün kaç TL parası kalmıştır?",
+        "c) Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?"
+      ],
+      "tablo_spec": null,
+      "svg_spec": null,
+      "islem_alani_mm": 30,
+      "cevap": "a) Bone 68 TL, gözlük 134,75 TL; b) 684 TL; c) En fazla 5 gözlük, 10,25 TL artar.",
+      "cozum_adimlari": [
+        "Bone indirimi: 80 × [[kesir:15:100]] = 12 TL; indirimli fiyat: 80 − 12 = 68 TL.",
+        "Gözlük zammı: 122,50 ÷ 10 = 12,25 TL; zamlı fiyat: 122,50 + 12,25 = 134,75 TL.",
+        "12 bone tutarı: 12 × 68 = 816 TL. Kalan para: 1 500 − 816 = 684 TL.",
+        "5 × 134,75 = 673,75 TL (≤ 684) ve 6 × 134,75 = 808,50 TL (> 684) olduğundan en fazla 5 gözlük alınabilir.",
+        "Artan para: 684 − 673,75 = 10,25 TL."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) Bonenin indirimli fiyatını 68 TL olarak bulur.", "puan": 3},
+        {"kriter": "a) Gözlüğün zamlı fiyatını 134,75 TL olarak bulur.", "puan": 3},
+        {"kriter": "b) 12 bonenin toplam tutarını 816 TL olarak bulur.", "puan": 2},
+        {"kriter": "b) Kalan parayı 684 TL olarak bulur.", "puan": 2},
+        {"kriter": "c) Alınabilecek en fazla gözlük sayısını 5 olarak bulur.", "puan": 3},
+        {"kriter": "c) Artan parayı 10,25 TL olarak bulur.", "puan": 2}
+      ]
+    },
+    {
+      "no": 4,
+      "puan": 15,
+      "kazanim_kodu": "MAT.6.1.7",
+      "kazanim_adi": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+      "konu": "Kalanın kesri ile ilgili çok adımlı problem",
+      "metin": "Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın [[kesir:2:7]] kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.",
+      "alt_maddeler": [
+        "a) Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?",
+        "b) Dinlendirme tankına kaç litre zeytinyağı aktarılmıştır?",
+        "c) Şişeleme işlemi için kaç şişe kullanılmıştır?"
+      ],
+      "tablo_spec": null,
+      "svg_spec": null,
+      "islem_alani_mm": 28,
+      "cevap": "a) 105 L; b) 30 L; c) 60 şişe",
+      "cozum_adimlari": [
+        "Lokantaya satılan yağ: 150 × [[kesir:30:100]] = 45 L; kalan yağ: 150 − 45 = 105 L. (Doğrudan 150 × [[kesir:70:100]] = 105 L yolu da geçerlidir.)",
+        "Dinlendirme tankına aktarılan yağ: 105 ÷ 7 = 15 ve 15 × 2 = 30 L.",
+        "Şişelenecek yağ: 105 − 30 = 75 L.",
+        "Şişe sayısı: 75 ÷ 1,25 = 7 500 ÷ 125 = 60 şişe. (Kesir veya orantı ile 75 ÷ [[kesir:5:4]] = 75 × [[kesir:4:5]] = 60 yolu da geçerlidir.)"
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) Satılan yağı (45 L) hesaplayıp kalan 105 L'yi bulur (veya doğrudan 150 × %70 = 105 L).", "puan": 5},
+        {"kriter": "b) Kalan 105 L'nin [[kesir:2:7]] kadarını hesaplayarak 30 L bulur.", "puan": 4},
+        {"kriter": "c) Şişelenecek yağ miktarını 75 L olarak bulur.", "puan": 2},
+        {"kriter": "c) Ondalık bölme, kesirle bölme veya orantı kullanarak 60 şişe sonucuna ulaşır.", "puan": 4}
+      ]
+    },
+    {
+      "no": 5,
+      "puan": 15,
+      "kazanim_kodu": "MAT.6.1.8",
+      "kazanim_adi": "Karşılaştığı günlük hayat ya da matematiksel durumlarda standart uzunluk ölçme birimlerini değerlendirebilme",
+      "konu": "Uzunluk ölçme birimleri ve dönüşümler",
+      "metin": "Kıyıdaki eski bir deniz fenerinin bakımını yapan ekip; fenerin birkaç kilometre ötedeki limana uzaklığını, fener kulesinin yüksekliğini ve fener camının hassas kalınlığını ölçecektir. Ekibin elinde ayrıca bağlama işlerinde kullanılacak 12 m 6 dm uzunluğunda bir halat vardır.",
+      "alt_maddeler": [
+        "a) Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.",
+        "b) Aşağıdaki dönüşümleri yapınız:  2,45 km = ……… m    •    186 cm = ……… m    •    7 mm = ……… cm",
+        "c) Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?"
+      ],
+      "tablo_spec": null,
+      "svg_spec": null,
+      "islem_alani_mm": 27,
+      "cevap": "a) Liman uzaklığı: km, kule yüksekliği: m, cam kalınlığı: mm; b) 2 450 m; 1,86 m; 0,7 cm; c) 15 parça",
+      "cozum_adimlari": [
+        "Limana uzaklık kilometre ölçeğinde olduğu için km, kule yüksekliği için m, camın hassas kalınlığı çok küçük olduğu için mm en uygundur. (Tutarlı gerekçeyle cam kalınlığında cm veya uzaklıkta m tercihi de barem dahilinde değerlendirilir.)",
+        "2,45 × 1 000 = 2 450 m;  186 ÷ 100 = 1,86 m;  7 ÷ 10 = 0,7 cm.",
+        "Halat uzunluğu: 12 m = 1 200 cm, 6 dm = 60 cm → toplam 1 260 cm.",
+        "Parça sayısı: 1 260 ÷ 84 = 15 parça."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) Üç ölçüm için uygun birimi seçer (km, m, mm; tutarlı gerekçeli makul alternatifler kabul edilir — her biri 1 puan).", "puan": 3},
+        {"kriter": "a) Üç seçiminin her birini ölçek büyüklüğüne göre gerekçelendirir (her biri 1 puan).", "puan": 3},
+        {"kriter": "b) Üç birim dönüşümünü doğru yapar (her biri 1 puan).", "puan": 3},
+        {"kriter": "c) Halatın toplam uzunluğunu 1 260 cm'ye (veya 12,6 m / 126 dm) doğru çevirir.", "puan": 3},
+        {"kriter": "c) Bölme işlemiyle 15 parça sonucunu bulur.", "puan": 3}
+      ]
+    },
+    {
+      "no": 6,
+      "puan": 15,
+      "kazanim_kodu": "MAT.6.5.1",
+      "kazanim_adi": "Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+      "konu": "Veri türleri ve sıklık tablosu",
+      "metin": "Bir gözlemevindeki gökyüzü şenliğine katılan öğrencilere iki soru sorulmuştur:\n• 1. soru: Bu gece kaç meteor gördünüz?\n• 2. soru: Teleskopla en çok hangi gezegeni gözlemlemek istersiniz?\nÖğrencilerin 1. soruya verdiği yanıtlar sırasıyla şöyledir:\n2, 4, 3, 5, 3, 2, 4, 3, 6, 3, 4, 5, 2, 3, 4, 3, 5, 4, 3, 6",
+      "alt_maddeler": [
+        "a) Her iki sorudan elde edilecek verinin türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız.",
+        "b) 1. soruya verilen yanıtlara göre yukarıdaki sıklık tablosunu tamamlayınız.",
+        "c) En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?"
+      ],
+      "tablo_spec": {
+        "baslik": "Görülen Meteor Sayısına Göre Öğrenci Sayıları",
+        "sutunlar": ["Görülen meteor sayısı", "Öğrenci sayısı (sıklık)"],
+        "satirlar": [
+          ["2", ""],
+          ["3", ""],
+          ["4", ""],
+          ["5", ""],
+          ["6", ""],
+          ["Toplam", ""]
+        ]
+      },
+      "svg_spec": null,
+      "islem_alani_mm": 22,
+      "cevap": "a) 1. soru: nicel (kesikli), 2. soru: kategorik; b) Sıklıklar: 3, 7, 5, 3, 2; toplam 20; c) En çok tekrar eden 3 meteor; %50",
+      "cozum_adimlari": [
+        "1. sorunun yanıtları sayılarak elde edilen doğal sayılardır; bu nedenle nicel (kesikli) veridir.",
+        "2. sorunun yanıtları gezegen adları (kategori/grup) olduğundan kategorik veridir.",
+        "Sayım: 2 → 3 kez, 3 → 7 kez, 4 → 5 kez, 5 → 3 kez, 6 → 2 kez. Toplam: 3 + 7 + 5 + 3 + 2 = 20 öğrenci.",
+        "En büyük sıklık 7 olduğundan en çok tekrar eden değer 3 meteordur.",
+        "4 veya daha fazla meteor görenler: 5 + 3 + 2 = 10 öğrenci. [[kesir:10:20]] = [[kesir:50:100]] = %50."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) İki veri türünü doğru belirler (her biri 1 puan).", "puan": 2},
+        {"kriter": "a) İki veri türünü gerekçelendirir (her biri 1 puan).", "puan": 2},
+        {"kriter": "b) Beş sıklık değerini doğru sayıp yazar (3, 7, 5, 3, 2 — her biri 1 puan).", "puan": 5},
+        {"kriter": "b) Toplam sıklığı 20 olarak doğru hesaplar.", "puan": 1},
+        {"kriter": "c) En çok tekrar eden değeri 3 olarak belirler.", "puan": 2},
+        {"kriter": "c) 4 veya daha fazla meteor görenleri (10) bulup %50 olarak ifade eder.", "puan": 3}
+      ]
+    },
+    {
+      "no": 7,
+      "puan": 15,
+      "kazanim_kodu": "MAT.6.5.1",
+      "kazanim_adi": "Kategorik veya nicel (kesikli) veri ile çalışabilme ve veriye dayalı karar verebilme",
+      "konu": "Sütun grafiğini yorumlama ve veriye dayalı karar verme",
+      "metin": "Bir doğa ve bilim parkını gezen ziyaretçilere en beğendikleri bölüm sorulmuş ve her ziyaretçi yalnızca bir bölüm seçmiştir. Sonuçlar yandaki sütun grafiğinde gösterilmiştir.",
+      "alt_maddeler": [
+        "a) Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümleri seçen ziyaretçi sayıları arasındaki fark kaçtır?",
+        "b) Orkide bölümünü seçenlerin sayısının tüm ziyaretçilere oranını kesir ve yüzde olarak ifade ediniz.",
+        "c) Yönetim yalnızca iki bölümde rehberli tur düzenleyecek ve bu bölümleri seçen ziyaretçi sayısının en fazla olmasını istemektedir. Hangi iki bölüm seçilmelidir? Bu sayı tüm katılımcıların yarısından fazla mıdır? Ayrıca en az seçilen bölüm için grafik verisine dayalı bir öneri yazınız."
+      ],
+      "tablo_spec": null,
+      "svg_spec": {
+        "dosya": "g6_s7_sutun_grafigi.svg",
+        "tur": "sutun_grafigi",
+        "baslik": "Ziyaretçilerin En Beğendiği Bölümler",
+        "x_etiket": "Bölümler",
+        "y_etiket": "Ziyaretçi sayısı",
+        "kategoriler": ["Kaktüs", "Orkide", "Su Bitkileri", "Tıbbi Bitkiler", "Bonsai"],
+        "degerler": [45, 70, 30, 40, 15],
+        "y_min": 0,
+        "y_maks": 80,
+        "y_etiket_adim": 10,
+        "y_kilavuz_adim": 5
+      },
+      "islem_alani_mm": 26,
+      "cevap": "a) 200 ziyaretçi; fark 55; b) [[kesir:70:200]] = [[kesir:7:20]] = %35; c) Orkide ve Kaktüs (115 > 100, yarıdan fazladır); Bonsai (15 kişi) için veriye dayalı makul öneri.",
+      "cozum_adimlari": [
+        "Grafikten okunan değerler: Kaktüs = 45, Orkide = 70, Su Bitkileri = 30, Tıbbi Bitkiler = 40, Bonsai = 15.",
+        "Toplam: 45 + 70 + 30 + 40 + 15 = 200 ziyaretçi. En çok (Orkide 70) ve en az (Bonsai 15) farkı: 70 − 15 = 55.",
+        "Orkide oranı: [[kesir:70:200]] = [[kesir:35:100]] = %35 (sade hâli [[kesir:7:20]] de doğrudur).",
+        "En çok seçilen iki bölüm Orkide (70) ve Kaktüs (45); toplam 70 + 45 = 115 kişidir. Katılımcıların yarısı 200 ÷ 2 = 100 olduğundan 115 > 100, yani yarıdan fazladır.",
+        "Örnek öneri: Bonsai bölümü yalnızca 15 kişi tarafından seçildiği için bu bölümde hafta sonu uygulamalı budama/tanıtım etkinliği düzenlenerek ilgi artırılabilir."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "a) Grafikteki değerleri doğru okuyup toplamı 200 bulur.", "puan": 3},
+        {"kriter": "a) En çok ve en az seçilen bölümlerin farkını 55 olarak bulur.", "puan": 2},
+        {"kriter": "b) Orkide oranını kesir olarak ([[kesir:70:200]], [[kesir:35:100]] veya [[kesir:7:20]]) yazar.", "puan": 2},
+        {"kriter": "b) Oranı %35 olarak ifade eder.", "puan": 2},
+        {"kriter": "c) Orkide ve Kaktüs bölümlerini belirler.", "puan": 2},
+        {"kriter": "c) Toplam 115 sayısını yarı (100) ile karşılaştırarak yarıdan fazla olduğunu gösterir.", "puan": 2},
+        {"kriter": "c) Bonsai bölümünün 15 kişiyle en az seçildiğine dayanan makul bir öneri yazar.", "puan": 2}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62.0 -72.0 204.0 146.0" width="255" height="182" font-family="Quicksand, sans-serif">
+  <defs>
+    <style>
+      .lbl { font-family: "Baloo 2", "Quicksand", sans-serif; font-weight: 800; font-size: 13px; fill: #0F172A; }
+      .lbl-sub { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 8.5px; fill: #64748B; }
+    </style>
+  </defs>
+  <!-- Çemberler -->
+  <circle cx="0.0" cy="0.0" r="44.0" fill="#CCFBF1" fill-opacity="0.28" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="66.0" cy="0.0" r="58.0" fill="#E0E7FF" fill-opacity="0.25" stroke="#3730A3" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <!-- Üçgen ABC -->
+  <polygon points="0.0,0.0 66.0,0.0 22.2,-38.0" fill="#FFFFFF" fill-opacity="0.55" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Merkez ve kesişim noktaları -->
+  <circle cx="0.0" cy="0.0" r="3.4" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.1"/>
+  <circle cx="66.0" cy="0.0" r="3.4" fill="#3730A3" stroke="#FFFFFF" stroke-width="1.1"/>
+  <circle cx="22.2" cy="-38.0" r="3.4" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.1"/>
+  <!-- Nokta etiketleri (uzunluk yok!) -->
+  <text x="-12.0" y="15.0" text-anchor="middle" class="lbl">A</text>
+  <text x="78.0" y="15.0" text-anchor="middle" class="lbl">B</text>
+  <text x="22.2" y="-47.0" text-anchor="middle" class="lbl">C</text>
+  <!-- Alt kesişim noktası işareti (etiketsiz) -->
+  <circle cx="22.2" cy="38.0" r="2.2" fill="#64748B"/>
+</svg>

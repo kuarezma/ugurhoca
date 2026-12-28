@@ -1,0 +1,269 @@
+{
+  "sinif": 5,
+  "donem": "1. Dönem 2. Yazılı",
+  "egitim_yili": "2026–2027",
+  "senaryo": "MEB Senaryo 1",
+  "toplam_puan": 100,
+  "renk_tema": "#0F766E",
+  "renk_acik": "#F0FDFA",
+  "renk_kenar": "#99F6E4",
+  "sorular": [
+    {
+      "no": 1,
+      "puan": 10,
+      "kazanim_kodu": "MAT.5.1.1",
+      "kazanim_adi": "Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
+      "konu": "Çok basamaklı sayıları okuma, yazma ve oluşturma",
+      "metin": "Bir uzay gözlemevi, iki uydunun bugüne kadar aldığı yolu kaydetmiştir. Birinci uydu 307 046 590 kilometre, ikinci uydu altmış iki milyon dokuz bin dört yüz on sekiz kilometre yol almıştır. Aşağıdaki soruları cevaplayınız.",
+      "alt_maddeler": [
+        "a) Birinci uydunun aldığı yolu gösteren sayının okunuşunu yazınız.",
+        "b) İkinci uydunun aldığı yolu rakamlarla yazınız.",
+        "c) Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Bu kod numarasını gerekçesiyle bulunuz."
+      ],
+      "svg_spec": null,
+      "tablo_spec": null,
+      "islem_alani_mm": 19,
+      "cevap": "a) Üç yüz yedi milyon kırk altı bin beş yüz doksan; b) 62 009 418; c) 2 035 698",
+      "cozum_adimlari": [
+        "307 046 590 sayısının milyonlar bölüğünde 307, binler bölüğünde 046, birler bölüğünde 590 vardır. Okunuşu: “Üç yüz yedi milyon kırk altı bin beş yüz doksan”.",
+        "İkinci sayının milyonlar bölüğü 62, binler bölüğü 009, birler bölüğü 418'dir. Rakamlarla yazılışı: 62 009 418.",
+        "En küçük sayı için rakamlar soldan sağa küçükten büyüğe dizilir; 0 başa gelemeyeceği için ilk beş basamak 20356 olur.",
+        "Kalan 8 ve 9 rakamlarından sayının çift olması için birler basamağına yalnızca 8 gelebilir. Dolayısıyla en küçük çift sayı 2 035 698'dir."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "Birinci sayının okunuşunu eksiksiz ve doğru yazar.", "puan": 3},
+        {"kriter": "İkinci sayıyı binler bölüğündeki sıfırlara dikkat ederek 62 009 418 olarak yazar.", "puan": 3},
+        {"kriter": "0'ı başa getirmeden ilk beş basamağı 20356 olacak şekilde sıralar.", "puan": 2},
+        {"kriter": "Birler basamağına 8'i koyma gerekçesini belirterek 2 035 698 sonucunu bulur.", "puan": 2}
+      ]
+    },
+    {
+      "no": 2,
+      "puan": 10,
+      "kazanim_kodu": "MAT.5.1.1",
+      "kazanim_adi": "Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
+      "konu": "Basamak adı, basamak değeri, sayı değeri ve çözümleme",
+      "metin": "Bir arkeoloji müzesinin dijital envanteri, açıldığı günden bugüne 46 286 713 kez görüntülenmiştir. Aşağıdaki soruları bu sayıya göre cevaplayınız.",
+      "alt_maddeler": [
+        "a) 8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız.",
+        "b) Sayıda iki tane 6 rakamı vardır. Bu rakamların basamak değerlerini yazarak büyüklüklerini karşılaştırınız (büyük olanın küçük olanın kaç katı olduğunu belirtiniz).",
+        "c) Sayıyı çözümleyiniz."
+      ],
+      "svg_spec": null,
+      "tablo_spec": null,
+      "islem_alani_mm": 22,
+      "cevap": "a) On binler basamağı, 80 000, sayı değeri 8; b) 6 000 000 ve 6 000 (büyük olan küçük olanın 1 000 katıdır); c) (4 × 10 000 000) + (6 × 1 000 000) + (2 × 100 000) + (8 × 10 000) + (6 × 1 000) + (7 × 100) + (1 × 10) + (3 × 1)",
+      "cozum_adimlari": [
+        "8 rakamı on binler basamağındadır. Basamak değeri 8 × 10 000 = 80 000, sayı değeri 8'dir.",
+        "Soldaki 6 milyonlar basamağında (6 000 000), sağdaki 6 binler basamağındadır (6 000). 6 000 000 sayısı 6 000'in 1 000 katıdır.",
+        "Çözümleme: (4 × 10 000 000) + (6 × 1 000 000) + (2 × 100 000) + (8 × 10 000) + (6 × 1 000) + (7 × 100) + (1 × 10) + (3 × 1)."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "8 rakamının basamak adını, basamak değerini ve sayı değerini doğru yazar (her biri 1 puan).", "puan": 3},
+        {"kriter": "6 rakamlarının basamak değerlerini 6 000 000 ve 6 000 olarak yazar.", "puan": 2},
+        {"kriter": "Büyük olanın küçük olanın 1 000 katı olduğunu belirtir.", "puan": 1},
+        {"kriter": "Sayıyı oluşturan sekiz terimin tamamını doğru çözümler (her iki doğru terim 1 puan).", "puan": 4}
+      ]
+    },
+    {
+      "no": 3,
+      "puan": 15,
+      "kazanim_kodu": "MAT.5.1.2",
+      "kazanim_adi": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+      "konu": "Dört işlem gerektiren çok adımlı problemler",
+      "metin": "Bir geri dönüşüm tesisine bir günde 1 248 kg kâğıt gelmiştir. Gelen plastiğin kütlesi, kâğıdın kütlesinin yarısından 136 kg fazladır. Gelen camın kütlesi ise plastiğin kütlesinin 3 katından 425 kg azdır. Tesisin günlük hedefi, bu üç atıktan toplam 4 000 kg toplamaktır.",
+      "alt_maddeler": [
+        "a) Tesise gelen plastik ve cam atıkların kütlelerini ayrı ayrı bulunuz.",
+        "b) Tesis o gün hedefine ulaşmış mıdır? Hedefin kaç kilogram altında veya üstünde kaldığını işlemlerle gösteriniz."
+      ],
+      "svg_spec": null,
+      "tablo_spec": null,
+      "islem_alani_mm": 30,
+      "cevap": "a) Plastik 760 kg, cam 1 855 kg; b) Toplam 3 863 kg; hedefine ulaşamamış, hedefin 137 kg altında kalmıştır.",
+      "cozum_adimlari": [
+        "Kâğıdın yarısı: 1 248 ÷ 2 = 624 kg. Plastik: 624 + 136 = 760 kg.",
+        "Plastiğin 3 katı: 760 × 3 = 2 280 kg. Cam: 2 280 − 425 = 1 855 kg.",
+        "Üç atığın toplam kütlesi: 1 248 + 760 + 1 855 = 3 863 kg.",
+        "3 863 < 4 000 olduğundan hedefe ulaşılamamıştır. Fark: 4 000 − 3 863 = 137 kg altındadır."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "Plastiğin kütlesini 760 kg olarak bulur.", "puan": 3},
+        {"kriter": "Camın kütlesini 1 855 kg olarak bulur.", "puan": 4},
+        {"kriter": "Üç atığın toplam kütlesini 3 863 kg olarak bulur.", "puan": 4},
+        {"kriter": "Hedefe ulaşılamadığını belirtir.", "puan": 2},
+        {"kriter": "Hedefin 137 kg altında kalındığını işlemle gösterir.", "puan": 2}
+      ]
+    },
+    {
+      "no": 4,
+      "puan": 15,
+      "kazanim_kodu": "MAT.5.1.2",
+      "kazanim_adi": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+      "konu": "Kalanlı bölmeyi yorumlama, kapasite ve bütçe",
+      "metin": "Bir kültür-sanat festivaline katılacak 640 kişi, 46 yolcu koltuğu bulunan servis otobüsleriyle taşınacaktır. Her otobüs yalnızca bir sefer yapacak ve ayakta yolcu alınmayacaktır. Bir otobüsün kirası 975 TL, ulaşım için ayrılan bütçe ise 15 000 TL'dir.",
+      "alt_maddeler": [
+        "a) Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Bölme işleminin kalanını yorumlayarak açıklayınız.",
+        "b) Bu sayıda otobüs kiralandığında toplam kaç yolcu koltuğu boş kalır?",
+        "c) Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz."
+      ],
+      "svg_spec": null,
+      "tablo_spec": null,
+      "islem_alani_mm": 30,
+      "cevap": "a) En az 14 otobüs; b) 4 koltuk boş kalır; c) Bütçe yeterlidir, 1 350 TL artar.",
+      "cozum_adimlari": [
+        "640 ÷ 46 işleminde bölüm 13, kalan 42'dir (46 × 13 = 598 ve 640 − 598 = 42).",
+        "13 otobüs dolduğunda kalan 42 kişi için bir otobüs daha gerekir: 13 + 1 = 14 otobüs.",
+        "14 otobüsteki toplam koltuk: 14 × 46 = 644. Boş koltuk sayısı: 644 − 640 = 4.",
+        "Toplam kira: 14 × 975 = 13 650 TL. (3 basamaklı çarpan kuralına uygundur.)",
+        "13 650 < 15 000 olduğundan bütçe yeterlidir. Artan para: 15 000 − 13 650 = 1 350 TL."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "Bölme işlemini doğru yaparak bölüm 13, kalan 42 bulur.", "puan": 4},
+        {"kriter": "Kalan 42 kişi için bir otobüs daha gerektiğini açıklayıp 14 otobüs sonucuna ulaşır.", "puan": 3},
+        {"kriter": "Boş kalan koltuk sayısını 4 olarak bulur.", "puan": 3},
+        {"kriter": "Toplam kirayı 13 650 TL olarak hesaplar.", "puan": 3},
+        {"kriter": "Bütçenin yeterli olduğunu ve 1 350 TL arttığını yazar.", "puan": 2}
+      ]
+    },
+    {
+      "no": 5,
+      "puan": 15,
+      "kazanim_kodu": "MAT.5.3.7",
+      "kazanim_adi": "Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
+      "konu": "Kesişen iki çember ve üçgenin kenarları",
+      "metin": "A ve B tepelerinde bulunan iki meteoroloji radarının tarama sınırları iki noktada kesişen iki çember ile modellenmiştir. A merkezli çemberin yarıçapı 7 km, B merkezli çemberin yarıçapı 9 km'dir. Çemberlerin kesişim noktalarından biri olan C noktası ile merkezler birleştirilerek çevre uzunluğu 28 km olan ABC üçgeni elde edilmiştir.",
+      "alt_maddeler": [
+        "a) AC ve BC kenarlarının uzunluklarını bulunuz. Bu uzunlukları nasıl belirlediğinizi çemberin temel özelliğini kullanarak açıklayınız.",
+        "b) İki radar istasyonu arasındaki uzaklığı (AB) işleminizi göstererek bulunuz.",
+        "c) ABC üçgeni kenarlarına göre hangi tür üçgendir? Nedenini yazınız."
+      ],
+      "svg_spec": {
+        "dosya": "g5_s5_cemberler_3d.png",
+        "tur": "kesisen_iki_cember_ucgen",
+        "birim": "km",
+        "r1": 7,
+        "r2": 9,
+        "d": 12,
+        "merkez1": "A",
+        "merkez2": "B",
+        "kesisim_noktasi": "C",
+        "not": "Temsilî çizimdir; ölçekli değildir."
+      },
+      "tablo_spec": null,
+      "islem_alani_mm": 22,
+      "cevap": "a) AC = 7 km, BC = 9 km; b) AB = 12 km; c) Çeşitkenar üçgen",
+      "cozum_adimlari": [
+        "Çember üzerindeki her noktanın merkeze uzaklığı yarıçapa eşittir. C noktası A merkezli çember üzerinde olduğundan |AC| = 7 km'dir.",
+        "C noktası B merkezli çemberin de üzerinde olduğundan |BC| = 9 km'dir.",
+        "Çevre = |AC| + |BC| + |AB| = 28 km ve |AC| + |BC| = 7 + 9 = 16 km'dir. O hâlde |AB| = 28 − 16 = 12 km'dir.",
+        "Kenar uzunlukları 7 km, 9 km ve 12 km'dir. Üç kenar da birbirinden farklı olduğundan ABC üçgeni çeşitkenardır."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "|AC| = 7 km ve |BC| = 9 km değerlerini doğru yazar.", "puan": 3},
+        {"kriter": "Çember üzerindeki noktanın merkeze uzaklığının yarıçapa eşit olduğunu açıklar.", "puan": 3},
+        {"kriter": "Çevre uzunluğunu kullanarak |AB| = 12 km sonucunu işlemle bulur.", "puan": 5},
+        {"kriter": "Üçgenin çeşitkenar olduğunu belirtir.", "puan": 2},
+        {"kriter": "Üç kenar uzunluğunun birbirinden farklı olduğunu gerekçe gösterir.", "puan": 2}
+      ]
+    },
+    {
+      "no": 6,
+      "puan": 10,
+      "kazanim_kodu": "MAT.5.3.7",
+      "kazanim_adi": "Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
+      "konu": "Yarıçap ve merkezler arası uzaklığa göre üçgen türleri",
+      "metin": "Bir sergi afişi tasarlanırken iki noktada kesişen çember çiftleriyle üç farklı çizim yapılmıştır. Her çizimde merkezler ile kesişim noktalarından biri birleştirilerek bir üçgen oluşturulmuştur.\n• 1. çizim: Yarıçaplar 8 cm ve 8 cm, merkezler arası uzaklık 8 cm\n• 2. çizim: Yarıçaplar 8 cm ve 8 cm, merkezler arası uzaklık 13 cm\n• 3. çizim: Yarıçaplar 5 cm ve 9 cm, merkezler arası uzaklık 11 cm",
+      "alt_maddeler": [
+        "a) Her çizimde oluşan üçgenin kenar uzunluklarını belirterek kenarlarına göre türünü yazınız.",
+        "b) 3. çizimdeki yarıçaplar değiştirilmeden yalnızca merkezler arası uzaklık değiştirilerek ikizkenar üçgen oluşturulmak isteniyor. Merkezler arası uzaklık kaç santimetre olabilir? Olası değerleri eşit kenar koşulunu açıklayarak yazınız."
+      ],
+      "svg_spec": null,
+      "tablo_spec": null,
+      "islem_alani_mm": 21,
+      "cevap": "a) 1. çizim: eşkenar (8, 8, 8 cm); 2. çizim: ikizkenar (8, 8, 13 cm); 3. çizim: çeşitkenar (5, 9, 11 cm). b) 5 cm veya 9 cm",
+      "cozum_adimlari": [
+        "Oluşan üçgenin iki kenarı çemberlerin yarıçaplarına, üçüncü kenarı ise merkezler arası uzaklığa eşittir.",
+        "1. çizimde kenarlar 8 cm, 8 cm, 8 cm olduğundan eşkenar üçgendir.",
+        "2. çizimde kenarlar 8 cm, 8 cm, 13 cm olduğundan ikizkenar üçgendir.",
+        "3. çizimde kenarlar 5 cm, 9 cm, 11 cm olduğundan çeşitkenar üçgendir.",
+        "3. çizimde yarıçaplar 5 cm ve 9 cm olarak kaldığında ikizkenar üçgen için merkezler arası uzaklık yarıçaplardan birine eşit olmalıdır: 5 cm (5, 5, 9 cm) veya 9 cm (5, 9, 9 cm). İki durumda da çemberler iki noktada kesişir (pergel çizimiyle de doğrulanabilir)."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "1. çizimin kenarlarını ve eşkenar üçgen olduğunu yazar.", "puan": 2},
+        {"kriter": "2. çizimin kenarlarını ve ikizkenar üçgen olduğunu yazar.", "puan": 2},
+        {"kriter": "3. çizimin kenarlarını ve çeşitkenar üçgen olduğunu yazar.", "puan": 2},
+        {"kriter": "Merkezler arası uzaklığın 5 cm veya 9 cm olabileceğini bulur (her değer 1 puan).", "puan": 2},
+        {"kriter": "İkizkenarlık için bu uzaklığın yarıçaplardan birine eşit olması gerektiğini açıklar.", "puan": 2}
+      ]
+    },
+    {
+      "no": 7,
+      "puan": 10,
+      "kazanim_kodu": "MAT.5.4.1",
+      "kazanim_adi": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
+      "konu": "Çevre uzunluğu verilen dikdörtgenin kenarları",
+      "metin": "Bir arkeolojik kazıda dikdörtgen biçimindeki çalışma alanının çevresi, 26 m uzunluğundaki şeridin tamamı kullanılarak bir kez çevrilecektir. Alanın kenar uzunlukları metre cinsinden birer doğal sayıdır.",
+      "alt_maddeler": [
+        "a) Alanın kısa ve uzun kenarı için olası bütün uzunlukları bir tablo yaparak gösteriniz.",
+        "b) Kazı ekibi, uzun kenarın kısa kenarın 2 katından 1 m fazla olmasını istiyor. Tablonuzdan yararlanarak uygun kenar uzunluklarını bulunuz ve gerekçesini yazınız."
+      ],
+      "svg_spec": null,
+      "tablo_spec": null,
+      "islem_alani_mm": 27,
+      "cevap": "a) (1, 12), (2, 11), (3, 10), (4, 9), (5, 8), (6, 7) metre; b) Kısa kenar 4 m, uzun kenar 9 m",
+      "cozum_adimlari": [
+        "Bir kısa kenar ile bir uzun kenarın toplamı: 26 ÷ 2 = 13 m.",
+        "Toplamı 13 olan doğal sayı çiftleri (kısa ≤ uzun): 1 ve 12, 2 ve 11, 3 ve 10, 4 ve 9, 5 ve 8, 6 ve 7.",
+        "Her kısa kenarın 2 katının 1 fazlası sırasıyla 3, 5, 7, 9, 11, 13 olur.",
+        "Uzun kenarla eşleşen tek çift: kısa kenar 4 m, uzun kenar 9 m'dir (4 × 2 + 1 = 9)."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "Bir kısa ve bir uzun kenar toplamını 13 m olarak bulur.", "puan": 1},
+        {"kriter": "Altı kenar çiftini doğru ve eksiksiz yazar (her çift 1 puan).", "puan": 6},
+        {"kriter": "Şartı sağlayan kenarları 4 m ve 9 m olarak belirler.", "puan": 2},
+        {"kriter": "4 × 2 + 1 = 9 işlemini göstererek seçimini gerekçelendirir.", "puan": 1}
+      ]
+    },
+    {
+      "no": 8,
+      "puan": 15,
+      "kazanim_kodu": "MAT.5.4.2",
+      "kazanim_adi": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
+      "konu": "Birim karelerle dikdörtgenin alanı",
+      "metin": "Şekildeki kareli zemin, bir güneş enerjisi santralinde panel döşenecek dikdörtgen biçimindeki alanı göstermektedir. Her birim karenin alanı 1\u00a0m²'dir ve her birim kareye bir panel yerleştirilecektir. K ve L ile gösterilen boyalı bölgelere paneller döşenmiştir, diğer birim kareler boştur.",
+      "alt_maddeler": [
+        "a) Zeminin tamamının alanı kaç metrekaredir? Birim kareleri tek tek saymadan nasıl bulduğunuzu gösteriniz.",
+        "b) K ve L bölgelerinin alanlarını bularak karşılaştırınız. Hangi bölgenin alanı kaç metrekare fazladır?",
+        "c) Zeminin tamamının kaplanması için kaç panel daha gerekir?"
+      ],
+      "svg_spec": {
+        "dosya": "g5_s8_gunes_paneli_3d.png",
+        "tur": "kareli_zemin",
+        "satir": 7,
+        "sutun": 12,
+        "birim_kare_alani": "1 m²",
+        "bolgeler": [
+          {"etiket": "K", "r0": 0, "c0": 0, "satir": 4, "sutun": 5, "renk": "#CCFBF1", "kenar": "#0F766E", "desen": "cizgi"},
+          {"etiket": "L", "r0": 4, "c0": 5, "satir": 3, "sutun": 7, "renk": "#E0E7FF", "kenar": "#3730A3", "desen": "nokta"}
+        ]
+      },
+      "tablo_spec": null,
+      "islem_alani_mm": 22,
+      "cevap": "a) 84 m²; b) K = 20 m², L = 21 m² (L bölgesi 1 m² fazladır); c) 43 panel",
+      "cozum_adimlari": [
+        "Zeminde 7 satır ve her satırda 12 birim kare vardır. Tüm alan: 7 × 12 = 84 m².",
+        "K bölgesi 4 satır × 5 sütun = 20 m²; L bölgesi 3 satır × 7 sütun = 21 m².",
+        "21 − 20 = 1 olduğundan L bölgesinin alanı K bölgesinden 1 m² fazladır.",
+        "1. yol: Döşenen panel 20 + 21 = 41'dir; gereken 84 − 41 = 43 paneldir. 2. yol: Boş iki dikdörtgen (4 × 7) + (3 × 5) = 28 + 15 = 43 paneldir."
+      ],
+      "puanlama_baremi": [
+        {"kriter": "Satır ve sütun sayılarını çarparak zeminin alanını 84 m² bulur.", "puan": 4},
+        {"kriter": "K bölgesinin alanını 20 m² olarak bulur.", "puan": 2},
+        {"kriter": "L bölgesinin alanını 21 m² olarak bulur.", "puan": 2},
+        {"kriter": "L bölgesinin 1 m² fazla olduğunu belirtir.", "puan": 2},
+        {"kriter": "Döşenen toplam 41 paneli veya boş dikdörtgen alanlarını (28 ve 15) doğru hesaplar.", "puan": 2},
+        {"kriter": "Gereken panel sayısını 43 olarak bulur.", "puan": 3}
+      ]
+    }
+  ]
+}
