@@ -151,9 +151,8 @@
   #text(size: 7.35pt)[Bir botanik laboratuvarında hassas terazide tartılan tohum örneğinin kütlesi 5,308 gramdır. Laboratuvar görevlisi bu değeri deftere yanlışlıkla 5,38 gram olarak yazmıştır.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) 5,308 sayısını kesirlerden yararlanarak basamak değerlerine göre çözümleyiniz.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) 5,308 sayısındaki 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Deftere yazılan sayıda 8 rakamının basamak değeri nasıl değişmiştir? Bu hata, kütlenin gerçek değerinden büyük mü küçük mü yazılmasına neden olmuştur? Açıklayınız.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) 5,308 sayısını kesirlerden yararlanarak çözümleyiniz; ayrıca 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Deftere yazılan 5,38 sayısında 8 rakamının basamak değeri nasıl değişmiştir? Kütle gerçek değerinden büyük mü küçük mü yazılmıştır? Açıklayınız.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) (5 × 1) + (3 × #kesir([1], [10], renk: rgb("#14532D"))) + (0 × #kesir([1], [100], renk: rgb("#14532D"))) + (8 × #kesir([1], [1000], renk: rgb("#14532D"))) (veya 5 + #kesir([3], [10], renk: rgb("#14532D")) + #kesir([8], [1000], renk: rgb("#14532D"))); b) #kesir([3], [10], renk: rgb("#14532D")) ve #kesir([8], [1000], renk: rgb("#14532D")); c) #kesir([8], [1000], renk: rgb("#14532D")) iken #kesir([8], [100], renk: rgb("#14532D")) olmuştur; gerçek değerinden büyük yazılmıştır.]
@@ -207,9 +206,8 @@
   )
 ]
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Tablodaki boş yerleri doldurunuz (kesirleri sadeleştirmeyiniz; devirli gösterimlerde devreden rakamın üzerine çizgi koyunuz).]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Tablodaki örüntüden yararlanarak a ÷ b işlemini kesir olarak ifade eden genel kuralı yazınız (b sayısı hangi değeri alamaz?). Ayrıca bölme işleminde ondalık gösterimin ne zaman sonlu, ne zaman devirli olduğunu gözlemlerinize dayanarak açıklayınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) 17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Yukarıdaki tabloyu doldurunuz (devreden rakama çizgi koyunuz); örüntüden a ÷ b kesir kuralını (b ≠ 0) ve sonlu/devirli ondalık koşulunu açıklayınız.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) 17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) Satır 2: 5÷4, #kesir([5], [4], renk: rgb("#14532D")), 1,25, Sonlu; Satır 3: 2÷3, #kesir([2], [3], renk: rgb("#14532D")), 0,#devirli("6"), Devirli; Satır 4: 7÷6, #kesir([7], [6], renk: rgb("#14532D")), 1,1#devirli("6"), Devirli; b) a ÷ b = #kesir([a], [b], renk: rgb("#14532D")) (b ≠ 0); kalan 0 olursa sonlu, kalan sürekli tekrar ederse devirli; c) #kesir([17], [5], renk: rgb("#14532D")) = #tam_kesir([3], [2], [5], renk: rgb("#14532D")) = 3,4 kg]
@@ -253,9 +251,8 @@
   #text(size: 7.35pt)[Bir yüzme kulübü, malzeme alımı için 1 500 TL bütçe ayırmıştır. Etiket fiyatı 80 TL olan bonelere %15 indirim yapılmıştır. Fiyatı 122,50 TL olan yüzücü gözlüklerine ise fiyatının #kesir([1], [10], renk: rgb("#0F172A")) kadarı zam gelmiştir. Kulüp önce 12 bone almış, kalan parayla da alabileceği en fazla sayıda gözlük almıştır.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Bir bonenin indirimli fiyatını ve bir gözlüğün zamlı fiyatını bulunuz.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) 12 bone alındıktan sonra kulübün kaç TL parası kalmıştır?]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Bir bonenin indirimli ve bir gözlüğün zamlı fiyatını bulunuz; 12 bone alındıktan sonra kulübün kaç TL parası kaldığını hesaplayınız.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) Bone 68 TL, gözlük 134,75 TL; b) 684 TL; c) En fazla 5 gözlük, 10,25 TL artar.]
@@ -299,9 +296,8 @@
   #text(size: 7.35pt)[Bir zeytinyağı işliğinde bir günde 150 L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın #kesir([2], [7], renk: rgb("#0F172A")) kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25 L yağ alan şişelere tam dolu olarak konulmuştur.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Dinlendirme tankına kaç litre zeytinyağı aktarılmıştır?]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Şişeleme işlemi için kaç şişe kullanılmıştır?]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Lokantaya satıştan sonra işlikte kalan yağı ve dinlendirme tankına aktarılan yağ miktarını bulunuz.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Geriye kalan yağın tamamı 1,25 L’lik şişelere tam dolu konulursa kaç şişe kullanılır?]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) 105 L; b) 30 L; c) 60 şişe]
@@ -342,9 +338,8 @@
   #text(size: 7.35pt)[Kıyıdaki eski bir deniz fenerinin bakımını yapan ekip; fenerin birkaç kilometre ötedeki limana uzaklığını, fener kulesinin yüksekliğini ve fener camının hassas kalınlığını ölçecektir. Ekibin elinde ayrıca bağlama işlerinde kullanılacak 12 m 6 dm uzunluğunda bir halat vardır.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Aşağıdaki dönüşümleri yapınız:  2,45 km = ……………………… m   •   186 cm = ……………………… m   •   7 mm = ……………………… cm]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanını gerekçesiyle seçiniz.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Dönüşümleri yapınız (2,45 km = ……… m • 186 cm = ……… m • 7 mm = ……… cm) ve halat 84 cm’lik eş parçalara ayrılırsa kaç parça elde edileceğini bulunuz.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) Liman uzaklığı: km, kule yüksekliği: m, cam kalınlığı: mm; b) 2 450 m; 1,86 m; 0,7 cm; c) 15 parça]
@@ -405,9 +400,8 @@
   )
 ]
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Her iki sorudan elde edilecek verinin türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) 1. soruya verilen yanıtlara göre yukarıdaki sıklık tablosunu tamamlayınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Her iki sorunun veri türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız ve yukarıdaki sıklık tablosunu tamamlayınız.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) 1. soru: nicel (kesikli), 2. soru: kategorik; b) Sıklıklar: 3, 7, 5, 3, 2; toplam 20; c) En çok tekrar eden 3 meteor; %50]
@@ -453,9 +447,8 @@
 #v(1mm)
 #align(center)[#image("../assets/g6_s7_sutun_grafigi.svg", width: 58%)]
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümleri seçen ziyaretçi sayıları arasındaki fark kaçtır?]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Orkide bölümünü seçenlerin sayısının tüm ziyaretçilere oranını kesir ve yüzde olarak ifade ediniz.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Yönetim yalnızca iki bölümde rehberli tur düzenleyecek ve bu bölümleri seçen ziyaretçi sayısının en fazla olmasını istemektedir. Hangi iki bölüm seçilmelidir? Bu sayı tüm katılımcıların yarısından fazla mıdır? Ayrıca en az seçilen bölüm için grafik verisine dayalı bir öneri yazınız.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümlerin farkı ile Orkide bölümünün tüm ziyaretçilere oranını (kesir ve yüzde) bulunuz.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) En fazla ziyaretçiye ulaşmak için rehberli tur yapılacak iki bölümü belirleyiniz, sayının yarıdan fazla olup olmadığını gösteriniz ve en az seçilen bölüm için grafik verisine dayalı öneri yazınız.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) 200 ziyaretçi; fark 55; b) #kesir([70], [200], renk: rgb("#14532D")) = #kesir([7], [20], renk: rgb("#14532D")) = %35; c) Orkide ve Kaktüs (115 \> 100, yarıdan fazladır); Bonsai (15 kişi) için veriye dayalı makul öneri.]

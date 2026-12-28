@@ -149,20 +149,20 @@
   #v(2mm)
   Bir botanik laboratuvarında hassas terazide tartılan tohum örneğinin kütlesi 5,308 gramdır. Laboratuvar görevlisi bu değeri deftere yanlışlıkla 5,38 gram olarak yazmıştır.
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 21.7mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[5,308 sayısını kesirlerden yararlanarak basamak değerlerine göre çözümleyiniz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[5,308 sayısını kesirlerden yararlanarak çözümleyiniz; ayrıca 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 38mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 42mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -170,27 +170,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 21.7mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[5,308 sayısındaki 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(2 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Deftere yazılan 5,38 sayısında 8 rakamının basamak değeri nasıl değişmiştir? Kütle gerçek değerinden büyük mü küçük mü yazılmıştır? Açıklayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 38mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 21.7mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Deftere yazılan sayıda 8 rakamının basamak değeri nasıl değişmiştir? Bu hata, kütlenin gerçek değerinden büyük mü küçük mü yazılmasına neden olmuştur? Açıklayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 38mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 42mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -228,20 +214,20 @@
   )
 ]
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 28.0mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Tablodaki boş yerleri doldurunuz (kesirleri sadeleştirmeyiniz; devirli gösterimlerde devreden rakamın üzerine çizgi koyunuz).] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Yukarıdaki tabloyu doldurunuz (devreden rakama çizgi koyunuz); örüntüden a ÷ b kesir kuralını (b ≠ 0) ve sonlu/devirli ondalık koşulunu açıklayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(11 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 32mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 34mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -249,27 +235,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 28.0mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Tablodaki örüntüden yararlanarak a ÷ b işlemini kesir olarak ifade eden genel kuralı yazınız (b sayısı hangi değeri alamaz?). Ayrıca bölme işleminde ondalık gösterimin ne zaman sonlu, ne zaman devirli olduğunu gözlemlerinize dayanarak açıklayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 32mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 28.0mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 32mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 34mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -288,20 +260,20 @@
   #v(2mm)
   Bir yüzme kulübü, malzeme alımı için 1 500 TL bütçe ayırmıştır. Etiket fiyatı 80 TL olan bonelere %15 indirim yapılmıştır. Fiyatı 122,50 TL olan yüzücü gözlüklerine ise fiyatının #kesir([1], [10], renk: rgb("#0F172A")) kadarı zam gelmiştir. Kulüp önce 12 bone almış, kalan parayla da alabileceği en fazla sayıda gözlük almıştır.
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 12.2mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Bir bonenin indirimli fiyatını ve bir gözlüğün zamlı fiyatını bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Bir bonenin indirimli ve bir gözlüğün zamlı fiyatını bulunuz; 12 bone alındıktan sonra kulübün kaç TL parası kaldığını hesaplayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(10 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 62mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 64mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -309,27 +281,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 12.2mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[12 bone alındıktan sonra kulübün kaç TL parası kalmıştır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 62mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 12.2mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 62mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 64mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -353,20 +311,20 @@
   [#align(center)[#image("../assets/g6_s4_zeytinyagi_3d.png", width: 94%)]]
 )
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 12.2mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Lokantaya satıştan sonra işlikte kalan yağı ve dinlendirme tankına aktarılan yağ miktarını bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(9 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 52mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 54mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -374,27 +332,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 12.2mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Dinlendirme tankına kaç litre zeytinyağı aktarılmıştır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Geriye kalan yağın tamamı 1,25 L’lik şişelere tam dolu konulursa kaç şişe kullanılır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 52mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 12.2mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Şişeleme işlemi için kaç şişe kullanılmıştır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 52mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 54mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -416,20 +360,20 @@
   [#align(center)[#image("../assets/g6_s5_deniz_feneri_3d.png", width: 94%)]]
 )
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 18.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanını gerekçesiyle seçiniz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 40mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 42mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -437,27 +381,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 18.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Aşağıdaki dönüşümleri yapınız:  2,45 km = ……………………… m   •   186 cm = ……………………… m   •   7 mm = ……………………… cm] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(3 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Dönüşümleri yapınız (2,45 km = ……… m • 186 cm = ……… m • 7 mm = ……… cm) ve halat 84 cm’lik eş parçalara ayrılırsa kaç parça elde edileceğini bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(9 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 40mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 18.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 40mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 42mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -496,20 +426,20 @@
   )
 ]
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Her iki sorudan elde edilecek verinin türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Her iki sorunun veri türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız ve yukarıdaki sıklık tablosunu tamamlayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(10 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 36mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 38mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -517,27 +447,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[1\. soruya verilen yanıtlara göre yukarıdaki sıklık tablosunu tamamlayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 36mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 36mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 38mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -559,20 +475,20 @@
   [#align(center)[#image("../assets/g6_s7_sutun_grafigi.svg", width: 100%)]]
 )
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 34.3mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 21.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümleri seçen ziyaretçi sayıları arasındaki fark kaçtır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümlerin farkı ile Orkide bölümünün tüm ziyaretçilere oranını (kesir ve yüzde) bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(9 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 76mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 84mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -580,27 +496,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 34.3mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 21.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Orkide bölümünü seçenlerin sayısının tüm ziyaretçilere oranını kesir ve yüzde olarak ifade ediniz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[En fazla ziyaretçiye ulaşmak için rehberli tur yapılacak iki bölümü belirleyiniz, sayının yarıdan fazla olup olmadığını gösteriniz ve en az seçilen bölüm için grafik verisine dayalı öneri yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 76mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 34.3mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Yönetim yalnızca iki bölümde rehberli tur düzenleyecek ve bu bölümleri seçen ziyaretçi sayısının en fazla olmasını istemektedir. Hangi iki bölüm seçilmelidir? Bu sayı tüm katılımcıların yarısından fazla mıdır? Ayrıca en az seçilen bölüm için grafik verisine dayalı bir öneri yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 76mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 84mm, genislik_cevap: 38mm)
 ]]
 )
 ]

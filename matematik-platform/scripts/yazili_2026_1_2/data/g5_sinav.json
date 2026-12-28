@@ -16,9 +16,8 @@
       "konu": "Çok basamaklı sayıları okuma, yazma ve oluşturma",
       "metin": "Bir uzay gözlemevi, iki uydunun bugüne kadar aldığı yolu kaydetmiştir. Birinci uydu 307 046 590 kilometre, ikinci uydu altmış iki milyon dokuz bin dört yüz on sekiz kilometre yol almıştır. Aşağıdaki soruları cevaplayınız.",
       "alt_maddeler": [
-        "a) Birinci uydunun aldığı yolu gösteren sayının okunuşunu yazınız.",
-        "b) İkinci uydunun aldığı yolu rakamlarla yazınız.",
-        "c) Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Bu kod numarasını gerekçesiyle bulunuz."
+        "a) Birinci uydunun aldığı yolu okunuşla, ikinci uydunun aldığı yolu rakamlarla yazınız.",
+        "b) Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Gerekçesiyle bulunuz."
       ],
       "svg_spec": null,
       "dekor_3d": "g5_s1_uydu_3d.png",
@@ -58,9 +57,8 @@
       "konu": "Basamak adı, basamak değeri, sayı değeri ve çözümleme",
       "metin": "Bir arkeoloji müzesinin dijital envanteri, açıldığı günden bugüne 46 286 713 kez görüntülenmiştir. Aşağıdaki soruları bu sayıya göre cevaplayınız.",
       "alt_maddeler": [
-        "a) 8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız.",
-        "b) Sayıda iki tane 6 rakamı vardır. Bu rakamların basamak değerlerini yazarak büyüklüklerini karşılaştırınız (büyük olanın küçük olanın kaç katı olduğunu belirtiniz).",
-        "c) Sayıyı çözümleyiniz."
+        "a) 8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız; iki 6 rakamının basamak değerlerini karşılaştırınız (büyük olan küçüğün kaç katıdır?).",
+        "b) 46 286 713 sayısını çözümleyiniz."
       ],
       "svg_spec": null,
       "tablo_spec": null,
@@ -142,9 +140,8 @@
       "konu": "Kalanlı bölmeyi yorumlama, kapasite ve bütçe",
       "metin": "Bir kültür-sanat festivaline katılacak 640 kişi, 46 yolcu koltuğu bulunan servis otobüsleriyle taşınacaktır. Her otobüs yalnızca bir sefer yapacak ve ayakta yolcu alınmayacaktır. Bir otobüsün kirası 975 TL, ulaşım için ayrılan bütçe ise 15 000 TL'dir.",
       "alt_maddeler": [
-        "a) Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Bölme işleminin kalanını yorumlayarak açıklayınız.",
-        "b) Bu sayıda otobüs kiralandığında toplam kaç yolcu koltuğu boş kalır?",
-        "c) Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz."
+        "a) Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Kalanı yorumlayınız ve toplam kaç koltuğun boş kalacağını bulunuz.",
+        "b) Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz."
       ],
       "svg_spec": null,
       "tablo_spec": null,
@@ -188,9 +185,8 @@
       "konu": "Kesişen iki çember ve üçgenin kenarları",
       "metin": "A ve B tepelerinde bulunan iki meteoroloji radarının tarama sınırları iki noktada kesişen iki çember ile modellenmiştir. A merkezli çemberin yarıçapı 7 km, B merkezli çemberin yarıçapı 9 km'dir. Çemberlerin kesişim noktalarından biri olan C noktası ile merkezler birleştirilerek çevre uzunluğu 28 km olan ABC üçgeni elde edilmiştir.",
       "alt_maddeler": [
-        "a) AC ve BC kenarlarının uzunluklarını bulunuz. Bu uzunlukları nasıl belirlediğinizi çemberin temel özelliğini kullanarak açıklayınız.",
-        "b) İki radar istasyonu arasındaki uzaklığı (AB) işleminizi göstererek bulunuz.",
-        "c) ABC üçgeni kenarlarına göre hangi tür üçgendir? Nedenini yazınız."
+        "a) AC ve BC kenarlarının uzunluklarını çemberin temel özelliğini kullanarak bulunuz.",
+        "b) İki radar istasyonu arasındaki uzaklığı (AB) işlemle bulunuz ve ABC üçgeninin kenarlarına göre türünü gerekçesiyle yazınız."
       ],
       "svg_spec": {
         "dosya": "g5_s5_cemberler_3d.png",
@@ -329,9 +325,8 @@
       "konu": "Birim karelerle dikdörtgenin alanı",
       "metin": "Şekildeki kareli zemin, bir güneş enerjisi santralinde panel döşenecek dikdörtgen biçimindeki alanı göstermektedir. Her birim karenin alanı 1 m²'dir ve her birim kareye bir panel yerleştirilecektir. K ve L ile gösterilen boyalı bölgelere paneller döşenmiştir, diğer birim kareler boştur.",
       "alt_maddeler": [
-        "a) Zeminin tamamının alanı kaç metrekaredir? Birim kareleri tek tek saymadan nasıl bulduğunuzu gösteriniz.",
-        "b) K ve L bölgelerinin alanlarını bularak karşılaştırınız. Hangi bölgenin alanı kaç metrekare fazladır?",
-        "c) Zeminin tamamının kaplanması için kaç panel daha gerekir?"
+        "a) Zeminin tamamının alanını (birim kareleri tek tek saymadan) ve K ile L bölgelerinin alanlarını bularak hangisinin kaç\u00a0m² fazla olduğunu yazınız.",
+        "b) Zeminin tamamının kaplanması için kaç panel daha gerekir?"
       ],
       "svg_spec": {
         "dosya": "g5_s8_gunes_paneli_3d.png",

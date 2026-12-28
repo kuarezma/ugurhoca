@@ -34,23 +34,23 @@ if AMBLEM_SRC.exists():
 # Şablon 19 meta: kısa dikkat çekici başlık, zorluk (1=Kolay, 2=Orta, 3=Zor), alt madde puanları
 Q_META = {
     5: {
-        1: ("Uzay Gözlemevi ve Uydular", 1, [3, 3, 4]),
-        2: ("Müze Dijital Envanteri", 1, [3, 3, 4]),
+        1: ("Uzay Gözlemevi ve Uydular", 1, [6, 4]),
+        2: ("Müze Dijital Envanteri", 1, [6, 4]),
         3: ("Geri Dönüşüm Tesisi", 2, [7, 8]),
-        4: ("Festival Servis Planı", 2, [7, 3, 5]),
-        5: ("Meteoroloji Radar İstasyonları", 2, [6, 5, 4]),
+        4: ("Festival Servis Planı", 2, [10, 5]),
+        5: ("Meteoroloji Radar İstasyonları", 2, [6, 9]),
         6: ("Sergi Afişi Çemberleri", 2, [6, 4]),
         7: ("Arkeolojik Kazı Alanı", 2, [7, 3]),
-        8: ("Güneş Paneli Sahası", 3, [4, 6, 5]),
+        8: ("Güneş Paneli Sahası", 3, [10, 5]),
     },
     6: {
-        1: ("Tohum Terazisi ve Ondalıklar", 1, [4, 2, 4]),
-        2: ("Fındık Ezmesi Paylaştırma", 2, [6, 5, 4]),
-        3: ("Yüzme Kulübü Alışverişi", 2, [6, 4, 5]),
-        4: ("Zeytinyağı İşliği", 2, [5, 4, 6]),
-        5: ("Deniz Feneri Bakımı", 2, [6, 3, 6]),
-        6: ("Gökyüzü Şenliği Verileri", 1, [4, 6, 5]),
-        7: ("Doğa Parkı Anket Grafiği", 3, [5, 4, 6]),
+        1: ("Tohum Terazisi ve Ondalıklar", 1, [6, 4]),
+        2: ("Fındık Ezmesi Paylaştırma", 2, [11, 4]),
+        3: ("Yüzme Kulübü Alışverişi", 2, [10, 5]),
+        4: ("Zeytinyağı İşliği", 2, [9, 6]),
+        5: ("Deniz Feneri Bakımı", 2, [6, 9]),
+        6: ("Gökyüzü Şenliği Verileri", 1, [10, 5]),
+        7: ("Doğa Parkı Anket Grafiği", 3, [9, 6]),
     },
 }
 
@@ -347,7 +347,7 @@ def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
 def render_sub_card(label: str, body: str, pts: int, box_h_mm: float, pal: dict, is_three: bool = False, hdr_lines: int = 2) -> str:
     txt_size = "7.15pt" if is_three else "7.9pt"
     lbl_size = "8.1pt" if is_three else "8.6pt"
-    cevap_w = "26mm" if is_three else "34mm"
+    cevap_w = "26mm" if is_three else "38mm"
     # Aynı satırdaki tüm kartların üst ve alt kenarlarını birebir hizala!
     line_mm = 3.15 if is_three else 3.75
     hdr_h = round(max(hdr_lines * line_mm + 2.8, 10.5), 1)
@@ -603,14 +603,14 @@ def main() -> None:
             "json": DATA_DIR / "g5_sinav.json",
             "prefix": "5_Sinif_1_Donem_2_Yazili",
             "student_splits": [2, 4, 6],
-            "box_heights": {1: 42, 2: 46, 3: 68, 4: 60, 5: 44, 6: 58, 7: 60, 8: 44},
+            "box_heights": {1: 42, 2: 50, 3: 68, 4: 66, 5: 44, 6: 62, 7: 64, 8: 44},
             "sol_splits": [3, 5],
         },
         {
             "json": DATA_DIR / "g6_sinav.json",
             "prefix": "6_Sinif_1_Donem_2_Yazili",
             "student_splits": [2, 4, 6],
-            "box_heights": {1: 38, 2: 32, 3: 62, 4: 52, 5: 40, 6: 36, 7: 76},
+            "box_heights": {1: 42, 2: 34, 3: 64, 4: 54, 5: 42, 6: 38, 7: 84},
             "sol_splits": [2, 5],
         },
     ]

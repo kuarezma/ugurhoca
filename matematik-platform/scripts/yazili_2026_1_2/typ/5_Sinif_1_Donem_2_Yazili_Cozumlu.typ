@@ -151,9 +151,8 @@
   #text(size: 7.35pt)[Bir uzay gözlemevi, iki uydunun bugüne kadar aldığı yolu kaydetmiştir. Birinci uydu 307 046 590 kilometre, ikinci uydu altmış iki milyon dokuz bin dört yüz on sekiz kilometre yol almıştır. Aşağıdaki soruları cevaplayınız.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Birinci uydunun aldığı yolu gösteren sayının okunuşunu yazınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) İkinci uydunun aldığı yolu rakamlarla yazınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Bu kod numarasını gerekçesiyle bulunuz.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Birinci uydunun aldığı yolu okunuşla, ikinci uydunun aldığı yolu rakamlarla yazınız.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Gerekçesiyle bulunuz.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) Üç yüz yedi milyon kırk altı bin beş yüz doksan; b) 62 009 418; c) 2 035 698]
@@ -194,9 +193,8 @@
   #text(size: 7.35pt)[Bir arkeoloji müzesinin dijital envanteri, açıldığı günden bugüne 46 286 713 kez görüntülenmiştir. Aşağıdaki soruları bu sayıya göre cevaplayınız.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) 8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Sayıda iki tane 6 rakamı vardır. Bu rakamların basamak değerlerini yazarak büyüklüklerini karşılaştırınız (büyük olanın küçük olanın kaç katı olduğunu belirtiniz).]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Sayıyı çözümleyiniz.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) 8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız; iki 6 rakamının basamak değerlerini karşılaştırınız (büyük olan küçüğün kaç katıdır?).]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) 46 286 713 sayısını çözümleyiniz.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) On binler basamağı, 80 000, sayı değeri 8; b) 6 000 000 ve 6 000 (büyük olan küçük olanın 1 000 katıdır); c) (4 × 10 000 000) + (6 × 1 000 000) + (2 × 100 000) + (8 × 10 000) + (6 × 1 000) + (7 × 100) + (1 × 10) + (3 × 1)]
@@ -281,9 +279,8 @@
   #text(size: 7.35pt)[Bir kültür-sanat festivaline katılacak 640 kişi, 46 yolcu koltuğu bulunan servis otobüsleriyle taşınacaktır. Her otobüs yalnızca bir sefer yapacak ve ayakta yolcu alınmayacaktır. Bir otobüsün kirası 975 TL, ulaşım için ayrılan bütçe ise 15 000 TL’dir.]
   
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Bölme işleminin kalanını yorumlayarak açıklayınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Bu sayıda otobüs kiralandığında toplam kaç yolcu koltuğu boş kalır?]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Kalanı yorumlayınız ve toplam kaç koltuğun boş kalacağını bulunuz.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) En az 14 otobüs; b) 4 koltuk boş kalır; c) Bütçe yeterlidir, 1 350 TL artar.]
@@ -328,9 +325,8 @@
 #v(1mm)
 #align(center)[#image("../assets/g5_s5_cemberler_3d.png", width: 40%)]
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) AC ve BC kenarlarının uzunluklarını bulunuz. Bu uzunlukları nasıl belirlediğinizi çemberin temel özelliğini kullanarak açıklayınız.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) İki radar istasyonu arasındaki uzaklığı (AB) işleminizi göstererek bulunuz.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) ABC üçgeni kenarlarına göre hangi tür üçgendir? Nedenini yazınız.]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) AC ve BC kenarlarının uzunluklarını çemberin temel özelliğini kullanarak bulunuz.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) İki radar istasyonu arasındaki uzaklığı (AB) işlemle bulunuz ve ABC üçgeninin kenarlarına göre türünü gerekçesiyle yazınız.]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) AC = 7 km, BC = 9 km; b) AB = 12 km; c) Çeşitkenar üçgen]
@@ -465,9 +461,8 @@
 #v(1mm)
 #align(center)[#image("../assets/g5_s8_gunes_paneli_3d.png", width: 46%)]
   #v(0.2mm)
-    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Zeminin tamamının alanı kaç metrekaredir? Birim kareleri tek tek saymadan nasıl bulduğunuzu gösteriniz.]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) K ve L bölgelerinin alanlarını bularak karşılaştırınız. Hangi bölgenin alanı kaç metrekare fazladır?]]
-  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[c) Zeminin tamamının kaplanması için kaç panel daha gerekir?]]
+    #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[a) Zeminin tamamının alanını (birim kareleri tek tek saymadan) ve K ile L bölgelerinin alanlarını bularak hangisinin kaç m#super[2] fazla olduğunu yazınız.]]
+  #block(inset: (left: 1.5mm, top: 0.4mm))[#text(size: 7.2pt)[b) Zeminin tamamının kaplanması için kaç panel daha gerekir?]]
   #v(0.8mm)
   #rect(width: 100%, fill: yesil_acik, stroke: (left: 2pt + yesil, rest: 0.45pt + yesil_kenar), radius: (right: 2.5pt), inset: (x: 2.2mm, y: 1.3mm))[
     #text(font: font_baslik, weight: 800, size: 7.35pt, fill: yesil)[ÇÖZÜM VE CEVAP:] #h(1.2mm) #text(size: 7.2pt, weight: 700, fill: rgb("#14532D"))[a) 84 m#super[2]; b) K = 20 m#super[2], L = 21 m#super[2] (L bölgesi 1 m#super[2] fazladır); c) 43 panel]

@@ -152,20 +152,20 @@
   [#align(center)[#image("../assets/g5_s1_uydu_3d.png", width: 94%)]]
 )
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 24.9mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Birinci uydunun aldığı yolu gösteren sayının okunuşunu yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(3 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Birinci uydunun aldığı yolu okunuşla, ikinci uydunun aldığı yolu rakamlarla yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 42mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 42mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -173,27 +173,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 24.9mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[İkinci uydunun aldığı yolu rakamlarla yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(3 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Gerekçesiyle bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 42mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 24.9mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Üçüncü uydunun kod numarası; 0, 2, 3, 5, 6, 8 ve 9 rakamlarının her biri birer kez kullanılarak yazılabilen yedi basamaklı en küçük çift sayıdır. Bu kod numarasını gerekçesiyle bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 42mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 42mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -214,20 +200,20 @@
   #v(2mm)
   Bir arkeoloji müzesinin dijital envanteri, açıldığı günden bugüne 46 286 713 kez görüntülenmiştir. Aşağıdaki soruları bu sayıya göre cevaplayınız.
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 21.7mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(3 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[8 rakamının basamak adını, basamak değerini ve sayı değerini yazınız; iki 6 rakamının basamak değerlerini karşılaştırınız (büyük olan küçüğün kaç katıdır?).] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 46mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 50mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -235,27 +221,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 21.7mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Sayıda iki tane 6 rakamı vardır. Bu rakamların basamak değerlerini yazarak büyüklüklerini karşılaştırınız (büyük olanın küçük olanın kaç katı olduğunu belirtiniz).] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(3 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[46 286 713 sayısını çözümleyiniz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 46mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 21.7mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Sayıyı çözümleyiniz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 46mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 50mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -287,7 +259,7 @@
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 68mm, genislik_cevap: 34mm)
+  #kareli_alan(yukseklik: 68mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -301,7 +273,7 @@
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 68mm, genislik_cevap: 34mm)
+  #kareli_alan(yukseklik: 68mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -322,20 +294,20 @@
   #v(2mm)
   Bir kültür-sanat festivaline katılacak 640 kişi, 46 yolcu koltuğu bulunan servis otobüsleriyle taşınacaktır. Her otobüs yalnızca bir sefer yapacak ve ayakta yolcu alınmayacaktır. Bir otobüsün kirası 975 TL, ulaşım için ayrılan bütçe ise 15 000 TL’dir.
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Bölme işleminin kalanını yorumlayarak açıklayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(7 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Bütün katılımcıların taşınabilmesi için en az kaç otobüs gerekir? Kalanı yorumlayınız ve toplam kaç koltuğun boş kalacağını bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(10 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 60mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 66mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -343,27 +315,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Bu sayıda otobüs kiralandığında toplam kaç yolcu koltuğu boş kalır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(3 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 60mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Ayrılan bütçe yeterli midir? Artan veya eksik kalan parayı bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 60mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 66mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -387,20 +345,20 @@
 #text(size: 6.5pt, style: "italic", fill: rgb("#64748B"))[(Temsilî çizimdir; ölçekli değildir.)]]]
 )
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 18.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[AC ve BC kenarlarının uzunluklarını bulunuz. Bu uzunlukları nasıl belirlediğinizi çemberin temel özelliğini kullanarak açıklayınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[AC ve BC kenarlarının uzunluklarını çemberin temel özelliğini kullanarak bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 44mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 44mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -408,27 +366,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 18.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 14.1mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[İki radar istasyonu arasındaki uzaklığı (AB) işleminizi göstererek bulunuz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[İki radar istasyonu arasındaki uzaklığı (AB) işlemle bulunuz ve ABC üçgeninin kenarlarına göre türünü gerekçesiyle yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(9 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 44mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 18.6mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[ABC üçgeni kenarlarına göre hangi tür üçgendir? Nedenini yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 44mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 44mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -465,7 +409,7 @@
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 58mm, genislik_cevap: 34mm)
+  #kareli_alan(yukseklik: 62mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -479,7 +423,7 @@
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 58mm, genislik_cevap: 34mm)
+  #kareli_alan(yukseklik: 62mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -511,7 +455,7 @@
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 60mm, genislik_cevap: 34mm)
+  #kareli_alan(yukseklik: 64mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -525,7 +469,7 @@
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 60mm, genislik_cevap: 34mm)
+  #kareli_alan(yukseklik: 64mm, genislik_cevap: 38mm)
 ]]
 )
 ]
@@ -549,20 +493,20 @@
   [#align(center)[#image("../assets/g5_s8_gunes_paneli_3d.png", width: 100%)]]
 )
   #v(2.2mm)
-  #grid(columns: (1fr, 1fr, 1fr), gutter: 2.2mm, align: top,
+  #grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
   [#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Zeminin tamamının alanı kaç metrekaredir? Birim kareleri tek tek saymadan nasıl bulduğunuzu gösteriniz.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(4 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[a)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Zeminin tamamının alanını (birim kareleri tek tek saymadan) ve K ile L bölgelerinin alanlarını bularak hangisinin kaç m#super[2] fazla olduğunu yazınız.] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(10 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 44mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 44mm, genislik_cevap: 38mm)
 ]],
   [#rect(
   width: 100%,
@@ -570,27 +514,13 @@
   radius: 3.5pt,
   inset: 0pt,
 )[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
+  #block(width: 100%, height: 17.8mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
     #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[K ve L bölgelerinin alanlarını bularak karşılaştırınız. Hangi bölgenin alanı kaç metrekare fazladır?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(6 p)]
+      #text(font: font_baslik, weight: 800, size: 8.6pt, fill: tema_koyu)[b)] #h(1mm) #text(size: 7.9pt, weight: 700, fill: rgb("#1E293B"))[Zeminin tamamının kaplanması için kaç panel daha gerekir?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 44mm, genislik_cevap: 26mm)
-]],
-  [#rect(
-  width: 100%,
-  stroke: 0.75pt + rgb("#CBD5E1"),
-  radius: 3.5pt,
-  inset: 0pt,
-)[
-  #block(width: 100%, height: 15.4mm, fill: kutu_baslik, inset: (x: 2.2mm, y: 1.6mm))[
-    #align(left + top)[
-      #text(font: font_baslik, weight: 800, size: 8.1pt, fill: tema_koyu)[c)] #h(1mm) #text(size: 7.15pt, weight: 700, fill: rgb("#1E293B"))[Zeminin tamamının kaplanması için kaç panel daha gerekir?] #h(1mm) #text(size: 6.8pt, weight: 700, fill: rgb("#64748B"))[(5 p)]
-    ]
-  ]
-  #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: 44mm, genislik_cevap: 26mm)
+  #kareli_alan(yukseklik: 44mm, genislik_cevap: 38mm)
 ]]
 )
 ]

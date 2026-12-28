@@ -16,9 +16,8 @@
       "konu": "Ondalık gösterimlerde basamak değeri ve çözümleme",
       "metin": "Bir botanik laboratuvarında hassas terazide tartılan tohum örneğinin kütlesi 5,308 gramdır. Laboratuvar görevlisi bu değeri deftere yanlışlıkla 5,38 gram olarak yazmıştır.",
       "alt_maddeler": [
-        "a) 5,308 sayısını kesirlerden yararlanarak basamak değerlerine göre çözümleyiniz.",
-        "b) 5,308 sayısındaki 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.",
-        "c) Deftere yazılan sayıda 8 rakamının basamak değeri nasıl değişmiştir? Bu hata, kütlenin gerçek değerinden büyük mü küçük mü yazılmasına neden olmuştur? Açıklayınız."
+        "a) 5,308 sayısını kesirlerden yararlanarak çözümleyiniz; ayrıca 3 ve 8 rakamlarının basamak değerlerini kesir olarak yazınız.",
+        "b) Deftere yazılan 5,38 sayısında 8 rakamının basamak değeri nasıl değişmiştir? Kütle gerçek değerinden büyük mü küçük mü yazılmıştır? Açıklayınız."
       ],
       "tablo_spec": null,
       "svg_spec": null,
@@ -45,9 +44,8 @@
       "konu": "Kesir–bölme ilişkisi, sonlu ve devirli ondalık gösterimler",
       "metin": "Bir atölyede üretilen fındık ezmesi farklı denemelerde özdeş kaplara eşit olarak ve hiç artmayacak biçimde paylaştırılıyor. İlk denemenin sonucu aşağıdaki tabloda verilmiştir.",
       "alt_maddeler": [
-        "a) Tablodaki boş yerleri doldurunuz (kesirleri sadeleştirmeyiniz; devirli gösterimlerde devreden rakamın üzerine çizgi koyunuz).",
-        "b) Tablodaki örüntüden yararlanarak a ÷ b işlemini kesir olarak ifade eden genel kuralı yazınız (b sayısı hangi değeri alamaz?). Ayrıca bölme işleminde ondalık gösterimin ne zaman sonlu, ne zaman devirli olduğunu gözlemlerinize dayanarak açıklayınız.",
-        "c) 17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız."
+        "a) Yukarıdaki tabloyu doldurunuz (devreden rakama çizgi koyunuz); örüntüden a ÷ b kesir kuralını (b ≠ 0) ve sonlu/devirli ondalık koşulunu açıklayınız.",
+        "b) 17 kg fındık ezmesi 5 özdeş kaba eşit paylaştırılırsa bir kaba düşen miktarı bileşik kesir, tam sayılı kesir ve ondalık gösterim olarak yazınız."
       ],
       "tablo_spec": {
         "baslik": "Fındık Ezmesi Paylaştırma ve Ondalık Gösterim Tablosu",
@@ -85,9 +83,8 @@
       "konu": "İndirim, artış ve bütçe problemi",
       "metin": "Bir yüzme kulübü, malzeme alımı için 1 500 TL bütçe ayırmıştır. Etiket fiyatı 80 TL olan bonelere %15 indirim yapılmıştır. Fiyatı 122,50 TL olan yüzücü gözlüklerine ise fiyatının [[kesir:1:10]] kadarı zam gelmiştir. Kulüp önce 12 bone almış, kalan parayla da alabileceği en fazla sayıda gözlük almıştır.",
       "alt_maddeler": [
-        "a) Bir bonenin indirimli fiyatını ve bir gözlüğün zamlı fiyatını bulunuz.",
-        "b) 12 bone alındıktan sonra kulübün kaç TL parası kalmıştır?",
-        "c) Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?"
+        "a) Bir bonenin indirimli ve bir gözlüğün zamlı fiyatını bulunuz; 12 bone alındıktan sonra kulübün kaç TL parası kaldığını hesaplayınız.",
+        "b) Kulüp kalan parayla en fazla kaç gözlük alabilir? Alışveriş sonunda kaç TL artar?"
       ],
       "tablo_spec": null,
       "svg_spec": null,
@@ -117,9 +114,8 @@
       "konu": "Kalanın kesri ile ilgili çok adımlı problem",
       "metin": "Bir zeytinyağı işliğinde bir günde 150\u00a0L zeytinyağı üretilmiştir. Üretilen yağın %30 kadarı bir lokantaya satılmıştır. Kalan yağın [[kesir:2:7]] kadarı dinlendirme tankına aktarılmıştır. Geriye kalan yağın tamamı, her biri 1,25\u00a0L yağ alan şişelere tam dolu olarak konulmuştur.",
       "alt_maddeler": [
-        "a) Lokantaya satıştan sonra işlikte kaç litre zeytinyağı kalmıştır?",
-        "b) Dinlendirme tankına kaç litre zeytinyağı aktarılmıştır?",
-        "c) Şişeleme işlemi için kaç şişe kullanılmıştır?"
+        "a) Lokantaya satıştan sonra işlikte kalan yağı ve dinlendirme tankına aktarılan yağ miktarını bulunuz.",
+        "b) Geriye kalan yağın tamamı 1,25\u00a0L'lik şişelere tam dolu konulursa kaç şişe kullanılır?"
       ],
       "tablo_spec": null,
       "dekor_3d": "g6_s4_zeytinyagi_3d.png",
@@ -147,9 +143,8 @@
       "konu": "Uzunluk ölçme birimleri ve dönüşümler",
       "metin": "Kıyıdaki eski bir deniz fenerinin bakımını yapan ekip; fenerin birkaç kilometre ötedeki limana uzaklığını, fener kulesinin yüksekliğini ve fener camının hassas kalınlığını ölçecektir. Ekibin elinde ayrıca bağlama işlerinde kullanılacak 12 m 6 dm uzunluğunda bir halat vardır.",
       "alt_maddeler": [
-        "a) Ekibin yapacağı üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanı seçiniz ve seçiminizin gerekçesini yazınız.",
-        "b) Aşağıdaki dönüşümleri yapınız:  2,45\u00a0km = ………………………\u00a0m   •   186\u00a0cm = ………………………\u00a0m   •   7\u00a0mm = ………………………\u00a0cm",
-        "c) Halatın tamamı 84 cm uzunluğunda eş parçalara ayrılırsa kaç parça elde edilir?"
+        "a) Üç ölçümün her biri için km, m, dm, cm ve mm birimlerinden en uygun olanını gerekçesiyle seçiniz.",
+        "b) Dönüşümleri yapınız (2,45\u00a0km = ………\u00a0m • 186\u00a0cm = ………\u00a0m • 7\u00a0mm = ………\u00a0cm) ve halat 84\u00a0cm'lik eş parçalara ayrılırsa kaç parça elde edileceğini bulunuz."
       ],
       "tablo_spec": null,
       "dekor_3d": "g6_s5_deniz_feneri_3d.png",
@@ -178,9 +173,8 @@
       "konu": "Veri türleri ve sıklık tablosu",
       "metin": "Bir gözlemevindeki gökyüzü şenliğine katılan öğrencilere iki soru sorulmuştur:\n• 1. soru: Bu gece kaç meteor gördünüz?\n• 2. soru: Teleskopla en çok hangi gezegeni gözlemlemek istersiniz?\nÖğrencilerin 1. soruya verdiği yanıtlar sırasıyla şöyledir:\n2, 4, 3, 5, 3, 2, 4, 3, 6, 3, 4, 5, 2, 3, 4, 3, 5, 4, 3, 6",
       "alt_maddeler": [
-        "a) Her iki sorudan elde edilecek verinin türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız.",
-        "b) 1. soruya verilen yanıtlara göre yukarıdaki sıklık tablosunu tamamlayınız.",
-        "c) En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?"
+        "a) Her iki sorunun veri türünü (kategorik veya nicel kesikli) gerekçesiyle yazınız ve yukarıdaki sıklık tablosunu tamamlayınız.",
+        "b) En çok tekrar eden meteor sayısı kaçtır? 4 veya daha fazla meteor gören öğrenciler, tüm öğrencilerin yüzde kaçıdır?"
       ],
       "tablo_spec": {
         "baslik": "Görülen Meteor Sayısına Göre Öğrenci Sayıları",
@@ -221,9 +215,8 @@
       "konu": "Sütun grafiğini yorumlama ve veriye dayalı karar verme",
       "metin": "Bir doğa ve bilim parkını gezen ziyaretçilere en beğendikleri bölüm sorulmuş ve her ziyaretçi yalnızca bir bölüm seçmiştir. Sonuçlar yandaki sütun grafiğinde gösterilmiştir.",
       "alt_maddeler": [
-        "a) Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümleri seçen ziyaretçi sayıları arasındaki fark kaçtır?",
-        "b) Orkide bölümünü seçenlerin sayısının tüm ziyaretçilere oranını kesir ve yüzde olarak ifade ediniz.",
-        "c) Yönetim yalnızca iki bölümde rehberli tur düzenleyecek ve bu bölümleri seçen ziyaretçi sayısının en fazla olmasını istemektedir. Hangi iki bölüm seçilmelidir? Bu sayı tüm katılımcıların yarısından fazla mıdır? Ayrıca en az seçilen bölüm için grafik verisine dayalı bir öneri yazınız."
+        "a) Ankete toplam kaç ziyaretçi katılmıştır? En çok ve en az seçilen bölümlerin farkı ile Orkide bölümünün tüm ziyaretçilere oranını (kesir ve yüzde) bulunuz.",
+        "b) En fazla ziyaretçiye ulaşmak için rehberli tur yapılacak iki bölümü belirleyiniz, sayının yarıdan fazla olup olmadığını gösteriniz ve en az seçilen bölüm için grafik verisine dayalı öneri yazınız."
       ],
       "tablo_spec": null,
       "svg_spec": {
