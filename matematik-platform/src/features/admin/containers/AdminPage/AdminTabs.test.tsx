@@ -31,13 +31,13 @@ describe('AdminTabs', () => {
     );
 
     expect(
-      screen.getByRole('button', { name: 'Tümü (13)' }),
+      screen.getByRole('button', { name: 'Tümü (12)' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: '📊 Genel & Takip (4)' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: '📚 Eğitim & İçerik (4)' }),
+      screen.getByRole('button', { name: '📚 Eğitim & İçerik (3)' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: '⚙️ Plan & Otomasyon (5)' }),

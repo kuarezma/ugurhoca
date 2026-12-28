@@ -275,10 +275,11 @@ SELECT pg_temp.expect_count('Öğrenci A kendi ödev teslimini görebilir',
 SELECT pg_temp.expect_count('Öğrenci A Öğrenci B''nin ödev teslimini göremez',
   (SELECT count(*) FROM public.assignment_submissions WHERE student_id = '60000000-0000-4000-8000-00000000000b'), 0);
 
-INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url)
-VALUES ('60000000-0000-4000-8000-000000000043', auth.uid(), 'Öğrenci A', '/submissions/60000000-0000-4000-8000-00000000000a/yeni_odev.jpg');
-SELECT pg_temp.expect_count('Öğrenci A kendi ödev teslimini başarıyla ekler',
-  (SELECT count(*) FROM public.assignment_submissions WHERE student_id = auth.uid()), 2);
+SELECT pg_temp.expect_denied('Öğrenci A ödev teslimi ekleyemez (ödevlendirme donduruldu)',
+  'INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url)
+   VALUES (''60000000-0000-4000-8000-000000000043'', auth.uid(), ''Öğrenci A'', ''/submissions/60000000-0000-4000-8000-00000000000a/yeni_odev.jpg'')');
+SELECT pg_temp.expect_count('Öğrenci A ödev teslim sayısı değişmez',
+  (SELECT count(*) FROM public.assignment_submissions WHERE student_id = auth.uid()), 1);
 
 SELECT pg_temp.expect_denied('Öğrenci A Öğrenci B adına ödev teslimi ekleyemez',
   'INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url)
@@ -460,11 +461,12 @@ SELECT pg_temp.expect_count('Öğrenci A submissions bucketında Öğrenci B''ni
   (SELECT count(*) FROM storage.objects
    WHERE bucket_id = 'submissions' AND name LIKE '60000000-0000-4000-8000-00000000000b/%'), 0);
 
-INSERT INTO storage.objects (bucket_id, name, owner_id)
-VALUES ('submissions', '60000000-0000-4000-8000-00000000000a/yeni_odev.jpg', '60000000-0000-4000-8000-00000000000a');
-SELECT pg_temp.expect_count('Öğrenci A kendi klasörüne dosya ekleyebilir',
+SELECT pg_temp.expect_denied('Öğrenci A submissions bucketına dosya ekleyemez (ödevlendirme donduruldu)',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''submissions'', ''60000000-0000-4000-8000-00000000000a/yeni_odev.jpg'', ''60000000-0000-4000-8000-00000000000a'')');
+SELECT pg_temp.expect_count('Öğrenci A submissions klasöründe yeni dosya oluşmaz',
   (SELECT count(*) FROM storage.objects
-   WHERE bucket_id = 'submissions' AND name = '60000000-0000-4000-8000-00000000000a/yeni_odev.jpg'), 1);
+   WHERE bucket_id = 'submissions' AND name = '60000000-0000-4000-8000-00000000000a/yeni_odev.jpg'), 0);
 
 SELECT pg_temp.expect_denied('Öğrenci A Öğrenci B klasörüne dosya ekleyemez',
   'INSERT INTO storage.objects (bucket_id, name, owner_id)
@@ -622,10 +624,11 @@ SELECT pg_temp.expect_count('Öğrenci B kendi ödev teslimini görebilir',
 SELECT pg_temp.expect_count('Öğrenci B Öğrenci A''nın ödev teslimini göremez',
   (SELECT count(*) FROM public.assignment_submissions WHERE student_id = '60000000-0000-4000-8000-00000000000a'), 0);
 
-INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url)
-VALUES ('60000000-0000-4000-8000-000000000044', auth.uid(), 'Öğrenci B', '/submissions/60000000-0000-4000-8000-00000000000b/yeni_odev_b.jpg');
-SELECT pg_temp.expect_count('Öğrenci B kendi ödev teslimini başarıyla ekler',
-  (SELECT count(*) FROM public.assignment_submissions WHERE student_id = auth.uid()), 2);
+SELECT pg_temp.expect_denied('Öğrenci B ödev teslimi ekleyemez (ödevlendirme donduruldu)',
+  'INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url)
+   VALUES (''60000000-0000-4000-8000-000000000044'', auth.uid(), ''Öğrenci B'', ''/submissions/60000000-0000-4000-8000-00000000000b/yeni_odev_b.jpg'')');
+SELECT pg_temp.expect_count('Öğrenci B ödev teslim sayısı değişmez',
+  (SELECT count(*) FROM public.assignment_submissions WHERE student_id = auth.uid()), 1);
 
 SELECT pg_temp.expect_denied('Öğrenci B Öğrenci A adına ödev teslimi ekleyemez',
   'INSERT INTO public.assignment_submissions (assignment_id, student_id, student_name, file_url)
@@ -765,11 +768,12 @@ SELECT pg_temp.expect_count('Öğrenci B submissions bucketında Öğrenci A''n�
   (SELECT count(*) FROM storage.objects
    WHERE bucket_id = 'submissions' AND name LIKE '60000000-0000-4000-8000-00000000000a/%'), 0);
 
-INSERT INTO storage.objects (bucket_id, name, owner_id)
-VALUES ('submissions', '60000000-0000-4000-8000-00000000000b/yeni_odev_b.jpg', '60000000-0000-4000-8000-00000000000b');
-SELECT pg_temp.expect_count('Öğrenci B kendi klasörüne dosya ekleyebilir',
+SELECT pg_temp.expect_denied('Öğrenci B submissions bucketına dosya ekleyemez (ödevlendirme donduruldu)',
+  'INSERT INTO storage.objects (bucket_id, name, owner_id)
+   VALUES (''submissions'', ''60000000-0000-4000-8000-00000000000b/yeni_odev_b.jpg'', ''60000000-0000-4000-8000-00000000000b'')');
+SELECT pg_temp.expect_count('Öğrenci B submissions klasöründe yeni dosya oluşmaz',
   (SELECT count(*) FROM storage.objects
-   WHERE bucket_id = 'submissions' AND name = '60000000-0000-4000-8000-00000000000b/yeni_odev_b.jpg'), 1);
+   WHERE bucket_id = 'submissions' AND name = '60000000-0000-4000-8000-00000000000b/yeni_odev_b.jpg'), 0);
 
 SELECT pg_temp.expect_denied('Öğrenci B Öğrenci A klasörüne dosya ekleyemez',
   'INSERT INTO storage.objects (bucket_id, name, owner_id)
@@ -819,7 +823,7 @@ SELECT pg_temp.expect_count('Admin her iki öğrencinin oyun skorlarını görü
 
 -- Yüzey 2: assignment_submissions
 SELECT pg_temp.expect_count('Admin tüm ödev teslimlerini görür (A ve B)',
-  (SELECT count(*) FROM public.assignment_submissions), 4);
+  (SELECT count(*) FROM public.assignment_submissions), 2);
 
 UPDATE public.assignment_submissions
 SET grade = 95, feedback = 'Tebrikler'
@@ -866,7 +870,7 @@ SELECT pg_temp.expect_count('Admin Öğrenci A grade, is_favorite, is_private_st
 
 -- Yüzey 8: storage.objects
 SELECT pg_temp.expect_count('Admin her iki öğrencinin teslim ve çizim nesnelerini görür',
-  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'submissions'), 6);
+  (SELECT count(*) FROM storage.objects WHERE bucket_id = 'submissions'), 4);
 SELECT pg_temp.expect_count('Admin tüm avatarları görür',
   (SELECT count(*) FROM storage.objects WHERE bucket_id = 'avatars'), 2);
 SELECT pg_temp.expect_count('Admin tüm support-attachments eklerini görür (_unowned dahil)',

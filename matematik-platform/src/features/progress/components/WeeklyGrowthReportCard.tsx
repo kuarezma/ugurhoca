@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   TrendingUp,
   Sparkles,
-  ArrowRight,
   Target,
   FileCheck2,
 } from 'lucide-react';
@@ -109,13 +108,6 @@ export const WeeklyGrowthReportCard: React.FC<WeeklyGrowthReportCardProps> = ({
           >
             <FileCheck2 className="w-3.5 h-3.5" />
             <span>Test Çöz</span>
-          </Link>
-          <Link
-            href="/odevler"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-white/10 text-xs font-semibold transition-colors"
-          >
-            <span>Ödevlerim</span>
-            <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
       </div>

@@ -10,12 +10,16 @@ const TEST_STUDENT_USER = {
   created_at: '2026-11-01T10:00:00.000Z',
 };
 
-async function seedStudentAuthAndAssignmentRoutes(page: Page) {
+async function seedStudentAuthAndAssignmentRoutes(
+  page: Page,
+  baseURL = 'http://localhost:3000',
+) {
+  const domain = new URL(baseURL).hostname;
   await page.context().addCookies([
     {
       name: 'ugurhoca_access_token',
       value: 'e2e-student-token',
-      domain: 'localhost',
+      domain,
       path: '/',
     },
   ]);
@@ -191,58 +195,14 @@ test.describe('3. Ödev Teslim Akışı', () => {
     ).toBeVisible();
   });
 
-  test('öğrenci ödev detayından dosya ve açıklama ile ödev teslim eder', async ({
+  test('dondurulan /odevler sayfası oturumlu öğrenciyi ana sayfaya yönlendirir', async ({
     page,
+    baseURL,
   }) => {
-    await seedStudentAuthAndAssignmentRoutes(page);
+    await seedStudentAuthAndAssignmentRoutes(page, baseURL);
 
     await page.goto('/odevler');
 
-    await expect(
-      page.getByText('Kareköklü İfadeler Çalışma Kağıdı'),
-    ).toBeVisible();
-
-    await page.getByRole('button', { name: /Ödev teslim et/i }).click();
-
-    const modal = page.getByRole('dialog', {
-      name: 'Kareköklü İfadeler Çalışma Kağıdı',
-    });
-    await expect(modal).toBeVisible();
-
-    await modal
-      .getByPlaceholder(/Ödevle ilgili eklemek istediğin bir şey var mı/i)
-      .fill('Tüm soruları çözdüm hocam.');
-
-    const uploadRequest = page.waitForRequest(
-      (request) =>
-        request.method() === 'PUT' &&
-        request.url().includes('/object/upload/sign/submissions/'),
-    );
-    const saveRequest = page.waitForRequest(
-      (request) =>
-        request.method() === 'POST' &&
-        request.url().includes('/rest/v1/assignment_submissions'),
-    );
-
-    const fileInput = modal.locator('input[type="file"]');
-    await fileInput.setInputFiles({
-      name: 'cozum.png',
-      mimeType: 'image/png',
-      buffer: Buffer.from(
-        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
-        'base64',
-      ),
-    });
-
-    await expect(page.getByText('Teslim edildi').first()).toBeVisible();
-
-    const uploadedPath = decodeURIComponent(
-      new URL((await uploadRequest).url()).pathname.split('/submissions/')[1],
-    );
-    const savedBody = (await saveRequest).postDataJSON();
-    const savedRow = Array.isArray(savedBody) ? savedBody[0] : savedBody;
-    expect(uploadedPath.startsWith(`${TEST_STUDENT_USER.id}/`)).toBe(true);
-    // Kayda herkese açık adres değil, özel depodaki yol yazılır.
-    expect(savedRow.file_url).toBe(uploadedPath);
+    await expect(page).toHaveURL(/\/$/);
   });
 });

@@ -14,7 +14,9 @@ vi.mock('@/features/live-lessons/server/liveLessons', () => ({
 }));
 
 vi.mock('@/features/profile/server/streakReminders', () => ({
-  sendDueStreakReminders: vi.fn().mockResolvedValue({ remindedCount: 3, studentIds: ['s-1'] }),
+  sendDueStreakReminders: vi
+    .fn()
+    .mockResolvedValue({ remindedCount: 3, studentIds: ['s-1'] }),
 }));
 
 vi.mock('@/features/support/server/notificationRetention', () => ({
@@ -63,13 +65,8 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
     expect(data.error).toBe('Yetkisiz istek.');
   });
 
-  it('yetkili günlük istekte ödev ve canlı ders hatırlatıcılarını çalıştırır', async () => {
+  it('yetkili günlük istekte canlı ders hatırlatıcılarını ve bildirim temizliğini çalıştırır', async () => {
     vi.mocked(isAuthorizedCronRequest).mockReturnValue(true);
-    vi.mocked(sendDueAssignmentReminders).mockResolvedValue({
-      assignmentCount: 3,
-      sentCount: 2,
-      notifiedStudentIds: ['stu-1', 'stu-2'],
-    });
     vi.mocked(sendDueLiveLessonReminders).mockResolvedValue({
       sent: 1,
     });
@@ -80,15 +77,11 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.ok).toBe(true);
-    expect(sendDueAssignmentReminders).toHaveBeenCalledTimes(1);
+    expect(sendDueAssignmentReminders).not.toHaveBeenCalled();
     expect(sendDueLiveLessonReminders).toHaveBeenCalledTimes(1);
     expect(cleanupExpiredNotifications).toHaveBeenCalledTimes(1);
     expect(scanCurrentWeekWorksheetCandidates).not.toHaveBeenCalled();
-    expect(data.results.assignmentReminders).toEqual({
-      assignmentCount: 3,
-      sentCount: 2,
-      notifiedStudentIds: ['stu-1', 'stu-2'],
-    });
+    expect(data.results.assignmentReminders).toBeUndefined();
   });
 
   it('job=weekly parametresinde haftalık çalışma kâğıdı aday taramasını çalıştırır', async () => {
@@ -98,7 +91,9 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
       weekNumber: 12,
     } as never);
 
-    const req = new Request('https://ugurhoca.com/api/cron/dispatch?job=weekly');
+    const req = new Request(
+      'https://ugurhoca.com/api/cron/dispatch?job=weekly',
+    );
     const res = await GET(req);
 
     expect(res.status).toBe(200);
@@ -116,7 +111,9 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
   it('job=supabase-keepalive parametresinde veritabanı uyandırma sorgusunu çalıştırır', async () => {
     vi.mocked(isAuthorizedCronRequest).mockReturnValue(true);
 
-    const req = new Request('https://ugurhoca.com/api/cron/dispatch?job=supabase-keepalive');
+    const req = new Request(
+      'https://ugurhoca.com/api/cron/dispatch?job=supabase-keepalive',
+    );
     const res = await GET(req);
 
     expect(res.status).toBe(200);
@@ -131,7 +128,9 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
   it('job=streak-reminders parametresinde seri hatırlatıcılarını çalıştırır', async () => {
     vi.mocked(isAuthorizedCronRequest).mockReturnValue(true);
 
-    const req = new Request('https://ugurhoca.com/api/cron/dispatch?job=streak-reminders');
+    const req = new Request(
+      'https://ugurhoca.com/api/cron/dispatch?job=streak-reminders',
+    );
     const res = await GET(req);
 
     expect(res.status).toBe(200);
@@ -147,7 +146,9 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
     vi.mocked(isAuthorizedCronRequest).mockReturnValue(true);
 
     const response = await GET(
-      new Request('https://ugurhoca.com/api/cron/dispatch?job=notification-retention'),
+      new Request(
+        'https://ugurhoca.com/api/cron/dispatch?job=notification-retention',
+      ),
     );
 
     expect(response.status).toBe(200);
@@ -162,10 +163,14 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
 
   it('bildirim temizliği başarısızsa cron hatasını görünür kılar', async () => {
     vi.mocked(isAuthorizedCronRequest).mockReturnValue(true);
-    vi.mocked(cleanupExpiredNotifications).mockRejectedValueOnce(new Error('Veritabanı hatası'));
+    vi.mocked(cleanupExpiredNotifications).mockRejectedValueOnce(
+      new Error('Veritabanı hatası'),
+    );
 
     const response = await GET(
-      new Request('https://ugurhoca.com/api/cron/dispatch?job=notification-retention'),
+      new Request(
+        'https://ugurhoca.com/api/cron/dispatch?job=notification-retention',
+      ),
     );
 
     expect(response.status).toBe(207);

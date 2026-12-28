@@ -18,7 +18,6 @@ import {
   Calculator,
   CheckCircle2,
   ClipboardList,
-  FileText,
   Gamepad2,
   GraduationCap,
   Home,
@@ -479,15 +478,6 @@ export default function CommandPalette({
         keywords: ['rehberlik', 'program', 'lgs', 'yks', 'plan', 'cizelge'],
         icon: GraduationCap,
         action: () => router.push('/programlar'),
-      },
-      {
-        id: 'assignments',
-        label: 'Ödevler',
-        category: 'Sayfa',
-        hint: 'Aktif ödevlerim',
-        keywords: ['odev', 'assignment', 'teslim', 'gorev'],
-        icon: FileText,
-        action: () => router.push('/odevler'),
       },
       {
         id: 'progress',

@@ -45,8 +45,13 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
     AND tablename = 'assignment_submissions' AND policyname = 'submissions_insert_own_or_admin'
-    AND with_check ~* 'assignments' AND with_check ~* 'student_id\s+is\s+null') THEN
-    RAISE EXCEPTION 'FAIL: assignment_submissions ekleme politikası ödev kapsamını doğrulamalı';
+    AND with_check LIKE '%SELECT is_admin_email()%'
+    AND with_check NOT LIKE '%auth.uid()%') THEN
+    RAISE EXCEPTION 'FAIL: assignment_submissions ekleme politikası dondurulmuş (yalnız admin) olmalı';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'storage'
+    AND tablename = 'objects' AND policyname = 'submissions_student_upload') THEN
+    RAISE EXCEPTION 'FAIL: submissions_student_upload politikası dondurma sonrası kapalı olmalı';
   END IF;
   IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public'
     AND tablename = 'assignments' AND cmd = 'SELECT' AND permissive = 'PERMISSIVE') <> 1 THEN

@@ -374,19 +374,6 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
         icon: quickActionIcons.tests,
       },
       {
-        title: 'Ödevler',
-        description:
-          pendingAssignments[0]?.title ||
-          'Teslim edilmesi gereken ödevlerini buradan takip et.',
-        stat: `${pendingAssignments.length}`,
-        accentClass: 'from-brand-accent/20 to-brand-accent/20',
-        iconClass: 'bg-orange-500/30',
-        actionLabel: 'Ödevlere Git',
-        onAction: () => router.push('/odevler'),
-        badge: pendingAssignments.length > 0 ? 'Bekliyor' : undefined,
-        icon: quickActionIcons.assignments,
-      },
-      {
         title: 'İlerleme',
         description:
           strongTopic || focusTopic
@@ -427,7 +414,6 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
       goalSnapshot.progressPercent,
       handleNotificationClick,
       latestNotification?.title,
-      pendingAssignments,
       router,
       strongTopic,
       unreadCount,

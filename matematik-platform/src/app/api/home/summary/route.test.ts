@@ -129,17 +129,9 @@ describe('GET /api/home/summary', () => {
       userId: 'student-7a',
       grade: 7,
       role: 'student',
-      primaryAssignment: {
-        id: 'assign-1',
-        title: 'Oran Orantı Testi',
-        description: 'Sayfa 40-42',
-        unitOrTopic: 'Oran Orantı',
-        dueAt: '2026-12-14T18:00:00+03:00',
-        isOverdue: false,
-        badgeLabel: 'ÖDEV · YARIN TESLİM',
-        href: '/odevler?assignmentId=assign-1',
-      },
-      activePendingCount: 1,
+      // Ödevlendirme dondurulduğu için ana sayfa özetinde ödev kartı döndürülmez.
+      primaryAssignment: null,
+      activePendingCount: 0,
       staleOverdueCount: 0,
       returnedAssignment: null,
       unreadSharedDocsCount: 3,
@@ -233,11 +225,7 @@ describe('GET /api/home/summary', () => {
       authenticated: true,
       primaryAssignment: null,
       activePendingCount: 0,
-      returnedAssignment: {
-        id: 'assign-ret',
-        title: 'Kareköklü İfadeler',
-        href: '/odevler?assignmentId=assign-ret',
-      },
+      returnedAssignment: null,
       unreadSharedDocsCount: 1,
     });
   });
@@ -307,7 +295,7 @@ describe('GET /api/home/summary', () => {
     expect(response.status).toBe(200);
     expect(body).toMatchObject({
       authenticated: true,
-      primaryAssignment: { id: 'assign-doc-ok' },
+      primaryAssignment: null,
       unreadSharedDocsCount: 0,
     });
   });

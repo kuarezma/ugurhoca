@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { isAuthorizedCronRequest } from '@/lib/cron-auth';
-import { sendDueAssignmentReminders } from '@/features/assignments/server/assignmentReminders';
 import { sendDueLiveLessonReminders } from '@/features/live-lessons/server/liveLessons';
 import { sendDueStreakReminders } from '@/features/profile/server/streakReminders';
 import { cleanupExpiredNotifications } from '@/features/support/server/notificationRetention';
@@ -31,19 +30,13 @@ export async function GET(request: Request) {
     isMonday,
   });
 
-  // 1. Ödev Hatırlatmaları (Günlük)
-  if (!specificJob || specificJob === 'daily' || specificJob === 'assignment-reminders') {
-    try {
-      results.assignmentReminders = await sendDueAssignmentReminders();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      log.error('Cron job failed: assignment-reminders', { error: msg });
-      errors.assignmentReminders = msg;
-    }
-  }
-
+  // 1. Ödev hatırlatmaları donduruldu (özellik kullanımdan kaldırıldı).
   // 2. Canlı Ders Hatırlatmaları (Günlük)
-  if (!specificJob || specificJob === 'daily' || specificJob === 'live-lesson-reminders') {
+  if (
+    !specificJob ||
+    specificJob === 'daily' ||
+    specificJob === 'live-lesson-reminders'
+  ) {
     try {
       results.liveLessonReminders = await sendDueLiveLessonReminders();
     } catch (err) {
@@ -71,7 +64,11 @@ export async function GET(request: Request) {
   }
 
   // 4. Supabase Free Tier Inactivity Keepalive (Haftalık uykuya geçişi önleme)
-  if (!specificJob || specificJob === 'daily' || specificJob === 'supabase-keepalive') {
+  if (
+    !specificJob ||
+    specificJob === 'daily' ||
+    specificJob === 'supabase-keepalive'
+  ) {
     try {
       const supabase = createServiceRoleClient();
       const { count, error } = await supabase
@@ -88,7 +85,11 @@ export async function GET(request: Request) {
   }
 
   // 5. Günlük Seri (Streak) Hatırlatıcıları (Serisi bozulma riski olan öğrencileri koruma)
-  if (!specificJob || specificJob === 'daily' || specificJob === 'streak-reminders') {
+  if (
+    !specificJob ||
+    specificJob === 'daily' ||
+    specificJob === 'streak-reminders'
+  ) {
     try {
       results.streakReminders = await sendDueStreakReminders();
     } catch (err) {
@@ -99,7 +100,11 @@ export async function GET(request: Request) {
   }
 
   // 6. Eski destek ve moderasyon bildirimleri (günlük)
-  if (!specificJob || specificJob === 'daily' || specificJob === 'notification-retention') {
+  if (
+    !specificJob ||
+    specificJob === 'daily' ||
+    specificJob === 'notification-retention'
+  ) {
     try {
       await cleanupExpiredNotifications(createServiceRoleClient());
       results.notificationRetention = { ok: true };

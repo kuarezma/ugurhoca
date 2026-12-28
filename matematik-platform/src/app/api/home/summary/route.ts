@@ -124,7 +124,7 @@ export async function GET() {
       []) as HomeSummaryAssignmentInput[];
     const submissions = (submissionsRes.data ??
       []) as HomeSummarySubmissionInput[];
-    const summary = selectHomeAssignmentSummary({
+    const _summary = selectHomeAssignmentSummary({
       assignments,
       submissions,
     });
@@ -143,10 +143,11 @@ export async function GET() {
         userId: verifiedUser.id,
         grade: storedGrade,
         role,
-        primaryAssignment: summary.primaryAssignment,
-        activePendingCount: summary.activePendingCount,
-        staleOverdueCount: summary.staleOverdueCount,
-        returnedAssignment: summary.returnedAssignment,
+        // Ödevlendirme donduruldu: ana sayfada boş/döngüsel "Ödevi aç" kartı gösterme.
+        primaryAssignment: null,
+        activePendingCount: 0,
+        staleOverdueCount: 0,
+        returnedAssignment: null,
         unreadSharedDocsCount,
       },
       { status: 200, headers: PRIVATE_NO_STORE_HEADERS },

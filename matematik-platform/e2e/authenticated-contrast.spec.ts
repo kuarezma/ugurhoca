@@ -57,7 +57,6 @@ const STUDENT_USER = {
 const STUDENT_ROUTES = [
   '/profil',
   '/testler',
-  '/odevler',
   '/ilerleme',
   '/oyunlar',
 ] as const;
@@ -650,7 +649,7 @@ async function measureStudentContrastTheme(
 }
 
 test.describe('Oturumlu öğrenci sayfaları WCAG kontrast ve mobil taşma kapısı', () => {
-  test('5 oturumlu öğrenci rotası × iki tema için sıfır atlama ve tam WCAG kontrast doğrular', async ({
+  test('4 oturumlu öğrenci rotası × iki tema için sıfır atlama ve tam WCAG kontrast doğrular', async ({
     browser,
     baseURL,
   }, testInfo) => {
@@ -691,7 +690,7 @@ test.describe('Oturumlu öğrenci sayfaları WCAG kontrast ve mobil taşma kapı
     expect(summary.failed, details).toBe(0);
   });
 
-  test('5 oturumlu öğrenci rotası 390×844 mobil görünümde yatay taşma ve sayfa hatası üretmez', async ({
+  test('4 oturumlu öğrenci rotası 390×844 mobil görünümde yatay taşma ve sayfa hatası üretmez', async ({
     browser,
     baseURL,
   }) => {

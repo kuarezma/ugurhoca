@@ -195,6 +195,16 @@ try {
         'utf8',
       ),
     },
+    {
+      name: '20261228190000_freeze_assignments_and_submissions.sql',
+      sql: await readFile(
+        resolve(
+          projectRoot,
+          'supabase/migrations/20261228190000_freeze_assignments_and_submissions.sql',
+        ),
+        'utf8',
+      ),
+    },
   ];
   for (let pass = 0; pass < 2; pass++) {
     for (const repair of repairs) {
