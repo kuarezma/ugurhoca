@@ -10,8 +10,8 @@
 #let yesil_acik = rgb("#F0FDF4")
 #let yesil_kenar = rgb("#86EFAC")
 
-// Kareli defter arka plan deseni (5 mm aralık — fotokopide temiz, elle yazmaya ideal!)
-#let kareli_alan(yukseklik: 48mm, cevap_etiket: true, genislik_cevap: 28mm) = box(
+// Kareli defter arka plan deseni (5 mm aralık — öğretmen nüshasında çözümler doğrudan buraya yazılır!)
+#let kareli_alan(yukseklik: 48mm, cevap_etiket: true, genislik_cevap: 38mm, cozum_icerik: none, cevap_deger: none) = box(
   width: 100%,
   height: yukseklik,
   fill: white,
@@ -29,17 +29,35 @@
       place(top + left, dx: c * step)[#line(angle: 90deg, length: yukseklik, stroke: 0.42pt + rgb("#E2E8F0"))]
     }
   ]
+  #if cozum_icerik != none [
+    #place(top + left, dx: 2.6mm, dy: 2.4mm)[
+      #box(
+        width: 100% - 5.2mm,
+        fill: rgb(255, 255, 255, 228),
+        radius: 2.5pt,
+        inset: (x: 1.8mm, y: 1.3mm),
+      )[
+        #text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#14532D"))[#cozum_icerik]
+      ]
+    ]
+  ]
   #if cevap_etiket [
     #place(bottom + right, dx: -2mm, dy: -1.8mm)[
       #box(
-        width: genislik_cevap,
-        height: 6.2mm,
-        fill: white,
-        stroke: 0.85pt + tema,
+        width: if cevap_deger != none { auto } else { genislik_cevap },
+        height: 6.4mm,
+        fill: if cevap_deger != none { yesil_acik } else { white },
+        stroke: 0.9pt + (if cevap_deger != none { yesil } else { tema }),
         radius: 3pt,
-        inset: (x: 2mm, y: 0pt),
+        inset: (x: 2.3mm, y: 0pt),
       )[
-        #align(left + horizon)[#text(font: font_metin, size: 6.9pt, weight: 800, fill: tema_koyu)[Cevap:]]
+        #align(left + horizon)[
+          #if cevap_deger != none [
+            #text(font: font_metin, size: 6.9pt, weight: 800, fill: yesil)[Cevap:] #h(1.2mm) #text(font: font_metin, size: 7.2pt, weight: 800, fill: rgb("#14532D"))[#cevap_deger]
+          ] else [
+            #text(font: font_metin, size: 6.9pt, weight: 800, fill: tema_koyu)[Cevap:]
+          ]
+        ]
       ]
     ]
   ]
@@ -81,8 +99,11 @@
   #text(font: font_metin, weight: 700, fill: renk)[#tam]#h(1.1pt)#kesir(pay, payda, renk: renk, boyut: boyut)
 ]
 
-#let devirli(rakam) = box(inset: (x: 0.4pt))[
-  #overline(offset: -0.6pt, stroke: 0.7pt + rgb("#0F172A"))[#rakam]
+#let devirli(rakam, renk: rgb("#0F172A")) = box(inset: (x: 0.2pt))[
+  #stack(dir: ttb, spacing: 0.9pt,
+    line(length: 4.6pt, stroke: 0.85pt + renk),
+    text(fill: renk)[#rakam]
+  )
 ]
 
 // === ŞABLON 19 ANA ÜST BAŞLIK KARTI ===

@@ -156,7 +156,7 @@ def check_typ_and_pdfs() -> None:
             check("kareli_alan(" in src, f"{stu_typ.name}: Şablon 19 kareli çözüm alanı eksik")
             check("Cevap:" in src, f"{stu_typ.name}: Şablon 19 Cevap: kutusu eksik")
 
-        for suffix, expected_pages in (("Ogrenci", 4), ("Cozumlu", None)):
+        for suffix, expected_pages in (("Ogrenci", 4), ("Cozumlu", 4), ("Ogretmen_Barem", None)):
             pdf = PDF_DIR / f"{prefix}_{suffix}.pdf"
             check(pdf.exists(), f"PDF eksik: {pdf.name}")
             if not pdf.exists():

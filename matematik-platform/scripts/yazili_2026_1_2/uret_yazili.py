@@ -31,6 +31,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 if AMBLEM_SRC.exists():
     shutil.copy2(AMBLEM_SRC, ASSETS_DIR / "ugurhoca-amblem.svg")
 
+from cozum_verisi import TEACHER_SOLUTIONS, TEACHER_TABLES
+
 # Şablon 19 meta: kısa dikkat çekici başlık, zorluk (1=Kolay, 2=Orta, 3=Zor), alt madde puanları
 Q_META = {
     5: {
@@ -100,6 +102,7 @@ def typ_escape_plain(text: str) -> str:
             out.append(ch)
     res = "".join(out)
     res = re.sub(r"^(\d+)\.\s+", r"\1\\. ", res)
+    res = re.sub(r"^(\+)\s+", r"\\+ ", res)
     return res
 
 
@@ -123,7 +126,7 @@ def fmt_text(text: str, renk: str = "#0F172A") -> str:
             )
         elif m.group(6) is not None:
             x = m.group(6)
-            parts.append(f'#devirli("{x}")')
+            parts.append(f'#devirli([{x}], renk: rgb("{renk}"))')
         pos = m.end()
     if pos < len(text):
         chunk = text[pos:]
@@ -148,9 +151,9 @@ def zorluk_dots(level: int) -> str:
     return f'''#stack(dir: ltr, spacing: 2.2pt, {", ".join(dots)}, h(3pt), text(size: 7.4pt, weight: 700, fill: rgb("{color}"))[{label}])'''
 
 
-def render_tablo(spec: dict, pal: dict, compact: bool = False) -> str:
+def render_tablo(spec: dict, pal: dict, compact: bool = False, override_rows: list | None = None) -> str:
     cols = spec["sutunlar"]
-    rows = spec["satirlar"]
+    rows = override_rows if override_rows is not None else spec["satirlar"]
     n_cols = len(cols)
     if n_cols == 2:
         col_def = "135pt, 135pt"
@@ -168,16 +171,20 @@ def render_tablo(spec: dict, pal: dict, compact: bool = False) -> str:
         for c in cols
     )
     body_cells = []
-    for r in rows:
+    for r_idx, r in enumerate(rows):
         is_total = str(r[0]).strip().lower() == "toplam"
-        for cell in r:
-            cell_txt = fmt_text(str(cell)) if str(cell) != "" else "#h(20pt)"
+        orig_row = spec["satirlar"][r_idx]
+        for c_idx, cell in enumerate(r):
+            was_blank = str(orig_row[c_idx]) == ""
+            cell_color = "#15803D" if (override_rows is not None and was_blank) else "#0F172A"
+            cell_txt = fmt_text(str(cell), cell_color) if str(cell) != "" else "#h(20pt)"
+            w_txt = "800" if (is_total or (override_rows is not None and was_blank)) else "600"
             if is_total:
                 body_cells.append(
-                    f'table.cell(fill: rgb("{pal["kutu_baslik"]}"))[#text(weight: 800, size: {size})[{cell_txt}]]'
+                    f'table.cell(fill: rgb("{pal["kutu_baslik"]}"))[#text(weight: 800, size: {size}, fill: rgb("{cell_color}"))[{cell_txt}]]'
                 )
             else:
-                body_cells.append(f"[#text(size: {size})[{cell_txt}]]")
+                body_cells.append(f'[#text(weight: {w_txt}, size: {size}, fill: rgb("{cell_color}"))[{cell_txt}]]')
     title = fmt_text(spec["baslik"], pal["tema_koyu"])
     return f'''#v(0.8mm)
 #align(center)[
@@ -195,12 +202,17 @@ def render_tablo(spec: dict, pal: dict, compact: bool = False) -> str:
 ]'''
 
 
-def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
+def typst_preamble(data: dict, pal: dict, is_solution: bool, doc_kind: str | None = None) -> str:
     sinif = data["sinif"]
     donem = data["donem"]
     egitim_yili = data["egitim_yili"]
     senaryo = data["senaryo"]
-    doc_label = "Çözümlü Cevap Anahtarı ve Barem" if is_solution else "Yazılıya Hazırlık Sınavı"
+    if doc_kind == "barem":
+        doc_label = "Öğretmen Cevap Anahtarı ve Barem"
+    elif is_solution:
+        doc_label = "Çözümlü Öğrenci Kitapçığı"
+    else:
+        doc_label = "Yazılıya Hazırlık Sınavı"
     footer_mid = f"{sinif}\\. Sınıf Matematik • {donem} • {doc_label} • {senaryo}"
 
     return f'''#let font_baslik = "Baloo 2"
@@ -215,8 +227,8 @@ def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
 #let yesil_acik = rgb("#F0FDF4")
 #let yesil_kenar = rgb("#86EFAC")
 
-// Kareli defter arka plan deseni (5 mm aralık — fotokopide temiz, elle yazmaya ideal!)
-#let kareli_alan(yukseklik: 48mm, cevap_etiket: true, genislik_cevap: 28mm) = box(
+// Kareli defter arka plan deseni (5 mm aralık — öğretmen nüshasında çözümler doğrudan buraya yazılır!)
+#let kareli_alan(yukseklik: 48mm, cevap_etiket: true, genislik_cevap: 38mm, cozum_icerik: none, cevap_deger: none) = box(
   width: 100%,
   height: yukseklik,
   fill: white,
@@ -234,17 +246,35 @@ def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
       place(top + left, dx: c * step)[#line(angle: 90deg, length: yukseklik, stroke: 0.42pt + rgb("#E2E8F0"))]
     }}
   ]
+  #if cozum_icerik != none [
+    #place(top + left, dx: 2.6mm, dy: 2.4mm)[
+      #box(
+        width: 100% - 5.2mm,
+        fill: rgb(255, 255, 255, 228),
+        radius: 2.5pt,
+        inset: (x: 1.8mm, y: 1.3mm),
+      )[
+        #text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#14532D"))[#cozum_icerik]
+      ]
+    ]
+  ]
   #if cevap_etiket [
     #place(bottom + right, dx: -2mm, dy: -1.8mm)[
       #box(
-        width: genislik_cevap,
-        height: 6.2mm,
-        fill: white,
-        stroke: 0.85pt + tema,
+        width: if cevap_deger != none {{ auto }} else {{ genislik_cevap }},
+        height: 6.4mm,
+        fill: if cevap_deger != none {{ yesil_acik }} else {{ white }},
+        stroke: 0.9pt + (if cevap_deger != none {{ yesil }} else {{ tema }}),
         radius: 3pt,
-        inset: (x: 2mm, y: 0pt),
+        inset: (x: 2.3mm, y: 0pt),
       )[
-        #align(left + horizon)[#text(font: font_metin, size: 6.9pt, weight: 800, fill: tema_koyu)[Cevap:]]
+        #align(left + horizon)[
+          #if cevap_deger != none [
+            #text(font: font_metin, size: 6.9pt, weight: 800, fill: yesil)[Cevap:] #h(1.2mm) #text(font: font_metin, size: 7.2pt, weight: 800, fill: rgb("#14532D"))[#cevap_deger]
+          ] else [
+            #text(font: font_metin, size: 6.9pt, weight: 800, fill: tema_koyu)[Cevap:]
+          ]
+        ]
       ]
     ]
   ]
@@ -266,8 +296,8 @@ def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
   ]
 )
 
-#set text(font: font_metin, size: {"7.6pt" if is_solution else "8.65pt"}, weight: 600, fill: rgb("#0F172A"), lang: "tr")
-#set par(leading: {"0.38em" if is_solution else "0.46em"}, spacing: {"0.38em" if is_solution else "0.48em"})
+#set text(font: font_metin, size: 8.65pt, weight: 600, fill: rgb("#0F172A"), lang: "tr")
+#set par(leading: 0.46em, spacing: 0.48em)
 
 // Yatay çizgili sıfır-kayma kesir makroları (rows: auto iç içe tablo miras kilidi!)
 #let kesir(pay, payda, renk: rgb("#0F172A"), boyut: 0.88em) = box(baseline: 30%, inset: (x: 1.1pt))[
@@ -286,8 +316,11 @@ def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
   #text(font: font_metin, weight: 700, fill: renk)[#tam]#h(1.1pt)#kesir(pay, payda, renk: renk, boyut: boyut)
 ]
 
-#let devirli(rakam) = box(inset: (x: 0.4pt))[
-  #overline(offset: -0.6pt, stroke: 0.7pt + rgb("#0F172A"))[#rakam]
+#let devirli(rakam, renk: rgb("#0F172A")) = box(inset: (x: 0.2pt))[
+  #stack(dir: ttb, spacing: 0.9pt,
+    line(length: 4.6pt, stroke: 0.85pt + renk),
+    text(fill: renk)[#rakam]
+  )
 ]
 
 // === ŞABLON 19 ANA ÜST BAŞLIK KARTI ===
@@ -344,13 +377,31 @@ def typst_preamble(data: dict, pal: dict, is_solution: bool) -> str:
 '''
 
 
-def render_sub_card(label: str, body: str, pts: int, box_h_mm: float, pal: dict, is_three: bool = False, hdr_lines: int = 2) -> str:
+def render_sub_card(
+    label: str,
+    body: str,
+    pts: int,
+    box_h_mm: float,
+    pal: dict,
+    is_three: bool = False,
+    hdr_lines: int = 2,
+    solution_lines: list[str] | None = None,
+    answer_short: str | None = None,
+) -> str:
     txt_size = "7.15pt" if is_three else "7.9pt"
     lbl_size = "8.1pt" if is_three else "8.6pt"
     cevap_w = "26mm" if is_three else "38mm"
-    # Aynı satırdaki tüm kartların üst ve alt kenarlarını birebir hizala!
     line_mm = 3.15 if is_three else 3.75
     hdr_h = round(max(hdr_lines * line_mm + 2.8, 10.5), 1)
+    if solution_lines is not None:
+        sol_body = " \\\n".join(
+            f"#box(inset: (bottom: 2.2pt))[{fmt_text(ln, '#14532D')}]"
+            for ln in solution_lines
+        )
+        ans_body = fmt_text(answer_short or "", "#14532D")
+        kareli_call = f'#kareli_alan(yukseklik: {box_h_mm}mm, genislik_cevap: {cevap_w}, cozum_icerik: [{sol_body}], cevap_deger: [{ans_body}])'
+    else:
+        kareli_call = f'#kareli_alan(yukseklik: {box_h_mm}mm, genislik_cevap: {cevap_w})'
     return f'''#rect(
   width: 100%,
   stroke: 0.75pt + rgb("#CBD5E1"),
@@ -363,7 +414,7 @@ def render_sub_card(label: str, body: str, pts: int, box_h_mm: float, pal: dict,
     ]
   ]
   #line(length: 100%, stroke: 0.6pt + kutu_kenar)
-  #kareli_alan(yukseklik: {box_h_mm}mm, genislik_cevap: {cevap_w})
+  {kareli_call}
 ]'''
 
 
@@ -374,7 +425,7 @@ def parse_alt_madde(item: str) -> tuple[str, str]:
     return "", fmt_text(item)
 
 
-def render_question_student(data: dict, s: dict, pal: dict, box_h_mm: float) -> str:
+def render_question_student(data: dict, s: dict, pal: dict, box_h_mm: float, is_solution: bool = False) -> str:
     sinif = data["sinif"]
     no = s["no"]
     puan = s["puan"]
@@ -397,6 +448,7 @@ def render_question_student(data: dict, s: dict, pal: dict, box_h_mm: float) -> 
     body_text = body_text.replace(" \\\n• ", " \\\n#h(2.5mm)• ")
 
     # Üst sahne bölümü: sol metin + tablo, sağ 3B Blender görseli veya 2B SVG grafik!
+    override_rows = TEACHER_TABLES.get((sinif, no)) if is_solution else None
     if svg_spec:
         fname = svg_spec["dosya"]
         img_w = "58%" if svg_spec["tur"] == "sutun_grafigi" else ("43%" if svg_spec["tur"] == "kesisen_iki_cember_ucgen" else "50%")
@@ -410,7 +462,7 @@ def render_question_student(data: dict, s: dict, pal: dict, box_h_mm: float) -> 
   [{body_text}],
   [#align(center)[#image("../assets/{dekor_3d}", width: 92%)]]
 )
-{render_tablo(tablo_spec, pal, compact=False)}'''
+{render_tablo(tablo_spec, pal, compact=False, override_rows=override_rows)}'''
     elif dekor_3d:
         scene_block = f'''#grid(columns: (1fr, 35%), gutter: 3.5mm, align: (left + horizon, center + horizon),
   [{body_text}],
@@ -418,7 +470,7 @@ def render_question_student(data: dict, s: dict, pal: dict, box_h_mm: float) -> 
 )'''
     elif tablo_spec:
         scene_block = f'''{body_text}
-{render_tablo(tablo_spec, pal, compact=False)}'''
+{render_tablo(tablo_spec, pal, compact=False, override_rows=override_rows)}'''
     else:
         scene_block = body_text
 
@@ -430,11 +482,19 @@ def render_question_student(data: dict, s: dict, pal: dict, box_h_mm: float) -> 
         (len(item) + 12 + chars_per_line - 1) // chars_per_line
         for item in alts
     )
+    sol_pairs = TEACHER_SOLUTIONS[sinif][no] if is_solution else None
     cards = []
     for i, item in enumerate(alts):
         lbl, txt = parse_alt_madde(item)
         pt = sub_pts[i]
-        cards.append(render_sub_card(lbl, txt, pt, box_h_mm, pal, is_three=is_three, hdr_lines=max_lines))
+        sol_lines, ans_short = sol_pairs[i] if sol_pairs else (None, None)
+        cards.append(
+            render_sub_card(
+                lbl, txt, pt, box_h_mm, pal,
+                is_three=is_three, hdr_lines=max_lines,
+                solution_lines=sol_lines, answer_short=ans_short,
+            )
+        )
 
     if len(cards) == 2:
         cards_grid = f'''#grid(columns: (1fr, 1fr), gutter: 2.8mm, align: top,
@@ -547,10 +607,10 @@ def render_summary_table(data: dict, pal: dict) -> str:
 '''
 
 
-def build_student_typ(data: dict, pal: dict, box_heights: dict[int, float], splits_after: list[int]) -> str:
-    parts = [typst_preamble(data, pal, is_solution=False)]
+def build_booklet_typ(data: dict, pal: dict, box_heights: dict[int, float], splits_after: list[int], is_solution: bool = False) -> str:
+    parts = [typst_preamble(data, pal, is_solution=is_solution)]
     for s in data["sorular"]:
-        parts.append(render_question_student(data, s, pal, box_heights[s["no"]]))
+        parts.append(render_question_student(data, s, pal, box_heights[s["no"]], is_solution=is_solution))
         if s["no"] in splits_after:
             parts.append("#pagebreak()\n")
         else:
@@ -577,7 +637,7 @@ def build_student_typ(data: dict, pal: dict, box_heights: dict[int, float], spli
 
 
 def build_solution_typ(data: dict, pal: dict, splits_after: list[int]) -> str:
-    parts = [typst_preamble(data, pal, is_solution=True)]
+    parts = [typst_preamble(data, pal, is_solution=True, doc_kind="barem")]
     parts.append(render_summary_table(data, pal))
     for s in data["sorular"]:
         parts.append(render_question_solution(data, s, pal))
@@ -623,15 +683,26 @@ def main() -> None:
         stu_typ = TYP_DIR / f"{prefix}_Ogrenci.typ"
         stu_pdf = OUT_DIR / f"{prefix}_Ogrenci.pdf"
         stu_typ.write_text(
-            build_student_typ(data, pal, cfg["box_heights"], cfg["student_splits"]),
+            build_booklet_typ(data, pal, cfg["box_heights"], cfg["student_splits"], is_solution=False),
             encoding="utf-8",
         )
         compile_typ(stu_typ, stu_pdf)
 
         sol_typ = TYP_DIR / f"{prefix}_Cozumlu.typ"
         sol_pdf = OUT_DIR / f"{prefix}_Cozumlu.pdf"
-        sol_typ.write_text(build_solution_typ(data, pal, cfg["sol_splits"]), encoding="utf-8")
+        sol_typ.write_text(
+            build_booklet_typ(data, pal, cfg["box_heights"], cfg["student_splits"], is_solution=True),
+            encoding="utf-8",
+        )
         compile_typ(sol_typ, sol_pdf)
+
+        barem_typ = TYP_DIR / f"{prefix}_Ogretmen_Barem.typ"
+        barem_pdf = OUT_DIR / f"{prefix}_Ogretmen_Barem.pdf"
+        barem_typ.write_text(
+            build_solution_typ(data, pal, cfg["sol_splits"]),
+            encoding="utf-8",
+        )
+        compile_typ(barem_typ, barem_pdf)
 
 
 if __name__ == "__main__":
