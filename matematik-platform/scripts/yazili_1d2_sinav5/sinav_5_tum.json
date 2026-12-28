@@ -1,0 +1,1279 @@
+{
+  "sinif_5": {
+    "sinif": 5,
+    "senaryo": "Senaryo 4",
+    "sorular": [
+      {
+        "no": 1,
+        "baslik": "Fidan Dikme Kampanyası",
+        "kazanim": "MAT.5.1.1",
+        "seviye": "Kolay",
+        "puan": 15,
+        "metin": "Bir çevre derneği, ülke genelinde yürüttüğü kampanyada bugüne kadar dikilen fidan sayısını tanıtım tabelasına 24 306 050 olarak yazmıştır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Fidan dikili bir yamaç, önde kürek, sulama kabı ve ahşap ayaklı büyük bir tanıtım tabelası. Tabelada yalnız 'DİKİLEN FİDAN SAYISI' ve '24 306 050' yazar. Sayının okunuşu ve bölük adları görselde yer almaz.",
+        "gorsel_veri": {
+          "tabela_basligi": "DİKİLEN FİDAN SAYISI",
+          "tabela_sayisi": "24 306 050"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Tabelada yazan sayının okunuşunu yazınız.",
+            "puan": 8,
+            "cevap": "Yirmi dört milyon üç yüz altı bin elli",
+            "cozum": "Sayı bölüklerine ayrılır: milyonlar bölüğü 24, binler bölüğü 306, birler bölüğü 050. Bölükler soldan sağa okunur: yirmi dört milyon üç yüz altı bin elli.",
+            "barem": "Milyonlar bölüğünü doğru okuma 3 puan, binler bölüğünü doğru okuma 3 puan, birler bölüğünü doğru okuma 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Derneğin gelecek yıl dikmeyi hedeflediği fidan sayısı on yedi milyon kırk bin altı yüz sekizdir. Bu sayıyı rakamlarla yazınız.",
+            "puan": 7,
+            "cevap": "17 040 608",
+            "cozum": "Milyonlar bölüğüne 17, binler bölüğüne 040, birler bölüğüne 608 yazılır. Sayı 17 040 608 olur.",
+            "barem": "Milyonlar bölüğünü doğru yazma 2 puan, binler bölüğünü sıfırlarıyla doğru yazma 3 puan, birler bölüğünü doğru yazma 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s5_q1.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 2,
+        "baslik": "Rüzgâr Santralleri",
+        "kazanim": "MAT.5.1.1",
+        "seviye": "Orta",
+        "puan": 15,
+        "metin": "Üç rüzgâr santralinin bir yılda ürettiği elektrik enerjisi miktarları şöyledir: Poyraz Santrali 8 475 320 kilovatsaat, Meltem Santrali 8 457 320 kilovatsaat, Lodos Santrali 8 475 230 kilovatsaat.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Yeşil tepelerde eşit büyüklükte üç rüzgâr türbini. Türbinlerin önündeki levhalarda soldan sağa 'Poyraz: 8 475 320 kWh', 'Meltem: 8 457 320 kWh', 'Lodos: 8 475 230 kWh' yazar. Sıralama, basamak adı veya renkli rakam vurgusu bulunmaz.",
+        "gorsel_veri": {
+          "santraller": [
+            {
+              "ad": "Poyraz",
+              "enerji_kwh": 8475320
+            },
+            {
+              "ad": "Meltem",
+              "enerji_kwh": 8457320
+            },
+            {
+              "ad": "Lodos",
+              "enerji_kwh": 8475230
+            }
+          ]
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Poyraz Santrali'nin ürettiği enerji miktarını gösteren sayının binler bölüğündeki sayıyı ve 7 rakamının bulunduğu basamağı ile basamak değerini yazınız.",
+            "puan": 8,
+            "cevap": "Binler bölüğündeki sayı 475, 7 rakamının basamak değeri 70 000'dir.",
+            "cozum": "8 475 320 sayısının binler bölüğünde 475 vardır. 7 rakamı on binler basamağındadır. Basamak değeri 7 × 10 000 = 70 000 olur.",
+            "barem": "Binler bölüğündeki sayıyı yazma 4 puan, 7 rakamının on binler basamağında olduğunu belirleme 2 puan, basamak değerini bulma 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Santralleri, ürettikleri enerji miktarı en çok olandan en az olana doğru sıralayınız. Sıralamayı nasıl yaptığınızı açıklayınız.",
+            "puan": 7,
+            "cevap": "Poyraz > Lodos > Meltem (8 475 320 > 8 475 230 > 8 457 320)",
+            "cozum": "Milyonlar ve yüz binler basamakları üç sayıda da aynıdır. On binler basamağında Meltem'de 5, diğerlerinde 7 bulunduğundan en küçük sayı Meltem'indir. Poyraz ve Lodos'un binler bölükleri aynıdır. Yüzler basamağında 3 > 2 olduğundan Poyraz'ın sayısı daha büyüktür.",
+            "barem": "Doğru sıralama 4 puan (yalnız en büyük veya en küçük sayı doğruysa 2 puan), basamakları karşılaştırarak açıklama 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s5_q2.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "78%"
+      },
+      {
+        "no": 3,
+        "baslik": "Teleferik Gezisi",
+        "kazanim": "MAT.5.1.2",
+        "seviye": "Kolay",
+        "puan": 15,
+        "metin": "Bir dağ istasyonundaki teleferik hattında 12 kabin vardır. Her kabin en çok 8 yolcu taşımaktadır. Bir seferde 12 kabinin her biri bir kez yolcu taşır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Karlı dağ manzarası önünde çelik halata asılı renkli teleferik kabinleri ve alt istasyon binası. İstasyon levhasında 'Kabin sayısı: 12' ve 'Kabin kapasitesi: 8 yolcu' yazar. Toplam yolcu sayısı yazılmaz.",
+        "gorsel_veri": {
+          "kabin_sayisi": 12,
+          "kabin_kapasitesi": 8
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Bu teleferik hattı bir seferde en çok kaç yolcu taşır?",
+            "puan": 8,
+            "cevap": "96 yolcu",
+            "cozum": "Kabin sayısı ile bir kabinin kapasitesi çarpılır: 12 × 8 = 96 yolcu.",
+            "barem": "Çarpma işlemini kurma 4 puan, işlemi doğru yapma 3 puan, sonucu birimiyle yazma 1 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "İstasyonda 480 yolcu beklemektedir. Tüm kabinler her seferde tam dolu olduğuna göre bu yolcuların tamamı kaç seferde taşınır?",
+            "puan": 7,
+            "cevap": "5 sefer",
+            "cozum": "Toplam yolcu sayısı, bir seferde taşınan yolcu sayısına bölünür: 480 ÷ 96 = 5 sefer.",
+            "barem": "Bölme işlemini kurma 3 puan, işlemi doğru yapma 3 puan, sonucu yorumlayarak yazma 1 puan."
+          }
+        ],
+        "gorsel_dosya": "s5_q3.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 4,
+        "baslik": "Mum Atölyesi",
+        "kazanim": "MAT.5.1.2",
+        "seviye": "Orta",
+        "puan": 15,
+        "metin": "Bir mum atölyesinde 24 kalıbın her birinden 15 mum elde edilmiştir. Kalite kontrolünde bu mumların 48'i kusurlu bulunarak ayrılmıştır. Kalan mumlar 6'lı paketler hâlinde satışa hazırlanmıştır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Ahşap tezgâh üzerinde mum kalıpları, renkli silindir mumlar ve içinde 6 mum bulunan açık bir hediye paketi. Paketin etiketinde '6 mum - 250 TL' yazar. Toplam mum ve paket sayısı yazılmaz.",
+        "gorsel_veri": {
+          "kalip_sayisi": 24,
+          "kaliptaki_mum": 15,
+          "kusurlu_mum": 48,
+          "paketteki_mum": 6,
+          "paket_fiyati_tl": 250
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Satışa hazırlanan kusursuz mum sayısı kaçtır?",
+            "puan": 8,
+            "cevap": "312 mum",
+            "cozum": "Elde edilen mum sayısı 24 × 15 = 360'tır. Kusurlu mumlar çıkarılır: 360 − 48 = 312 mum.",
+            "barem": "Toplam mum sayısını bulma 4 puan, çıkarma işlemini kurma 2 puan, doğru sonuca ulaşma 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Bir paket 250 TL'ye satılmaktadır. Paketlerin tamamı satıldığında kaç TL gelir elde edilir?",
+            "puan": 7,
+            "cevap": "13 000 TL",
+            "cozum": "Paket sayısı 312 ÷ 6 = 52'dir. Elde edilen gelir 52 × 250 = 13 000 TL olur.",
+            "barem": "Paket sayısını bulma 3 puan, çarpma işlemini kurma 2 puan, geliri doğru bulma 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s5_q4.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 5,
+        "baslik": "Robot Yarışması Alanı",
+        "kazanim": "MAT.5.3.6",
+        "seviye": "Kolay",
+        "puan": 20,
+        "metin": "Bir robot yarışması için iki bölüm hazırlanmıştır. Yarışma platformu ABCDEF çokgeni, şarj alanı ise KLMN dikdörtgeni biçimindedir. Şarj alanının L ve N köşeleri arasına 10 m uzunluğunda düz bir kablo döşenmiştir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Solda köşeleri sırasıyla A, B, C, D, E, F olarak adlandırılmış düzgün ABCDEF çokgeni, altında 'Yarışma platformu' yazısı. Sağda KLMN dikdörtgeni, altında 'Şarj alanı' yazısı. Dikdörtgenin yalnız LN köşegeni kesikli çizilir ve '10 m' etiketi konur. Çokgenin köşegenleri, KM köşegeni, açı ölçüleri ve dik açı sembolleri çizilmez.",
+        "gorsel_veri": {
+          "cokgen": {
+            "A": [
+              100,
+              43.4
+            ],
+            "B": [
+              200,
+              43.4
+            ],
+            "C": [
+              250,
+              130
+            ],
+            "D": [
+              200,
+              216.6
+            ],
+            "E": [
+              100,
+              216.6
+            ],
+            "F": [
+              50,
+              130
+            ]
+          },
+          "dikdortgen": {
+            "K": [
+              320,
+              70
+            ],
+            "L": [
+              480,
+              70
+            ],
+            "M": [
+              480,
+              190
+            ],
+            "N": [
+              320,
+              190
+            ]
+          },
+          "cizilen_kosegen": {
+            "ad": "LN",
+            "etiket": "10 m"
+          }
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Yarışma platformunun kenar, köşe ve iç açı sayılarını yazınız. A köşesinden çizilebilecek tüm köşegenleri şekil üzerinde çizip adlandırınız; [AB] ve [AF] kenarlarının neden köşegen olmadığını kısaca açıklayınız.",
+            "puan": 10,
+            "cevap": "6 kenar, 6 köşe ve 6 iç açı vardır. A köşesinden çizilebilecek köşegenler [AC], [AD] ve [AE]'dir.",
+            "cozum": "ABCDEF bir altıgendir; kenar, köşe ve iç açı sayılarının her biri 6'dır. Köşegen, komşu olmayan iki köşeyi birleştirir. A'nın komşuları B ve F olduğundan A köşesinden C, D ve E köşelerine köşegen çizilir.",
+            "barem": "Kenar sayısı 2 puan, köşe sayısı 1 puan, iç açı sayısı 1 puan, her doğru köşegen 2 puan (toplam 6 puan)."
+          },
+          {
+            "harf": "b",
+            "metin": "Şarj alanının iç açılarının her birinin kaç derece olduğunu yazınız. K ve M köşeleri arasına döşenecek düz kablonun uzunluğunu nedeniyle birlikte bulunuz.",
+            "puan": 10,
+            "cevap": "İç açıların her biri 90°, KM kablosunun uzunluğu 10 m'dir.",
+            "cozum": "Dikdörtgenin tüm iç açıları diktir ve her biri 90°'dir. [LN] ve [KM] dikdörtgenin köşegenleridir. Dikdörtgenin köşegen uzunlukları eşit olduğundan KM = LN = 10 m olur.",
+            "barem": "İç açıların ölçüsünü yazma 4 puan, köşegen uzunluklarının eşit olduğunu belirtme 3 puan, KM uzunluğunu bulma 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s5_q5.svg",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "80%"
+      },
+      {
+        "no": 6,
+        "baslik": "Deniz Fenerleri",
+        "kazanim": "MAT.5.3.7",
+        "seviye": "Orta",
+        "puan": 20,
+        "metin": "Bir haritada deniz fenerlerinin ışığının ulaştığı en uzak noktalar çemberlerle gösterilmiştir. Her fener, çemberinin merkezindedir ve bütün çemberlerin yarıçapı 6 km'dir. Şekil 1'de A ve B fenerleri arasındaki uzaklık 6 km, Şekil 2'de D ve E fenerleri arasındaki uzaklık 9 km'dir. C ve K noktaları, çemberlerin kesişim noktalarından birer tanesidir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Yan yana iki şekil. Şekil 1: A ve B merkezli, iki noktada kesişen iki çember; üstteki kesişim noktası C işaretli, yalnız AB doğru parçası çizili ve üzerinde '6 km' etiketi. Şekil 2: D ve E merkezli, iki noktada kesişen iki çember; üstteki kesişim noktası K işaretli, yalnız DE doğru parçası çizili ve üzerinde '9 km' etiketi. Üçgenin diğer kenarları öğrenci tarafından çizilecektir.",
+        "gorsel_veri": {
+          "olcek_birim_km": 15,
+          "sekil_1": {
+            "A": [
+              110,
+              130
+            ],
+            "B": [
+              200,
+              130
+            ],
+            "C": [
+              155,
+              52.1
+            ],
+            "yaricap": 90,
+            "etiket_AB": "6 km"
+          },
+          "sekil_2": {
+            "D": [
+              400,
+              130
+            ],
+            "E": [
+              535,
+              130
+            ],
+            "K": [
+              467.5,
+              70.5
+            ],
+            "yaricap": 90,
+            "etiket_DE": "9 km"
+          }
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Şekil 1'deki ABC üçgeninin kenar uzunluklarını bulunuz. Üçgenin kenarlarına göre türünü nedeniyle birlikte yazınız.",
+            "puan": 10,
+            "cevap": "AB = AC = BC = 6 km; ABC eşkenar üçgendir.",
+            "cozum": "C noktası her iki çemberin üzerindedir. [AC] ve [BC] çemberlerin yarıçapları olduğundan AC = BC = 6 km'dir. AB = 6 km verilmiştir. Üç kenar uzunluğu eşit olduğundan üçgen eşkenardır.",
+            "barem": "AC uzunluğunu yarıçapla ilişkilendirerek bulma 3 puan, BC uzunluğunu bulma 3 puan, eşkenar üçgen sonucuna ulaşma 2 puan, nedenini açıklama 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Şekil 2'deki DEK üçgeninin kenar uzunluklarını bulunuz. Üçgenin kenarlarına göre türünü nedeniyle birlikte yazınız.",
+            "puan": 10,
+            "cevap": "DK = EK = 6 km, DE = 9 km; DEK ikizkenar üçgendir.",
+            "cozum": "K noktası her iki çemberin üzerinde olduğundan [DK] ve [EK] yarıçaptır; DK = EK = 6 km'dir. DE = 9 km'dir. Yalnız iki kenar uzunluğu eşit olduğundan üçgen ikizkenardır.",
+            "barem": "DK uzunluğunu bulma 3 puan, EK uzunluğunu bulma 3 puan, ikizkenar üçgen sonucuna ulaşma 2 puan, nedenini açıklama 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s5_q6.svg",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "82%"
+      }
+    ]
+  },
+  "sinif_6": {
+    "sinif": 6,
+    "senaryo": "Senaryo 5",
+    "sorular": [
+      {
+        "no": 1,
+        "baslik": "Deniz Kaplumbağası İzleme Merkezi",
+        "kazanim": "MAT.6.1.5",
+        "seviye": "Kolay",
+        "puan": 15,
+        "metin": "Bir izleme merkezinde tedavisi tamamlanan deniz kaplumbağasının kütlesi, denize bırakılmadan önce 82,407 kg olarak ölçülmüştür.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Kumsalda, denize yakın geniş ve alçak bir ölçüm platformu üzerinde deniz kaplumbağası. Yandaki bilgi levhasında 'Kütle: 82,407 kg' yazar. Okunuş, basamak tablosu veya çözümleme gösterilmez.",
+        "gorsel_veri": {
+          "levha": "Kütle: 82,407 kg"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Kaplumbağanın kütlesini gösteren ondalık gösterimin okunuşunu ve 7 rakamının basamak değerini yazınız.",
+            "puan": 8,
+            "cevap": "Seksen iki tam binde dört yüz yedi; 7 rakamının basamak değeri 0,007'dir.",
+            "cozum": "Tam kısım 82, ondalık kısım binde 407'dir. Okunuşu seksen iki tam binde dört yüz yedidir. 7 rakamı binde birler basamağında olduğundan basamak değeri 7 × 0,001 = 0,007'dir.",
+            "barem": "Tam kısmı doğru okuma 2 puan, ondalık kısmı doğru okuma 3 puan, 7 rakamının basamak değerini bulma 3 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "82,407 ondalık gösterimini paydası 10, 100 ve 1000 olan kesirlerden yararlanarak çözümleyiniz.",
+            "puan": 7,
+            "cevap": "82,407 = (8 × 10) + (2 × 1) + (4 × 1/10) + (7 × 1/1000)",
+            "cozum": "Her rakam bulunduğu basamağın değeriyle çarpılıp toplanır: (8 × 10) + (2 × 1) + (4 × 1/10) + (0 × 1/100) + (7 × 1/1000). Yüzde birler basamağındaki 0'a ait terim yazılmayabilir.",
+            "barem": "Tam kısmı çözümleme 2 puan, onda birler basamağını 1/10 ile çözümleme 2 puan, binde birler basamağını 1/1000 ile çözümleme 2 puan, toplam biçiminde yazma 1 puan. 0 × 1/100 teriminin yazılmaması puan kaybettirmez."
+          }
+        ],
+        "gorsel_dosya": "s6_q1.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 2,
+        "baslik": "Dron Gösterisi",
+        "kazanim": "MAT.6.1.5",
+        "seviye": "Orta",
+        "puan": 15,
+        "metin": "Bir gösteriye hazırlanan üç özdeş dronun bataryalarının dolu kısımları şöyledir: sarı dronda 0,8, mavi dronda 3/4, yeşil dronda 17/20.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Akşam gökyüzü altında, kalkış pistinde duran aynı boyutta sarı, mavi ve yeşil üç dron (karışık sıra). Önlerindeki kartlarda sırasıyla 'Sarı: 0,8', 'Mavi: 3/4' ve 'Yeşil: 17/20' yazar. Batarya doluluk çubuğu, yüzde değeri veya sıralama gösterilmez.",
+        "gorsel_veri": {
+          "dronlar": [
+            {
+              "renk": "mavi",
+              "doluluk": "3/4"
+            },
+            {
+              "renk": "sarı",
+              "doluluk": "0,8"
+            },
+            {
+              "renk": "yeşil",
+              "doluluk": "17/20"
+            }
+          ]
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Mavi ve yeşil dronların batarya doluluklarını, paydası 100 olan kesirlerden yararlanarak ondalık gösterimle yazınız.",
+            "puan": 8,
+            "cevap": "Mavi: 0,75; yeşil: 0,85",
+            "cozum": "3/4 kesri 25 ile genişletilir: 75/100 = 0,75. 17/20 kesri 5 ile genişletilir: 85/100 = 0,85.",
+            "barem": "Her kesir için paydayı 100 yapma 2 puan, ondalık gösterimi doğru yazma 2 puan (toplam 8 puan)."
+          },
+          {
+            "harf": "b",
+            "metin": "Dronları batarya doluluğu en az olandan en çok olana doğru sıralayınız. Gerekçenizi yazınız.",
+            "puan": 7,
+            "cevap": "Mavi < Sarı < Yeşil (3/4 < 0,8 < 17/20)",
+            "cozum": "Sarı dronun doluluğu 0,8 = 80/100'dür. Mavi dronunki 75/100, yeşil dronunki 85/100'dür. 75/100 < 80/100 < 85/100 olduğundan sıralama mavi, sarı, yeşildir.",
+            "barem": "0,8'i diğer değerlerle karşılaştırılabilir biçimde yazma 2 puan, doğru sıralama 3 puan, gerekçe 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s6_q2.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "76%"
+      },
+      {
+        "no": 3,
+        "baslik": "Heykel Kulübü",
+        "kazanim": "MAT.6.1.6",
+        "seviye": "Kolay",
+        "puan": 15,
+        "metin": "Heykel kulübünde iki grup vardır. Birinci gruptaki 4 öğrenci 7 kg kili, ikinci gruptaki 5 öğrenci 8 kg kili kendi grupları içinde artmayacak şekilde eşit olarak paylaşacaktır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Heykel atölyesinde iki ayrı çalışma masası. Birinci masada büyük bir kil bloğu, 4 tabure ve '7 kg - 4 öğrenci' kartı; ikinci masada kil bloğu, 5 tabure ve '8 kg - 5 öğrenci' kartı. Kil blokları bölünmemiştir; kişi başına düşen miktar yazılmaz.",
+        "gorsel_veri": {
+          "gruplar": [
+            {
+              "grup": 1,
+              "kil_kg": 7,
+              "ogrenci": 4
+            },
+            {
+              "grup": 2,
+              "kil_kg": 8,
+              "ogrenci": 5
+            }
+          ]
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Birinci grupta bir öğrenciye düşen kil miktarını bölme işlemiyle ifade ediniz. Sonucu bileşik kesir ve tam sayılı kesir olarak yazınız.",
+            "puan": 8,
+            "cevap": "7 ÷ 4 = 7/4 kg = 1 tam 3/4 kg",
+            "cozum": "7 kg kil 4 kişiye eşit paylaştırılır: 7 ÷ 4 = 7/4. 7'nin içinde 4 bir kez vardır ve 3 kalır. Bu nedenle 7/4 = 1 tam 3/4 kg olur.",
+            "barem": "Bölme işlemini yazma 3 puan, bileşik kesirle gösterme 3 puan, tam sayılı kesre çevirme 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Hangi gruptaki bir öğrenciye daha fazla kil düşer? İşlemlerinizle gösteriniz.",
+            "puan": 7,
+            "cevap": "Birinci gruptaki bir öğrenciye daha fazla kil düşer.",
+            "cozum": "İkinci grupta bir öğrenciye 8 ÷ 5 = 8/5 kg kil düşer. Paydalar eşitlenir: 7/4 = 35/20 ve 8/5 = 32/20. 35/20 > 32/20 olduğundan birinci grupta kişi başına daha fazla kil düşer.",
+            "barem": "8/5 kesrini bulma 2 puan, kesirleri karşılaştırılabilir biçime getirme 3 puan, doğru sonuca ulaşma 2 puan. Ondalık gösterimle (1,75 > 1,6) çözüm de tam puan alır."
+          }
+        ],
+        "gorsel_dosya": "s6_q3.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "80%"
+      },
+      {
+        "no": 4,
+        "baslik": "Bisiklet Turu",
+        "kazanim": "MAT.6.1.7",
+        "seviye": "Orta",
+        "puan": 20,
+        "metin": "Bir bisiklet ekibi 120 km uzunluğundaki göl çevresi parkurunu üç günde tamamlamıştır. Ekip, parkurun birinci gün 2/5'ini, ikinci gün %35'ini, üçüncü gün ise kalan kısmını katetmiştir.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Göl kıyısında kasklı bisikletçiler ve yol kenarında bir bilgi levhası. Levhada 'Parkur: 120 km', '1. gün: 2/5', '2. gün: %35', '3. gün: ?' yazar. Günlük kilometre değerleri ve bölünmüş yol çizimi bulunmaz.",
+        "gorsel_veri": {
+          "parkur_km": 120,
+          "birinci_gun": "2/5",
+          "ikinci_gun": "%35",
+          "ucuncu_gun": "?"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Ekip birinci ve ikinci günlerin her birinde kaç kilometre yol gitmiştir?",
+            "puan": 10,
+            "cevap": "Birinci gün 48 km, ikinci gün 42 km",
+            "cozum": "Birinci gün: 120 × 2/5 = 48 km. İkinci gün: 120 × 35/100 = 42 km.",
+            "barem": "Her gün için işlemi kurma 3 puan, doğru sonucu bulma 2 puan (toplam 10 puan)."
+          },
+          {
+            "harf": "b",
+            "metin": "Ekip üçüncü gün kaç kilometre yol gitmiştir? Bu yol, parkurun yüzde kaçıdır?",
+            "puan": 10,
+            "cevap": "30 km; parkurun %25'i",
+            "cozum": "İlk iki günde 48 + 42 = 90 km gidilmiştir. Üçüncü gün 120 − 90 = 30 km gidilir. 30/120 = 1/4 = 25/100 olduğundan bu yol parkurun %25'idir.",
+            "barem": "İlk iki günün toplamını bulma 2 puan, kalan yolu bulma 3 puan, kalan yolu parkurun kesri olarak yazma 2 puan, yüzdeye çevirme 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s6_q4.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 5,
+        "baslik": "Müzik Mağazası",
+        "kazanim": "MAT.6.1.7",
+        "seviye": "Orta",
+        "puan": 20,
+        "metin": "Bir müzik mağazasında etiket fiyatı 640 TL olan flüte %25 indirim uygulanmaktadır. Gitar teli paketlerinin tanesi ise 72,50 TL'dir ve bu üründe indirim yoktur.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Sıcak ışıklı müzik mağazası vitrininde bir flüt ve yanında gitar teli paketleri. Flütün etiketinde '640 TL' ve '%25 indirim', tel paketlerinin etiketinde 'Tanesi 72,50 TL' yazar. İndirimli fiyat ve toplam tutar yazılmaz.",
+        "gorsel_veri": {
+          "flut_fiyati_tl": 640,
+          "indirim_yuzdesi": 25,
+          "tel_paketi_fiyati_tl": 72.5
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Flütün indirimli fiyatı kaç TL'dir?",
+            "puan": 10,
+            "cevap": "480 TL",
+            "cozum": "İndirim tutarı 640 × 25/100 = 160 TL'dir. İndirimli fiyat 640 − 160 = 480 TL olur.",
+            "barem": "İndirim tutarı için işlemi kurma 3 puan, indirim tutarını bulma 3 puan, indirimli fiyatı bulma 4 puan. Doğrudan %75 hesaplanarak yapılan çözüm de tam puan alır."
+          },
+          {
+            "harf": "b",
+            "metin": "İpek, indirimli fiyattan 1 flüt ile 3 paket gitar teli alıp kasiyere 700 TL vermiştir. İpek'in alacağı para üstü kaç TL'dir?",
+            "puan": 10,
+            "cevap": "2,50 TL",
+            "cozum": "Üç paket gitar teli 3 × 72,50 = 217,50 TL'dir. Toplam tutar 480 + 217,50 = 697,50 TL olur. Para üstü 700 − 697,50 = 2,50 TL'dir.",
+            "barem": "Tel paketlerinin tutarını bulma 4 puan, toplam tutarı bulma 3 puan, para üstünü bulma 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s6_q5.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 6,
+        "baslik": "Maket Tren Hattı",
+        "kazanim": "MAT.6.1.8",
+        "seviye": "Kolay",
+        "puan": 15,
+        "metin": "Bir maket kulübü, her birinin uzunluğu 25 cm olan ray parçalarını uç uca ekleyerek bir turu 6 m olan kapalı bir tren hattı kurmuştur.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Büyük bir masa üzerinde minyatür ağaçlar ve istasyon binası arasında kapalı maket tren hattı ile küçük bir lokomotif. Kartta 'Bir tur: 6 m' ve 'Bir ray parçası: 25 cm' yazar. Ray parçaları sayılabilecek biçimde ayrılmaz; birim dönüşümü yazılmaz.",
+        "gorsel_veri": {
+          "tur_uzunlugu_m": 6,
+          "ray_parcasi_cm": 25
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Bir turun uzunluğu kaç santimetredir? Bu hattı kurmak için kaç ray parçası kullanılmıştır?",
+            "puan": 8,
+            "cevap": "600 cm; 24 ray parçası",
+            "cozum": "1 m = 100 cm olduğundan 6 m = 600 cm'dir. Ray parçası sayısı 600 ÷ 25 = 24 olur.",
+            "barem": "Metreyi santimetreye çevirme 4 puan, bölme işlemini kurma 2 puan, parça sayısını bulma 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Maket trenin toplam 0,5 km yol gitmesi hedeflenmektedir. Tren 50 tur attığında hedefe ulaşması için kaç metre yolu kalır?",
+            "puan": 7,
+            "cevap": "200 m",
+            "cozum": "Hedef 0,5 km = 500 m'dir. Tren 50 turda 50 × 6 = 300 m yol gider. Kalan yol 500 − 300 = 200 m olur.",
+            "barem": "Kilometreyi metreye çevirme 3 puan, 50 turda gidilen yolu bulma 2 puan, kalan yolu bulma 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s6_q6.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "72%"
+      }
+    ]
+  },
+  "sinif_7": {
+    "sinif": 7,
+    "senaryo": "Senaryo 5",
+    "sorular": [
+      {
+        "no": 1,
+        "baslik": "Terzi Atölyesi",
+        "kazanim": "MAT.7.1.4",
+        "seviye": "Kolay",
+        "puan": 14,
+        "metin": "Terzi Nermin Hanım'ın atölyesindeki bir kumaş topunda 18 m kumaş vardır. Nermin Hanım bu kumaştan önce her biri için 3/4 m kumaş kullanarak 8 mutfak önlüğü dikiyor. Kalan kumaşın tamamıyla da her biri için 1,5 m kumaş kullanarak masa örtüleri dikiyor.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Ahşap terzi tezgâhı üzerinde ucu açılmış bir kumaş topu, yanında katlanmış bir mutfak önlüğü, bir masa örtüsü, makas ve mezura. Kumaş topunun etiketinde '18 m', önlüğün etiketinde '3/4 m', masa örtüsünün etiketinde '1,5 m' yazar. Dikilen masa örtüsü sayısı ve kalan kumaş miktarı gösterilmez.",
+        "gorsel_veri": {
+          "kumas_topu": "18 m",
+          "bir_onluk": "3/4 m",
+          "bir_masa_ortusu": "1,5 m"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Önlükler için toplam kaç metre kumaş kullanılmıştır?",
+            "puan": 7,
+            "cevap": "6 m",
+            "cozum": "8 · 3/4 = 24/4 = 6 m kumaş kullanılmıştır.",
+            "barem": "Çarpma işlemini doğru kurma: 4 puan. Sonucu 6 m bulma: 3 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Nermin Hanım kalan kumaşla kaç masa örtüsü dikmiştir?",
+            "puan": 7,
+            "cevap": "8 masa örtüsü",
+            "cozum": "Kalan kumaş 18 − 6 = 12 m'dir. 12 ÷ 1,5 = 120 ÷ 15 = 8 olduğundan 8 masa örtüsü dikmiştir.",
+            "barem": "Kalan kumaşı 12 m bulma: 3 puan. Bölme işlemini doğru kurma: 2 puan. Sonucu 8 bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q1.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 2,
+        "baslik": "Dalgıcın Rotası",
+        "kazanim": "MAT.7.1.4",
+        "seviye": "Orta",
+        "puan": 14,
+        "metin": "Deniz seviyesi 0 m kabul edildiğinde dalgıç Kerem −4,5 m konumundadır. Kerem buradan başlayarak 3 dakika boyunca dakikada 2,5 m aşağıya iniyor ve bir batığa ulaşıyor.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Su altı kesiti (ölçeksiz): üstte deniz yüzeyi, orta derinlikte bir dalgıç, dipte eski bir gemi batığı. Yüzey hizasında '0 m', dalgıç hizasında '−4,5 m' etiketi bulunur. Batığın yanında yalnız '?' işareti yer alır. Ara değerleri gösteren bir ölçek çizilmez.",
+        "gorsel_veri": {
+          "deniz_seviyesi": "0 m",
+          "dalgicin_baslangic_konumu": "−4,5 m",
+          "batigin_konumu": "?"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Batığın deniz seviyesine göre konumunu gösteren rasyonel sayıyı bulunuz.",
+            "puan": 7,
+            "cevap": "−12 (deniz seviyesinin 12 m altı)",
+            "cozum": "Kerem 3 dakikada 3 · (−2,5) = −7,5 m yer değiştirir. Batığın konumu −4,5 + (−7,5) = −12 m olur.",
+            "barem": "3 · (−2,5) = −7,5 işlemini yapma: 4 puan. Toplama işlemiyle −12 sonucunu bulma: 3 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Kerem batıktan, batığın derinliğinin 3/8'i kadar yukarı çıkıp mola veriyor. Moladan sonra dakikada 1,5 m yükselerek yüzeye ulaşıyor. Kerem'in moladan sonraki yükselişi kaç dakika sürmüştür?",
+            "puan": 7,
+            "cevap": "5 dakika",
+            "cozum": "Mola öncesinde 12 · 3/8 = 4,5 m yükselir. Yüzeye 12 − 4,5 = 7,5 m kalır. 7,5 ÷ 1,5 = 5 dakika sürer.",
+            "barem": "4,5 m yükseldiğini bulma: 3 puan. Kalan 7,5 m'yi bulma: 2 puan. Süreyi 5 dakika bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q2.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 3,
+        "baslik": "Zar Kutusu",
+        "kazanim": "MAT.7.4.3",
+        "seviye": "Kolay",
+        "puan": 14,
+        "metin": "Bir oyun firması, dikdörtgenler prizması biçimindeki saydam kutuları eş zarlarla boşluk kalmayacak şekilde doldurmaktadır. Görseldeki kutunun bir köşesinden başlanarak uzunluğu boyunca 5, genişliği boyunca 4 ve yüksekliği boyunca 3 zar dizilmiştir. Köşedeki zar bu üç sıranın ortak zarıdır. Kutuda şu an toplam 10 zar vardır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Saydam dikdörtgenler prizması kutu. İç köşeden başlayan üç dik sıra: uzunluk boyunca 5, genişlik boyunca 4, yükseklik boyunca 3 eş zar; köşedeki zar ortaktır. Kutunun geri kalanı boştur ve bütün zarlar açıkça sayılabilir. Toplam kapasite yazılmaz.",
+        "gorsel_veri": {
+          "uzunluk_boyunca_zar": 5,
+          "genislik_boyunca_zar": 4,
+          "yukseklik_boyunca_zar": 3,
+          "ortak_kose_zari": 1,
+          "kutudaki_zar": 10
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Kutunun tabanını tamamen kaplayan bir katta kaç zar bulunur?",
+            "puan": 7,
+            "cevap": "20 zar",
+            "cozum": "Bir katta 4 sıra ve her sırada 5 zar bulunur. 5 · 4 = 20 zar.",
+            "barem": "Bir kattaki sıra ve zar sayılarını ilişkilendirme: 4 puan. Sonucu 20 bulma: 3 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Kutunun tamamen dolması için kutuya kaç zar daha konulmalıdır? Dolu kutudaki toplam zar sayısının kutunun hacmini zar birimiyle ifade ettiğini kısaca açıklayınız.",
+            "puan": 7,
+            "cevap": "50 zar",
+            "cozum": "Kutu 3 kat zar alır. Dolu kutuda 20 · 3 = 60 zar bulunur. Kutuda 10 zar olduğundan 60 − 10 = 50 zar daha konulmalıdır.",
+            "barem": "Dolu kutudaki zar sayısını 60 bulma: 4 puan. Eksik zar sayısını 50 bulma: 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q3.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "56%"
+      },
+      {
+        "no": 4,
+        "baslik": "Ayakkabı Kutusu",
+        "kazanim": "MAT.7.4.4",
+        "seviye": "Kolay",
+        "puan": 14,
+        "metin": "Bir ayakkabı mağazasında kullanılan spor ayakkabı kutusu dikdörtgenler prizması biçimindedir. Kutunun uzunluğu 30 cm, genişliği 20 cm ve yüksekliği 12 cm'dir. Aynı mağazadaki bot kutusu da dikdörtgenler prizması biçimindedir ve taban ayrıtlarının uzunlukları spor ayakkabı kutusununkilerle aynıdır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Mağaza rafında yan yana iki kapalı karton kutu. Soldaki 'Spor Ayakkabı' kutusunda 30 cm, 20 cm ve 12 cm ayrıt etiketleri vardır. Sağdaki daha yüksek 'Bot' kutusunda taban ayrıtları 30 cm ve 20 cm, yüksekliği '?' olarak etiketlenir.",
+        "gorsel_veri": {
+          "spor_ayakkabi_kutusu": {
+            "uzunluk": "30 cm",
+            "genislik": "20 cm",
+            "yukseklik": "12 cm"
+          },
+          "bot_kutusu": {
+            "uzunluk": "30 cm",
+            "genislik": "20 cm",
+            "yukseklik": "?"
+          }
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Spor ayakkabı kutusunun tabanında 1 cm³'lük kaç birim küp, üst üste kaç kat bulunur? Kutunun hacmini bu ilişkiyle açıklayarak santimetreküp cinsinden bulunuz.",
+            "puan": 7,
+            "cevap": "7200 cm³ (bir katta 600 birim küp, 12 kat)",
+            "cozum": "Tabanında 30 · 20 = 600 adet 1 cm³'lük küp bulunur. Yükseklik 12 cm olduğundan 12 kat oluşur. Hacim = 600 · 12 = 7200 cm³ olur.",
+            "barem": "Bir katta 600 küp ve 12 kat olduğunu açıklama: 3 puan. Hacim bağıntısını doğru uygulama: 2 puan. Sonucu 7200 cm³ bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Bot kutusunun hacmi 9000 cm³ olduğuna göre yüksekliği kaç santimetredir?",
+            "puan": 7,
+            "cevap": "15 cm",
+            "cozum": "Taban alanı 30 · 20 = 600 cm²'dir. 600 · c = 9000 olduğundan c = 9000 ÷ 600 = 15 cm bulunur.",
+            "barem": "Hacim eşitliğini doğru kurma: 4 puan. Yüksekliği 15 cm bulma: 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q4.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "74%"
+      },
+      {
+        "no": 5,
+        "baslik": "Akvaryum",
+        "kazanim": "MAT.7.4.5",
+        "seviye": "Orta",
+        "puan": 15,
+        "metin": "Elif, balıkları için dikdörtgenler prizması biçiminde bir akvaryum alıyor. Akvaryumun içten içe ayrıt uzunlukları 50 cm, 40 cm ve 30 cm'dir. Elif akvaryuma su koymak için bir sürahi kullanacaktır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Masa üzerinde boş cam akvaryum; tabanında ince çakıl deseni, yanında dolu bir cam sürahi. Akvaryumun iç ayrıtları 50 cm (uzunluk), 40 cm (genişlik) ve 30 cm (yükseklik) olarak, sürahi '750 cm³' olarak etiketlenir. Akvaryumun hacmi veya litre değeri yazılmaz.",
+        "gorsel_veri": {
+          "uzunluk": "50 cm",
+          "genislik": "40 cm",
+          "yukseklik": "30 cm",
+          "surahi": "750 cm³"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Akvaryumun iç hacmini santimetreküp ve desimetreküp cinsinden bulunuz.",
+            "puan": 7,
+            "cevap": "60 000 cm³ = 60 dm³",
+            "cozum": "Hacim = 50 · 40 · 30 = 60 000 cm³ olur. 1 dm³ = 1000 cm³ olduğundan 60 000 ÷ 1000 = 60 dm³ bulunur.",
+            "barem": "Hacmi 60 000 cm³ bulma: 4 puan. 60 dm³'e dönüştürme: 3 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Elif boş akvaryuma 36 litre su koymak istiyor. Bunun için 750 cm³ su alan sürahiyi kaç kez tam doldurup boşaltmalıdır?",
+            "puan": 8,
+            "cevap": "48 kez",
+            "cozum": "1 L = 1000 cm³ olduğundan 36 L = 36 000 cm³'tür. 36 000 ÷ 750 = 48 olduğundan sürahi 48 kez doldurulup boşaltılmalıdır.",
+            "barem": "36 L'yi 36 000 cm³'e dönüştürme: 4 puan. Bölme işlemini kurma: 2 puan. Sonucu 48 bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q5.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "74%"
+      },
+      {
+        "no": 6,
+        "baslik": "Hoparlör Kutusunu Kaplama",
+        "kazanim": "MAT.7.4.6",
+        "seviye": "Orta",
+        "puan": 14,
+        "metin": "Teknoloji ve tasarım dersinde Mert, dikdörtgenler prizması biçiminde kapalı bir hoparlör kutusu yapıyor. Kutunun genişliği 30 cm, derinliği 20 cm ve yüksekliği 50 cm'dir. Kutunun ön yüzü kumaşla, alt yüzü kauçukla, diğer yüzlerinin tamamı ise ahşap kaplamayla kaplanacaktır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Atölye masasında dik duran prizma biçiminde hoparlör kutusu. Ön yüzü koyu renk kumaş dokulu, görünen yan ve üst yüzleri ahşap dokuludur. Genişlik 30 cm, derinlik 20 cm, yükseklik 50 cm olarak etiketlenir. Yüz alanları yazılmaz.",
+        "gorsel_veri": {
+          "genislik": "30 cm",
+          "derinlik": "20 cm",
+          "yukseklik": "50 cm",
+          "on_yuz": "kumaş",
+          "alt_yuz": "kauçuk",
+          "diger_yuzler": "ahşap kaplama"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Hoparlör kutusunun tüm yüzey alanı kaç santimetrekaredir?",
+            "puan": 7,
+            "cevap": "6200 cm²",
+            "cozum": "Yüzey alanı = 2 · (30 · 20 + 30 · 50 + 20 · 50) = 2 · (600 + 1500 + 1000) = 2 · 3100 = 6200 cm² olur.",
+            "barem": "Üç farklı yüzün alanını bulma: 3 puan. Karşılıklı eş yüzleri hesaba katma: 2 puan. Sonucu 6200 cm² bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Ahşap kaplamanın 100 cm²'si 4 TL olduğuna göre ahşap kaplama için kaç TL ödenir?",
+            "puan": 7,
+            "cevap": "164 TL",
+            "cozum": "Ön yüzün alanı 30 · 50 = 1500 cm², alt yüzün alanı 30 · 20 = 600 cm²'dir. Ahşapla kaplanan alan 6200 − (1500 + 600) = 4100 cm² olur. 4100 ÷ 100 = 41 ve 41 · 4 = 164 TL ödenir.",
+            "barem": "Ahşapla kaplanan alanı 4100 cm² bulma: 4 puan. Ücreti 164 TL bulma: 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q6.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 7,
+        "baslik": "Buz Pisti",
+        "kazanim": "MAT.7.4.6",
+        "seviye": "Orta",
+        "puan": 15,
+        "metin": "Dikdörtgen biçimindeki bir buz pistinin uzunluğu 40 m, genişliği 20 m'dir. Pistin zemini, her yerinde kalınlığı 5 cm olan bir buz tabakasıyla kaplıdır. Buz tabakası dikdörtgenler prizması biçimindedir.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Kapalı salonda dikdörtgen buz pisti ve pist kenarında buz bakım aracı. Pistin uzunluğu 40 m, genişliği 20 m olarak etiketlenir. Köşedeki büyütülmüş kesitte buz tabakasının kalınlığı 5 cm olarak gösterilir. Hacim değeri yazılmaz.",
+        "gorsel_veri": {
+          "uzunluk": "40 m",
+          "genislik": "20 m",
+          "buz_kalinligi": "5 cm"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Pistteki buz tabakasının hacmi kaç metreküptür?",
+            "puan": 7,
+            "cevap": "40 m³",
+            "cozum": "5 cm = 0,05 m'dir. Hacim = 40 · 20 · 0,05 = 800 · 0,05 = 40 m³ olur.",
+            "barem": "5 cm'yi 0,05 m'ye dönüştürme: 3 puan. Hacim bağıntısını kurma: 2 puan. Sonucu 40 m³ bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Bakım sırasında pistin tamamında buzun üstten 2 cm'lik bölümü kazınıyor. Kazınan buz, her seferinde en fazla 4 m³ buz alabilen bir araçla taşınacaktır. Kazınan buzun hacminin değişmediği kabul edilirse araç en az kaç sefer yapmalıdır?",
+            "puan": 8,
+            "cevap": "4 sefer",
+            "cozum": "2 cm = 0,02 m'dir. Kazınan buzun hacmi 40 · 20 · 0,02 = 16 m³ olur. 16 ÷ 4 = 4 olduğundan araç en az 4 sefer yapmalıdır.",
+            "barem": "2 cm'yi 0,02 m'ye dönüştürme: 2 puan. Kazınan buzun hacmini 16 m³ bulma: 3 puan. Sefer sayısını 4 bulma: 3 puan."
+          }
+        ],
+        "gorsel_dosya": "s7_q7.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "70%"
+      }
+    ]
+  },
+  "sinif_8": {
+    "sinif": 8,
+    "senaryo": "Senaryo 1",
+    "sorular": [
+      {
+        "no": 1,
+        "baslik": "Çiçekçi Vazosu",
+        "kazanim": "M.8.5.1.1",
+        "seviye": "Kolay",
+        "puan": 7,
+        "metin": "Bir çiçekçinin vazosunda 3 gül, 2 lale ve 4 papatya vardır. Çiçekçi bu vazodan rastgele bir çiçek alacaktır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Çiçekçi tezgâhında geniş ağızlı cam vazo; içinde birbirini kapatmayan 3 kırmızı gül, 2 sarı lale ve 4 beyaz papatya. Toplam çiçek sayısı yazılmaz.",
+        "gorsel_veri": {
+          "gul": 3,
+          "lale": 2,
+          "papatya": 4
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Bu olaya ait olası durumların sayısı kaçtır?",
+            "puan": 3,
+            "cevap": "9",
+            "cozum": "Vazodaki her çiçek bir olası durumdur. 3 + 2 + 4 = 9 olası durum vardır.",
+            "barem": "Çiçek sayılarını toplama: 2 puan. Sonucu 9 bulma: 1 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Çiçekçi solan 2 laleyi vazodan çıkarıp vazoya 1 gül ekliyor. Yeni durumda vazodan rastgele bir çiçek alınırsa tüm olası durumların sayısı ve alınan çiçeğin gül olması olayına ait olası durumların sayısı kaç olur?",
+            "puan": 4,
+            "cevap": "Tüm olası durumlar 8, gül gelmesine ait olası durumlar 4",
+            "cozum": "Yeni durumda 9 − 2 + 1 = 8 çiçek bulunur. Gül sayısı 3 + 1 = 4 olur. Buna göre 8 olası durumun 4'ü gül gelmesi olayına aittir.",
+            "barem": "Tüm olası durumların sayısını 8 bulma: 2 puan. Gül gelmesine ait olası durum sayısını 4 bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q1.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 2,
+        "baslik": "Bardak Altlığı",
+        "kazanim": "M.8.1.3.7",
+        "seviye": "Kolay",
+        "puan": 8,
+        "metin": "Bir el sanatları kursunda mantardan kare biçiminde altlıklar yapılıyor. Bardak altlığının üst yüzünün alanı 0,81 dm², çaydanlık altlığının üst yüzünün alanı 2,25 dm²'dir.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Ahşap masa üzerinde kare biçiminde iki mantar altlık. Küçük olanın üzerinde '0,81 dm²', büyük olanın üzerinde '2,25 dm²' yazar. Yanlarında bir bardak ve bir çaydanlık bulunur. Kenar uzunlukları yazılmaz.",
+        "gorsel_veri": {
+          "bardak_altligi_alani": "0,81 dm²",
+          "caydanlik_altligi_alani": "2,25 dm²"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Bardak altlığının bir kenar uzunluğu kaç desimetredir?",
+            "puan": 4,
+            "cevap": "0,9 dm",
+            "cozum": "Kenar uzunluğu √0,81 = √(81/100) = 9/10 = 0,9 dm'dir.",
+            "barem": "Kenar uzunluğunu √0,81 olarak ifade etme: 2 puan. Sonucu 0,9 dm bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Çaydanlık altlığının çevresi, bardak altlığının çevresinden kaç desimetre fazladır?",
+            "puan": 4,
+            "cevap": "2,4 dm",
+            "cozum": "Çaydanlık altlığının kenarı √2,25 = √(225/100) = 15/10 = 1,5 dm'dir. Çevreler 4 · 1,5 = 6 dm ve 4 · 0,9 = 3,6 dm olur. Fark 6 − 3,6 = 2,4 dm'dir.",
+            "barem": "√2,25 = 1,5 bulma: 2 puan. Çevreleri bulma: 1 puan. Farkı 2,4 dm bulma: 1 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q2.png",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 3,
+        "baslik": "Çorap Çekmecesi",
+        "kazanim": "M.8.5.1.2",
+        "seviye": "Kolay",
+        "puan": 8,
+        "metin": "Deniz'in çekmecesinde aynı büyüklükte katlanmış 6 çift siyah, 4 çift beyaz, 4 çift gri ve 2 çift mavi çorap vardır. Deniz, çekmeceye bakmadan rastgele bir çift çorap alacaktır.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Üstten görünen açık ahşap çekmece; içinde top biçiminde katlanmış ve tek tek sayılabilen 6 siyah, 4 beyaz, 4 gri ve 2 mavi çorap çifti. Olasılık karşılaştırması yapan bir yazı bulunmaz.",
+        "gorsel_veri": {
+          "siyah_cift": 6,
+          "beyaz_cift": 4,
+          "gri_cift": 4,
+          "mavi_cift": 2
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Gelme olasılıkları eşit olan iki rengi ve gelme olasılığı en az olan rengi gerekçesiyle yazınız.",
+            "puan": 4,
+            "cevap": "Beyaz ve gri eşit olasılıklı, mavi en az olasılıklıdır.",
+            "cozum": "Beyaz ve gri çorap çiftlerinin sayısı 4 olduğundan bu renklerin gelme olasılıkları eşittir. En az sayıda bulunan renk 2 çiftle mavidir. Bu nedenle gelme olasılığı en az olan renk mavidir.",
+            "barem": "Beyaz ve gri renklerini belirtme: 2 puan. Mavi rengi belirtme: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Mavi çorap gelme olasılığının siyah çorap gelme olasılığına eşit olması için çekmeceye kaç çift mavi çorap eklenmelidir? Nedenini açıklayınız.",
+            "puan": 4,
+            "cevap": "4 çift",
+            "cozum": "Olasılıkların eşit olması için mavi ve siyah çorap çiftlerinin sayıları eşit olmalıdır. Siyah 6, mavi 2 çift olduğundan 6 − 2 = 4 çift mavi çorap eklenmelidir.",
+            "barem": "Sayıların eşit olması gerektiğini açıklama: 2 puan. Sonucu 4 çift bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q3.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "50%"
+      },
+      {
+        "no": 4,
+        "baslik": "Tiyatro Salonu",
+        "kazanim": "M.8.2.1.1",
+        "seviye": "Kolay",
+        "puan": 9,
+        "metin": "Bir tiyatro salonunun alt katında 6 sıra vardır ve her sırada x koltuk bulunur. Balkonda ise 4 sıra vardır ve her sıradaki koltuk sayısı, alt katın bir sırasındaki koltuk sayısından 3 eksiktir.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Sahnesi, alt katı ve balkonu görünen tiyatro salonu. Alt kat '6 sıra, her sırada x koltuk', balkon '4 sıra' olarak etiketlenir. Koltukların sayılmaması için sıraların uçları görüntü dışında kalır. Balkonun bir sırasındaki koltuk sayısını veren ifade yazılmaz.",
+        "gorsel_veri": {
+          "alt_kat_sira": 6,
+          "alt_kat_bir_siradaki_koltuk": "x",
+          "balkon_sira": 4
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Salondaki toplam koltuk sayısını gösteren cebirsel ifadeyi en sade biçimde yazınız. Bu ifadedeki x'in katsayısını ve sabit terimi belirtiniz.",
+            "puan": 5,
+            "cevap": "10x − 12; katsayı 10, sabit terim −12",
+            "cozum": "Alt katta 6x, balkonda 4(x − 3) = 4x − 12 koltuk vardır. Toplam 6x + 4x − 12 = 10x − 12 olur. x'in katsayısı 10, sabit terim −12'dir.",
+            "barem": "Alt kat ve balkon ifadelerini yazma: 2 puan. 10x − 12 ifadesini bulma: 1 puan. Katsayıyı belirtme: 1 puan. Sabit terimi belirtme: 1 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Balkonun bir sırasındaki koltuk sayısını gösteren cebirsel ifadeyi yazınız. Alt katın bir sırasında 15 koltuk varsa (x = 15) salondaki toplam koltuk sayısını bulunuz.",
+            "puan": 4,
+            "cevap": "x − 3; toplam 138 koltuk",
+            "cozum": "Balkonun bir sırasındaki koltuk sayısı alt kattakinden 3 eksik olduğundan x − 3'tür. x = 15 için: 10 · 15 − 12 = 150 − 12 = 138 koltuk (veya 6 · 15 + 4 · 12 = 90 + 48 = 138).",
+            "barem": "Balkonun bir sırasını x − 3 yazma: 2 puan. x = 15 yerine koyarak 138 koltuk bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q4.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "72%"
+      },
+      {
+        "no": 5,
+        "baslik": "Vitrin Işıkları",
+        "kazanim": "M.8.1.3.5",
+        "seviye": "Orta",
+        "puan": 9,
+        "metin": "Bir kuyumcu, dikdörtgen biçimindeki vitrin camının tüm kenarları boyunca birer kat LED şerit döşeyecektir. Vitrin camının uzun kenarı √75 dm, kısa kenarı √12 dm'dir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Kenarları boyunca ışıklı şerit çizilmiş dikdörtgen vitrin camı. Uzun kenar '√75 dm', kısa kenar '√12 dm' olarak etiketlenir. Kareköklü ifadelerin sadeleşmiş biçimleri ve çevre uzunluğu yazılmaz.",
+        "gorsel_veri": {
+          "uzun_kenar": "√75 dm",
+          "kisa_kenar": "√12 dm"
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Vitrin camının çevresi için kaç desimetre LED şerit gerekir? Sonucu en sade a√b biçiminde yazınız.",
+            "puan": 5,
+            "cevap": "14√3 dm",
+            "cozum": "√75 = 5√3 ve √12 = 2√3'tür. Çevre = 2 · (5√3 + 2√3) = 2 · 7√3 = 14√3 dm olur.",
+            "barem": "√75 = 5√3 yazma: 1 puan. √12 = 2√3 yazma: 1 puan. Kenarları toplama: 1 puan. Çevreyi 14√3 dm bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Kuyumcunun √1200 dm uzunluğunda LED şeridi vardır. Vitrin için gereken şerit kullanıldıktan sonra geriye kaç desimetre şerit kalır?",
+            "puan": 4,
+            "cevap": "6√3 dm",
+            "cozum": "√1200 = √(400 · 3) = 20√3'tür. Kalan şerit 20√3 − 14√3 = 6√3 dm olur.",
+            "barem": "√1200 = 20√3 yazma: 2 puan. Çıkarma işlemiyle 6√3 dm bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q5.svg",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 6,
+        "baslik": "İzci Brandaları",
+        "kazanim": "M.8.1.3.4",
+        "seviye": "Orta",
+        "puan": 9,
+        "metin": "Bir izci kampında kullanılan mavi branda dikdörtgen biçimindedir. Kısa kenarı √12 m, uzun kenarı √27 m'dir. Kamptaki yeşil branda da dikdörtgen biçimindedir ve alanı mavi brandanın alanına eşittir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Üstten görünen iki dikdörtgen çadır tabanı. Mavi tabanın kenarları '√12 m' ve '√27 m' olarak etiketlenir. Yeşil tabanın kısa kenarı '√6 m', uzun kenarı '?' olarak etiketlenir. Alan değeri yazılmaz.",
+        "gorsel_veri": {
+          "mavi_cadir": {
+            "kisa_kenar": "√12 m",
+            "uzun_kenar": "√27 m"
+          },
+          "yesil_cadir": {
+            "kisa_kenar": "√6 m",
+            "uzun_kenar": "?"
+          }
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Mavi brandanın alanı kaç metrekaredir?",
+            "puan": 4,
+            "cevap": "18 m²",
+            "cozum": "Alan = √12 · √27 = √324 = 18 m² olur.",
+            "barem": "Çarpma işlemini kurma: 2 puan. Sonucu 18 m² bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Yeşil brandanın kısa kenarı √6 m olduğuna göre uzun kenarı kaç metredir? Sonucu en sade a√b biçiminde yazınız.",
+            "puan": 5,
+            "cevap": "3√6 m",
+            "cozum": "Uzun kenar = 18 ÷ √6 = √324 ÷ √6 = √54 = √(9 · 6) = 3√6 m olur.",
+            "barem": "Bölme işlemini kurma: 2 puan. √54 sonucuna veya denk bir ifadeye ulaşma: 2 puan. 3√6 m biçiminde yazma: 1 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q6.svg",
+        "gorsel_duzen": "sag"
+      },
+      {
+        "no": 7,
+        "baslik": "Atık Kâğıt Yarışı",
+        "kazanim": "M.8.4.1.1",
+        "seviye": "Orta",
+        "puan": 9,
+        "metin": "Bir okulda 8/A, 8/B ve 8/C şubeleri dört hafta boyunca atık kâğıt toplamıştır. Şubelerin her hafta topladığı kâğıt miktarları görseldeki sütun grafiğinde verilmiştir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Üçlü gruplanmış sütun grafiği. Yatay eksen 'Haftalar' (1. hafta, 2. hafta, 3. hafta, 4. hafta), dikey eksen 'Kâğıt miktarı (kg)' olup 0'dan 50'ye kadar 5'er aralıklıdır. Her değer için yatay kılavuz çizgisi bulunur. 8/A, 8/B ve 8/C üç farklı renkle ve göstergeyle ayrılır. Sütunların üzerine değer, grafiğin yanına toplam yazılmaz.",
+        "gorsel_veri": {
+          "haftalar": [
+            "1. hafta",
+            "2. hafta",
+            "3. hafta",
+            "4. hafta"
+          ],
+          "8/A": [
+            20,
+            35,
+            30,
+            50
+          ],
+          "8/B": [
+            30,
+            25,
+            40,
+            35
+          ],
+          "8/C": [
+            25,
+            30,
+            20,
+            40
+          ],
+          "dikey_eksen": {
+            "en_az": 0,
+            "en_cok": 50,
+            "aralik": 5,
+            "birim": "kg"
+          }
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Üç şubenin 4. haftada topladığı toplam kâğıt miktarı kaç kilogramdır?",
+            "puan": 4,
+            "cevap": "125 kg",
+            "cozum": "4. haftada 8/A 50 kg, 8/B 35 kg ve 8/C 40 kg kâğıt toplamıştır. 50 + 35 + 40 = 125 kg olur.",
+            "barem": "Grafikten üç değeri doğru okuma: 3 puan. Toplamı 125 kg bulma: 1 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Dört haftanın sonunda 8/A ve 8/B şubelerinden hangisi daha fazla kâğıt toplamıştır? Aradaki fark kaç kilogramdır?",
+            "puan": 5,
+            "cevap": "8/A şubesi 5 kg daha fazla toplamıştır.",
+            "cozum": "8/A: 20 + 35 + 30 + 50 = 135 kg. 8/B: 30 + 25 + 40 + 35 = 130 kg. 135 − 130 = 5 olduğundan 8/A şubesi 5 kg daha fazla kâğıt toplamıştır.",
+            "barem": "8/A toplamını 135 kg bulma: 2 puan. 8/B toplamını 130 kg bulma: 2 puan. Şubeyi ve 5 kg farkı belirtme: 1 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q7.svg",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "82%"
+      },
+      {
+        "no": 8,
+        "baslik": "Kulüp Seçimi",
+        "kazanim": "M.8.4.1.2",
+        "seviye": "Orta",
+        "puan": 10,
+        "metin": "Bir okuldaki 8. sınıf öğrencilerinin her biri yalnız bir öğrenci kulübü seçmiştir. Robotik kulübünü 24, müzik kulübünü 18, tiyatro kulübünü 21 ve gezi kulübünü 9 öğrenci seçmiştir. Bu veriler daire grafiğiyle gösterilecektir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Solda kulüp adlarını ve öğrenci sayılarını gösteren dört satırlık liste, sağda merkezi işaretli ve yalnız bir başlangıç yarıçapı çizilmiş boş daire. Merkez açıları, dilim sınırları ve toplam öğrenci sayısı gösterilmez.",
+        "gorsel_veri": {
+          "Robotik": 24,
+          "Müzik": 18,
+          "Tiyatro": 21,
+          "Gezi": 9,
+          "bos_daire": true
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Robotik kulübünü gösteren daire diliminin merkez açısı kaç derecedir?",
+            "puan": 5,
+            "cevap": "120°",
+            "cozum": "Toplam öğrenci sayısı 24 + 18 + 21 + 9 = 72'dir. Bir öğrenciye 360° ÷ 72 = 5° düşer. Robotik kulübünün merkez açısı 24 · 5° = 120° olur.",
+            "barem": "Toplamı 72 bulma: 1 puan. Bir öğrenciye düşen açıyı 5° bulma veya doğru orantı kurma: 2 puan. Sonucu 120° bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Diğer kulüplerin merkez açılarını hesaplayınız ve daire grafiğini çiziniz.",
+            "puan": 5,
+            "cevap": "Müzik 90°, tiyatro 105°, gezi 45°",
+            "cozum": "Müzik: 18 · 5° = 90°. Tiyatro: 21 · 5° = 105°. Gezi: 9 · 5° = 45°. Açıların toplamı 120° + 90° + 105° + 45° = 360°'dir. Daire bu açılara göre dört dilime ayrılır ve dilimlere kulüp adları yazılır.",
+            "barem": "Her doğru merkez açısı için 1 puan: toplam 3 puan. Dilimleri açılara uygun çizme: 1 puan. Dilimleri adlandırma: 1 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q8.svg",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "80%"
+      },
+      {
+        "no": 9,
+        "baslik": "Evdeki Elektrik Tüketimi",
+        "kazanim": "M.8.4.1.2",
+        "seviye": "Orta",
+        "puan": 10,
+        "metin": "Aydın ailesinin evinde bir ayda toplam 240 kWh elektrik tüketilmiştir. Bu tüketimin kullanım alanlarına göre dağılımı görseldeki daire grafiğinde verilmiştir.",
+        "gorsel_tur": "svg",
+        "gorsel_tarif": "Solda dört dilimli daire grafiği: Buzdolabı 120°, Çamaşır ve bulaşık 105°, Televizyon ve bilgisayar 75°, Aydınlatma 60°. Sağda sütun grafiği için boş eksen takımı: yatay eksen 'Kullanım alanı', dikey eksen 'Tüketim (kWh)' olup 0'dan 100'e kadar 10'ar aralıklıdır. kWh değerleri dilimlere yazılmaz ve sütunlar çizilmez.",
+        "gorsel_veri": {
+          "toplam_tuketim": "240 kWh",
+          "merkez_acilari": {
+            "Buzdolabı": "120°",
+            "Çamaşır ve bulaşık": "105°",
+            "Televizyon ve bilgisayar": "75°",
+            "Aydınlatma": "60°"
+          },
+          "bos_eksen": {
+            "en_az": 0,
+            "en_cok": 100,
+            "aralik": 10,
+            "birim": "kWh"
+          }
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Her kullanım alanında tüketilen elektrik miktarını kWh cinsinden bulunuz.",
+            "puan": 5,
+            "cevap": "Buzdolabı 80 kWh, çamaşır ve bulaşık 70 kWh, televizyon ve bilgisayar 50 kWh, aydınlatma 40 kWh",
+            "cozum": "Buzdolabı: 240 · 120/360 = 80 kWh. Çamaşır ve bulaşık: 240 · 105/360 = 70 kWh. Televizyon ve bilgisayar: 240 · 75/360 = 50 kWh. Aydınlatma: 240 · 60/360 = 40 kWh. Toplam 80 + 70 + 50 + 40 = 240 kWh'tir.",
+            "barem": "Merkez açısı ile tüketim arasında doğru orantı kurma: 1 puan. Her doğru tüketim miktarı için 1 puan: toplam 4 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Bulduğunuz verileri boş eksenler üzerinde sütun grafiğiyle gösteriniz.",
+            "puan": 5,
+            "cevap": "Sütun yükseklikleri sırasıyla 80, 70, 50 ve 40 kWh olan sütun grafiği",
+            "cozum": "Yatay eksene kullanım alanları yazılır. Eşit genişlikte ve eşit aralıklı sütunlar çizilir. Sütunların yükseklikleri buzdolabı için 80, çamaşır ve bulaşık için 70, televizyon ve bilgisayar için 50, aydınlatma için 40 olur.",
+            "barem": "Her doğru sütun yüksekliği için 1 puan: toplam 4 puan. Kullanım alanlarını yazma ve sütunları eşit genişlikte çizme: 1 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q9.svg",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "84%"
+      },
+      {
+        "no": 10,
+        "baslik": "Galeri Bahçesindeki Araçlar",
+        "kazanim": "M.8.5.1.5",
+        "seviye": "Kolay",
+        "puan": 9,
+        "metin": "Bir otomobil galerisinin bahçesinde 8 beyaz, 5 gri, 4 siyah ve 3 kırmızı otomobil vardır. Görevli, kontrol etmek için bu otomobillerden birini rastgele seçecektir. Her otomobilin seçilme olasılığı eşittir.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Üstten eğik açıyla görünen açık otopark; çizgili yerlere park etmiş ve tek tek sayılabilen 8 beyaz, 5 gri, 4 siyah ve 3 kırmızı otomobil. Plaka, toplam araç sayısı ve olasılık değeri yazılmaz.",
+        "gorsel_veri": {
+          "beyaz": 8,
+          "gri": 5,
+          "siyah": 4,
+          "kirmizi": 3
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Seçilen otomobilin beyaz olma olasılığı kaçtır?",
+            "puan": 4,
+            "cevap": "2/5",
+            "cozum": "Toplam 8 + 5 + 4 + 3 = 20 otomobil vardır. Beyaz olma olasılığı 8/20 = 2/5'tir.",
+            "barem": "Toplam otomobil sayısını 20 bulma: 2 puan. Olasılığı 8/20 veya 2/5 bulma: 2 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Seçilen otomobilin kırmızı olmama olasılığı kaçtır?",
+            "puan": 5,
+            "cevap": "17/20",
+            "cozum": "Kırmızı olmayan otomobil sayısı 20 − 3 = 17'dir. İstenen olasılık 17/20 olur.",
+            "barem": "Kırmızı olmayan otomobil sayısını 17 bulma: 3 puan. Olasılığı 17/20 yazma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q10.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "60%"
+      },
+      {
+        "no": 11,
+        "baslik": "Koşucu Numaraları",
+        "kazanim": "M.8.5.1.5",
+        "seviye": "Orta",
+        "puan": 12,
+        "metin": "Bir halk koşusuna katılan 24 koşucuya 1'den 24'e kadar göğüs numaraları verilmiştir. Her numara yalnız bir koşucudadır. Yarıştan önce röportaj yapmak için koşuculardan biri rastgele seçilecektir. Seçime katılan her koşucunun seçilme olasılığı eşittir.",
+        "gorsel_tur": "blender",
+        "gorsel_tarif": "Başlangıç takının önünde bir pano; panoda 4 sıra ve 6 sütun hâlinde dizilmiş, üzerinde 1'den 24'e kadar sayılar yazan 24 göğüs numarası. Bütün numaralar aynı renktedir. Bölenler, asal sayılar veya yarıştan çekilen koşucular işaretlenmez.",
+        "gorsel_veri": {
+          "gogus_numaralari": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "satir": 4,
+          "sutun": 6
+        },
+        "alt": [
+          {
+            "harf": "a",
+            "metin": "Seçilen koşucunun göğüs numarasının 24'ün bir böleni olma olasılığı kaçtır? En sade kesir biçiminde yazınız.",
+            "puan": 6,
+            "cevap": "1/3",
+            "cozum": "24'ün pozitif bölenleri 1, 2, 3, 4, 6, 8, 12 ve 24 olmak üzere 8 tanedir. İstenen olasılık 8/24 = 1/3'tür.",
+            "barem": "24'ün bölenlerini eksiksiz belirleme: 3 puan. Olasılığı 8/24 olarak yazma: 2 puan. 1/3 biçiminde sadeleştirme: 1 puan."
+          },
+          {
+            "harf": "b",
+            "metin": "Seçimden önce 5, 10, 15 ve 20 numaralı koşucular yarıştan çekiliyor. Kalan koşucular arasından rastgele seçilen birinin göğüs numarasının asal sayı olma olasılığı kaçtır?",
+            "puan": 6,
+            "cevap": "2/5",
+            "cozum": "Geriye 24 − 4 = 20 koşucu kalır. Kalan numaralar arasındaki asal sayılar 2, 3, 7, 11, 13, 17, 19 ve 23 olmak üzere 8 tanedir. İstenen olasılık 8/20 = 2/5'tir.",
+            "barem": "Kalan koşucu sayısını 20 bulma: 1 puan. Kalan asal numaraları eksiksiz belirleme: 3 puan. Olasılığı 8/20 veya 2/5 bulma: 2 puan."
+          }
+        ],
+        "gorsel_dosya": "s8_q11.png",
+        "gorsel_duzen": "orta",
+        "gorsel_genislik": "64%"
+      }
+    ]
+  }
+}
