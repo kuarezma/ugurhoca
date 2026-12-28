@@ -152,11 +152,11 @@ def check_typ_and_pdfs() -> None:
         check(stu_typ.exists(), f"Typst eksik: {stu_typ.name}")
         if stu_typ.exists():
             src = stu_typ.read_text(encoding="utf-8")
-            check('dash: "dashed"' not in src, f"{stu_typ.name}: AGENTS.md ihlali — kesikli işlem kutusu bulundu")
-            check("#FAFCFF" not in src.upper(), f"{stu_typ.name}: AGENTS.md ihlali — dolgulu #FAFCFF kutu bulundu")
-            check("Çözüm ve İşlem Alanı" not in src, f"{stu_typ.name}: AGENTS.md ihlali — işlem alanı etiketi bulundu")
+            # Şablon 19: her alt maddede kareli çözüm alanı ve Cevap: kutusu zorunlu
+            check("kareli_alan(" in src, f"{stu_typ.name}: Şablon 19 kareli çözüm alanı eksik")
+            check("Cevap:" in src, f"{stu_typ.name}: Şablon 19 Cevap: kutusu eksik")
 
-        for suffix, expected_pages in (("Ogrenci", 2), ("Cozumlu", None)):
+        for suffix, expected_pages in (("Ogrenci", 4), ("Cozumlu", None)):
             pdf = PDF_DIR / f"{prefix}_{suffix}.pdf"
             check(pdf.exists(), f"PDF eksik: {pdf.name}")
             if not pdf.exists():
