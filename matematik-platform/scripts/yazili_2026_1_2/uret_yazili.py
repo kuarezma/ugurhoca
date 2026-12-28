@@ -22,11 +22,13 @@ DATA_DIR = ROOT / "data"
 ASSETS_DIR = ROOT / "assets"
 TYP_DIR = ROOT / "typ"
 OUT_DIR = ROOT.parent.parent / "public" / "documents" / "yazili-hazirlik-2026-1-2"
+LOCAL_TEACHER_DIR = ROOT / "ogretmen_yerel"
 AMBLEM_SRC = ROOT.parent / "yaprak_sablonu" / "ugurhoca-amblem.svg"
 
 TYP_DIR.mkdir(parents=True, exist_ok=True)
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+LOCAL_TEACHER_DIR.mkdir(parents=True, exist_ok=True)
 
 if AMBLEM_SRC.exists():
     shutil.copy2(AMBLEM_SRC, ASSETS_DIR / "ugurhoca-amblem.svg")
@@ -697,7 +699,7 @@ def main() -> None:
         compile_typ(sol_typ, sol_pdf)
 
         barem_typ = TYP_DIR / f"{prefix}_Ogretmen_Barem.typ"
-        barem_pdf = OUT_DIR / f"{prefix}_Ogretmen_Barem.pdf"
+        barem_pdf = LOCAL_TEACHER_DIR / f"{prefix}_Ogretmen_Barem.pdf"
         barem_typ.write_text(
             build_solution_typ(data, pal, cfg["sol_splits"]),
             encoding="utf-8",

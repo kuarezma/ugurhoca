@@ -1,0 +1,5 @@
+# Öğretmen cevap anahtarı / barem ve geçici renderlar yalnızca bu bilgisayarda kalır
+ogretmen_yerel/
+qa_png/
+__pycache__/
+assets/*_raw.png

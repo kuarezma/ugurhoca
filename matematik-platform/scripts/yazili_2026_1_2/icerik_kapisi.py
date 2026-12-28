@@ -16,6 +16,7 @@ DATA_DIR = ROOT / "data"
 ASSETS_DIR = ROOT / "assets"
 TYP_DIR = ROOT / "typ"
 PDF_DIR = ROOT.parent.parent / "public" / "documents" / "yazili-hazirlik-2026-1-2"
+LOCAL_TEACHER_DIR = ROOT / "ogretmen_yerel"
 PNG_DIR = ROOT / "qa_png"
 
 FORBIDDEN_PRIVACY = [
@@ -157,7 +158,8 @@ def check_typ_and_pdfs() -> None:
             check("Cevap:" in src, f"{stu_typ.name}: Şablon 19 Cevap: kutusu eksik")
 
         for suffix, expected_pages in (("Ogrenci", 4), ("Cozumlu", 4), ("Ogretmen_Barem", None)):
-            pdf = PDF_DIR / f"{prefix}_{suffix}.pdf"
+            base_dir = LOCAL_TEACHER_DIR if suffix == "Ogretmen_Barem" else PDF_DIR
+            pdf = base_dir / f"{prefix}_{suffix}.pdf"
             check(pdf.exists(), f"PDF eksik: {pdf.name}")
             if not pdf.exists():
                 continue
