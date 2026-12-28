@@ -76,7 +76,6 @@ type SenderActionStatus = {
 };
 
 type AdminNotificationDetailModalProps = {
-  getMetadataText?: (value: unknown) => string;
   getNotificationBody: (notification: AdminNotification | null) => string;
   notification: AdminNotification;
   onClose: () => void;
@@ -90,7 +89,6 @@ type AdminNotificationDetailModalProps = {
 };
 
 export default function AdminNotificationDetailModal({
-  getMetadataText: _getMetadataText,
   getNotificationBody,
   notification,
   onClose,

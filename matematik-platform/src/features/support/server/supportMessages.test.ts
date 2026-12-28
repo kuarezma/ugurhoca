@@ -120,24 +120,15 @@ describe('supportMessages server helpers', () => {
 
   describe('buildSupportNotificationPayload', () => {
     it('does not store client IP or user-agent in notification payloads', () => {
-      const req = new Request('https://ugurhoca.com/api/support-message', {
-        headers: {
-          'x-forwarded-for': '203.0.113.10',
-          'user-agent': 'StudentBrowser/1.0',
-        },
+      const payload = buildSupportNotificationPayload({
+        attachments: [],
+        sender_id: 'student-a',
+        sender_name: 'Öğrenci A',
+        text: 'Merhaba',
       });
-      const payload = buildSupportNotificationPayload(
-        {
-          attachments: [],
-          sender_id: 'student-a',
-          sender_name: 'Öğrenci A',
-          text: 'Merhaba',
-        },
-        req,
-      );
       expect(payload).not.toHaveProperty('metadata');
-      expect(JSON.stringify(payload)).not.toContain('203.0.113.10');
-      expect(JSON.stringify(payload)).not.toContain('StudentBrowser/1.0');
+      expect(payload).not.toHaveProperty('ip');
+      expect(payload).not.toHaveProperty('user_agent');
     });
   });
 

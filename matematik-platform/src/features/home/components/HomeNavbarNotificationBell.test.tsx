@@ -75,30 +75,44 @@ describe('HomeNavbarNotificationBell Component', () => {
     render(<HomeNavbarNotificationBell userId="user-1" />);
     fireEvent.click(screen.getByRole('button', { name: /Bildirimler/i }));
 
-    expect(screen.getByText('Yeni Ödev: Çarpanlar ve Katlar')).toBeInTheDocument();
+    expect(
+      screen.getByText('Yeni Ödev: Çarpanlar ve Katlar'),
+    ).toBeInTheDocument();
     expect(screen.getByText('Yeni Yaprak Test Eklendi')).toBeInTheDocument();
 
     // Sadece Ödevler sekmesine tıkla
     fireEvent.click(screen.getByRole('button', { name: /Ödevler/i }));
-    expect(screen.getByText('Yeni Ödev: Çarpanlar ve Katlar')).toBeInTheDocument();
-    expect(screen.queryByText('Yeni Yaprak Test Eklendi')).not.toBeInTheDocument();
+    expect(
+      screen.getByText('Yeni Ödev: Çarpanlar ve Katlar'),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText('Yeni Yaprak Test Eklendi'),
+    ).not.toBeInTheDocument();
 
     // Sadece Yaprak Testler sekmesine tıkla
     fireEvent.click(screen.getByRole('button', { name: /Yaprak Testler/i }));
     expect(screen.getByText('Yeni Yaprak Test Eklendi')).toBeInTheDocument();
-    expect(screen.queryByText('Yeni Ödev: Çarpanlar ve Katlar')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Yeni Ödev: Çarpanlar ve Katlar'),
+    ).not.toBeInTheDocument();
   });
 
   it('okunmamış sekmesine tıklandığında yalnızca okunmamışları listeler', () => {
     render(<HomeNavbarNotificationBell userId="user-1" />);
     fireEvent.click(screen.getByRole('button', { name: /Bildirimler/i }));
 
-    expect(screen.getByText('Yeni Ödev: Çarpanlar ve Katlar')).toBeInTheDocument();
+    expect(
+      screen.getByText('Yeni Ödev: Çarpanlar ve Katlar'),
+    ).toBeInTheDocument();
     expect(screen.getByText('Yeni Yaprak Test Eklendi')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Okunmamış'));
-    expect(screen.getByText('Yeni Ödev: Çarpanlar ve Katlar')).toBeInTheDocument();
-    expect(screen.queryByText('Yeni Yaprak Test Eklendi')).not.toBeInTheDocument();
+    expect(
+      screen.getByText('Yeni Ödev: Çarpanlar ve Katlar'),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText('Yeni Yaprak Test Eklendi'),
+    ).not.toBeInTheDocument();
   });
 
   it('tümünü oku butonuna tıklandığında markAllAsRead servisini tetikler', () => {
@@ -121,7 +135,7 @@ describe('HomeNavbarNotificationBell Component', () => {
 
     await waitFor(() => {
       expect(mockMarkAsRead).toHaveBeenCalledWith('notif-1');
-      expect(mockPush).toHaveBeenCalledWith('/odevler');
+      expect(mockPush).toHaveBeenCalledWith('/icerikler');
     });
   });
 
@@ -136,7 +150,7 @@ describe('HomeNavbarNotificationBell Component', () => {
         created_at: '',
         user_id: 'u1',
       }),
-    ).toEqual({ path: '/odevler' });
+    ).toEqual({ path: '/icerikler' });
 
     expect(
       resolveNotificationTarget({

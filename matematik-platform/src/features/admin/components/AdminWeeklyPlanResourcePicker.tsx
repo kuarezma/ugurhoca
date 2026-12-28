@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, ClipboardList, Plus } from 'lucide-react';
+import { BookOpen, CheckCircle2, Plus } from 'lucide-react';
 import type {
   AdminAssignment,
   AdminDocument,
@@ -10,15 +10,10 @@ import type {
 } from '@/features/admin/types';
 import type { GradeValue } from '@/types/domain';
 
-type ResourceTab = 'quiz' | 'assignment' | 'content';
+type ResourceTab = 'quiz' | 'content';
 
 export type GradeInput =
-  | GradeValue
-  | GradeValue[]
-  | string
-  | number
-  | null
-  | undefined;
+  GradeValue | GradeValue[] | string | number | null | undefined;
 
 export const normalizeGradeValues = (grade: GradeInput): string[] => {
   if (grade === null || grade === undefined) return [];
@@ -70,7 +65,7 @@ type AdminWeeklyPlanResourcePickerProps = {
 
 export function AdminWeeklyPlanResourcePicker({
   quizzes,
-  assignments,
+  assignments: _assignments,
   documents,
   defaultGradeFilter,
   onAddDraftItem,
@@ -88,7 +83,6 @@ export function AdminWeeklyPlanResourcePicker({
     };
 
     quizzes.forEach((quiz) => collectGrades(quiz.grade));
-    assignments.forEach((assignment) => collectGrades(assignment.grade));
     documents.forEach((doc) => collectGrades(doc.grade));
 
     if (defaultGradeFilter !== 'all') {
@@ -100,7 +94,7 @@ export function AdminWeeklyPlanResourcePicker({
       if (b === 'Mezun') return -1;
       return Number(a) - Number(b);
     });
-  }, [assignments, defaultGradeFilter, documents, quizzes]);
+  }, [defaultGradeFilter, documents, quizzes]);
 
   const filteredResources = useMemo(() => {
     const needle = resourceSearch.trim().toLocaleLowerCase('tr-TR');
@@ -125,29 +119,6 @@ export function AdminWeeklyPlanResourcePicker({
         }));
     }
 
-    if (resourceTab === 'assignment') {
-      return assignments
-        .filter(
-          (assignment) =>
-            matchesGradeFilter(assignment.grade, gradeFilter) &&
-            (!needle ||
-              assignment.title.toLocaleLowerCase('tr-TR').includes(needle)),
-        )
-        .slice(0, 20)
-        .map((assignment) => ({
-          id: assignment.id,
-          title: assignment.title,
-          gradeLabel: formatGradeLabel(assignment.grade),
-          draft: {
-            kind: 'assignment' as const,
-            linked_id: assignment.id,
-            title: assignment.title,
-            href: '/odevler',
-            due_at: assignment.due_date ?? null,
-          },
-        }));
-    }
-
     return documents
       .filter(
         (doc) =>
@@ -166,14 +137,7 @@ export function AdminWeeklyPlanResourcePicker({
           href: `/icerikler?id=${encodeURIComponent(doc.id)}`,
         },
       }));
-  }, [
-    assignments,
-    documents,
-    gradeFilter,
-    quizzes,
-    resourceSearch,
-    resourceTab,
-  ]);
+  }, [documents, gradeFilter, quizzes, resourceSearch, resourceTab]);
 
   return (
     <div className="space-y-3 rounded-2xl border border-border-subtle bg-surface-2 p-4">
@@ -185,7 +149,6 @@ export function AdminWeeklyPlanResourcePicker({
           {(
             [
               { id: 'quiz', label: 'Testler', icon: CheckCircle2 },
-              { id: 'assignment', label: 'Ödevler', icon: ClipboardList },
               { id: 'content', label: 'Belgeler', icon: BookOpen },
             ] as const
           ).map((tab) => (
@@ -215,7 +178,7 @@ export function AdminWeeklyPlanResourcePicker({
           type="text"
           value={resourceSearch}
           onChange={(event) => setResourceSearch(event.target.value)}
-          placeholder="Test, ödev veya belge ara..."
+          placeholder="Test veya belge ara..."
           className="flex-1 rounded-xl border border-border-default bg-surface-1 px-3 py-2 text-xs text-primary placeholder:text-tertiary"
         />
         <label className="sr-only" htmlFor="weekly-plan-grade-filter">

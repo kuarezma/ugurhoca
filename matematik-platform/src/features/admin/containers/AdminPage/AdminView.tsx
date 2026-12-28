@@ -41,7 +41,6 @@ export function AdminView(props: AdminViewProps) {
 
       {props.selectedNotification && (
         <AdminNotificationDetailModal
-          getMetadataText={props.getMetadataText}
           getNotificationBody={props.getNotificationBody}
           notification={props.selectedNotification}
           onClose={() => props.setSelectedNotification(null)}

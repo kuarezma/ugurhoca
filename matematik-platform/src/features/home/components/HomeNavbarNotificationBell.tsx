@@ -84,7 +84,8 @@ export function resolveNotificationTarget(
   path: string;
 } {
   if (isAssignmentNotification(notification)) {
-    return { path: '/odevler' };
+    // Ödevlendirme donduruldu: eski bildirimler ölü /odevler yerine içeriklere gider.
+    return { path: '/icerikler' };
   }
 
   const metaHref = (notification.metadata as { href?: string })?.href;

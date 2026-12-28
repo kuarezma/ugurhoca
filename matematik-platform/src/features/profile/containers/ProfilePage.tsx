@@ -265,7 +265,8 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
           return;
         }
 
-        router.push('/odevler');
+        // Ödevlendirme donduruldu: ölü /odevler yönlendirmesi yerine içeriklere geç.
+        router.push('/icerikler');
         return;
       }
 
@@ -286,7 +287,7 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
   const handleDashboardAction = useCallback(
     (action: DashboardAction) => {
       if (action.type === 'go-assignments') {
-        router.push('/odevler');
+        router.push('/icerikler');
         return;
       }
 
@@ -310,7 +311,7 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
           return;
         }
 
-        router.push('/odevler');
+        router.push('/icerikler');
         return;
       }
 

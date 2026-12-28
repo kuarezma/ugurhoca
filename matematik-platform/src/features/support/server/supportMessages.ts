@@ -46,17 +46,6 @@ type ModerationAction = {
   sender_id?: string;
 };
 
-export const getClientIp = (request: Request) => {
-  const forwarded = request.headers.get('x-forwarded-for');
-  const realIp = request.headers.get('x-real-ip');
-
-  if (forwarded) {
-    return forwarded.split(',')[0]?.trim() || 'unknown';
-  }
-
-  return realIp || 'unknown';
-};
-
 export const parseModerationPayload = (value: string | null) => {
   if (!value) {
     return null;
@@ -103,10 +92,7 @@ export const findActiveModerationAction = async (
     });
 };
 
-export const buildSupportNotificationPayload = (
-  body: SupportBody,
-  _request?: Request,
-) => ({
+export const buildSupportNotificationPayload = (body: SupportBody) => ({
   attachments: body.attachments,
   created_at: new Date().toISOString(),
   sender_email: body.sender_email || '',

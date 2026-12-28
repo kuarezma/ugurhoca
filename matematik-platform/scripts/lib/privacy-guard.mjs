@@ -15,6 +15,14 @@ export const FORBIDDEN_ASCII_PATTERNS = [
   /ozel\s+ders/i,
 ];
 
+// Harf aralıklı (ör. "ö z e l   d e r s") yazımları yakalamak için boşluksuz katlanmış kalıplar.
+const FORBIDDEN_COMPACT_PHRASES = [
+  'okulmuduru',
+  'mustafaozkan',
+  'alirizahacioglu',
+  'ozelders',
+];
+
 export function normalizeForPrivacyMatch(text) {
   if (!text || typeof text !== 'string') return '';
   return text
@@ -28,14 +36,19 @@ export function normalizeForPrivacyMatch(text) {
     .replace(/ç/g, 'c');
 }
 
+function buildViolationError(patternLabel, contextLabel) {
+  const label = contextLabel ? ` (${contextLabel})` : '';
+  // Eşleşen metin parçası (PII olabileceği için) hata mesajına yazılmaz.
+  return new Error(`Gizlilik ihlali tespit edildi [${patternLabel}]${label}`);
+}
+
 export function assertTextPrivacy(text, contextLabel = '') {
   if (!text || typeof text !== 'string') return;
 
   // 1. Orijinal metin üzerinde doğrudan kontrol
   for (const pattern of FORBIDDEN_PRIVACY_PATTERNS) {
     if (pattern.test(text)) {
-      const label = contextLabel ? ` (${contextLabel})` : '';
-      throw new Error(`Gizlilik ihlali tespit edildi [${pattern}]${label}: ${text.slice(0, 100)}`);
+      throw buildViolationError(String(pattern), contextLabel);
     }
   }
 
@@ -43,8 +56,15 @@ export function assertTextPrivacy(text, contextLabel = '') {
   const normalized = normalizeForPrivacyMatch(text);
   for (const pattern of FORBIDDEN_ASCII_PATTERNS) {
     if (pattern.test(normalized)) {
-      const label = contextLabel ? ` (${contextLabel})` : '';
-      throw new Error(`Gizlilik ihlali tespit edildi [${pattern}]${label}: ${text.slice(0, 100)}`);
+      throw buildViolationError(String(pattern), contextLabel);
+    }
+  }
+
+  // 3. Harf aralıklı yazımlara karşı boşluksuz kontrol
+  const compact = normalized.replace(/[^a-z0-9]+/g, '');
+  for (const phrase of FORBIDDEN_COMPACT_PHRASES) {
+    if (compact.includes(phrase)) {
+      throw buildViolationError(`compact:${phrase}`, contextLabel);
     }
   }
 }
@@ -64,11 +84,15 @@ export function assertPdfPrivacy(pdfPath) {
     if (err.message && err.message.startsWith('Gizlilik ihlali')) {
       throw err;
     }
-    throw new Error(`pdftotext çalıştırılamadı (${pdfPath}): ${err.message || String(err)}`);
+    throw new Error(
+      `pdftotext çalıştırılamadı (${pdfPath}): ${err.message || String(err)}`,
+    );
   }
 
   if (!text || !text.trim()) {
-    throw new Error(`PDF içeriği boş veya pdftotext tarafından okunamadı: ${pdfPath}`);
+    throw new Error(
+      `PDF içeriği boş veya pdftotext tarafından okunamadı: ${pdfPath}`,
+    );
   }
 
   assertTextPrivacy(text, pdfPath);

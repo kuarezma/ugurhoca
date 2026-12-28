@@ -19,14 +19,18 @@ describe('privacy-guard', () => {
       const patterns = FORBIDDEN_PRIVACY_PATTERNS.map((p) => p.source);
       expect(patterns.some((s) => s.includes('okul\\s+müdürü'))).toBe(true);
       expect(patterns.some((s) => s.includes('mustafa\\s+özkan'))).toBe(true);
-      expect(patterns.some((s) => s.includes('ali\\s+rıza\\s+hacıoğlu'))).toBe(true);
+      expect(patterns.some((s) => s.includes('ali\\s+rıza\\s+hacıoğlu'))).toBe(
+        true,
+      );
       expect(patterns.some((s) => s.includes('özel\\s+ders'))).toBe(true);
     });
   });
 
   describe('normalizeForPrivacyMatch', () => {
     it('normalizes Turkish characters and ASCII folding correctly', () => {
-      expect(normalizeForPrivacyMatch('Ali Rıza HACIOĞLU')).toBe('ali riza hacioglu');
+      expect(normalizeForPrivacyMatch('Ali Rıza HACIOĞLU')).toBe(
+        'ali riza hacioglu',
+      );
       expect(normalizeForPrivacyMatch('OKUL MÜDÜRÜ')).toBe('okul muduru');
       expect(normalizeForPrivacyMatch('ÖZEL DERS')).toBe('ozel ders');
       expect(normalizeForPrivacyMatch('Şapka Çanta')).toBe('sapka canta');
@@ -36,7 +40,10 @@ describe('privacy-guard', () => {
   describe('assertTextPrivacy', () => {
     it('passes for safe text', () => {
       expect(() =>
-        assertTextPrivacy('5. Sınıf Matematik 1. Dönem Yazılı Soruları', 'test'),
+        assertTextPrivacy(
+          '5. Sınıf Matematik 1. Dönem Yazılı Soruları',
+          'test',
+        ),
       ).not.toThrow();
     });
 
@@ -78,6 +85,19 @@ describe('privacy-guard', () => {
           `Failed for variant: ${variant}`,
         ).toThrow(/Gizlilik ihlali tespit edildi/);
       }
+    });
+
+    it('detects spaced-letter obfuscation without leaking source text in error messages', () => {
+      let thrown: Error | undefined;
+      try {
+        assertTextPrivacy('Gizli metin: ö z e l   d e r s notu', 'spaced-test');
+      } catch (err) {
+        thrown = err as Error;
+      }
+      expect(thrown).toBeDefined();
+      expect(thrown?.message).toMatch(/Gizlilik ihlali tespit edildi/);
+      expect(thrown?.message).not.toContain('Gizli metin');
+      expect(thrown?.message).not.toContain('notu');
     });
   });
 
@@ -135,7 +155,9 @@ describe('privacy-guard', () => {
     });
 
     it('returns dry-run when --dry-run is present even with --confirm', () => {
-      expect(resolveWriteMode(['node', 'script.js', '--confirm', '--dry-run'])).toEqual({
+      expect(
+        resolveWriteMode(['node', 'script.js', '--confirm', '--dry-run']),
+      ).toEqual({
         dryRun: true,
         confirmed: false,
       });

@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const payload = buildSupportNotificationPayload(parsed.data, request);
+    const payload = buildSupportNotificationPayload(parsed.data);
 
     await notifyAdminForSupportMessage(supabase, adminId, payload);
 
