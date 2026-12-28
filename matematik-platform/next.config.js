@@ -120,8 +120,8 @@ const nextConfig = {
         ],
       },
       {
-        // Statik medya ve yazı tipleri (Fonts / Icons / WebP / AVIF)
-        source: '/:path*.(png|jpg|jpeg|webp|avif|svg|ico|woff|woff2)',
+        // Statik medya ve yazı tipleri (Fonts / Icons / WebP / AVIF / MP4)
+        source: '/:path*.(png|jpg|jpeg|webp|avif|svg|ico|woff|woff2|mp4|webm)',
         headers: [
           {
             key: 'Cache-Control',

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { EmbedPreviewFrame } from '@/components/EmbedPreviewFrame';
+import { SelfHostedVideo } from '@/components/SelfHostedVideo';
 import {
   Check,
   CheckCircle2,
@@ -21,6 +22,7 @@ const ScratchpadModal = dynamic(() => import('@/components/ScratchpadModal'), {
 });
 import {
   getDriveId,
+  getSelfHostedVideo,
   getYouTubeId,
   isEmbeddablePdfUrl,
 } from '@/features/content/utils';
@@ -64,6 +66,10 @@ export default function ContentPreviewModal({
     },
   );
   const visibleDescription = getWorksheetVisibleDescription(previewDoc);
+  const selfHostedVideo =
+    previewDoc.type === 'ders-videolari' || !previewDoc.file_url
+      ? getSelfHostedVideo(previewDoc.video_url)
+      : null;
   const previewVideoId = previewDoc.video_url
     ? getYouTubeId(previewDoc.video_url)
     : null;
@@ -114,8 +120,6 @@ export default function ContentPreviewModal({
   const handlePrint = () => {
     if (previewDoc.file_url) {
       window.open(previewDoc.file_url, '_blank', 'noopener');
-    } else {
-      window.print();
     }
   };
 
@@ -167,8 +171,21 @@ export default function ContentPreviewModal({
             </button>
           </div>
 
-          <div className="min-h-[34dvh] flex-1 overflow-hidden rounded-xl bg-surface-2 sm:min-h-[54vh]">
-            {embedConfig ? (
+          <div
+            className={
+              selfHostedVideo
+                ? 'shrink-0 overflow-hidden rounded-xl bg-black'
+                : 'min-h-[34dvh] flex-1 overflow-hidden rounded-xl bg-surface-2 sm:min-h-[54vh]'
+            }
+          >
+            {selfHostedVideo ? (
+              <SelfHostedVideo
+                src={selfHostedVideo.src}
+                poster={selfHostedVideo.poster}
+                title={previewDoc.title}
+                className="max-h-[62dvh]"
+              />
+            ) : embedConfig ? (
               <EmbedPreviewFrame
                 src={embedConfig.src}
                 title={previewDoc.title}
@@ -219,10 +236,12 @@ export default function ContentPreviewModal({
                 <Eye className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 {previewDoc.views || 0} görüntülenme
               </span>
-              <span className="flex min-w-0 items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 px-2.5 py-1.5 sm:px-3 sm:py-2">
-                <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                {previewDoc.downloads || 0} indirme
-              </span>
+              {previewDoc.file_url && (
+                <span className="flex min-w-0 items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 px-2.5 py-1.5 sm:px-3 sm:py-2">
+                  <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  {previewDoc.downloads || 0} indirme
+                </span>
+              )}
               {previewDoc.answer_key_text && (
                 <span className="col-span-2 rounded-xl bg-emerald-100 dark:bg-green-500/20 px-3 py-1.5 text-center text-[11px] font-semibold text-emerald-800 dark:text-tone-success-fg sm:col-auto sm:py-2 sm:text-xs">
                   Cevap Anahtarı Var
@@ -290,14 +309,16 @@ export default function ContentPreviewModal({
                 <PenTool className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-300 sm:h-4 sm:w-4" />
                 <span className="truncate">İşlem Tahtası</span>
               </button>
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-slate-200 dark:hover:bg-slate-700 sm:w-auto sm:px-3.5 sm:py-2.5 sm:text-sm"
-              >
-                <Printer className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-300 sm:h-4 sm:w-4" />
-                <span className="truncate">Yazdır</span>
-              </button>
+              {previewDoc.file_url && (
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-slate-200 dark:hover:bg-slate-700 sm:w-auto sm:px-3.5 sm:py-2.5 sm:text-sm"
+                >
+                  <Printer className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-300 sm:h-4 sm:w-4" />
+                  <span className="truncate">Yazdır</span>
+                </button>
+              )}
               {previewDoc.file_url && (
                 <a
                   href={previewDoc.file_url}
@@ -309,13 +330,15 @@ export default function ContentPreviewModal({
                   <span className="truncate">Ayrı Sekmede Aç</span>
                 </a>
               )}
-              <button
-                onClick={() => onDownload(previewDoc)}
-                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:col-auto sm:w-auto sm:px-4 sm:text-sm bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                <span>İndir</span>
-              </button>
+              {previewDoc.file_url && (
+                <button
+                  onClick={() => onDownload(previewDoc)}
+                  className="col-span-2 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:col-auto sm:w-auto sm:px-4 sm:text-sm bg-brand-primary hover:bg-brand-primary-soft text-slate-950 dark:text-slate-950 shadow-btn-3d-green active:translate-y-1 active:shadow-none"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span>İndir</span>
+                </button>
+              )}
             </div>
           </div>
 
