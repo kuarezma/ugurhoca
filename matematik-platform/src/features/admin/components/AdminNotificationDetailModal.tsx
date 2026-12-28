@@ -76,7 +76,7 @@ type SenderActionStatus = {
 };
 
 type AdminNotificationDetailModalProps = {
-  getMetadataText: (value: unknown) => string;
+  getMetadataText?: (value: unknown) => string;
   getNotificationBody: (notification: AdminNotification | null) => string;
   notification: AdminNotification;
   onClose: () => void;
@@ -90,7 +90,7 @@ type AdminNotificationDetailModalProps = {
 };
 
 export default function AdminNotificationDetailModal({
-  getMetadataText,
+  getMetadataText: _getMetadataText,
   getNotificationBody,
   notification,
   onClose,
@@ -158,12 +158,8 @@ export default function AdminNotificationDetailModal({
           <p className="text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed">
             {getNotificationBody(notification)}
           </p>
-          {payload?.metadata && (
+          {payload && (
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-600 dark:text-slate-300 space-y-1">
-              <p>IP: {getMetadataText(payload.metadata.ip)}</p>
-              <p className="truncate">
-                Cihaz: {getMetadataText(payload.metadata.user_agent)}
-              </p>
               <p>
                 Zaman:{' '}
                 {formatIstanbulDateTime(

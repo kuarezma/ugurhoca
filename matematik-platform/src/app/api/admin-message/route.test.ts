@@ -155,11 +155,14 @@ describe('POST /api/admin-message', () => {
         message: 'Deneme sınavındaki başarın harika!',
         metadata: expect.objectContaining({
           student_name: 'Ahmet Yılmaz',
-          ip: '198.51.100.1',
-          user_agent: 'AdminBrowser/1.0',
         }),
       }),
     );
+    const insertedArg = mockInsert.mock.calls[0][0] as {
+      metadata: Record<string, unknown>;
+    };
+    expect(insertedArg.metadata).not.toHaveProperty('ip');
+    expect(insertedArg.metadata).not.toHaveProperty('user_agent');
     expect(mockChannelSend).toHaveBeenCalledTimes(1);
   });
 

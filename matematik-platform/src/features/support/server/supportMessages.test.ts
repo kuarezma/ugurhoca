@@ -10,6 +10,7 @@ vi.mock('resend', () => ({
 }));
 
 import {
+  buildSupportNotificationPayload,
   recordSelfCopyForStudent,
   sendSupportEmail,
   validateSupportAttachmentsOwnership,
@@ -117,6 +118,29 @@ describe('supportMessages server helpers', () => {
     });
   });
 
+  describe('buildSupportNotificationPayload', () => {
+    it('does not store client IP or user-agent in notification payloads', () => {
+      const req = new Request('https://ugurhoca.com/api/support-message', {
+        headers: {
+          'x-forwarded-for': '203.0.113.10',
+          'user-agent': 'StudentBrowser/1.0',
+        },
+      });
+      const payload = buildSupportNotificationPayload(
+        {
+          attachments: [],
+          sender_id: 'student-a',
+          sender_name: 'Öğrenci A',
+          text: 'Merhaba',
+        },
+        req,
+      );
+      expect(payload).not.toHaveProperty('metadata');
+      expect(JSON.stringify(payload)).not.toContain('203.0.113.10');
+      expect(JSON.stringify(payload)).not.toContain('StudentBrowser/1.0');
+    });
+  });
+
   describe('recordSelfCopyForStudent', () => {
     it('stores attachment path in metadata and image_url', async () => {
       const single = vi
@@ -135,7 +159,6 @@ describe('supportMessages server helpers', () => {
           },
         ],
         created_at: '2026-12-13T09:00:00Z',
-        metadata: { ip: '127.0.0.1', user_agent: 'test' },
         sender_email: 'a@example.com',
         sender_id: 'student-a',
         sender_name: 'Öğrenci A',

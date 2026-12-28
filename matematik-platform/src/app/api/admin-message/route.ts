@@ -76,11 +76,6 @@ export async function POST(request: Request) {
     const resolvedImageRef =
       trimmedImageUrl || firstImageAttachment?.path || null;
 
-    const ip =
-      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-      'unknown';
-    const userAgent = request.headers.get('user-agent') || 'unknown';
-
     const notification = {
       user_id: student_id,
       title: title?.trim() || "Uğur Hoca'dan Mesaj",
@@ -92,8 +87,6 @@ export async function POST(request: Request) {
         sender_id: sender_id || 'admin',
         sender_name: sender_name || 'Uğur Hoca',
         student_name,
-        ip,
-        user_agent: userAgent,
         sent_at: new Date().toISOString(),
         image_url: resolvedImageRef,
       },

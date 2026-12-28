@@ -105,14 +105,10 @@ export const findActiveModerationAction = async (
 
 export const buildSupportNotificationPayload = (
   body: SupportBody,
-  request: Request,
+  _request?: Request,
 ) => ({
   attachments: body.attachments,
   created_at: new Date().toISOString(),
-  metadata: {
-    ip: getClientIp(request),
-    user_agent: request.headers.get('user-agent') || 'unknown',
-  },
   sender_email: body.sender_email || '',
   sender_id: body.sender_id,
   sender_name: body.sender_name || 'Öğrenci',
