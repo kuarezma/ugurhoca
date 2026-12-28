@@ -51,7 +51,7 @@ export function RouteErrorFallback({
       <Mascot
         pose="confused"
         size={mascotSize}
-        ariaLabel="Hatayla karşılaşan uğur böceği maskotu"
+        ariaLabel="Hatayla karşılaşan maskot Benek"
       />
       <div className="max-w-md space-y-2">
         <div className="inline-flex items-center gap-2 rounded-full bg-rose-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-rose-500 dark:text-rose-300">

@@ -190,10 +190,11 @@ export default function LoginPage() {
               className="mx-auto animate-float-y"
             />
             <p className="mt-6 font-display text-2xl font-bold text-primary">
-              Hoş geldin! Seni tekrar görmek güzel.
+              Merhaba, ben Benek!
             </p>
             <p className="mt-3 text-sm text-secondary">
-              Kaldığın yerden devam et, rozetlerini topla ve seviyeni yükselt.
+              Seni tekrar görmek güzel. Kaldığın yerden devam et, rozetlerini
+              topla ve seviyeni yükselt.
             </p>
           </div>
         </aside>
