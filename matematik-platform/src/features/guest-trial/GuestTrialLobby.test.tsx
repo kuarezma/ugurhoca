@@ -31,6 +31,12 @@ describe('GuestTrialLobby (/deneme-salonu)', () => {
     expect(
       screen.getByText(/8\. SINIF MEB KAZANIMLI 3 ÖZEL ÖRNEK/i),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Denemeye Başla/i }),
+    ).toHaveAttribute(
+      'href',
+      '/test-coz/64fdcd27-ac48-40ba-9eeb-8f6faff5267c',
+    );
 
     expect(
       screen.getByRole('link', { name: /Hemen Ücretsiz Kayıt Ol/i }),

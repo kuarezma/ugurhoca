@@ -9,8 +9,11 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
+  Clock,
+  Box,
 } from 'lucide-react';
 import { GUEST_QUESTIONS } from '../data/guestQuestions';
+import { ONLINE_MOCK_EXAMS } from '../data/onlineMockExams';
 import { GuestQuestionCard } from './GuestQuestionCard';
 import { GuestSpeedMathDuel } from './GuestSpeedMathDuel';
 
@@ -18,6 +21,7 @@ export function GuestTrialLobby() {
   const [selectedGrade, setSelectedGrade] = useState<number>(5);
 
   const currentQuestions = GUEST_QUESTIONS[selectedGrade] || [];
+  const currentMockExam = ONLINE_MOCK_EXAMS[selectedGrade];
 
   return (
     <div className="space-y-10">
@@ -60,6 +64,39 @@ export function GuestTrialLobby() {
             );
           })}
         </div>
+
+        {/* Seçili Sınıfın 1. Dönem Genel Online Denemesi */}
+        {currentMockExam && (
+          <div className="rounded-3xl border border-border-default bg-surface-1 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-bg text-accent-fg text-xs font-bold">
+                <Box className="w-3.5 h-3.5" />
+                <span>3B Sahneli Yeni Online Deneme</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black text-primary font-display leading-snug">
+                {currentMockExam.title}
+              </h2>
+              <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-secondary">
+                <span className="inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-fg" />
+                  {currentMockExam.questionCount} özgün soru
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-accent-fg" />
+                  {currentMockExam.timeLimitMinutes} dakika
+                </span>
+                <span>{currentMockExam.visualSummary}</span>
+              </div>
+            </div>
+            <Link
+              href={`/test-coz/${currentMockExam.quizId}`}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-action-primary-bg px-5 py-3 text-sm font-bold text-action-primary-fg hover:bg-action-primary-hover transition shadow-sm"
+            >
+              <span>Denemeye Başla</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
 
         {/* Sorular Listesi */}
         <div className="space-y-4">

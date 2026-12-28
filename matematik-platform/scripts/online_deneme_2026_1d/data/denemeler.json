@@ -1,0 +1,1739 @@
+{
+  "5": {
+    "meta": {
+      "title": "5. Sınıf Matematik - 1. Dönem Genel Online Deneme 1",
+      "grade": 5,
+      "difficulty": "Orta",
+      "time_limit": 25,
+      "description": "1. dönem (MAT.5.1.1–MAT.5.4.1) tüm temel kazanımlarını kapsayan, 3B sahneli ve özgün 10 soruluk genel online deneme."
+    },
+    "questions": [
+      {
+        "id": "g5_q01",
+        "outcome_code": "MAT.5.3.2",
+        "topic": "Temel Geometrik Çizimler",
+        "question": "Defne, bir $d$ doğrusu ve bu doğrunun dışında bir $K$ noktası çiziyor. Gönyesiyle $K$ noktasından $d$ doğrusuna bir dikme indiriyor ve dikmenin doğruyu kestiği noktaya $H$ diyor. $KH$ doğru parçasının uzunluğunu $5$ cm ölçüyor. Sonra $K$ noktasından geçen ve $KH$ doğru parçasına dik olan $m$ doğrusunu çiziyor. $m$ doğrusu üzerinde, $K$ noktasına $3$ cm uzaklıkta bir $P$ noktası işaretliyor. Buna göre aşağıdakilerden hangisi doğrudur?",
+        "options": [
+          "$m$ ile $d$ birbirine diktir, $P$ noktasının $d$ doğrusuna uzaklığı $5$ cm'dir.",
+          "$m$ ile $d$ birbirine paraleldir, $P$ noktasının $d$ doğrusuna uzaklığı $3$ cm'dir.",
+          "$m$ ile $d$ birbirine paraleldir, $P$ noktasının $d$ doğrusuna uzaklığı $5$ cm'dir.",
+          "$m$ ile $d$ birbirine paraleldir, $P$ noktasının $d$ doğrusuna uzaklığı $8$ cm'dir."
+        ],
+        "correct_index": 2,
+        "explanation": "$m$ ve $d$ doğrularının ikisi de $KH$ doğru parçasına dik olduğundan birbirine paraleldir. Paralel iki doğru arasındaki uzaklık her yerde aynıdır. Bu nedenle $P$ noktasının $d$ doğrusuna uzaklığı da $5$ cm'dir.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "dikme_cizimi_baslangic",
+          "description": "Açık krem zeminde yatay, iki ucu oklu lacivert d doğrusu. Doğrunun üst tarafında kırmızı K noktası. K noktasından d doğrusuna inen turuncu KH doğru parçası, H noktasında dik açı sembolü ve parçanın yanında 5 cm etiketi. Sağ alt köşede sade, yarı saydam bir gönye. m doğrusu ve P noktası çizilmez.",
+          "params": {
+            "d_orientation": "horizontal",
+            "KH_cm": 5,
+            "right_angle_at": "H",
+            "show_m_line": false,
+            "show_P_point": false
+          },
+          "labels": [
+            "d",
+            "K",
+            "H",
+            "5 cm"
+          ],
+          "anti_leak_note": "m doğrusu ile P noktası görselde yer almaz; paralellik veya P noktasının uzaklığı hiçbir işaretle gösterilmez."
+        }
+      },
+      {
+        "id": "g5_q02",
+        "outcome_code": "MAT.5.3.4",
+        "topic": "Açı Ölçme ve Tümler Açılar",
+        "question": "Bir gözlemevindeki teleskobun tüpü, yatay zeminle $28^\\circ$ lik açı yapmaktadır. Görevli, tüpü önce $19^\\circ$ daha yukarı kaldırıyor. Tüpün zemine dik konuma gelmesi için aynı yönde kaç derece daha kaldırılması gerekir?",
+        "options": [
+          "$43^\\circ$",
+          "$62^\\circ$",
+          "$71^\\circ$",
+          "$133^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Tüpün zeminle yaptığı açı $28^\\circ + 19^\\circ = 47^\\circ$ olur. Dik konumda bu açı $90^\\circ$ dir. Bu nedenle tüp $90^\\circ - 47^\\circ = 43^\\circ$ daha kaldırılmalıdır.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "gozlemevi_teleskop",
+          "description": "Gece mavisi gökyüzü altında, kubbesi açık küçük bir gözlemevi. Ortada düz gri zemine sabitlenmiş metal ayaklı, beyaz tüplü bir teleskop; tüp eğik biçimde sağ üste bakıyor. Yumuşak ay ışığı, arka planda yıldızlar. Sahnede insan yok.",
+          "params": {
+            "tube_pose": "egik_temsili",
+            "camera": "hafif_capraz_yan_gorunum",
+            "scale_accurate": false,
+            "show_angle_arc": false
+          },
+          "labels": [
+            "Görsel temsilidir, ölçekli değildir."
+          ],
+          "anti_leak_note": "Açı yayı, derece kadranı ve dik konumu gösteren kılavuz çizgi bulunmaz; kamera çapraz olduğundan açı görselden ölçülemez."
+        }
+      },
+      {
+        "id": "g5_q03",
+        "outcome_code": "MAT.5.3.4",
+        "topic": "Kesişen Doğruların Oluşturduğu Açılar",
+        "question": "Düz iki tramvay hattı bir noktada kesişerek dört açı oluşturuyor. Haritada karşılıklı duran iki açı maviye, diğer iki açı yeşile boyanıyor. Mavi açıların ölçüleri toplamı $136^\\circ$ olduğuna göre yeşil açılardan birinin ölçüsü kaç derecedir?",
+        "options": [
+          "$44^\\circ$",
+          "$68^\\circ$",
+          "$136^\\circ$",
+          "$112^\\circ$"
+        ],
+        "correct_index": 3,
+        "explanation": "Mavi açılar ters açılar olduğundan eşittir ve her biri $136^\\circ \\div 2 = 68^\\circ$ dir. Yan yana duran bir mavi ve bir yeşil açı birlikte doğru açı oluşturur. Yeşil açı $180^\\circ - 68^\\circ = 112^\\circ$ bulunur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "kesisen_tramvay_hatlari",
+          "description": "Açık gri şehir haritası üzerinde bir noktada kesişen iki düz tramvay hattı, koyu gri ray deseniyle. Kesişimde karşılıklı iki açı bölgesi mavi, diğer karşılıklı iki açı bölgesi yeşil dolgulu. Hatların uçlarında 1. Hat ve 2. Hat yazıları.",
+          "params": {
+            "line_count": 2,
+            "blue_pair": "ters_acilar",
+            "green_pair": "ters_acilar",
+            "drawn_blue_angle_deg": 56,
+            "scale_accurate": false
+          },
+          "labels": [
+            "1. Hat",
+            "2. Hat",
+            "Görsel ölçekli değildir."
+          ],
+          "anti_leak_note": "Açıların üzerine derece veya eşitlik işareti yazılmaz; mavi açı temsili 56° çizilir ki yeşil açı iki geniş açı şıkkının (112° ve 136°) tam ortasında dursun."
+        }
+      },
+      {
+        "id": "g5_q04",
+        "outcome_code": "MAT.5.3.6",
+        "topic": "Çokgenlerde köşegen",
+        "question": "Sekizgen biçimindeki bir çardağın köşelerindeki direkler sırayla $A, B, C, D, E, F, G$ ve $H$ harfleriyle adlandırılmıştır. Görevli, $A$ direğinin tepesinden seçeceği bir direğin tepesine düz bir ışık kablosu gerecektir. Bu kablonun çardağın bir köşegeni OLMAMASI için aşağıdaki direklerden hangisi seçilmelidir?",
+        "options": [
+          "$C$",
+          "$B$",
+          "$D$",
+          "$F$"
+        ],
+        "correct_index": 1,
+        "explanation": "Bir çokgende köşegen, komşu olmayan iki köşeyi birleştiren doğru parçasıdır. Sekizgende $A$ köşesinin komşuları $B$ ve $H$ köşeleridir. Bu nedenle $A$ ile $B$ direklerini birleştiren kablo köşegen değil, çardağın bir kenarı olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "sekizgen_cardak",
+          "description": "Yeşil bir parkta, sekizgen ahşap tabanlı ve üstü açık bir çardak. Köşelerinde saat yönünde A–H harfli sekiz eşit ahşap direk vardır. A direğinin tepesinde sarı fener yanar.",
+          "params": {
+            "polygon_sides": 8,
+            "post_count": 8,
+            "highlighted_post_count": 1,
+            "show_cables": false,
+            "camera": "yuksek_capraz",
+            "labels_vertices": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          },
+          "labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "anti_leak_note": "Hiçbir kablo veya köşegen çizilmez; yalnızca köşe harfleri ve A direğindeki fener gösterilir."
+        }
+      },
+      {
+        "id": "g5_q05",
+        "outcome_code": "MAT.5.3.6-7",
+        "topic": "Kesişen Çemberler ve Üçgen İnşası",
+        "question": "$A$ merkezli çemberin yarıçapı $8$ cm, $B$ merkezli çemberin yarıçapı $5$ cm'dir. $B$ noktası, $A$ merkezli çemberin üzerindedir. İki çemberin kesişim noktalarından biri $C$ olduğuna göre $ABC$ üçgeni için aşağıdakilerden hangisi doğrudur?",
+        "options": [
+          "İkizkenardır, çevresi $21$ cm'dir.",
+          "İkizkenardır, çevresi $18$ cm'dir.",
+          "Eşkenardır, çevresi $24$ cm'dir.",
+          "Çeşitkenardır, çevresi $21$ cm'dir."
+        ],
+        "correct_index": 0,
+        "explanation": "$B$ ve $C$ noktaları $A$ merkezli çemberin üzerinde olduğundan $AB$ ve $AC$ kenarları $8$ cm'dir. $C$ noktası $B$ merkezli çemberin de üzerinde olduğundan $BC$ kenarı $5$ cm'dir. İki kenarı eşit olan üçgen ikizkenardır ve çevresi $8 + 8 + 5 = 21$ cm'dir.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "kesisen_iki_cember",
+          "description": "Beyaz zeminde A merkezli büyük mavi çember ve B merkezli küçük turuncu çember. B noktası mavi çemberin üzerinde. Çemberlerin üstteki kesişim noktası C, kırmızı noktayla işaretli. A, B ve C noktaları ince gri kesikli çizgilerle birleştirilerek üçgen gösterilir.",
+          "params": {
+            "radius_A_cm": 8,
+            "radius_B_cm": 5,
+            "distance_AB_cm": 8,
+            "marked_intersection": "C",
+            "show_triangle_dashed": true
+          },
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "anti_leak_note": "Üçgenin kenarlarına uzunluk veya eşlik işareti konmaz; yarıçap ölçüleri yalnızca soru metninde verilir."
+        }
+      },
+      {
+        "id": "g5_q06",
+        "outcome_code": "MAT.5.1.1",
+        "topic": "Çok Basamaklı Sayıları Okuma ve Yazma",
+        "question": "Bir uzay sondasının Dünya'ya uzaklığı “üç yüz dört milyon elli sekiz bin yedi” kilometre olarak duyuruluyor. Bu uzaklık rakamlarla nasıl yazılır?",
+        "options": [
+          "$304\\ 580\\ 007$",
+          "$304\\ 058\\ 007$",
+          "$304\\ 058\\ 700$",
+          "$34\\ 058\\ 007$"
+        ],
+        "correct_index": 1,
+        "explanation": "Milyonlar bölüğünde $304$, binler bölüğünde $58$, birler bölüğünde $7$ vardır. En soldaki bölük dışındaki bölükler üç basamakla yazıldığından boş basamaklara $0$ konur. Sayı $304\\ 058\\ 007$ olur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "uzay_sondasi_boluk_semasi",
+          "description": "Koyu lacivert uzay zemininde solda küçük Dünya, sağda güneş panelli bir uzay sondası, aralarında kesikli beyaz çizgi. Altta yan yana üç boş çerçeve: mor, turkuaz ve sarı. Çerçevelerin altında bölük adları yazılı.",
+          "params": {
+            "box_count": 3,
+            "boxes_filled": false,
+            "digits_shown": false
+          },
+          "labels": [
+            "Milyonlar bölüğü",
+            "Binler bölüğü",
+            "Birler bölüğü"
+          ],
+          "anti_leak_note": "Çerçeveler boş bırakılır; hiçbir rakam, sıfır veya basamak sayısı ipucu gösterilmez."
+        }
+      },
+      {
+        "id": "g5_q07",
+        "outcome_code": "MAT.5.1.1",
+        "topic": "Basamak Değerleri ve Çözümleme",
+        "question": "Bir tohum bankasında her sandıkta $100\\ 000$, her çuvalda $10\\ 000$, her zarfta $100$ tohum vardır. Depoda $4$ sandık, $12$ çuval, $35$ zarf ve ayrıca $6$ tek tohum bulunduğuna göre depodaki toplam tohum sayısı kaçtır?",
+        "options": [
+          "$412\\ 356$",
+          "$520\\ 356$",
+          "$523\\ 506$",
+          "$523\\ 560$"
+        ],
+        "correct_index": 2,
+        "explanation": "Sandıklarda $400\\ 000$, çuvallarda $120\\ 000$, zarflarda $3\\ 500$ tohum vardır. $12$ tane on binlik, $1$ yüz binlik ve $2$ on binlik eder. Toplam $400\\ 000 + 120\\ 000 + 3\\ 500 + 6 = 523\\ 506$ bulunur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "tohum_bankasi_deposu",
+          "description": "Serin ışıklı, düzenli bir tohum deposu. Ön planda ahşap masa üzerinde ve önünde her türden yalnızca bir örnek: büyük ahşap sandık, bez çuval, kahverengi kâğıt zarf ve küçük cam kapta tek bir tohum. Arkada bulanık metal raflar.",
+          "params": {
+            "sample_crate": 1,
+            "sample_sack": 1,
+            "sample_envelope": 1,
+            "sample_seed": 1,
+            "background_blur": true
+          },
+          "labels": [
+            "Sandık: 100 000",
+            "Çuval: 10 000",
+            "Zarf: 100"
+          ],
+          "anti_leak_note": "Her kaptan yalnızca bir örnek gösterilir; depodaki adetler ve toplam görselde yer almaz, arka plandaki raflar sayılamaz."
+        }
+      },
+      {
+        "id": "g5_q08",
+        "outcome_code": "MAT.5.1.2",
+        "topic": "Doğal Sayılarla Dört İşlem Problemleri",
+        "question": "Bir bal dolum tesisinde $3$ gün boyunca her gün $456$ kavanoz dolduruluyor. Üçüncü günün sonunda yapılan tek kontrolde toplam $48$ kavanoz ayrılıyor. Kalan kavanozlar $24$'erli kolilere yerleştirildiğine göre kaç koli dolar?",
+        "options": [
+          "$17$",
+          "$51$",
+          "$57$",
+          "$55$"
+        ],
+        "correct_index": 3,
+        "explanation": "Üç günde $3 \\times 456 = 1368$ kavanoz doldurulur. Ayrılanlar çıkarılınca $1368 - 48 = 1320$ kavanoz kalır. Bu kavanozlar $1320 \\div 24 = 55$ koliyi doldurur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "bal_dolum_hatti",
+          "description": "Temiz ve aydınlık bir tesiste metal taşıma bandı üzerinde altın renkli bal kavanozları. Bandın sonunda kapağı kapalı karton koliler, yanda paslanmaz çelik dolum makinesi. Kavanoz kapakları sarı, sıcak stüdyo ışığı. Sahnede insan yok.",
+          "params": {
+            "jars_on_belt": "temsili_kadraj_disina_devam_eder",
+            "boxes_closed": true,
+            "scale_accurate": false
+          },
+          "labels": [
+            "Görsel temsilidir."
+          ],
+          "anti_leak_note": "Koliler kapalıdır ve bant kadraj dışına uzanır; kavanoz ile koli adedi sorudaki sayılarla ilişkilendirilemez."
+        }
+      },
+      {
+        "id": "g5_q09",
+        "outcome_code": "MAT.5.4.1",
+        "topic": "Dikdörtgenin Çevre Uzunluğu",
+        "question": "Dikdörtgen biçimindeki bir buz pistinin çevresi $54$ m'dir. Pistin kısa ve uzun kenarları birbirinden farklıdır ve metre cinsinden birer doğal sayıdır. Kısa kenar $11$ m'den uzun olduğuna göre uzun kenar en çok kaç metre olabilir?",
+        "options": [
+          "$14$",
+          "$15$",
+          "$16$",
+          "$42$"
+        ],
+        "correct_index": 1,
+        "explanation": "Bir kısa ve bir uzun kenarın toplamı $54 \\div 2 = 27$ m'dir. Uzun kenarın en büyük olması için kısa kenar en küçük değerini, yani $12$ m'yi almalıdır. Uzun kenar en çok $27 - 12 = 15$ m olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "acik_hava_buz_pisti",
+          "description": "Karlı çam ağaçları arasında dikdörtgen biçimli, parlak açık mavi bir buz pisti. Çevresinde beyaz ve kırmızı şeritli kesintisiz koruma bariyeri. Köşelerde sıcak ışıklı lambalar, akşamüstü havası. Sahnede insan yok.",
+          "params": {
+            "shape": "dikdortgen",
+            "camera": "alcak_capraz_perspektif",
+            "scale_accurate": false,
+            "barrier_segments_visible": false
+          },
+          "labels": [
+            "Görsel ölçekli değildir."
+          ],
+          "anti_leak_note": "Kenar uzunluğu etiketi ve sayılabilir bariyer parçası bulunmaz; kenarların oranı perspektif nedeniyle görselden çıkarılamaz."
+        }
+      },
+      {
+        "id": "g5_q10",
+        "outcome_code": "MAT.5.4.4",
+        "topic": "Çevre Uzunluğu ve Dört İşlem Karma Problemi",
+        "question": "Birim kareli planda gösterilen dikdörtgen koşu parkurunun uzun kenarı $9$ birim, kısa kenarı $5$ birimdir. Planda $1$ birim, gerçekte $15$ m'yi göstermektedir. Toplam $2000$ m koşmayı hedefleyen bir sporcu parkurun çevresinde $4$ tam tur attığına göre hedefine ulaşması için kaç metre daha koşmalıdır?",
+        "options": [
+          "$320$",
+          "$1160$",
+          "$1580$",
+          "$1680$"
+        ],
+        "correct_index": 0,
+        "explanation": "Parkurun çevresi $2 \\times (9 + 5) = 28$ birim, yani $28 \\times 15 = 420$ m'dir. Sporcu $4$ turda $4 \\times 420 = 1680$ m koşar. Hedefe ulaşmak için $2000 - 1680 = 320$ m daha koşmalıdır.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "birim_kareli_parkur_plani",
+          "description": "Açık yeşil, ince beyaz çizgili birim kareli zemin. Üzerinde kenarları ızgara çizgileriyle çakışan, yatayda 9 ve dikeyde 5 birimlik kalın turuncu dikdörtgen parkur. Sol alt köşede küçük başlangıç bayrağı. Sağ altta bir birimlik ölçek çubuğu.",
+          "params": {
+            "grid_columns": 13,
+            "grid_rows": 8,
+            "rect_width_units": 9,
+            "rect_height_units": 5,
+            "unit_real_length_m": 15
+          },
+          "labels": [
+            "Başlangıç",
+            "1 birim = 15 m"
+          ],
+          "anti_leak_note": "Parkurun çevresi, bir turun uzunluğu ve koşulan toplam mesafe görselde yazılmaz; yalnızca birim ölçeği verilir."
+        }
+      }
+    ]
+  },
+  "6": {
+    "meta": {
+      "title": "6. Sınıf Matematik - 1. Dönem Genel Online Deneme 1",
+      "grade": 6,
+      "difficulty": "Orta",
+      "time_limit": 25,
+      "description": "1. dönem (MAT.6.1.1–MAT.6.6.1) tüm temel kazanımlarını kapsayan, 3B sahneli ve özgün 10 soruluk genel online deneme."
+    },
+    "questions": [
+      {
+        "id": "g6_q01",
+        "outcome_code": "MAT.6.1.1",
+        "topic": "Bir doğal sayının çarpanları",
+        "question": "Bir seramik atölyesinde üretilen $48$ fincan, her rafta eşit sayıda fincan olacak ve hiç fincan artmayacak şekilde raflara dizilecektir. Raf sayısı $2$'den fazla, her raftaki fincan sayısı ise $5$'ten fazla olacaktır. Buna göre kullanılacak raf sayısı kaç farklı değer alabilir?",
+        "options": [
+          "$3$",
+          "$4$",
+          "$5$",
+          "$10$"
+        ],
+        "correct_index": 1,
+        "explanation": "Raf sayısı ile bir raftaki fincan sayısının çarpımı $48$ olmalıdır. Koşullara uyan dizilimler $3 \\times 16$, $4 \\times 12$, $6 \\times 8$ ve $8 \\times 6$ şeklindedir. Raf sayısı $3$, $4$, $6$ veya $8$ olabilir; yani $4$ farklı değer vardır.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "ceramic_workshop",
+          "description": "Sıcak ışıklı bir seramik atölyesi. Önde geniş ahşap tezgâhın üzerinde krem ve turkuaz renkli kulplu fincanlar dağınık bir küme hâlinde durur. Arkada tuğla duvara dayalı boş raf tahtaları üst üste istiflenmiştir; kurulmuş raf yoktur. Kamera hafif yukarıdan bakar.",
+          "params": {
+            "total_cups": 48,
+            "cup_colors": [
+              "krem",
+              "turkuaz"
+            ],
+            "cup_layout": "dağınık küme, kısmen kadraj dışında",
+            "shelf_state": "kurulmamış, istiflenmiş tahtalar",
+            "camera_angle_deg": 30
+          },
+          "labels": [
+            "48 fincan"
+          ],
+          "anti_leak_note": "Fincanlar satır-sütun düzeninde dizilmemeli, kurulu raf gösterilmemeli ve istiflenen tahtaların sayısı seçilememelidir."
+        }
+      },
+      {
+        "id": "g6_q02",
+        "outcome_code": "MAT.6.1.2",
+        "topic": "Bölünebilme kuralları",
+        "question": "Bir emanet dolabının dijital ekranında dört basamaklı $51■4$ kodu yazmaktadır. Bu kod $3$ ile ve $4$ ile kalansız bölünebilmekte, ancak $9$ ile kalansız bölünememektedir. Buna göre $■$ yerine hangi rakam gelmelidir?",
+        "options": [
+          "$2$",
+          "$5$",
+          "$6$",
+          "$8$"
+        ],
+        "correct_index": 0,
+        "explanation": "Rakamların toplamı $10+■$ olduğundan $3$ ile bölünebilme için $■$ yerine $2$, $5$ veya $8$ gelebilir. Son iki basamağın $4$'ün katı olması için $5$ elenir. $■=8$ olursa rakamlar toplamı $18$ olur ve kod $9$ ile de bölünür; bu nedenle cevap $2$'dir.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "digital_locker_display",
+          "description": "Açık gri emanet dolabı kapağının ortasında koyu lacivert, köşeleri yuvarlatılmış dijital ekran. Ekranda yan yana dört eşit hane vardır: 5, 1, turuncu dolu kare ve 4. Rakamlar açık yeşildir. Ekranın altında rakamsız, sade bir kilit simgesi bulunur.",
+          "params": {
+            "digits": [
+              "5",
+              "1",
+              "■",
+              "4"
+            ],
+            "display_color": "#14213D",
+            "digit_color": "#8CE99A",
+            "unknown_color": "#F4A261",
+            "viewbox": [
+              0,
+              0,
+              640,
+              320
+            ]
+          },
+          "labels": [
+            "5",
+            "1",
+            "■",
+            "4"
+          ],
+          "anti_leak_note": "Bilinmeyen hanede hiçbir rakam izi bulunmamalı; tuş takımı veya vurgulanmış rakam çizilmemelidir."
+        }
+      },
+      {
+        "id": "g6_q03",
+        "outcome_code": "MAT.6.1.3",
+        "topic": "Asal sayılar ve asal çarpanlara ayırma",
+        "question": "Şekildeki çarpan ağacında her sayı, altındaki iki sayının çarpımına eşittir. $K$ sayısı $12$ ve $M$ dallarına, $M$ sayısı ise $5$ ve $R$ dallarına ayrılmıştır. $R$, iki basamaklı en küçük asal sayı olduğuna göre $K$ sayısının birbirinden farklı asal çarpanlarının toplamı kaçtır?",
+        "options": [
+          "$19$",
+          "$20$",
+          "$21$",
+          "$23$"
+        ],
+        "correct_index": 2,
+        "explanation": "İki basamaklı en küçük asal sayı $11$ olduğundan $R=11$ ve $M=5 \\times 11=55$ olur. $K=12 \\times 55=2^2 \\times 3 \\times 5 \\times 11$ biçiminde yazılır. Farklı asal çarpanların toplamı $2+3+5+11=21$ olur; $2$ yalnızca bir kez toplanır.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "factor_tree",
+          "description": "Beyaz zeminde yukarıdan aşağıya açılan çarpan ağacı. En üstte mor dairede K, ikinci sırada solda mavi dairede 12 ve sağda mavi dairede M bulunur. M'nin altında solda yeşil dairede 5, sağda turuncu dairede R vardır. 12'nin altına dal çizilmez. Bağlantılar koyu gri düz çizgilerdir.",
+          "params": {
+            "nodes": [
+              {
+                "id": "K",
+                "text": "K",
+                "x": 320,
+                "y": 60,
+                "color": "mor"
+              },
+              {
+                "id": "N12",
+                "text": "12",
+                "x": 180,
+                "y": 180,
+                "color": "mavi"
+              },
+              {
+                "id": "M",
+                "text": "M",
+                "x": 460,
+                "y": 180,
+                "color": "mavi"
+              },
+              {
+                "id": "N5",
+                "text": "5",
+                "x": 380,
+                "y": 300,
+                "color": "yeşil"
+              },
+              {
+                "id": "R",
+                "text": "R",
+                "x": 540,
+                "y": 300,
+                "color": "turuncu"
+              }
+            ],
+            "edges": [
+              [
+                "K",
+                "N12"
+              ],
+              [
+                "K",
+                "M"
+              ],
+              [
+                "M",
+                "N5"
+              ],
+              [
+                "M",
+                "R"
+              ]
+            ],
+            "viewbox": [
+              0,
+              0,
+              640,
+              360
+            ]
+          },
+          "labels": [
+            "K",
+            "12",
+            "M",
+            "5",
+            "R"
+          ],
+          "anti_leak_note": "K, M ve R'nin sayısal değerleri yazılmamalı; 12'nin asal çarpanları gösterilmemelidir."
+        }
+      },
+      {
+        "id": "g6_q04",
+        "outcome_code": "MAT.6.6.1",
+        "topic": "Deneysel olasılık",
+        "question": "Turuncu, mor ve yeşil bölmeleri olan ahşap bir çark $40$ kez çevrilmiş; ibre $14$ kez turuncuda, $10$ kez morda, $16$ kez yeşilde durmuştur. Çark $10$ kez daha çevrildiğinde ibre bunların $6$'sında morda durmuştur. Tüm çevirmeler dikkate alındığında ibrenin morda durmasının deneysel olasılığı kaçtır?",
+        "options": [
+          "$\\frac{1}{4}$",
+          "$\\frac{8}{25}$",
+          "$\\frac{2}{5}$",
+          "$\\frac{3}{5}$"
+        ],
+        "correct_index": 1,
+        "explanation": "Toplam çevirme sayısı $40+10=50$, ibrenin morda durma sayısı $10+6=16$ olur. Deneysel olasılık, istenen sonucun gerçekleşme sayısının toplam deneme sayısına oranıdır. Buna göre sonuç $\\frac{16}{50}=\\frac{8}{25}$ bulunur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "wooden_spinner",
+          "description": "Açık meşe ayak üzerinde dik duran yuvarlak ahşap çark. Yüzeyi turuncu, mor ve yeşil sırasıyla iki kez tekrarlanan 6 eş bölmeye ayrılmıştır. Üstte pirinç renkli sabit ibre, ortada metal mil vardır. Çarkın önünde kapalı bir not defteri ve kurşun kalem durur. Arka plan açık bejdir.",
+          "params": {
+            "sector_count": 6,
+            "sector_colors": [
+              "turuncu",
+              "mor",
+              "yeşil",
+              "turuncu",
+              "mor",
+              "yeşil"
+            ],
+            "sector_angle_deg": 60,
+            "pointer_position": "turuncu dilimin ortası",
+            "notebook_state": "kapalı"
+          },
+          "labels": [],
+          "anti_leak_note": "Deney sonuçları, toplam deneme sayısı, kesir veya yüzde sahnede yazmamalı; ibre sınırda değil turuncu dilimin ortasında durmalıdır."
+        }
+      },
+      {
+        "id": "g6_q05",
+        "outcome_code": "MAT.6.1.5",
+        "topic": "Ondalık gösterimleri çözümleme",
+        "question": "Bir laboratuvarda altın renkli ağırlıkların her biri $10$ gram, gümüş renkli ağırlıkların her biri $\\frac{1}{10}$ gram, bakır renkli ağırlıkların her biri $\\frac{1}{1000}$ gramdır. Bir numune; $3$ altın, $6$ gümüş ve $8$ bakır renkli ağırlıkla dengelenmiştir. Numunenin kütlesi kaç gramdır?",
+        "options": [
+          "$3{,}608$",
+          "$30{,}068$",
+          "$30{,}608$",
+          "$30{,}68$"
+        ],
+        "correct_index": 2,
+        "explanation": "Kütle $3 \\times 10 + 6 \\times \\frac{1}{10} + 8 \\times \\frac{1}{1000}$ biçiminde çözümlenir. Birler ve yüzde birler basamağında değer olmadığından bu basamaklara $0$ yazılır. Toplam $30+0{,}6+0{,}008=30{,}608$ gramdır.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "laboratory_balance",
+          "description": "Beyaz laboratuvar tezgâhında iki kefeli dengede pirinç terazi. Sol kefede mavi-gri mineral numunesi, sağ kefede ise birbirini örtmeden tek kat ve aralıklı dizilmiş 3 altın, 6 gümüş ve 8 bakır silindir ağırlık vardır. Kamera hafif yukarıdan bakar.",
+          "params": {
+            "gold_weights": 3,
+            "silver_weights": 6,
+            "copper_weights": 8,
+            "balance_state": "yatay dengede",
+            "sample_color": "mavi-gri",
+            "weight_layout": "tek_kat_aralikli",
+            "camera": "yukaridan_capraz"
+          },
+          "labels": [],
+          "anti_leak_note": "Dijital ekran, kadran, ağırlık üzerinde gram değeri veya toplam kütle yazısı bulunmamalıdır."
+        }
+      },
+      {
+        "id": "g6_q06",
+        "outcome_code": "MAT.6.1.6",
+        "topic": "Kesir ve bölme ilişkisi",
+        "question": "Maket yapan $4$ ekip, $11$ özdeş ahşap çubuğu hiç artmayacak şekilde eşit olarak paylaşacaktır. Çubuklar gerektiğinde eş parçalara kesilebildiğine göre her ekibe kaç çubuk düşer?",
+        "options": [
+          "$\\frac{4}{11}$",
+          "$2\\frac{1}{4}$",
+          "$2\\frac{3}{11}$",
+          "$2\\frac{3}{4}$"
+        ],
+        "correct_index": 3,
+        "explanation": "Her ekibin payı $11 \\div 4 = \\frac{11}{4}$ çubuktur. Her ekip önce $2$ bütün çubuk alır ve $3$ çubuk kalır. Kalan $3$ çubuk $4$ ekibe paylaştırılınca ekip başına $\\frac{3}{4}$ çubuk daha düşer; toplam $2\\frac{3}{4}$ olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "wooden_rods_sharing",
+          "description": "Koyu yeşil kesim matı üzerinde yan yana duran 11 özdeş, kesilmemiş açık kayın çubuk. Matın arkasında kırmızı, mavi, sarı ve beyaz renkte 4 boş tepsi dizilidir. Sağ kenarda kapalı bir katlanır el testeresi durur. Yumuşak gün ışığı ve hafif yukarıdan kamera kullanılır.",
+          "params": {
+            "rod_count": 11,
+            "tray_count": 4,
+            "tray_colors": [
+              "kırmızı",
+              "mavi",
+              "sarı",
+              "beyaz"
+            ],
+            "rods_identical": true,
+            "rods_cut": false
+          },
+          "labels": [],
+          "anti_leak_note": "Çubuklarda kesim çizgisi veya bölme izi olmamalı, tepsiler boş kalmalı ve çubuklar gruplanmış görünmemelidir."
+        }
+      },
+      {
+        "id": "g6_q07",
+        "outcome_code": "MAT.6.1.7",
+        "topic": "Kesirlerle dört işlem problemi",
+        "question": "Bir sürahide $2\\frac{1}{4}$ litre limonata vardır. Limonatanın $\\frac{3}{4}$ litresi bir termosa aktarılıyor. Sürahide kalan limonatanın tamamı, her birine $\\frac{3}{8}$ litre konularak bardaklara paylaştırılıyor. Buna göre kaç bardak kullanılır?",
+        "options": [
+          "$4$",
+          "$6$",
+          "$8$",
+          "$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "Termosa aktarılan miktar çıkarılınca sürahide $\\frac{9}{4}-\\frac{3}{4}=\\frac{6}{4}=\\frac{3}{2}$ litre limonata kalır. Bardak sayısı için kalan miktar bir bardağın aldığı miktara bölünür. $\\frac{3}{2} \\div \\frac{3}{8}=\\frac{3}{2} \\times \\frac{8}{3}=4$ bardak kullanılır.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "pitcher_thermos_glass",
+          "description": "Soldan sağa: içinde sarı limonata bulunan saydam kulplu sürahi, kapağı açık turkuaz termos ve bir adet boş cam bardak. Sürahiden termosa ve sürahiden bardağa giden iki gri ok vardır. Miktarlar ilgili nesnenin altında yazar.",
+          "params": {
+            "pitcher_volume_l": "2 1/4",
+            "thermos_volume_l": "3/4",
+            "glass_volume_l": "3/8",
+            "glasses_drawn": 1,
+            "liquid_color": "#F6D743",
+            "viewbox": [
+              0,
+              0,
+              720,
+              360
+            ]
+          },
+          "labels": [
+            "$2\\frac{1}{4}$ L",
+            "$\\frac{3}{4}$ L",
+            "Her bardak: $\\frac{3}{8}$ L"
+          ],
+          "anti_leak_note": "Yalnızca bir bardak çizilmeli; sürahide ölçek çizgisi, kalan miktar veya bardak sayısı gösterilmemelidir."
+        }
+      },
+      {
+        "id": "g6_q08",
+        "outcome_code": "MAT.6.1.7",
+        "topic": "Kesir, ondalık gösterim ve yüzde ilişkisi",
+        "question": "Bir duvar panosu $200$ eş karodan oluşmaktadır. Karoların $\\%35$'i turkuaz, $0{,}3$'ü beyaz, $\\frac{1}{5}$'i lacivert, geri kalanı sarıdır. Buna göre panoda sarı olmayan kaç karo vardır?",
+        "options": [
+          "$30$",
+          "$116$",
+          "$140$",
+          "$170$"
+        ],
+        "correct_index": 3,
+        "explanation": "Oranlar yüzdeye çevrilirse $0{,}3=\\%30$ ve $\\frac{1}{5}=\\%20$ olur. Sarı olmayan karolar panonun $\\%35+\\%30+\\%20=\\%85$'idir. $200$ karonun $\\%85$'i $200 \\times \\frac{85}{100}=170$ karodur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "tile_color_legend",
+          "description": "Solda üzeri kısmen krem örtüyle kapatılmış dikdörtgen duvar panosu; örtünün kenarından birkaç renkli karo görünür. Sağda alt alta dört eş renk karesi ve yanlarında bilgiler bulunur: turkuaz %35, beyaz 0,3, lacivert 1/5, sarı ise soru işareti. Beyaz karenin gri kenarlığı vardır.",
+          "params": {
+            "total_tiles": 200,
+            "legend": [
+              {
+                "color": "turkuaz",
+                "value": "%35"
+              },
+              {
+                "color": "beyaz",
+                "value": "0,3"
+              },
+              {
+                "color": "lacivert",
+                "value": "1/5"
+              },
+              {
+                "color": "sarı",
+                "value": "?"
+              }
+            ],
+            "legend_swatch_size": "hepsi eşit",
+            "viewbox": [
+              0,
+              0,
+              720,
+              380
+            ]
+          },
+          "labels": [
+            "Toplam 200 karo",
+            "Turkuaz: $\\%35$",
+            "Beyaz: $0{,}3$",
+            "Lacivert: $\\frac{1}{5}$",
+            "Sarı: ?"
+          ],
+          "anti_leak_note": "Panonun tamamı sayılabilir biçimde çizilmemeli; renklerin karo sayıları ve sarının yüzdesi yazılmamalıdır."
+        }
+      },
+      {
+        "id": "g6_q09",
+        "outcome_code": "MAT.6.1.8",
+        "topic": "Standart uzunluk ölçme birimleri",
+        "question": "Bir model tren yolunun toplam uzunluğu $0{,}004$ km olacaktır. Yolun $1{,}2$ m, $85$ cm ve $450$ mm uzunluğundaki üç parçası uç uca, boşluksuz ve üst üste binmeden yerleştirilmiştir. Yolun tamamlanması için kaç santimetrelik parça daha gerekir?",
+        "options": [
+          "$150$",
+          "$190{,}5$",
+          "$195$",
+          "$250$"
+        ],
+        "correct_index": 0,
+        "explanation": "Yolun tamamı $0{,}004$ km $=4$ m $=400$ cm'dir. Yerleştirilen parçalar $120$ cm, $85$ cm ve $45$ cm olduğundan toplamları $250$ cm eder. Gereken uzunluk $400-250=150$ cm bulunur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "model_railway",
+          "description": "Yeşil maket zemin üzerinde uç uca eklenmiş üç düz ray parçası. Ray traversleri sırasıyla kırmızı, mavi ve sarıdır. Sol uçta küçük bir lokomotif, sağda henüz ray döşenmemiş toprak renkli yol yatağı vardır. Yol yatağının ucu kadraj dışında kalır. Çevrede minyatür ağaçlar ve küçük bir istasyon binası bulunur.",
+          "params": {
+            "segments": [
+              {
+                "color": "kırmızı",
+                "length": "1,2 m"
+              },
+              {
+                "color": "mavi",
+                "length": "85 cm"
+              },
+              {
+                "color": "sarı",
+                "length": "450 mm"
+              }
+            ],
+            "segment_length_ratio": [
+              120,
+              85,
+              45
+            ],
+            "unfinished_bed_end": "kadraj dışında",
+            "camera": "çapraz perspektif"
+          },
+          "labels": [
+            "1,2 m",
+            "85 cm",
+            "450 mm"
+          ],
+          "anti_leak_note": "Cetvel, ortak birimli ölçü veya eksik kısmın uzunluğu gösterilmemeli; yolun bitiş noktası görünmemelidir."
+        }
+      },
+      {
+        "id": "g6_q10",
+        "outcome_code": "MAT.6.5.1",
+        "topic": "Nicel (kesikli) veri dağılımını yorumlama",
+        "question": "Bir kuş gözlem kulübü, $10$ gün boyunca her gün gördüğü kuş türü sayısını nokta grafiğinde göstermiştir ($2$'de $1$, $3$'te $3$, $4$'te $1$, $5$'te $1$, $6$'da $2$, $7$'de $1$, $11$'de $1$ gün). Bu veri grubuyla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+        "options": [
+          "Tepe değeri $11$'dir.",
+          "Aritmetik ortalaması ortancasından büyüktür.",
+          "Açıklığı $11$'dir.",
+          "Ortancası $5$'tir."
+        ],
+        "correct_index": 1,
+        "explanation": "Veriler $2,3,3,3,4,5,6,6,7,11$ biçiminde sıralanır; tepe değer $3$, açıklık $11-2=9$ olur. Ortanca, ortadaki iki değerin ortalaması olan $\\frac{4+5}{2}=4{,}5$'tir. Aritmetik ortalama $\\frac{50}{10}=5$ olduğundan ortancadan büyüktür.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "dot_plot",
+          "description": "Beyaz zeminde 2'den 11'e kadar eşit aralıklı tam sayıların yazıldığı yatay eksen. Değerlerin üzerinde eş büyüklükte koyu turkuaz noktalar dikey olarak dizilir: 2'de 1, 3'te 3, 4'te 1, 5'te 1, 6'da 2, 7'de 1 ve 11'de 1 nokta vardır. 8, 9 ve 10'un üzeri boştur. Başlığın yanında küçük bir kuş silueti bulunur.",
+          "params": {
+            "axis_min": 2,
+            "axis_max": 11,
+            "axis_step": 1,
+            "frequencies": {
+              "2": 1,
+              "3": 3,
+              "4": 1,
+              "5": 1,
+              "6": 2,
+              "7": 1,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 1
+            },
+            "total_dots": 10,
+            "dot_color": "#1B7F8C",
+            "viewbox": [
+              0,
+              0,
+              720,
+              360
+            ]
+          },
+          "labels": [
+            "Günlük Görülen Kuş Türü Sayısı",
+            "Kuş türü sayısı",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "Her nokta 1 günü gösterir."
+          ],
+          "anti_leak_note": "Ortalama, ortanca, tepe değer veya açıklık işaretlenmemeli; bütün noktalar aynı renk ve boyutta olmalıdır."
+        }
+      }
+    ]
+  },
+  "7": {
+    "meta": {
+      "title": "7. Sınıf Matematik - 1. Dönem Genel Online Deneme 1",
+      "grade": 7,
+      "difficulty": "Orta",
+      "time_limit": 25,
+      "description": "1. dönem (MAT.7.1.1–MAT.7.6.2) tüm temel kazanımlarını kapsayan, 3B sahneli ve özgün 10 soruluk genel online deneme."
+    },
+    "questions": [
+      {
+        "id": "g7_q01",
+        "outcome_code": "MAT.7.1.1",
+        "topic": "Tam sayılarda konum, karşılaştırma ve fark",
+        "question": "Bir obrukta yer seviyesi $0$ metre kabul ediliyor. Görseldeki dron $+14$ metrede, halata bağlı tırmanışçı $-23$ metrede, su yüzeyi ise $-38$ metrededir. Tırmanışçı, drona ve su yüzeyine düşey uzaklıkları eşit olacak konuma gelmek için kaç metre yukarı tırmanmalıdır?",
+        "options": [
+          "$11$",
+          "$12$",
+          "$26$",
+          "$35$"
+        ],
+        "correct_index": 0,
+        "explanation": "Dron ile su yüzeyi arası $14-(-38)=52$ metredir, bu uzaklığın yarısı $26$ metredir. Eşit uzaklıktaki konum $-38+26=-12$ metredir. Tırmanışçı $-12-(-23)=11$ metre tırmanmalıdır.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "obruk_dikey_kesit",
+          "description": "Önden kesiti açılmış, bej ve kahverengi kaya katmanlı silindirik bir obruk. Yer seviyesinde yeşil çimen ve ince beyaz bir sıfır çizgisi vardır. Turuncu dron obruğun üzerinde havada, kırmızı kasklı tırmanışçı sol duvara yakın sarı halatta, turkuaz su yüzeyi en alttadır. Her nesneden sağdaki dikey cetvele ince yatay bir kılavuz çizgi uzanır ve konum etiketi bu çizginin ucundadır.",
+          "params": {
+            "ground_level_m": 0,
+            "drone_level_m": 14,
+            "climber_level_m": -23,
+            "water_level_m": -38,
+            "vertical_scale": "doğrusal",
+            "camera": "önden, hafif yukarıdan, ortografik"
+          },
+          "labels": [
+            "Dron: +14 m",
+            "Yer seviyesi: 0 m",
+            "Tırmanışçı: -23 m",
+            "Su yüzeyi: -38 m"
+          ],
+          "anti_leak_note": "Cetvel veya orta nokta çizgisi kullanılmaz; yalnızca dört seviye etiketi gösterilir."
+        }
+      },
+      {
+        "id": "g7_q02",
+        "outcome_code": "MAT.7.1.2",
+        "topic": "Rasyonel sayıların devirli ve sonlu ondalık gösterimi",
+        "question": "Bir seramik atölyesinde dört sır karışımındaki renk tozu oranları çizelgede verilmiştir: Mavi $\\frac{7}{20}$, Yeşil $\\frac{5}{12}$, Sarı $\\frac{9}{40}$, Kırmızı $\\frac{11}{30}$. Ondalık gösterimi devirli olan oranlardan küçük olanının ondalık gösterimi aşağıdakilerden hangisidir?",
+        "options": [
+          "$0{,}36$",
+          "$0{,}\\overline{36}$",
+          "$0{,}41\\overline{6}$",
+          "$0{,}3\\overline{6}$"
+        ],
+        "correct_index": 3,
+        "explanation": "$\\frac{7}{20}=0{,}35$ ve $\\frac{9}{40}=0{,}225$ sonlu ondalık gösterimlerdir. $\\frac{5}{12}=0{,}41\\overline{6}$ ve $\\frac{11}{30}=0{,}3\\overline{6}$ ise devirlidir. Devirli olanlardan küçüğü $0{,}3\\overline{6}$ olur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "oran_cizelgesi",
+          "description": "İki sütunlu, dört satırlı sade bir çizelge. Sol sütunda karışımın adı ve o renkte küçük bir sır damlası, sağ sütunda renk tozu oranı kesir olarak yer alır. Satır sırası Mavi, Yeşil, Sarı, Kırmızı şeklindedir.",
+          "params": {
+            "columns": [
+              "Karışım",
+              "Renk tozu oranı"
+            ],
+            "rows": [
+              {
+                "name": "Mavi",
+                "numerator": 7,
+                "denominator": 20,
+                "color": "#2F6FDE"
+              },
+              {
+                "name": "Yeşil",
+                "numerator": 5,
+                "denominator": 12,
+                "color": "#2E9E5B"
+              },
+              {
+                "name": "Sarı",
+                "numerator": 9,
+                "denominator": 40,
+                "color": "#E8B923"
+              },
+              {
+                "name": "Kırmızı",
+                "numerator": 11,
+                "denominator": 30,
+                "color": "#D64545"
+              }
+            ]
+          },
+          "labels": [
+            "Karışım",
+            "Renk tozu oranı",
+            "Mavi 7/20",
+            "Yeşil 5/12",
+            "Sarı 9/40",
+            "Kırmızı 11/30"
+          ],
+          "anti_leak_note": "Ondalık değerler, sonlu veya devirli bilgisi ve büyüklük sıralaması gösterilmez. Damlaların tümü aynı boyuttadır."
+        }
+      },
+      {
+        "id": "g7_q03",
+        "outcome_code": "MAT.7.1.3",
+        "topic": "Rasyonel sayıları sayı doğrusunda karşılaştırma ve sıralama",
+        "question": "Çizgi izleyen bir robotun parkuru, her birim aralığı $4$ eş parçaya ayrılmış bir sayı doğrusuyla gösterilmiştir. Görselde $-2$ ile $-1$ arasındaki üç ara bölmeden soldan birinci çizgide $K$, üçüncü çizgide $L$; $-1$ ile $0$ arasında $M$ ($-\\frac{2}{4}$); $0$ ile $1$ arasında $N$ ($+\\frac{3}{4}$) vardır. Parkura $-\\frac{4}{3}$ konumunda yeni bir $R$ durağı eklenirse durakların küçükten büyüğe sıralanışı aşağıdakilerden hangisi olur?",
+        "options": [
+          "$R<K<L<M<N$",
+          "$K<R<L<M<N$",
+          "$K<L<R<M<N$",
+          "$K<L<M<R<N$"
+        ],
+        "correct_index": 1,
+        "explanation": "Sayı doğrusundan $K=-\\frac{7}{4}$ ve $L=-\\frac{5}{4}$ okunur. Paydalar $12$'de eşitlenirse $K=-\\frac{21}{12}$, $R=-\\frac{16}{12}$ ve $L=-\\frac{15}{12}$ olur. Negatif sayılarda mutlak değeri büyük olan daha küçük olduğundan $R$, $K$ ile $L$ arasındadır.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "sayi_dogrusu",
+          "description": "-2'den 1'e uzanan, iki ucu oklu yatay bir sayı doğrusu. Her birim aralık 4 eş parçaya bölünmüştür. Tam sayılarda uzun ve etiketli, ara bölmelerde kısa ve etiketsiz çizgiler vardır. K, L, M ve N noktaları farklı renkli dolu dairelerle işaretlenir, harfleri noktaların üstündedir.",
+          "params": {
+            "min": -2,
+            "max": 1,
+            "subdivisions_per_unit": 4,
+            "points": [
+              {
+                "name": "K",
+                "value": -1.75
+              },
+              {
+                "name": "L",
+                "value": -1.25
+              },
+              {
+                "name": "M",
+                "value": -0.5
+              },
+              {
+                "name": "N",
+                "value": 0.75
+              }
+            ]
+          },
+          "labels": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "K",
+            "L",
+            "M",
+            "N"
+          ],
+          "anti_leak_note": "R noktası çizilmez. K, L, M ve N noktalarının kesir veya ondalık değerleri yazılmaz."
+        }
+      },
+      {
+        "id": "g7_q04",
+        "outcome_code": "MAT.7.1.4",
+        "topic": "Rasyonel sayılarla toplama ve çıkarma problemi",
+        "question": "Görseldeki $K$ kabında $1\\frac{3}{4}$ litre, $L$ kabında $\\frac{7}{8}$ litre sıvı vardır. Önce $K$ kabından $L$ kabına $\\frac{3}{8}$ litre sıvı aktarılıyor, sonra $L$ kabından $\\frac{1}{4}$ litre sıvı alınıp bir deneyde kullanılıyor. Son durumda $K$ kabındaki sıvı, $L$ kabındakinden kaç litre fazladır?",
+        "options": [
+          "$\\frac{7}{8}$",
+          "$\\frac{3}{4}$",
+          "$\\frac{3}{8}$",
+          "$\\frac{1}{8}$"
+        ],
+        "correct_index": 2,
+        "explanation": "$K$ kabında $\\frac{14}{8}-\\frac{3}{8}=\\frac{11}{8}$ litre sıvı kalır. $L$ kabında $\\frac{7}{8}+\\frac{3}{8}-\\frac{2}{8}=\\frac{8}{8}$ litre sıvı olur. Fark $\\frac{11}{8}-\\frac{8}{8}=\\frac{3}{8}$ litredir.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "dereceli_silindirler",
+          "description": "Açık gri laboratuvar masasında yan yana duran, 2 litre kapasiteli iki özdeş cam dereceli silindir. Soldaki K kabında mavi sıvı 1 3/4 litre, sağdaki L kabında aynı mavi sıvı 7/8 litre düzeyindedir. Her silindirde 1/8 litre aralıklı 16 eş bölme vardır, 1 L ve 2 L çizgileri daha uzundur. İki kap birbirini örtmez ve sıvı düzeyleri tam bölme çizgisine denk gelir.",
+          "params": {
+            "capacity_l": 2,
+            "tick_step_l": 0.125,
+            "K_level_l": 1.75,
+            "L_level_l": 0.875,
+            "liquid_color": "#3A8DDE",
+            "camera": "önden, sıvı düzeyi hizasında, ortografik"
+          },
+          "labels": [
+            "K",
+            "L",
+            "1 L",
+            "2 L",
+            "K: 1 3/4 L",
+            "L: 7/8 L"
+          ],
+          "anti_leak_note": "Yalnızca başlangıç durumu gösterilir. Aktarma sonrası düzeyler, ara sonuçlar ve fark çizilmez."
+        }
+      },
+      {
+        "id": "g7_q05",
+        "outcome_code": "MAT.7.1.4",
+        "topic": "Rasyonel sayılarla çok adımlı çarpma ve bölme problemi",
+        "question": "Bir arıcı, hasat ettiği $13\\frac{1}{2}$ kilogram balın $\\frac{2}{9}$'unu köy şenliğine ayırıyor. Kalan balın tamamını, her birine $\\frac{3}{4}$ kilogram bal konulan kavanozlara dolduruyor. Arıcı kaç kavanoz doldurur?",
+        "options": [
+          "$4$",
+          "$14$",
+          "$18$",
+          "$22$"
+        ],
+        "correct_index": 1,
+        "explanation": "Şenliğe ayrılan bal $\\frac{27}{2}\\cdot\\frac{2}{9}=3$ kilogramdır. Geriye $13\\frac{1}{2}-3=\\frac{21}{2}$ kilogram bal kalır. Kavanoz sayısı $\\frac{21}{2}:\\frac{3}{4}=\\frac{21}{2}\\cdot\\frac{4}{3}=14$ olur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "serit_model_ve_kavanoz",
+          "description": "Üstte 9 eş parçaya bölünmüş yatay bir şerit model vardır. Soldaki 2 parça turuncu, kalan 7 parça bal sarısıdır. Şeridin tamamını kapsayan süslü ayraçta toplam bal miktarı yazar. Altta, üzerinde kapasitesi yazan tek bir kavanoz çizimi bulunur.",
+          "params": {
+            "total_kg": "13 1/2",
+            "parts": 9,
+            "festival_parts": 2,
+            "jar_kg": "3/4",
+            "festival_color": "#F08A24",
+            "remaining_color": "#F6C945"
+          },
+          "labels": [
+            "Toplam: 13 1/2 kg",
+            "Şenlik",
+            "Kavanozlara",
+            "1 kavanoz: 3/4 kg"
+          ],
+          "anti_leak_note": "Bir parçanın kütlesi, şenliğe ayrılan ve kalan bal miktarı yazılmaz. Yalnızca bir kavanoz çizilir, kavanoz sayısı ima edilmez."
+        }
+      },
+      {
+        "id": "g7_q06",
+        "outcome_code": "MAT.7.4.2",
+        "topic": "Dikdörtgenler prizmasının yüzey alanı",
+        "question": "Bir müzede kullanılan dikdörtgenler prizması biçimindeki sergi kaidesinin taban ayrıtları $60$ cm ve $50$ cm, yüksekliği $90$ cm'dir. Kaidenin yere oturan alt yüzü ve ön yüzündeki bir kenarı $30$ cm olan kare bilgi ekranı dışında kalan tüm dış yüzeyi kadife kumaşla kaplanacaktır. Kaplanacak alan kaç santimetrekaredir?",
+        "options": [
+          "$21\\,900$",
+          "$22\\,800$",
+          "$24\\,900$",
+          "$18\\,900$"
+        ],
+        "correct_index": 0,
+        "explanation": "Yan yüzlerin alanı $2\\cdot(60+50)\\cdot 90=19\\,800$ cm², üst yüzün alanı $60\\cdot 50=3000$ cm²'dir. Ekranın alanı $30\\cdot 30=900$ cm² olup kaplanmaz. Kaplanacak alan $19\\,800+3000-900=21\\,900$ cm² olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "sergi_kaidesi",
+          "description": "Açık renkli müze zemininde duran bordo renkli dikdörtgenler prizması kaide. Genişliği 60 cm olan ön yüzün ortasında, yüzeyle aynı düzlemde koyu gri kare bir bilgi ekranı vardır. Ön, sağ ve üst yüzler açıkça görünür. Kaidenin üzeri boştur ve ölçü okları ayrıtların dışında yer alır.",
+          "params": {
+            "width_cm": 60,
+            "depth_cm": 50,
+            "height_cm": 90,
+            "screen_side_cm": 30,
+            "screen_face": "ön",
+            "camera": "sağ ön üst çapraz"
+          },
+          "labels": [
+            "60 cm",
+            "50 cm",
+            "90 cm",
+            "Ekran: 30 cm × 30 cm"
+          ],
+          "anti_leak_note": "Hiçbir yüzün alanı, toplam alan veya prizmanın açınımı gösterilmez."
+        }
+      },
+      {
+        "id": "g7_q07",
+        "outcome_code": "MAT.7.4.4",
+        "topic": "Dikdörtgenler prizmasının hacmi ve birim küpler",
+        "question": "Dikdörtgenler prizması biçimindeki saydam bir sandığın aynı köşesinde birleşen üç ayrıtı boyunca birim küpler dizilmiştir. Sarı ortak köşe küpü her sıraya dâhil edildiğinde ayrıt sıralarında $6$, $4$ ve $5$ küp vardır ve sıralar bulundukları ayrıtları boşluksuz doldurmaktadır. Sandığın içinde başka küp olmadığına göre sandığı tamamen doldurmak için kaç birim küp daha gerekir?",
+        "options": [
+          "$105$",
+          "$106$",
+          "$120$",
+          "$107$"
+        ],
+        "correct_index": 3,
+        "explanation": "Sandığın hacmi $6\\cdot 4\\cdot 5=120$ birimküptür. Köşedeki küp üç sırada da ortak olduğundan yerleştirilmiş küp sayısı $6+4+5-2=13$'tür. Buna göre $120-13=107$ küp daha gerekir.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "saydam_sandik_birim_kupler",
+          "description": "İnce koyu kenarlı, tamamen saydam ve üstü açık bir sandık. Birim küpler ön-sol-alt köşede birleşen üç ayrıt boyunca dizilidir: sağa doğru 6 küp, geriye doğru 4 küp, yukarı doğru 5 küp. Ortak köşe küpü sarı, diğer 12 küp mavidir. Sağ üst ön kameradan bakıldığında 13 küpün tamamı birbirini örtmeden görünür.",
+          "params": {
+            "inner_length_units": 6,
+            "inner_width_units": 4,
+            "inner_height_units": 5,
+            "shared_corner": "on-sol-alt",
+            "visible_cube_count": 13,
+            "camera": "sağ ön üst çapraz, 13 küpün tümü görünür"
+          },
+          "labels": [
+            "6 küp",
+            "4 küp",
+            "5 küp"
+          ],
+          "anti_leak_note": "Toplam hacim, yerleştirilmiş küp sayısı ve eksik küp sayısı yazılmaz. Sıraların önünde nesne bulunmaz, bu nedenle gizli küp belirsizliği oluşmaz."
+        }
+      },
+      {
+        "id": "g7_q08",
+        "outcome_code": "MAT.7.4.6",
+        "topic": "Birleşik yapıda hacim ve yüzey alanı",
+        "question": "Bir taş ustası, iki dikdörtgenler prizmasını birbirine yapıştırarak görseldeki L biçimli anıt taşını oluşturuyor. Alttaki prizmanın ayrıtları $8$ dm, $4$ dm ve $3$ dm'dir. Üstteki prizmanın tabanı $3$ dm × $4$ dm, yüksekliği $5$ dm'dir ve bu tabanın tamamı alttaki prizmanın üst yüzüne oturmaktadır. Taşın hacmi ve alt yüzü dâhil tüm dış yüzeyinin alanı aşağıdakilerden hangisinde doğru verilmiştir?",
+        "options": [
+          "Hacim $156$ dm³, yüzey alanı $230$ dm²",
+          "Hacim $156$ dm³, yüzey alanı $218$ dm²",
+          "Hacim $156$ dm³, yüzey alanı $206$ dm²",
+          "Hacim $256$ dm³, yüzey alanı $206$ dm²"
+        ],
+        "correct_index": 2,
+        "explanation": "Hacim $8\\cdot 4\\cdot 3+3\\cdot 4\\cdot 5=96+60=156$ dm³'tür. Prizmaların yüzey alanları $136$ dm² ve $94$ dm²'dir. Yapışan $12$ dm²'lik bölge iki prizmada da dışarıda kalmadığından alan $136+94-2\\cdot 12=206$ dm² olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "L_bicimli_birlesik_prizma",
+          "description": "Gri taş dokulu L biçimli birleşik yapı. Alttaki yatay prizma 8 dm (x), 4 dm (y), 3 dm (z); üstteki koyu gri prizma 3 dm (x), 4 dm (y), 5 dm (z). İki prizmanın ön yüzleri kendi düzleminde, arka yüzleri kendi düzleminde, sol yüzleri kendi düzleminde hizalıdır. İki farklı 3 dm ölçüsü ayrı oklarla kendi ayrıtlarına bağlanır.",
+          "params": {
+            "lower_dm": {
+              "length": 8,
+              "depth": 4,
+              "height": 3
+            },
+            "upper_dm": {
+              "length": 3,
+              "depth": 4,
+              "height": 5
+            },
+            "upper_alignment": "on_yuzler_ayni_duzlem, arka_yuzler_ayni_duzlem, sol_yuzler_ayni_duzlem",
+            "camera": "sağ ön üst çapraz"
+          },
+          "labels": [
+            "8 dm",
+            "4 dm",
+            "3 dm (alt yükseklik)",
+            "3 dm (üst uzunluk)",
+            "5 dm (üst yükseklik)"
+          ],
+          "anti_leak_note": "Yapışma yüzeyinin alanı, parça hacimleri ve toplam değerler yazılmaz. 3 dm'lik iki farklı ölçü ayrı oklarla ilgili ayrıtlarına bağlanır."
+        }
+      },
+      {
+        "id": "g7_q09",
+        "outcome_code": "MAT.7.6.1",
+        "topic": "Sürekli nicel veride aralık sıklık tablosu",
+        "question": "Bir bilim şenliğinde $40$ kâğıt uçağın havada kalma süreleri ölçülmüş ve aralık sıklık tablosunda gösterilmiştir. Her aralığa alt sınır dâhil, üst sınır dâhil değildir. En az $6$ saniye havada kalan uçaklar finale çıktığına göre uçakların yüzde kaçı finale çıkmıştır?",
+        "options": [
+          "%14",
+          "%35",
+          "%25",
+          "%65"
+        ],
+        "correct_index": 1,
+        "explanation": "En az $6$ saniye koşulunu $6$-$8$ ve $8$-$10$ aralıkları sağlar. Bu aralıklarda $10+4=14$ uçak vardır. $\\frac{14}{40}=\\frac{35}{100}$ olduğundan uçakların %35'i finale çıkmıştır.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "aralik_siklik_tablosu",
+          "description": "Sade ve net bir aralık sıklık tablosu: 0–2 sn: 5, 2–4 sn: 9, 4–6 sn: 12, 6–8 sn: 10, 8–10 sn: 4. Üstte kâğıt uçak simgesi ve başlık.",
+          "params": {
+            "bin_edges": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "frequencies": [
+              5,
+              9,
+              12,
+              10,
+              4
+            ],
+            "y_min": 0,
+            "y_max": 14,
+            "y_step": 2,
+            "total": 40
+          },
+          "labels": [
+            "Havada kalma süresi (saniye)",
+            "Uçak sayısı",
+            "5",
+            "9",
+            "12",
+            "10",
+            "4"
+          ],
+          "anti_leak_note": "Finale çıkan aralıklar farklı renkle vurgulanmaz. Yüzdeler ve 14 toplamı yazılmaz."
+        }
+      },
+      {
+        "id": "g7_q10",
+        "outcome_code": "MAT.7.6.2",
+        "topic": "Yanıltıcı grafiği eleştirel yorumlama",
+        "question": "Bir halk kütüphanesinin bülteninde ekim ($500$) ve kasım ($520$) aylarında ödünç verilen kitap sayıları, dikey ekseni $490$'dan başlayan bir sütun grafiğiyle “Ödünç alınan kitap sayısı üç katına çıktı!” başlığı altında paylaşılmıştır. Grafiğe göre bu başlıkla ilgili aşağıdaki değerlendirmelerden hangisi doğrudur?",
+        "options": [
+          "Başlık doğrudur, çünkü kasım sütununun boyu ekim sütununun boyunun üç katıdır.",
+          "Başlık yanıltıcıdır, çünkü kitap sayısı $20$ arttığından gerçek artış %20'dir.",
+          "Başlık yanıltıcıdır, çünkü dikey eksen sıfırdan başlamamaktadır ve gerçek artış %4'tür.",
+          "Başlık yanıltıcıdır, çünkü dikey eksen sıfırdan başlasaydı iki sütun eşit boyda olurdu."
+        ],
+        "correct_index": 2,
+        "explanation": "Dikey eksen $490$'dan başladığı için sütun boyları $10$ ve $30$ birimlik görünür, bu da üç kat izlenimi verir. Gerçekte sayı $500$'den $520$'ye çıkmıştır. Artış oranı $\\frac{20}{500}=\\frac{4}{100}$, yani %4'tür.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "kesilmis_eksenli_sutun_grafigi",
+          "description": "Bülten sayfası görünümünde iki sütunlu grafik. Üstte kalın yazıyla bülten başlığı yer alır. Dikey eksen 490'dan başlayıp 530'a kadar onar artar. Turkuaz ekim sütunu 500, turuncu kasım sütunu 520 düzeyindedir. Sütunlar eşit genişliktedir ve değerleri tepelerinde yazar.",
+          "params": {
+            "categories": [
+              "Ekim",
+              "Kasım"
+            ],
+            "values": [
+              500,
+              520
+            ],
+            "y_min": 490,
+            "y_max": 530,
+            "y_step": 10,
+            "headline": "Ödünç alınan kitap sayısı üç katına çıktı!"
+          },
+          "labels": [
+            "Ekim",
+            "Kasım",
+            "500",
+            "520",
+            "Kitap sayısı",
+            "490",
+            "510",
+            "530"
+          ],
+          "anti_leak_note": "Eksenin sıfırdan başlamadığına dair uyarı, kırık eksen simgesi, vurgu veya artış yüzdesi eklenmez. Eksen sayıları okunaklı yazılır."
+        }
+      }
+    ]
+  },
+  "8": {
+    "meta": {
+      "title": "8. Sınıf Matematik - 1. Dönem Genel Online Deneme 1",
+      "grade": 8,
+      "difficulty": "Orta",
+      "time_limit": 30,
+      "description": "1. dönem (M.8.1.1.1–M.8.5.1.4) tüm temel kazanımlarını kapsayan, 3B sahneli ve özgün 10 soruluk LGS tarzı genel online deneme."
+    },
+    "questions": [
+      {
+        "id": "g8_q01",
+        "outcome_code": "M.8.1.1.1",
+        "topic": "Asal çarpanlar ve üslü gösterim",
+        "question": "Görseldeki çarpan ağacında her sayı, altındaki iki sayının çarpımına eşittir ($A = 2 \\cdot B$, $B = 2 \\cdot C$, $C = 3 \\cdot D$, $D = 3 \\cdot 7$). Buna göre $B \\cdot D$ çarpımının asal çarpanlarının üslü ifadelerinin çarpımı biçiminde gösterimi aşağıdakilerden hangisidir?",
+        "options": [
+          "$2 \\cdot 3^2 \\cdot 7$",
+          "$2 \\cdot 3^3 \\cdot 7^2$",
+          "$2 \\cdot 3^2 \\cdot 7^2$",
+          "$2^2 \\cdot 3^3 \\cdot 7^2$"
+        ],
+        "correct_index": 1,
+        "explanation": "Ağaçta aşağıdan yukarıya gidilirse $D = 3 \\cdot 7$, $C = 3 \\cdot D = 3^2 \\cdot 7$ ve $B = 2 \\cdot C = 2 \\cdot 3^2 \\cdot 7$ bulunur. Çarpma yapılırken aynı tabanların üsleri toplanır. Buna göre $B \\cdot D = 2 \\cdot 3^3 \\cdot 7^2$ olur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "factor_tree",
+          "description": "Açık zeminde, sağa doğru inen beş katlı çarpan ağacı. En üstte lacivert daire içinde A bulunur. A'nın sol dalında 2, sağ dalında B; B'nin sol dalında 2, sağ dalında C; C'nin sol dalında 3, sağ dalında D; D'nin sol dalında 3, sağ dalında 7 yer alır. Harfler lacivert dairelerde, asal sayılar turuncu yuvarlak köşeli karelerde gösterilir; dallar gri düz çizgidir.",
+          "params": {
+            "root": "A",
+            "branches": [
+              {
+                "parent": "A",
+                "left": "2",
+                "right": "B"
+              },
+              {
+                "parent": "B",
+                "left": "2",
+                "right": "C"
+              },
+              {
+                "parent": "C",
+                "left": "3",
+                "right": "D"
+              },
+              {
+                "parent": "D",
+                "left": "3",
+                "right": "7"
+              }
+            ],
+            "letter_color": "#1E3A8A",
+            "prime_color": "#F97316"
+          },
+          "labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "2",
+            "2",
+            "3",
+            "3",
+            "7"
+          ],
+          "anti_leak_note": "A, B, C ve D'nin sayısal değerleri ile üslü gösterimleri görselde yazılmaz."
+        }
+      },
+      {
+        "id": "g8_q02",
+        "outcome_code": "M.8.1.1.2",
+        "topic": "EKOK ile gerçek yaşam problemi",
+        "question": "Bir depoda yüksekliği $24$ cm olan mavi koliler ile yüksekliği $36$ cm olan turuncu koliler, her renk kendi içinde üst üste konularak iki ayrı istif oluşturulacaktır. İstiflerin yükseklikleri birbirine eşit olacak ve $200$ cm'yi geçmeyecektir. İstifler olabilecek en büyük yükseklikte yapıldığında toplam kaç koli kullanılır?",
+        "options": [
+          "$5$",
+          "$6$",
+          "$10$",
+          "$15$"
+        ],
+        "correct_index": 2,
+        "explanation": "Eşit istif yüksekliği $24$ ve $36$'nın ortak katı olmalıdır ve $\\text{EKOK}(24, 36) = 72$'dir. $72$'nin $200$'ü geçmeyen en büyük katı $144$ olduğundan istifler $144$ cm yüksekliğindedir. Toplam koli sayısı $144 : 24 + 144 : 36 = 6 + 4 = 10$ olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "warehouse_boxes",
+          "description": "Aydınlık bir depo zemininde yan yana duran, üst üste konulmamış iki karton koli. Soldaki mavi bantlı koli 24 birim, sağdaki turuncu bantlı koli 36 birim yüksekliğindedir; taban ölçüleri eşittir. Her kolinin yanında yalnızca kendi yüksekliğini gösteren dikey ölçü oku vardır. Arka planda bulanık ve boş metal raflar görünür.",
+          "params": {
+            "boxes": [
+              {
+                "color": "mavi",
+                "height_cm": 24,
+                "count": 1
+              },
+              {
+                "color": "turuncu",
+                "height_cm": 36,
+                "count": 1
+              }
+            ],
+            "base_cm": [
+              40,
+              40
+            ],
+            "camera": "hafif yukarıdan, üç çeyrek açı"
+          },
+          "labels": [
+            "24 cm",
+            "36 cm"
+          ],
+          "anti_leak_note": "Her renkten yalnızca bir koli gösterilir. Tamamlanmış istif, ortak yükseklik çizgisi, 72 cm veya 144 cm etiketi ve koli sayısı yer almaz."
+        }
+      },
+      {
+        "id": "g8_q03",
+        "outcome_code": "M.8.1.2.1",
+        "topic": "Tam sayıların tam sayı kuvvetleri",
+        "question": "Görseldeki panoda üzerlerinde $(-3)^2$, $-2^4$, $(-2)^{-3}$ ve $4^{-1}$ yazan dört kart vardır. Bu kartlardan farklı ikisi seçilip üzerlerindeki ifadelerin değerleri çarpılacaktır. Buna göre elde edilebilecek en büyük çarpım kaçtır?",
+        "options": [
+          "$\\frac{9}{4}$",
+          "$2$",
+          "$4$",
+          "$144$"
+        ],
+        "correct_index": 0,
+        "explanation": "Kartların değerleri sırasıyla $9$, $-16$, $-\\frac{1}{8}$ ve $\\frac{1}{4}$'tür. Pozitif çarpım yalnızca aynı işaretli kartlarla elde edilir: $9 \\cdot \\frac{1}{4} = \\frac{9}{4}$ ve $(-16) \\cdot \\left(-\\frac{1}{8}\\right) = 2$. Bunların büyüğü $\\frac{9}{4}$'tür.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "power_cards_panel",
+          "description": "Koyu yeşil bir pano üzerinde yan yana, eşit boyutlu dört beyaz kart. Soldan sağa mavi, kırmızı, mor ve turuncu çerçeveli kartlarda sırasıyla (-3)^2, -2^4, (-2)^(-3) ve 4^(-1) yazar. Üsler küçük ve yukarıda, parantezler açıkça görünür biçimdedir.",
+          "params": {
+            "cards": [
+              "$(-3)^2$",
+              "$-2^4$",
+              "$(-2)^{-3}$",
+              "$4^{-1}$"
+            ],
+            "border_colors": [
+              "#2563EB",
+              "#DC2626",
+              "#7C3AED",
+              "#F97316"
+            ],
+            "layout": "1x4"
+          },
+          "labels": [
+            "$(-3)^2$",
+            "$-2^4$",
+            "$(-2)^{-3}$",
+            "$4^{-1}$"
+          ],
+          "anti_leak_note": "Kartların sayısal değerleri veya işaretleri gösterilmez; hiçbir kart çifti vurgulanmaz."
+        }
+      },
+      {
+        "id": "g8_q04",
+        "outcome_code": "M.8.1.2.3-5",
+        "topic": "Ondalık çözümleme ve bilimsel gösterim",
+        "question": "Bir laboratuvarda mikroskopla ölçülen üç polenin çapları metre cinsinden şöyledir: K poleni $4 \\cdot 10^{-5} + 2 \\cdot 10^{-6}$, L poleni $0{,}38 \\cdot 10^{-4}$, M poleni $45 \\cdot 10^{-7}$. Buna göre polenlerin çaplarının küçükten büyüğe doğru sıralanışı aşağıdakilerden hangisidir?",
+        "options": [
+          "$M < L < K$",
+          "$L < K < M$",
+          "$M < K < L$",
+          "$K < L < M$"
+        ],
+        "correct_index": 0,
+        "explanation": "Çaplar bilimsel gösterimle $K = 4{,}2 \\cdot 10^{-5}$, $L = 3{,}8 \\cdot 10^{-5}$ ve $M = 4{,}5 \\cdot 10^{-6}$ olur. $10$'un kuvveti en küçük olan $M$ en küçüktür. Kuvvetleri eşit olan $L$ ve $K$'de $3{,}8 < 4{,}2$ olduğundan sıralama $M < L < K$ biçimindedir.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "lab_measurement_cards",
+          "description": "Solda sade bir mikroskop çizimi, sağda alt alta üç ölçüm kartı. Kartlarda sırasıyla K, L ve M harfleri, aynı boyutta çizilmiş sarı, yeşil ve pembe polen simgeleri ve metre cinsinden çap ifadeleri bulunur.",
+          "params": {
+            "cards": [
+              {
+                "name": "K",
+                "value": "$4 \\cdot 10^{-5} + 2 \\cdot 10^{-6}$ m",
+                "color": "sarı"
+              },
+              {
+                "name": "L",
+                "value": "$0{,}38 \\cdot 10^{-4}$ m",
+                "color": "yeşil"
+              },
+              {
+                "name": "M",
+                "value": "$45 \\cdot 10^{-7}$ m",
+                "color": "pembe"
+              }
+            ],
+            "icon_size": "eşit"
+          },
+          "labels": [
+            "K",
+            "L",
+            "M",
+            "$4 \\cdot 10^{-5} + 2 \\cdot 10^{-6}$ m",
+            "$0{,}38 \\cdot 10^{-4}$ m",
+            "$45 \\cdot 10^{-7}$ m"
+          ],
+          "anti_leak_note": "Polen simgeleri aynı boyuttadır; ölçek çubuğu, bilimsel gösterim karşılıkları ve sıralama ipucu bulunmaz."
+        }
+      },
+      {
+        "id": "g8_q05",
+        "outcome_code": "M.8.1.3.1-3",
+        "topic": "Kareköklü sayıyı a√b biçiminde yazma ve tahmin etme",
+        "question": "Bir yüzünün alanı $180$ cm² olan kare biçimindeki metal levha, dik tutularak bir standın yuvasına yerleştirilecektir. Yuvanın uzunluğu santimetre cinsinden bir tam sayıdır ve levhanın kenar uzunluğundan kısa olamaz. Buna göre levhanın kenar uzunluğu ile yuvanın uzunluğunun en küçük değeri sırasıyla aşağıdakilerden hangisidir?",
+        "options": [
+          "$5\\sqrt{6}$ cm ve $13$ cm",
+          "$5\\sqrt{6}$ cm ve $14$ cm",
+          "$6\\sqrt{5}$ cm ve $13$ cm",
+          "$6\\sqrt{5}$ cm ve $14$ cm"
+        ],
+        "correct_index": 3,
+        "explanation": "Levhanın kenar uzunluğu $\\sqrt{180} = \\sqrt{36 \\cdot 5} = 6\\sqrt{5}$ cm'dir. $169 < 180 < 196$ olduğundan bu uzunluk $13$ ile $14$ arasındadır. Yuva levhadan kısa olamayacağı için uzunluğu en az $14$ cm olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "square_plate_and_stand",
+          "description": "Ahşap bir atölye masasında, üst yüzünde ince uzun bir yuva bulunan koyu gri stand. Standın üzerinde, yuvaya henüz girmemiş, dik duran parlak mavi kare metal levha vardır. Levhanın ön yüzünde alan etiketi bulunur. Kamera eğik açıdadır; levha ve yuva farklı derinliktedir.",
+          "params": {
+            "plate_area_cm2": 180,
+            "plate_color": "metalik mavi",
+            "plate_thickness_cm": 0.5,
+            "stand_color": "koyu gri",
+            "camera": "eğik perspektif"
+          },
+          "labels": [
+            "Alan = 180 cm²"
+          ],
+          "anti_leak_note": "Kenar ve yuva uzunlukları yazılmaz; cetvel, birim kareler veya levha ile yuvayı doğrudan karşılaştıran hizalama kullanılmaz."
+        }
+      },
+      {
+        "id": "g8_q06",
+        "outcome_code": "M.8.1.3.4",
+        "topic": "Kareköklü ifadelerde çarpma ve bölme",
+        "question": "Kenar uzunlukları $\\sqrt{48}$ dm ve $\\sqrt{54}$ dm olan dikdörtgen biçimindeki levha, kesikli çizgi boyunca kesilerek iki eş dikdörtgene ayrılıyor. Bu parçalardan birinin alanı, kısa kenarı $\\sqrt{6}$ dm olan dikdörtgen biçimindeki bir tabelanın alanına eşittir. Buna göre tabelanın uzun kenarı kaç desimetredir?",
+        "options": [
+          "$3\\sqrt{3}$",
+          "$6\\sqrt{3}$",
+          "$12\\sqrt{3}$",
+          "$18\\sqrt{2}$"
+        ],
+        "correct_index": 1,
+        "explanation": "Levhanın alanı $\\sqrt{48} \\cdot \\sqrt{54} = 4\\sqrt{3} \\cdot 3\\sqrt{6} = 36\\sqrt{2}$ dm²'dir. Eş parçalardan birinin alanı $18\\sqrt{2}$ dm² olur. Tabelanın uzun kenarı $\\frac{18\\sqrt{2}}{\\sqrt{6}} = \\frac{18}{\\sqrt{3}} = 6\\sqrt{3}$ dm bulunur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "rectangle_cut",
+          "description": "Solda açık mavi dikdörtgen levha: yatay kenarı √54 dm, dikey kenarı √48 dm. Yatay kenarların orta noktalarını birleştiren dikey kırmızı kesikli çizgi ve küçük bir makas simgesi vardır. Sağda, ayrı duran yatay sarı dikdörtgen tabela bulunur; kısa dikey kenarında √6 dm, uzun yatay kenarında soru işareti yazar.",
+          "params": {
+            "sheet": {
+              "width": "$\\sqrt{54}$",
+              "height": "$\\sqrt{48}$",
+              "unit": "dm"
+            },
+            "cut": "yatay kenarların orta noktalarından geçen dikey çizgi",
+            "sign": {
+              "short_side": "$\\sqrt{6}$",
+              "long_side": "?",
+              "unit": "dm"
+            }
+          },
+          "labels": [
+            "$\\sqrt{54}$ dm",
+            "$\\sqrt{48}$ dm",
+            "$\\sqrt{6}$ dm",
+            "?"
+          ],
+          "anti_leak_note": "Levhanın, parçaların ve tabelanın alanları yazılmaz; 'Şekiller ölçekli değildir.' notu eklenir."
+        }
+      },
+      {
+        "id": "g8_q07",
+        "outcome_code": "M.8.1.3.5, M.8.1.3.7",
+        "topic": "Kareköklü ifadelerde toplama ve ondalık ifadelerin karekökü",
+        "question": "Bir rafa sırasıyla sarı, mavi ve sarı renkli üç blok aynı doğrultuda diziliyor. Sarı blokların her birinin uzunluğu $\\sqrt{12}$ dm, mavi bloğun uzunluğu $\\sqrt{75}$ dm'dir. Art arda gelen iki blok arasında $\\sqrt{1{,}44}$ dm boşluk bırakılıyor. Buna göre ilk bloğun başından son bloğun sonuna kadar olan uzunluk kaç desimetredir?",
+        "options": [
+          "$7\\sqrt{3} + 1{,}2$",
+          "$7\\sqrt{3} + 2{,}4$",
+          "$9\\sqrt{3} + 1{,}2$",
+          "$9\\sqrt{3} + 2{,}4$"
+        ],
+        "correct_index": 3,
+        "explanation": "Blokların toplam uzunluğu $2\\sqrt{12} + \\sqrt{75} = 4\\sqrt{3} + 5\\sqrt{3} = 9\\sqrt{3}$ dm'dir. Üç blok arasında iki boşluk vardır ve boşlukların toplamı $2 \\cdot \\sqrt{1{,}44} = 2 \\cdot 1{,}2 = 2{,}4$ dm'dir. Toplam uzunluk $9\\sqrt{3} + 2{,}4$ dm olur.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "blocks_on_shelf",
+          "description": "Açık ahşap bir rafın üzerinde soldan sağa sarı, mavi ve sarı dikdörtgenler prizması biçiminde üç blok. Sarı bloklar eş, mavi blok daha uzundur. Bloklar arasında eşit iki boşluk vardır. Raf iki uçtan da blok dizisini aşar. Uzunluk etiketleri blokların ön yüzünde, boşluk etiketi ilk boşluğun üstündeki ince okta yer alır.",
+          "params": {
+            "sequence": [
+              "sarı",
+              "mavi",
+              "sarı"
+            ],
+            "lengths_dm": {
+              "sarı": "$\\sqrt{12}$",
+              "mavi": "$\\sqrt{75}$"
+            },
+            "gap_dm": "$\\sqrt{1{,}44}$",
+            "gap_count_drawn": 2,
+            "block_height_dm": 2,
+            "block_depth_dm": 2,
+            "scale_accurate": false
+          },
+          "labels": [
+            "$\\sqrt{12}$ dm",
+            "$\\sqrt{75}$ dm",
+            "$\\sqrt{12}$ dm",
+            "$\\sqrt{1{,}44}$ dm",
+            "Görsel ölçekli değildir."
+          ],
+          "anti_leak_note": "Blokların boyları ve boşluklar kasıtlı olarak ölçeksiz çizilir; toplam uzunluk oku veya sadeleştirilmiş kök değeri yazılmaz."
+        }
+      },
+      {
+        "id": "g8_q08",
+        "outcome_code": "M.8.4.1.1",
+        "topic": "Üç veri gruplu çizgi grafiğini yorumlama",
+        "question": "Görseldeki çizgi grafiği, bir okulun geri dönüşüm kulübünün eylül–aralık aylarında topladığı atıkları kg cinsinden göstermektedir (Kâğıt: $40, 55, 50, 70$; Plastik: $30, 35, 45, 40$; Cam: $20, 25, 35, 30$). Buna göre aşağıdakilerden hangisi doğrudur?",
+        "options": [
+          "Toplanan kâğıt miktarı her ay bir önceki aya göre artmıştır.",
+          "Üç atık türünün toplam miktarı en fazla kasım ayındadır.",
+          "Toplanan plastik ile cam miktarı arasındaki fark her ay aynıdır.",
+          "Aralık ayında toplanan kâğıt miktarı, aynı ay toplanan plastik ve camın toplamından fazladır."
+        ],
+        "correct_index": 2,
+        "explanation": "Plastik ve cam miktarları arasındaki fark dört ayda da $10$ kg'dır. Kâğıt miktarı kasımda $55$ kg'dan $50$ kg'a düşmüş, en yüksek toplam ise $140$ kg ile aralıkta olmuştur. Aralıkta kâğıt $70$ kg, plastik ve camın toplamı da $40 + 30 = 70$ kg olduğundan bu miktarlar eşittir.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "line_chart_three_series",
+          "description": "Başlığı 'Aylara Göre Toplanan Atık Miktarı' olan çizgi grafiği. Yatay eksende Eylül, Ekim, Kasım, Aralık; dikey eksende 0'dan 80'e kadar 10'ar artan değerler ve 5'lik ince ara kılavuz çizgileri vardır. Kâğıt mavi düz çizgi ve daire, plastik turuncu kesikli çizgi ve kare, cam yeşil noktalı çizgi ve üçgen işaretlerle gösterilir. Açıklama kutusu grafiğin üstündedir.",
+          "params": {
+            "x": [
+              "Eylül",
+              "Ekim",
+              "Kasım",
+              "Aralık"
+            ],
+            "series": [
+              {
+                "name": "Kâğıt",
+                "values": [
+                  40,
+                  55,
+                  50,
+                  70
+                ],
+                "color": "#2563EB"
+              },
+              {
+                "name": "Plastik",
+                "values": [
+                  30,
+                  35,
+                  45,
+                  40
+                ],
+                "color": "#F97316"
+              },
+              {
+                "name": "Cam",
+                "values": [
+                  20,
+                  25,
+                  35,
+                  30
+                ],
+                "color": "#16A34A"
+              }
+            ],
+            "y_axis": {
+              "min": 0,
+              "max": 80,
+              "major_step": 10,
+              "minor_step": 5
+            }
+          },
+          "labels": [
+            "Aylar",
+            "Miktar (kg)",
+            "Kâğıt",
+            "Plastik",
+            "Cam",
+            "Eylül",
+            "Ekim",
+            "Kasım",
+            "Aralık"
+          ],
+          "anti_leak_note": "Aylık toplamlar, seriler arası farklar ve değişim okları yazılmaz; değerler eksen ve kılavuz çizgilerinden okunur."
+        }
+      },
+      {
+        "id": "g8_q09",
+        "outcome_code": "M.8.4.1.2",
+        "topic": "Sütun grafiği ile daire grafiği arasında dönüşüm",
+        "question": "Bir okulda her öğrenci satranç, robotik, resim ve müzik kulüplerinden yalnızca birine katılmıştır. Sütun grafiğinde satranç kulübünde $30$, robotik kulübünde $45$ ve resim kulübünde $25$ öğrenci olduğu görülmekte, müzik kulübünün sütunu ise silinmiş durumdadır. Aynı verilerin daire grafiğinde satranç kulübünün merkez açısı $90^\\circ$ olduğuna göre müzik kulübünün merkez açısı kaç derecedir?",
+        "options": [
+          "$20^\\circ$",
+          "$60^\\circ$",
+          "$75^\\circ$",
+          "$135^\\circ$"
+        ],
+        "correct_index": 1,
+        "explanation": "$90^\\circ$ dairenin $\\frac{1}{4}$'ü olduğundan toplam öğrenci sayısı $30 \\cdot 4 = 120$'dir. Müzik kulübünde $120 - (30 + 45 + 25) = 20$ öğrenci vardır. Her öğrenciye $360^\\circ : 120 = 3^\\circ$ düştüğünden merkez açı $20 \\cdot 3^\\circ = 60^\\circ$ olur.",
+        "visual_kind": "svg_2d",
+        "visual_spec": {
+          "scene_type": "bar_and_partial_pie",
+          "description": "Solda 'Kulüplere Katılan Öğrenci Sayısı' başlıklı sütun grafiği: satranç 30 (mavi), robotik 45 (turuncu), resim 25 (yeşil). Müzik adının üzerinde sütun yerine soru işareti vardır. Sağda daire grafiği: yalnızca satranç dilimi mavi renkte ve 90° merkez açıyla çizilir; kalan 270°'lik bölge bölünmemiş açık gridir.",
+          "params": {
+            "bars": [
+              {
+                "name": "Satranç",
+                "value": 30
+              },
+              {
+                "name": "Robotik",
+                "value": 45
+              },
+              {
+                "name": "Resim",
+                "value": 25
+              },
+              {
+                "name": "Müzik",
+                "value": null
+              }
+            ],
+            "y_axis": {
+              "min": 0,
+              "max": 50,
+              "step": 5
+            },
+            "pie": [
+              {
+                "name": "Satranç",
+                "angle_deg": 90,
+                "color": "#2563EB"
+              },
+              {
+                "name": "Diğer kulüpler",
+                "angle_deg": 270,
+                "color": "#E5E7EB"
+              }
+            ]
+          },
+          "labels": [
+            "Satranç",
+            "Robotik",
+            "Resim",
+            "Müzik",
+            "?",
+            "30",
+            "45",
+            "25",
+            "90°",
+            "Öğrenci sayısı",
+            "Kulüpler",
+            "Diğer kulüpler"
+          ],
+          "anti_leak_note": "Müzik diliminin sınırı, robotik ve resim açıları, toplam öğrenci sayısı ve müzik sütununun yüksekliği gösterilmez."
+        }
+      },
+      {
+        "id": "g8_q10",
+        "outcome_code": "M.8.5.1.5",
+        "topic": "Basit bir olayın olma olasılığı",
+        "question": "İçi görünmeyen bir kutuda, renkleri dışında özdeş $24$ küp vardır. Küplerin $10$'u turuncu, $5$'i mor, diğerleri beyazdır. Kutudan $4$ turuncu küp çıkarılıp kenara ayrılıyor. Son durumda kutudan rastgele çekilen bir küpün beyaz olma olasılığı kaçtır?",
+        "options": [
+          "$\\frac{3}{8}$",
+          "$\\frac{3}{10}$",
+          "$\\frac{9}{20}$",
+          "$\\frac{9}{11}$"
+        ],
+        "correct_index": 2,
+        "explanation": "Kutudaki beyaz küp sayısı $24 - (10 + 5) = 9$'dur. $4$ turuncu küp çıkarılınca kutuda $24 - 4 = 20$ küp kalır, beyaz küp sayısı değişmez. İstenen olasılık $\\frac{9}{20}$'dir.",
+        "visual_kind": "blender_3d",
+        "visual_spec": {
+          "scene_type": "opaque_box_with_removed_cubes",
+          "description": "Açık gri masa üzerinde, üst kapağında elin girebileceği yuvarlak bir delik bulunan opak lacivert kutu. Kutunun sağında, masada yan yana duran ve tamamı açıkça sayılabilen 4 eş turuncu küp vardır. Kutunun içi karanlıktır ve hiçbir küp görünmez.",
+          "params": {
+            "box": {
+              "color": "lacivert",
+              "opaque": true,
+              "opening": "üstte yuvarlak delik"
+            },
+            "visible_cubes": [
+              {
+                "color": "turuncu",
+                "count": 4
+              }
+            ],
+            "cube_edge_cm": 3,
+            "camera": "kutunun içini göstermeyen hafif yukarıdan açı"
+          },
+          "labels": [],
+          "anti_leak_note": "Yalnızca çıkarılan 4 turuncu küp görünür. Kutuda kalan küpler, beyaz küp sayısı, kalan toplam ve olasılık değeri gösterilmez."
+        }
+      }
+    ]
+  }
+}
