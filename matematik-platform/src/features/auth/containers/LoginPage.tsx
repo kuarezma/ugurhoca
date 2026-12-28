@@ -11,7 +11,6 @@ import {
   syncCurrentUserSnapshotCookie,
   writeAccessTokenCookie,
 } from '@/lib/auth-client';
-import { normalizeFullNameForMatch } from '@/lib/student-identity';
 import { safeRedirectPath } from '@/lib/safe-redirect-path';
 import { loginSchema } from '@/lib/validation/auth';
 import { toUserMessage } from '@/lib/auth-user-message';
@@ -95,62 +94,47 @@ export default function LoginPage() {
     }
 
     const displayName = parsed.data.fullName.trim();
-    const nameNormalized = normalizeFullNameForMatch(displayName);
 
     setLoading(true);
     try {
-      const lookupRes = await fetch('/api/auth/lookup', {
+      const loginRes = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'login',
-          nameNormalized,
-          displayName,
+          fullName: displayName,
+          password: parsed.data.password,
         }),
       });
-      const lookupJson = (await lookupRes.json().catch(() => ({}))) as {
-        data?: { matches?: Array<{ email: string }> };
+      const loginJson = (await loginRes.json().catch(() => ({}))) as {
+        data?: {
+          session?: { access_token?: string; refresh_token?: string };
+        };
         error?: { message?: string } | string;
       };
-      if (!lookupRes.ok) {
+      if (!loginRes.ok) {
         const errMsg =
-          typeof lookupJson.error === 'string'
-            ? lookupJson.error
-            : lookupJson.error?.message;
-        setError(
-          errMsg ||
-            'Hesap doğrulanırken bir hata oluştu. Lütfen tekrar deneyin.',
-        );
+          typeof loginJson.error === 'string'
+            ? loginJson.error
+            : loginJson.error?.message;
+        setError(errMsg || 'Ad soyad veya şifre hatalı.');
         return;
       }
 
-      const profileMatches = lookupJson.data?.matches ?? [];
-
-      if (!profileMatches || profileMatches.length === 0) {
-        setError('Bu ad soyad ile kayıtlı hesap bulunamadı.');
+      const accessToken = loginJson.data?.session?.access_token;
+      const refreshToken = loginJson.data?.session?.refresh_token;
+      if (!accessToken || !refreshToken) {
+        setError(SESSION_START_ERROR);
         return;
       }
 
-      if (profileMatches.length > 1) {
-        setError(
-          'Bu ad soyad birden fazla hesapta görünüyor. Lütfen yönetici ile iletişime geçin.',
-        );
-        return;
-      }
-
-      const { data: signInData, error: signInError } =
-        await supabase.auth.signInWithPassword({
-          email: profileMatches[0].email,
-          password: parsed.data.password,
-        });
-
-      if (signInError) throw signInError;
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+      if (sessionError) throw sessionError;
 
       clearUserProfileCache();
-      if (
-        signInData?.session?.access_token &&
-        !(await writeAccessTokenCookie(signInData.session.access_token))
-      ) {
+      if (!(await writeAccessTokenCookie(accessToken))) {
         setError(SESSION_START_ERROR);
         return;
       }

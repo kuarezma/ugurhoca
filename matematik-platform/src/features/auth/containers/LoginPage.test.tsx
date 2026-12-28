@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   push: vi.fn(),
   getSession: vi.fn(),
   fetch: vi.fn(),
-  signIn: vi.fn(),
+  setSession: vi.fn(),
   writeToken: vi.fn(),
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mocks.push }) }));
@@ -15,7 +15,7 @@ vi.mock('@/lib/auth-client', () => ({
   syncCurrentUserSnapshotCookie: vi.fn(),
 }));
 vi.mock('@/lib/supabase/client', () => ({
-  supabase: { auth: { signInWithPassword: mocks.signIn } },
+  supabase: { auth: { setSession: mocks.setSession } },
 }));
 import LoginPage from './LoginPage';
 describe('login redirect and errors', () => {
@@ -24,6 +24,7 @@ describe('login redirect and errors', () => {
     vi.stubGlobal('fetch', mocks.fetch);
     mocks.getSession.mockResolvedValue(null);
     mocks.writeToken.mockResolvedValue(true);
+    mocks.setSession.mockResolvedValue({ data: { session: {} }, error: null });
     window.history.replaceState({}, '', '/giris');
   });
   it.each([
@@ -51,7 +52,7 @@ describe('login redirect and errors', () => {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
     }
   });
-  it('preserves a safe local target after password login', async () => {
+  it('preserves a safe local target after server-side password login', async () => {
     window.history.replaceState(
       {},
       '',
@@ -61,12 +62,11 @@ describe('login redirect and errors', () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          data: { matches: [{ email: 'ada@ugurhoca.local' }] },
+          ok: true,
+          data: {
+            session: { access_token: 'token', refresh_token: 'refresh' },
+          },
         }),
-    });
-    mocks.signIn.mockResolvedValue({
-      data: { session: { access_token: 'token' } },
-      error: null,
     });
     render(<LoginPage />);
     fireEvent.change(screen.getByLabelText('Ad ve soyad'), {
@@ -79,16 +79,18 @@ describe('login redirect and errors', () => {
     await waitFor(() =>
       expect(mocks.push).toHaveBeenCalledWith('/icerikler?grade=8'),
     );
+    expect(mocks.setSession).toHaveBeenCalledWith({
+      access_token: 'token',
+      refresh_token: 'refresh',
+    });
   });
-  it('hesap adına eklenen sınıf koduyla giriş yapar', async () => {
-    const email = 'ada_ogrenci_8a@ugurhoca.local';
+  it('hesap adına eklenen sınıf koduyla sunucu üzerinden giriş yapar', async () => {
     mocks.fetch.mockResolvedValue({
       ok: true,
-      json: async () => ({ data: { matches: [{ email }] } }),
-    });
-    mocks.signIn.mockResolvedValue({
-      data: { session: { access_token: 'token' } },
-      error: null,
+      json: async () => ({
+        ok: true,
+        data: { session: { access_token: 'token', refresh_token: 'refresh' } },
+      }),
     });
 
     render(<LoginPage />);
@@ -102,19 +104,15 @@ describe('login redirect and errors', () => {
 
     await waitFor(() => expect(mocks.push).toHaveBeenCalledWith('/profil'));
     expect(mocks.fetch).toHaveBeenCalledWith(
-      '/api/auth/lookup',
+      '/api/auth/login',
       expect.objectContaining({
+        method: 'POST',
         body: JSON.stringify({
-          action: 'login',
-          nameNormalized: 'ada öğrenci 8-a',
-          displayName: 'Ada Öğrenci 8-A',
+          fullName: 'Ada Öğrenci 8-A',
+          password: 'test-password',
         }),
       }),
     );
-    expect(mocks.signIn).toHaveBeenCalledWith({
-      email,
-      password: 'test-password',
-    });
   });
   it('waits for the HttpOnly session cookie before redirecting after login', async () => {
     let finishSync: (ok: boolean) => void = () => undefined;
@@ -127,12 +125,11 @@ describe('login redirect and errors', () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          data: { matches: [{ email: 'ada@ugurhoca.local' }] },
+          ok: true,
+          data: {
+            session: { access_token: 'token', refresh_token: 'refresh' },
+          },
         }),
-    });
-    mocks.signIn.mockResolvedValue({
-      data: { session: { access_token: 'token' } },
-      error: null,
     });
     render(<LoginPage />);
     fireEvent.change(screen.getByLabelText('Ad ve soyad'), {
@@ -153,12 +150,11 @@ describe('login redirect and errors', () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          data: { matches: [{ email: 'ada@ugurhoca.local' }] },
+          ok: true,
+          data: {
+            session: { access_token: 'token', refresh_token: 'refresh' },
+          },
         }),
-    });
-    mocks.signIn.mockResolvedValue({
-      data: { session: { access_token: 'token' } },
-      error: null,
     });
     render(<LoginPage />);
     fireEvent.change(screen.getByLabelText('Ad ve soyad'), {
@@ -182,12 +178,12 @@ describe('login redirect and errors', () => {
     );
     expect(mocks.push).not.toHaveBeenCalled();
   });
-  it('hides unknown Supabase errors in Turkish', async () => {
+  it('hides unknown errors in Turkish', async () => {
     mocks.fetch.mockResolvedValue({
       ok: false,
       json: () =>
         Promise.resolve({
-          error: { message: 'İşlem tamamlanamadı. Lütfen tekrar deneyin.' },
+          error: { message: 'Ad soyad veya şifre hatalı.' },
         }),
     });
     render(<LoginPage />);
@@ -199,7 +195,7 @@ describe('login redirect and errors', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Giriş yap' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'İşlem tamamlanamadı. Lütfen tekrar deneyin.',
+      'Ad soyad veya şifre hatalı.',
     );
   });
 });

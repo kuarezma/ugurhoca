@@ -16,60 +16,70 @@ vi.mock('@/lib/supabase/server', () => ({
 
 import { POST } from './route';
 
+const makeRequest = (body: unknown, origin = 'http://localhost') =>
+  new Request('http://localhost/api/auth/lookup', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      origin,
+      'sec-fetch-site': 'same-origin',
+    },
+    body: JSON.stringify(body),
+  });
+
 describe('POST /api/auth/lookup', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.enforceRateLimit.mockResolvedValue(null);
   });
 
-  it('returns login matches via service_role RPC', async () => {
-    mocks.rpc.mockResolvedValue({
-      data: [{ email: 'ada@ugurhoca.local' }],
-      error: null,
-    });
-    const req = new Request('http://localhost/api/auth/lookup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+  it('rejects legacy login email lookup action with 400', async () => {
+    const res = await POST(
+      makeRequest({
         action: 'login',
         nameNormalized: 'ada ogrenci',
         displayName: 'Ada Öğrenci',
       }),
-    });
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({
-      data: { matches: [{ email: 'ada@ugurhoca.local' }] },
-    });
-    expect(mocks.rpc).toHaveBeenCalledWith('find_login_email', {
-      p_name_normalized: 'ada ogrenci',
-      p_display_name: 'Ada Öğrenci',
-    });
+    );
+    expect(res.status).toBe(400);
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
-  it('returns register existence via service_role RPC', async () => {
+  it('rejects cross-origin requests with 403', async () => {
+    const res = await POST(
+      makeRequest(
+        {
+          action: 'register',
+          email: 'ada@ugurhoca.local',
+          nameNormalized: 'ada ogrenci',
+        },
+        'https://evil.example',
+      ),
+    );
+    expect(res.status).toBe(403);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it('returns register existence via service_role RPC with failClosed rate limit', async () => {
     mocks.rpc.mockResolvedValue({ data: 'name', error: null });
-    const req = new Request('http://localhost/api/auth/lookup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+    const res = await POST(
+      makeRequest({
         action: 'register',
         email: 'ada@ugurhoca.local',
         nameNormalized: 'ada ogrenci',
       }),
-    });
-    const res = await POST(req);
+    );
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ data: { existsReason: 'name' } });
+    expect(mocks.enforceRateLimit).toHaveBeenCalledWith(
+      'auth-lookup',
+      '127.0.0.1',
+      expect.objectContaining({ failClosed: true }),
+    );
   });
 
   it('rejects invalid payload with 400', async () => {
-    const req = new Request('http://localhost/api/auth/lookup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'unknown' }),
-    });
-    const res = await POST(req);
+    const res = await POST(makeRequest({ action: 'unknown' }));
     expect(res.status).toBe(400);
   });
 });

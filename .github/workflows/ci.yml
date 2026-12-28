@@ -146,7 +146,6 @@ jobs:
       PLAYWRIGHT_TEST_BASE_URL: http://localhost:3000
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.E2E_SUPABASE_ANON_KEY || secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
       E2E_STUDENT_A_NAME: ${{ secrets.E2E_STUDENT_A_NAME }}
       E2E_STUDENT_A_PASSWORD: ${{ secrets.E2E_STUDENT_A_PASSWORD }}
       E2E_STUDENT_B_NAME: ${{ secrets.E2E_STUDENT_B_NAME }}
@@ -165,12 +164,16 @@ jobs:
           cache-dependency-path: matematik-platform/package-lock.json
       - run: npm ci
       - name: Kimlik doğrulamalı E2E hazırlığını kontrol et
+        env:
+          HAS_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY != '' }}
         run: |
-          if [[ -z "$E2E_STUDENT_A_NAME" || -z "$E2E_STUDENT_A_PASSWORD" || -z "$E2E_STUDENT_B_NAME" || -z "$E2E_STUDENT_B_PASSWORD" || -z "$E2E_ADMIN_NAME" || -z "$E2E_ADMIN_PASSWORD" || -z "$SUPABASE_SERVICE_ROLE_KEY" ]]; then
+          if [[ -z "$E2E_STUDENT_A_NAME" || -z "$E2E_STUDENT_A_PASSWORD" || -z "$E2E_STUDENT_B_NAME" || -z "$E2E_STUDENT_B_PASSWORD" || -z "$E2E_ADMIN_NAME" || -z "$E2E_ADMIN_PASSWORD" || "$HAS_SERVICE_ROLE_KEY" != "true" ]]; then
             echo "::notice::Gerçek oturumlu E2E atlanacak: ayrı test hesapları tanımlı değil."
           fi
       - run: npm run build
       - name: Üretim sunucusu ve E2E kapısı
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           node node_modules/next/dist/bin/next start > next-start.log 2>&1 &
           server_pid=$!
@@ -199,10 +202,8 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
-          path: |
-            matematik-platform/playwright-report/
-            matematik-platform/test-results/
-            matematik-platform/next-start.log
+          name: playwright-next-log
+          # HTML raporu ve test-results public repoda giriş şifresi (Fill "{value}") içerebilir; yalnız sunucu logu yüklenir.
+          path: matematik-platform/next-start.log
           retention-days: 7
           if-no-files-found: warn
