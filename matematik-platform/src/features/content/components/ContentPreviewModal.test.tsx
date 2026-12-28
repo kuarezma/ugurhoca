@@ -128,7 +128,8 @@ describe('ContentPreviewModal', () => {
         onToggleCompleted={vi.fn()}
         previewDoc={{
           ...mockDoc,
-          file_url: 'https://eqyaltiyuxfnvbpkyhuz.supabase.co/storage/v1/object/public/documents/test.pdf',
+          file_url:
+            'https://eqyaltiyuxfnvbpkyhuz.supabase.co/storage/v1/object/public/documents/test.pdf',
         }}
         showAnswerKey={false}
       />,
@@ -157,5 +158,59 @@ describe('ContentPreviewModal', () => {
     expect(
       screen.getByRole('link', { name: /Yeni Sekmede Görüntüle/i }),
     ).toHaveAttribute('href', 'https://dersmatematik.net/harici-yazili.pdf');
+  });
+
+  it('plays a self-hosted video without autoplay and hides file-only actions', () => {
+    renderModal(
+      <ContentPreviewModal
+        isCompleted={false}
+        onClose={vi.fn()}
+        onDownload={vi.fn()}
+        onToggleAnswerKey={vi.fn()}
+        onToggleCompleted={vi.fn()}
+        previewDoc={{
+          ...mockDoc,
+          title: 'Benek Soruyor',
+          type: 'ders-videolari',
+          file_url: null,
+          video_url: 'https://www.ugurhoca.com/videolar/benek-kesir-turta.mp4',
+        }}
+        showAnswerKey={false}
+      />,
+    );
+
+    const video = screen.getByLabelText('Benek Soruyor', { selector: 'video' });
+    expect(video).toHaveAttribute('src', '/videolar/benek-kesir-turta.mp4');
+    expect(video).toHaveAttribute('poster', '/videolar/benek-kesir-turta.webp');
+    expect(video).toHaveAttribute('controls');
+    expect(video).not.toHaveAttribute('autoplay');
+    expect(document.querySelector('iframe')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'İndir' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Yazdır' })).toBeNull();
+  });
+
+  it('keeps YouTube lessons in the YouTube player', () => {
+    renderModal(
+      <ContentPreviewModal
+        isCompleted={false}
+        onClose={vi.fn()}
+        onDownload={vi.fn()}
+        onToggleAnswerKey={vi.fn()}
+        onToggleCompleted={vi.fn()}
+        previewDoc={{
+          ...mockDoc,
+          type: 'ders-videolari',
+          file_url: null,
+          video_url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        }}
+        showAnswerKey={false}
+      />,
+    );
+
+    expect(screen.getByTitle(mockDoc.title)).toHaveAttribute(
+      'src',
+      'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    );
+    expect(document.querySelector('video')).toBeNull();
   });
 });

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   formatContentDate,
+  getSelfHostedVideo,
   matchesContentSearchText,
   normalizeContentSearchText,
 } from './utils';
@@ -51,4 +52,45 @@ describe('formatContentDate', () => {
       expect(formatContentDate(value)).toBe('-');
     },
   );
+});
+
+describe('getSelfHostedVideo', () => {
+  it('kendi alan adımızdaki videoyu yola indirger ve kapağını bulur', () => {
+    const expected = {
+      poster: '/videolar/benek-kesir-turta.webp',
+      src: '/videolar/benek-kesir-turta.mp4',
+    };
+    expect(getSelfHostedVideo('/videolar/benek-kesir-turta.mp4')).toEqual(
+      expected,
+    );
+    expect(
+      getSelfHostedVideo(
+        ' https://www.ugurhoca.com/videolar/benek-kesir-turta.mp4 ',
+      ),
+    ).toEqual(expected);
+  });
+
+  it('Supabase deposundaki videoyu kapaksız kabul eder', () => {
+    expect(
+      getSelfHostedVideo('https://abc.supabase.co/storage/v1/ders.webm?t=1'),
+    ).toEqual({
+      poster: null,
+      src: 'https://abc.supabase.co/storage/v1/ders.webm?t=1',
+    });
+  });
+
+  it.each([
+    null,
+    undefined,
+    '',
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    'https://example.com/ders.mp4',
+    '//example.com/ders.mp4',
+    'http://www.ugurhoca.com/ders.mp4',
+    'https://ugurhoca.com.example.com/ders.mp4',
+    'javascript:alert(1)//.mp4',
+    '/documents/foy.pdf',
+  ])('%s için oynatıcı açmaz', (url) => {
+    expect(getSelfHostedVideo(url)).toBeNull();
+  });
 });

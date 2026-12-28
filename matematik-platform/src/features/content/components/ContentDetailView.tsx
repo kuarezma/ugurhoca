@@ -1,6 +1,7 @@
 import { SafeLink as Link } from '@/components/SafeLink';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { EmbedPreviewFrame } from '@/components/EmbedPreviewFrame';
+import { SelfHostedVideo } from '@/components/SelfHostedVideo';
 import { SitePageNavigation } from '@/components/SitePageNavigation';
 import { ContentScratchpadButton } from './ContentScratchpadButton';
 import {
@@ -14,6 +15,7 @@ import {
   FileText,
   Heart,
   Layers,
+  Play,
   Sparkles,
 } from 'lucide-react';
 import { buildDocumentSlug } from '@/lib/document-slug';
@@ -26,6 +28,7 @@ import {
 import {
   getContentPrimaryGradeLabel,
   getDriveId,
+  getSelfHostedVideo,
   getYouTubeId,
   isEmbeddablePdfUrl,
 } from '@/features/content/utils';
@@ -57,6 +60,10 @@ export function ContentDetailView({
   const canonicalUrl = `${SITE_URL}/icerikler/${buildDocumentSlug(doc)}`;
   const driveId = doc.file_url ? getDriveId(doc.file_url) : null;
   const youtubeId = doc.video_url ? getYouTubeId(doc.video_url) : null;
+  const selfHostedVideo =
+    doc.type === 'ders-videolari' || !doc.file_url
+      ? getSelfHostedVideo(doc.video_url)
+      : null;
   const isPdf = isEmbeddablePdfUrl(doc.file_url);
   const hasSeparateSolution = doc.type === 'yaprak-test' && !!doc.solution_url;
   const documentLinkLabel = hasSeparateSolution
@@ -82,6 +89,60 @@ export function ContentDetailView({
     datePublished: doc.created_at,
     url: canonicalUrl,
   };
+
+  const introduction = (
+    <>
+      <ContentScratchpadButton
+        documentContext={{
+          documentId: doc.id,
+          title: doc.title,
+          fileUrl: doc.file_url,
+          driveId,
+          type: doc.type,
+          answerKeyText: doc.answer_key_text,
+        }}
+      />
+      {/* Mobil Hızlı İşlemler Çubuğu */}
+      {(doc.file_url || doc.solution_url) && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          {doc.file_url && (
+            <a
+              href={doc.file_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-brand px-4 py-3 text-xs sm:text-sm font-bold text-on-brand transition-all hover:opacity-95 shadow-md shadow-accent/10 hover:-translate-y-0.5 active:translate-y-0.5"
+            >
+              <DocumentLinkIcon className="h-4 w-4" aria-hidden="true" />
+              {documentLinkLabel}
+            </a>
+          )}
+          {doc.solution_url && (
+            <a
+              href={doc.solution_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/50 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200 transition-all hover:bg-emerald-500/20"
+            >
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              Çözüm PDF&apos;ini Aç
+            </a>
+          )}
+        </div>
+      )}
+
+      {cleanDescription && (
+        <div className="rounded-3xl border border-subtle bg-surface-1 p-6 shadow-sm">
+          <h2 className="font-display text-base font-bold text-primary mb-2 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-accent" />
+            İçerik Hakkında
+          </h2>
+          <p className="text-secondary text-sm leading-relaxed whitespace-pre-line font-medium">
+            {cleanDescription}
+          </p>
+        </div>
+      )}
+    </>
+  );
 
   return (
     <div className="min-h-screen bg-canvas text-primary pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-24">
@@ -206,10 +267,12 @@ export function ContentDetailView({
                 <Eye className="h-3.5 w-3.5 text-accent" />
                 {doc.views || 0} görüntülenme
               </span>
-              <span className="flex items-center gap-1">
-                <Download className="h-3.5 w-3.5 text-accent" />
-                {doc.downloads || 0} indirme
-              </span>
+              {!selfHostedVideo && (
+                <span className="flex items-center gap-1">
+                  <Download className="h-3.5 w-3.5 text-accent" />
+                  {doc.downloads || 0} indirme
+                </span>
+              )}
               <span className="flex items-center gap-1">
                 <Heart className="h-3.5 w-3.5 text-rose-500" />
                 {doc.likes || 0}
@@ -222,61 +285,16 @@ export function ContentDetailView({
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
-            <ContentScratchpadButton
-              documentContext={{
-                documentId: doc.id,
-                title: doc.title,
-                fileUrl: doc.file_url,
-                driveId,
-                type: doc.type,
-                answerKeyText: doc.answer_key_text,
-              }}
-            />
-            {/* Mobil Hızlı İşlemler Çubuğu */}
-            {(doc.file_url || doc.solution_url) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
-                {doc.file_url && (
-                  <a
-                    href={doc.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-brand px-4 py-3 text-xs sm:text-sm font-bold text-on-brand transition-all hover:opacity-95 shadow-md shadow-accent/10 hover:-translate-y-0.5 active:translate-y-0.5"
-                  >
-                    <DocumentLinkIcon className="h-4 w-4" aria-hidden="true" />
-                    {documentLinkLabel}
-                  </a>
-                )}
-                {doc.solution_url && (
-                  <a
-                    href={doc.solution_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/50 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200 transition-all hover:bg-emerald-500/20"
-                  >
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                    Çözüm PDF&apos;ini Aç
-                  </a>
-                )}
-              </div>
-            )}
-
-            {cleanDescription && (
-              <div className="rounded-3xl border border-subtle bg-surface-1 p-6 shadow-sm">
-                <h2 className="font-display text-base font-bold text-primary mb-2 flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-accent" />
-                  İçerik Hakkında
-                </h2>
-                <p className="text-secondary text-sm leading-relaxed whitespace-pre-line font-medium">
-                  {cleanDescription}
-                </p>
-              </div>
-            )}
-
+            {!selfHostedVideo && introduction}
             <div className="rounded-3xl border border-subtle bg-surface-1 overflow-hidden shadow-sm">
               <div className="flex items-center justify-between border-b border-subtle px-5 py-3.5 bg-surface-2/40">
                 <span className="text-xs font-bold text-secondary flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-accent-fg" />
-                  Doküman Önizlemesi
+                  {selfHostedVideo ? (
+                    <Play className="h-4 w-4 text-accent-fg" />
+                  ) : (
+                    <FileText className="h-4 w-4 text-accent-fg" />
+                  )}
+                  {selfHostedVideo ? 'Video' : 'Doküman Önizlemesi'}
                 </span>
                 <Link
                   href={`/icerikler?id=${doc.id}`}
@@ -287,52 +305,71 @@ export function ContentDetailView({
                 </Link>
               </div>
 
-              <div className="min-h-[420px] sm:min-h-[540px] bg-surface-2/30 flex items-center justify-center">
-                {doc.type === 'ders-videolari' && youtubeId ? (
-                  <EmbedPreviewFrame
-                    src={`https://www.youtube.com/embed/${youtubeId}`}
-                    title={doc.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
-                    className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
-                  />
-                ) : isPdf ? (
-                  <EmbedPreviewFrame
-                    src={doc.file_url!}
-                    title={doc.title}
-                    wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
-                    className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
-                  />
-                ) : driveId ? (
-                  <EmbedPreviewFrame
-                    src={`https://drive.google.com/file/d/${driveId}/preview`}
-                    title={doc.title}
-                    allow="autoplay"
-                    wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
-                    className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
-                  />
-                ) : (
-                  <div className="p-8 text-center">
-                    <FileText className="mx-auto h-16 w-16 text-tertiary mb-3" />
-                    <p className="text-sm font-semibold text-secondary mb-4">
-                      Bu içerik doğrudan tarayıcıda önizlenemiyor.
-                    </p>
-                    {doc.file_url && (
-                      <a
-                        href={doc.file_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-2xl bg-accent-brand px-5 py-2.5 text-xs font-bold text-on-brand transition-transform hover:-translate-y-0.5"
-                      >
-                        <Download className="h-4 w-4" />
-                        Dosyayı İndir
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
+              {selfHostedVideo ? (
+                <SelfHostedVideo
+                  src={selfHostedVideo.src}
+                  poster={selfHostedVideo.poster}
+                  title={doc.title}
+                />
+              ) : (
+                <div className="min-h-[420px] sm:min-h-[540px] bg-surface-2/30 flex items-center justify-center">
+                  {doc.type === 'ders-videolari' && youtubeId ? (
+                    <EmbedPreviewFrame
+                      src={`https://www.youtube.com/embed/${youtubeId}`}
+                      title={doc.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
+                      className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
+                    />
+                  ) : isPdf ? (
+                    <EmbedPreviewFrame
+                      src={doc.file_url!}
+                      title={doc.title}
+                      wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
+                      className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
+                    />
+                  ) : driveId ? (
+                    <EmbedPreviewFrame
+                      src={`https://drive.google.com/file/d/${driveId}/preview`}
+                      title={doc.title}
+                      allow="autoplay"
+                      wrapperClassName="relative h-full min-h-[420px] w-full overflow-hidden bg-surface-2 sm:min-h-[540px]"
+                      className="h-full min-h-[420px] w-full border-0 sm:min-h-[540px]"
+                    />
+                  ) : (
+                    <div className="p-8 text-center">
+                      <FileText className="mx-auto h-16 w-16 text-tertiary mb-3" />
+                      <p className="text-sm font-semibold text-secondary mb-4">
+                        Bu içerik doğrudan tarayıcıda önizlenemiyor.
+                      </p>
+                      {doc.file_url && (
+                        <a
+                          href={doc.file_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-2xl bg-accent-brand px-5 py-2.5 text-xs font-bold text-on-brand transition-transform hover:-translate-y-0.5"
+                        >
+                          <Download className="h-4 w-4" />
+                          Dosyayı İndir
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+              {selfHostedVideo && doc.answer_key_text && (
+                <details className="border-t border-subtle px-5 py-3.5 text-sm">
+                  <summary className="cursor-pointer font-bold text-accent-fg">
+                    Çözümü yazılı oku
+                  </summary>
+                  <p className="mt-2 whitespace-pre-line leading-relaxed text-secondary">
+                    {doc.answer_key_text}
+                  </p>
+                </details>
+              )}
             </div>
+            {selfHostedVideo && introduction}
           </div>
 
           <div className="space-y-6">

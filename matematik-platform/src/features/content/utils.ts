@@ -58,6 +58,38 @@ export const getDriveId = (url: string) => {
   return null;
 };
 
+export type SelfHostedVideoSource = { poster: string | null; src: string };
+
+/**
+ * Sitenin kendi oynatıcısında açılacak MP4/WebM bağlantısını çözer. Kendi alan
+ * adımız yola indirgenir ki önizleme ve yerel ortam da kendi dosyasını oynatsın.
+ * Kapak görseli, `public/` altında videoyla aynı adı taşıyan `.webp` dosyasıdır.
+ */
+export const getSelfHostedVideo = (
+  url?: string | null,
+): SelfHostedVideoSource | null => {
+  if (typeof url !== 'string' || !url.trim()) return null;
+
+  try {
+    const parsed = new URL(url.trim(), 'https://www.ugurhoca.com');
+    if (parsed.protocol !== 'https:') return null;
+    if (!/\.(mp4|webm)$/i.test(parsed.pathname)) return null;
+
+    const host = parsed.hostname;
+    if (host === 'ugurhoca.com' || host === 'www.ugurhoca.com') {
+      return {
+        poster: parsed.pathname.replace(/\.(mp4|webm)$/i, '.webp'),
+        src: parsed.pathname,
+      };
+    }
+    return host.endsWith('.supabase.co')
+      ? { poster: null, src: parsed.href }
+      : null;
+  } catch {
+    return null;
+  }
+};
+
 /**
  * Yalnızca CSP `frame-src` tarafından izin verilen güvenilir kaynaklardaki
  * (yerel `/...`, `ugurhoca.com`, `*.supabase.co`) PDF'ler `<iframe>` içinde
