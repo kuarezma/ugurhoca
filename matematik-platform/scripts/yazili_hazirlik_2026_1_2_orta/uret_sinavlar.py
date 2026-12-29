@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""5–8. Sınıf 1. Dönem 2. Yazılıya Hazırlık Sınavları (Orta Düzey, Blender 3B) Typst & PDF üreticisi.
+"""5–8. Sınıf 1. Dönem 2. Yazılıya Hazırlık Sınavları (Orta Düzey, Blender 3B) — Şablon 19 Düzeni.
 
-Mizanpaj İlkeleri:
-- Öğrenci Nüshası: Temiz, modern, fotokopi dostu A4. Soruların altında ÇERÇEVESİZ, ÇİZGİSİZ, DOLGUSUZ
-  tamamen boş beyaz işlem alanı (#v(...)) — AGENTS.md kuralı gereği kesikli/dolgulu kutu YOK.
-- Öğretmen Çözümlü Nüshası: Aynı sorular + yeşil çözüm kutuları + analitik puanlama baremi.
-- Tüm kesirler [[kesir:a:b]] ve [[tam_kesir:t:a:b]] Typst dikey vektörel kesir olarak çizilir.
-- Tüm devirli sayılar [[devirli:r]] üst çizgili matematiksel gösterimle çizilir.
+Özellikler:
+- Öğrenci Nüshası: Her sorunun a) ve b) seçenekleri yan yana 2 sütunlu kartlarda; her seçeneğin altında
+  geniş 5 mm kareli defter çözüm alanı ve sağ altta 'Cevap:' kutusu (Şablon 19).
+- Ferah sayfa dağılımı: 5. Sınıf 3 sayfa (2+2+2), 6. Sınıf 3 sayfa (2+2+2),
+  7. Sınıf 4 sayfa (2+2+2+1), 8. Sınıf 6 sayfa (2+2+2+2+2+1).
+- Çözümlü Öğretmen Nüshası: Yeşil çözüm adımları + analitik puanlama baremi + kazanım özet tablosu.
+- Kesirler ($frac(#a, #b)$), karekökler ($sqrt(#x)$) ve ayrık üst çizgili devirli sayılar tam vektörel.
 - Yalnızca ders öğretmeni künyesi: Uğur YAŞAYAN • Matematik Öğretmeni.
 """
 
 from __future__ import annotations
 
+import html
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
 
-from svg_grafik import render_bar_group_svg, render_line_chart_svg, render_pie_chart_svg
+from svg_grafik import render_line_chart_svg
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -30,43 +33,42 @@ for d in (TYP_DIR, DIST_DIR, LOCAL_TEACHER_DIR, ASSETS_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 PALETTES = {
-    5: {"tema": "#0F766E", "tema_koyu": "#115E59", "tema_acik": "#F0FDFA", "tema_kenar": "#5EEAD4"},
-    6: {"tema": "#C2410C", "tema_koyu": "#9A3412", "tema_acik": "#FFF7ED", "tema_kenar": "#FDBA74"},
-    7: {"tema": "#4338CA", "tema_koyu": "#3730A3", "tema_acik": "#EEF2FF", "tema_kenar": "#A5B4FC"},
-    8: {"tema": "#047857", "tema_koyu": "#065F46", "tema_acik": "#ECFDF5", "tema_kenar": "#6EE7B7"},
+    5: {"tema": "#0F766E", "tema_koyu": "#115E59", "tema_acik": "#F0FDFA", "tema_kenar": "#5EEAD4", "kutu_baslik": "#ECFEFF", "kutu_kenar": "#99F6E4"},
+    6: {"tema": "#C2410C", "tema_koyu": "#9A3412", "tema_acik": "#FFF7ED", "tema_kenar": "#FDBA74", "kutu_baslik": "#FFEDD5", "kutu_kenar": "#FED7AA"},
+    7: {"tema": "#4338CA", "tema_koyu": "#3730A3", "tema_acik": "#EEF2FF", "tema_kenar": "#A5B4FC", "kutu_baslik": "#E0E7FF", "kutu_kenar": "#C7D2FE"},
+    8: {"tema": "#047857", "tema_koyu": "#065F46", "tema_acik": "#ECFDF5", "tema_kenar": "#6EE7B7", "kutu_baslik": "#D1FAE5", "kutu_kenar": "#A7F3D0"},
 }
 
-# Blender görsel dosya eşlemesi (soru no -> asset dosya adı ve Typst genişlik yüzdesi/cm)
 BLENDER_ASSETS = {
     5: {
-        1: ("g5_s1_cokgenler_3d.png", "56%"),
-        2: ("g5_s2_cemberler_3d.png", "54%"),
-        3: ("g5_s3_baraj_3d.png", "36%"),
-        6: ("g5_s6_pogaca_tepsi_3d.png", "52%"),
+        1: ("g5_s1_cokgenler_3d.png", "38%"),
+        2: ("g5_s2_cemberler_3d.png", "42%"),
+        3: ("g5_s3_baraj_3d.png", "32%"),
+        6: ("g5_s6_pogaca_tepsi_3d.png", "40%"),
     },
     6: {
-        1: ("g6_s1_onluk_blok_3d.png", "60%"),
-        3: ("g6_s3_borek_tepsi_3d.png", "34%"),
-        4: ("g6_s4_kamp_3d.png", "38%"),
-        6: ("g6_s6_tren_ray_3d.png", "72%"),
+        1: ("g6_s1_onluk_blok_3d.png", "46%"),
+        3: ("g6_s3_borek_tepsi_3d.png", "28%"),
+        4: ("g6_s4_kamp_3d.png", "32%"),
+        6: ("g6_s6_tren_ray_3d.png", "56%"),
     },
     7: {
-        1: ("g7_s1_teleferik_3d.png", "48%"),
-        3: ("g7_s3_birim_kup_3d.png", "54%"),
-        4: ("g7_s4_mumlar_3d.png", "52%"),
-        5: ("g7_s5_yagmur_depo_3d.png", "50%"),
-        6: ("g7_s6_teraryum_3d.png", "54%"),
-        7: ("g7_s7_kaide_3d.png", "52%"),
+        1: ("g7_s1_teleferik_3d.png", "38%"),
+        3: ("g7_s3_birim_kup_3d.png", "34%"),
+        4: ("g7_s4_mumlar_3d.png", "38%"),
+        5: ("g7_s5_yagmur_depo_3d.png", "38%"),
+        6: ("g7_s6_teraryum_3d.png", "40%"),
+        7: ("g7_s7_kaide_3d.png", "40%"),
     },
     8: {
-        1: ("g8_s1_tabela_3d.png", "48%"),
-        2: ("g8_s2_citalar_3d.png", "52%"),
-        3: ("g8_s3_masa_ortu_3d.png", "38%"),
-        6: ("g8_s6_sera_saksilar_3d.png", "36%"),
-        7: ("g8_s7_ahsap_kupler_3d.png", "58%"),
-        8: ("g8_s8_kureler_3d.png", "52%"),
-        9: ("g8_s9_dolaplar_3d.png", "56%"),
-        11: ("g8_s11_cebir_karo_3d.png", "58%"),
+        1: ("g8_s1_tabela_3d.png", "36%"),
+        2: ("g8_s2_citalar_3d.png", "38%"),
+        3: ("g8_s3_masa_ortu_3d.png", "30%"),
+        6: ("g8_s6_sera_saksilar_3d.png", "30%"),
+        7: ("g8_s7_ahsap_kupler_3d.png", "50%"),
+        8: ("g8_s8_kureler_3d.png", "36%"),
+        9: ("g8_s9_dolaplar_3d.png", "38%"),
+        11: ("g8_s11_cebir_karo_3d.png", "44%"),
     },
 }
 
@@ -76,6 +78,8 @@ SVG_ASSETS = {
         5: "g8_s5_daire_ve_bos_sutun.svg",
     }
 }
+
+ZORLUK_LABEL = {1: "Kolay", 2: "Orta", 3: "Zor"}
 
 TOKEN_RE = re.compile(
     r"(−)?\[\[tam_kesir:([^:\]]+):([^:\]]+):([^:\]]+)\]\]"
@@ -139,24 +143,19 @@ def fmt_text(text: str) -> str:
 
 
 def make_g8_s5_composite_svg(spec: dict, out_path: Path) -> None:
-    """8. Sınıf S5: Solda merkez açılı daire grafiği, sağda boş ızgaralı sütun grafiği eksenleri."""
-    import html
-    import math
-
     def esc(s: str) -> str:
         return html.escape(str(s), quote=True)
 
     slices = spec["dilimler"]
     colors = ["#047857", "#0EA5E9", "#F59E0B", "#8B5CF6"]
-    w, h = 760, 270
-    cx, cy, r = 130, 148, 86
+    w, h = 760, 250
+    cx, cy, r = 128, 138, 82
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Baloo 2, Outfit, Arial, sans-serif">',
         f'<rect x="0" y="0" width="{w}" height="{h}" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>',
-        f'<text x="190" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">{esc(spec["baslik"])}</text>',
+        f'<text x="190" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">{esc(spec["baslik"])}</text>',
     ]
-
     ang = -90.0
     for i, sl in enumerate(slices):
         deg = sl["aci"]
@@ -171,25 +170,20 @@ def make_g8_s5_composite_svg(spec: dict, out_path: Path) -> None:
         lines.append(f'<text x="{tx:.1f}" y="{ty+4:.1f}" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">{deg}°</text>')
         ang += deg
 
-    ly = 96
+    ly = 88
     for i, sl in enumerate(slices):
         col = colors[i % len(colors)]
-        lines.append(f'<rect x="242" y="{ly-10}" width="14" height="14" rx="3" fill="{col}"/>')
-        lines.append(f'<text x="262" y="{ly+2}" font-size="12" font-weight="600" fill="#0F172A">{esc(sl["ad"])}</text>')
-        ly += 28
+        lines.append(f'<rect x="236" y="{ly-10}" width="14" height="14" rx="3" fill="{col}"/>')
+        lines.append(f'<text x="256" y="{ly+2}" font-size="12" font-weight="600" fill="#0F172A">{esc(sl["ad"])}</text>')
+        ly += 27
 
-    # Ayırıcı çizgi
-    lines.append(f'<line x1="358" y1="22" x2="358" y2="{h-18}" stroke="#E2E8F0" stroke-width="1.4"/>')
+    lines.append(f'<line x1="354" y1="20" x2="354" y2="{h-16}" stroke="#E2E8F0" stroke-width="1.4"/>')
 
-    # Sağda boş sütun grafiği eksenleri
     bx_spec = spec["bos_eksen"]
     cats = bx_spec["x_ekseni"]["kategoriler"]
-    y_min = bx_spec["y_ekseni"]["min"]
-    y_max = bx_spec["y_ekseni"]["max"]
-    y_step = bx_spec["y_ekseni"]["adim"]
-
-    pl, pt, cw, ch = 418, 46, 305, 174
-    lines.append(f'<text x="{pl+cw/2:.1f}" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Kitap Türlerine Göre Sütun Grafiği (Doldurunuz)</text>')
+    y_min, y_max, y_step = bx_spec["y_ekseni"]["min"], bx_spec["y_ekseni"]["max"], bx_spec["y_ekseni"]["adim"]
+    pl, pt, cw, ch = 414, 42, 310, 158
+    lines.append(f'<text x="{pl+cw/2:.1f}" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Sütun Grafiği (Doldurunuz)</text>')
     v = y_min
     while v <= y_max:
         yy = pt + ch - ((v - y_min) / (y_max - y_min)) * ch
@@ -205,8 +199,8 @@ def make_g8_s5_composite_svg(spec: dict, out_path: Path) -> None:
         xx = pl + (i + 0.5) * slot_w
         lines.append(f'<line x1="{xx:.1f}" y1="{pt}" x2="{xx:.1f}" y2="{pt+ch}" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3,3"/>')
         lines.append(f'<text x="{xx:.1f}" y="{pt+ch+16}" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">{esc(cat)}</text>')
-    lines.append(f'<text x="382" y="{pt+ch/2:.1f}" transform="rotate(-90 382 {pt+ch/2:.1f})" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">{esc(bx_spec["y_ekseni"]["baslik"])}</text>')
-    lines.append(f'<text x="{pl+cw/2:.1f}" y="{h-12}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">{esc(bx_spec["x_ekseni"]["baslik"])}</text>')
+    lines.append(f'<text x="378" y="{pt+ch/2:.1f}" transform="rotate(-90 378 {pt+ch/2:.1f})" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">{esc(bx_spec["y_ekseni"]["baslik"])}</text>')
+    lines.append(f'<text x="{pl+cw/2:.1f}" y="{h-11}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">{esc(bx_spec["x_ekseni"]["baslik"])}</text>')
     lines.append("</svg>")
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -229,27 +223,25 @@ def generate_svgs(g8_data: dict) -> None:
         },
         ASSETS_DIR / "g8_s4_cizgi_grafigi.svg",
     )
-
     s5 = next(s for s in g8_data["sorular"] if s["no"] == 5)["gorsel_spec"]
     make_g8_s5_composite_svg(s5, ASSETS_DIR / "g8_s5_daire_ve_bos_sutun.svg")
 
 
-def build_table_typ(headers: list[str], rows: list[list[str]], tema: str, tema_acik: str) -> str:
+def build_table_typ(headers: list[str], rows: list[list[str]], pal: dict) -> str:
     cols = ", ".join(["auto"] * len(headers))
-    head_cells = ", ".join(f"[*{typ_escape_plain(h)}*]" for h in headers)
+    head_cells = ", ".join(f'table.cell(fill: rgb("{pal["kutu_baslik"]}"))[#text(weight: 800, size: 7.8pt, fill: rgb("{pal["tema_koyu"]}"))[{typ_escape_plain(h)}]]' for h in headers)
     body_cells = []
     for r in rows:
         for cell in r:
-            body_cells.append(f"[{fmt_text(str(cell)) if str(cell) else ' '}]")
+            body_cells.append(f'[#text(size: 7.8pt, weight: 600)[{fmt_text(str(cell)) if str(cell) else " "}]]')
     body = ", ".join(body_cells)
     return f"""#align(center)[
   #table(
     columns: ({cols}),
-    inset: (x: 9pt, y: 5pt),
+    inset: (x: 8pt, y: 4pt),
     align: center + horizon,
     stroke: 0.6pt + rgb("#94A3B8"),
-    fill: (x, y) => if y == 0 {{ rgb("{tema_acik}") }} else {{ white }},
-    table.header({head_cells}),
+    {head_cells},
     {body}
   )
 ]"""
@@ -259,44 +251,104 @@ def build_empty_circle_typ() -> str:
     return """#align(center)[
   #stack(
     dir: ttb,
-    spacing: 4pt,
-    box(width: 3.8cm, height: 3.8cm)[
-      #place(center + horizon, circle(radius: 1.72cm, fill: white, stroke: 1.2pt + rgb("#334155")))
-      #place(center + horizon, circle(radius: 2pt, fill: rgb("#0F172A")))
+    spacing: 3pt,
+    box(width: 3.1cm, height: 3.1cm)[
+      #place(center + horizon, circle(radius: 1.42cm, fill: white, stroke: 1.1pt + rgb("#334155")))
+      #place(center + horizon, circle(radius: 1.8pt, fill: rgb("#0F172A")))
     ],
-    align(center, text(size: 7.2pt, fill: rgb("#475569"))[Çizim alanı (merkez işaretlidir)]),
+    align(center, text(size: 6.8pt, fill: rgb("#475569"))[Çizim alanı (merkez işaretlidir)]),
   )
 ]"""
 
 
+def get_grid_height_mm(g: int, q: dict, has_visual: bool, has_extra: bool) -> int:
+    """Her sayfa tam 2 soru (sayfa başlığı olan 1. sayfada biraz daha kompakt) ferah sığacak şekilde kareli alan yüksekliği."""
+    no = q["no"]
+    is_page1 = no in (1, 2)
+    is_single_last = (g == 7 and no == 7) or (g == 8 and no == 11)
+    if is_single_last:
+        return 82
+    if g == 6 and no == 1:
+        return 30
+    if g == 6 and no == 2:
+        return 42
+    if g == 6 and no == 3:
+        return 26
+    if g == 6 and no == 4:
+        return 38
+    if g == 6 and no == 5:
+        return 48
+    if g == 6 and no == 6:
+        return 32
+    if g == 7 and no == 1:
+        return 38
+    if g == 7 and no == 2:
+        return 42
+    if g == 7 and no == 3:
+        return 38
+    if g == 7 and no == 4:
+        return 38
+    if g == 7 and no == 5:
+        return 42
+    if g == 7 and no == 6:
+        return 40
+    if g == 8 and no in (4, 5):
+        return 32
+    if g == 8 and no == 6:
+        return 32
+    if is_page1:
+        if has_visual:
+            return 42
+        return 50
+    if has_extra:
+        return 42
+    if has_visual:
+        return 48
+    return 60
+
+
 def build_typst_doc(data: dict, mode: str) -> str:
-    """mode: 'ogrenci' | 'cozumlu'"""
     g = data["sinif"]
     pal = PALETTES[g]
     tema = pal["tema"]
     tema_koyu = pal["tema_koyu"]
     tema_acik = pal["tema_acik"]
     tema_kenar = pal["tema_kenar"]
+    kutu_baslik = pal["kutu_baslik"]
+    kutu_kenar = pal["kutu_kenar"]
     is_teacher = mode == "cozumlu"
-    badge_label = "ÇÖZÜMLÜ ÖĞRETMEN NÜSHASI" if is_teacher else "ÖĞRENCİ NÜSHASI"
+    doc_label = "Çözümlü Öğretmen Nüshası" if is_teacher else "Yazılıya Hazırlık Sınavı"
 
-    header_block = f"""#set page(
+    preamble = f"""#let font_baslik = "Baloo 2"
+#let font_metin = "Quicksand"
+#let tema = rgb("{tema}")
+#let tema_koyu = rgb("{tema_koyu}")
+#let tema_acik = rgb("{tema_acik}")
+#let tema_kenar = rgb("{tema_kenar}")
+#let kutu_baslik = rgb("{kutu_baslik}")
+#let kutu_kenar = rgb("{kutu_kenar}")
+#let yesil = rgb("#15803D")
+#let yesil_acik = rgb("#F0FDF4")
+#let yesil_kenar = rgb("#86EFAC")
+
+#set page(
   paper: "a4",
-  margin: (top: 1.1cm, bottom: 1.15cm, left: 1.25cm, right: 1.25cm),
+  margin: (top: 8.5mm, bottom: 10.5mm, left: 10mm, right: 10mm),
   footer: context [
-    #set text(font: ("Outfit", "Quicksand", "Helvetica"), size: 7.5pt, fill: rgb("#64748B"))
     #line(length: 100%, stroke: 0.5pt + rgb("#CBD5E1"))
-    #v(2pt)
+    #v(1mm)
     #grid(
-      columns: (1fr, auto, 1fr),
-      align(left)[Uğur YAŞAYAN • Matematik Öğretmeni],
-      align(center)[ugurhoca.com • {g}. Sınıf {typ_escape_plain(data["senaryo"])}],
-      align(right)[Sayfa #counter(page).display("1 / 1", both: true)],
+      columns: (1fr, 2.2fr, 0.8fr),
+      align: (left + horizon, center + horizon, right + horizon),
+      [#text(font: font_metin, weight: 700, size: 7.3pt, fill: rgb("#475569"))[Uğur YAŞAYAN • ugurhoca.com]],
+      [#text(font: font_metin, weight: 600, size: 7.1pt, fill: rgb("#64748B"))[{g}\\. Sınıf Matematik • 1\\. Dönem 2\\. Yazılı • {typ_escape_plain(data["senaryo"])} • {doc_label}]],
+      [#text(font: font_metin, weight: 700, size: 7.3pt, fill: rgb("#334155"))[Sayfa #counter(page).display("1 / 1", both: true)]]
     )
   ]
 )
-#set text(font: ("Outfit", "Quicksand", "Helvetica"), size: 9pt, fill: rgb("#0F172A"), lang: "tr")
-#set par(leading: 0.58em, justify: false)
+
+#set text(font: font_metin, size: 8.5pt, weight: 600, fill: rgb("#0F172A"), lang: "tr")
+#set par(leading: 0.48em, spacing: 0.45em)
 
 #let kesir(a, b) = box(baseline: 0.34em, inset: (x: 1pt), $frac(#a, #b)$)
 #let tam_kesir(t, a, b) = box(baseline: 0.0em)[#t#h(0.8pt)#kesir(a, b)]
@@ -306,213 +358,280 @@ def build_typst_doc(data: dict, mode: str) -> str:
 ))
 #let kok(x) = box(baseline: 0.02em, $sqrt(#x)$)
 
-#let zorluk_nokta(z) = {{
-  let items = range(3).map(i =>
-    if i < z {{ text(fill: rgb("{tema}"), size: 8pt)[●] }}
-    else {{ text(fill: rgb("#CBD5E1"), size: 8pt)[○] }}
-  )
-  items.join()
+// Şablon 19 — 5 mm kareli defter çözüm alanı + sağ altta Cevap: kutusu
+#let kareli_alan(yukseklik: 46mm, genislik_cevap: 34mm) = box(
+  width: 100%,
+  height: yukseklik,
+  fill: white,
+  clip: true,
+)[
+  #place(top + left)[
+    #let step = 5mm
+    #let max_x = 192mm
+    #let cols = int(max_x / step)
+    #let rows = int(yukseklik / step) + 1
+    #for r in range(1, rows) {{
+      place(top + left, dy: r * step)[#line(length: max_x, stroke: 0.42pt + rgb("#E2E8F0"))]
+    }}
+    #for c in range(1, cols) {{
+      place(top + left, dx: c * step)[#line(angle: 90deg, length: yukseklik, stroke: 0.42pt + rgb("#E2E8F0"))]
+    }}
+  ]
+  #place(bottom + right, dx: -2mm, dy: -1.8mm)[
+    #box(
+      width: genislik_cevap,
+      height: 6.2mm,
+      fill: white,
+      stroke: 0.85pt + tema,
+      radius: 3pt,
+      inset: (x: 2.2mm, y: 0pt),
+    )[
+      #align(left + horizon)[
+        #text(font: font_metin, size: 6.8pt, weight: 800, fill: tema_koyu)[Cevap:]
+      ]
+    ]
+  ]
+]
+
+#let alt_madde_karti(harf, metin_icerik, puan_lbl, yukseklik: 46mm, baslik_yukseklik: auto) = block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + kutu_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    height: baslik_yukseklik,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.7mm),
+  )[
+    #set text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#0F172A"))
+    #set par(leading: 0.36em)
+    #align(left + horizon)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
+  ]
+  #kareli_alan(yukseklik: yukseklik)
+]
+
+#let zorluk_rozet(z, lbl) = {{
+  let dots = range(3).map(i =>
+    if i < z {{ text(fill: tema, size: 7.5pt)[●] }}
+    else {{ text(fill: rgb("#CBD5E1"), size: 7.5pt)[○] }}
+  ).join()
+  [#dots #h(2pt) #text(font: font_metin, size: 7.0pt, weight: 700, fill: rgb("#475569"))[#lbl]]
 }}
 
 #let baslik_karti() = block(
   width: 100%,
-  radius: 9pt,
-  stroke: 1.1pt + rgb("{tema_kenar}"),
-  fill: rgb("{tema_acik}"),
-  inset: (x: 11pt, y: 8pt),
+  radius: 7pt,
+  stroke: 1.1pt + tema,
+  fill: white,
+  clip: true,
 )[
   #grid(
     columns: (auto, 1fr, auto),
-    gutter: 10pt,
-    align: horizon,
-    image("../assets/ugurhoca-amblem.svg", width: 1.15cm),
-    [
-      #text(size: 7.4pt, weight: 700, fill: rgb("{tema_koyu}"))[2026–2027 EĞİTİM ÖĞRETİM YILI • {typ_escape_plain(data["donem"].upper())}] \\
-      #text(font: ("Baloo 2", "Outfit"), size: 15pt, weight: 800, fill: rgb("{tema_koyu}"))[{g}. Sınıf Matematik Sınavı] #h(4pt)
-      #box(baseline: -0.1em, radius: 99pt, fill: rgb("{tema}"), inset: (x: 7pt, y: 2pt))[#text(size: 7.2pt, weight: 700, fill: white)[{typ_escape_plain(data["senaryo"])}]] \\
-      #text(size: 7.8pt, fill: rgb("#334155"))[{len(data["sorular"])} açık uçlu soru • Toplam 100 puan • Süre: 40 dk • Düzey: Orta • {badge_label}]
+    align: (center + horizon, left + horizon, right + horizon),
+    block(fill: tema, inset: (x: 5.5mm, y: 3.4mm))[
+      #text(font: font_baslik, size: 17pt, weight: 800, fill: white)[{g}]#text(font: font_baslik, size: 9pt, weight: 700, fill: white)[.Sınıf]
     ],
-    [
-      #align(right)[
-        #text(size: 7.2pt, fill: rgb("#475569"))[Uğur YAŞAYAN] \\
-        #text(size: 6.9pt, fill: rgb("#64748B"))[Matematik Öğretmeni] \\
-        #text(size: 6.9pt, weight: 700, fill: rgb("{tema}"))[ugurhoca.com]
-      ]
+    block(inset: (x: 4.5mm, y: 2.2mm))[
+      #text(font: font_baslik, size: 12.8pt, weight: 800, fill: rgb("#0F172A"))[Matematik {doc_label}] \\
+      #text(font: font_metin, size: 7.5pt, weight: 700, fill: rgb("#475569"))[1\\. Dönem 2\\. Yazılı • {typ_escape_plain(data["senaryo"])} • {len(data["sorular"])} soru • 100 puan • Orta Düzey • 40 dk]
+    ],
+    block(inset: (x: 4mm, y: 2.2mm))[
+      #grid(
+        columns: (auto, auto),
+        gutter: 4pt,
+        align: horizon,
+        image("../assets/ugurhoca-amblem.svg", width: 6.5mm),
+        text(font: font_baslik, size: 8.6pt, weight: 800, fill: tema_koyu)[ugurhoca.com],
+      )
+      #v(0.5pt)
+      #text(font: font_metin, size: 6.6pt, weight: 600, fill: rgb("#64748B"))[2026–2027 • Uğur YAŞAYAN]
     ]
   )
-  #if not {str(is_teacher).lower()} {{
-    v(6pt)
-    grid(
-      columns: (2.2fr, 1fr, 0.9fr, 0.9fr),
-      gutter: 8pt,
-      box(width: 100%, stroke: (bottom: 0.7pt + rgb("#94A3B8")), inset: (bottom: 2pt))[#text(size: 7.6pt, fill: rgb("#334155"))[*Adı Soyadı:*]],
-      box(width: 100%, stroke: (bottom: 0.7pt + rgb("#94A3B8")), inset: (bottom: 2pt))[#text(size: 7.6pt, fill: rgb("#334155"))[*Sınıf / Şube:*]],
-      box(width: 100%, stroke: (bottom: 0.7pt + rgb("#94A3B8")), inset: (bottom: 2pt))[#text(size: 7.6pt, fill: rgb("#334155"))[*No:*]],
-      box(width: 100%, stroke: (bottom: 0.7pt + rgb("#94A3B8")), inset: (bottom: 2pt))[#text(size: 7.6pt, fill: rgb("{tema_koyu}"))[*Puanım:* #h(8pt) / 100]],
-    )
-  }}
+  #if not {str(is_teacher).lower()} [
+    #line(length: 100%, stroke: 0.7pt + tema_kenar)
+    #block(fill: tema_acik, width: 100%, inset: (x: 4.5mm, y: 2.2mm))[
+      #grid(
+        columns: (2.2fr, 1.1fr, 0.85fr, 0.95fr),
+        gutter: 8pt,
+        [#text(size: 7.6pt, weight: 800)[Adı Soyadı:] #box(width: 1fr, stroke: (bottom: 0.6pt + rgb("#64748B")))[]],
+        [#text(size: 7.6pt, weight: 800)[Sınıf/Şube:] #box(width: 1fr, stroke: (bottom: 0.6pt + rgb("#64748B")))[]],
+        [#text(size: 7.6pt, weight: 800)[No:] #box(width: 1fr, stroke: (bottom: 0.6pt + rgb("#64748B")))[]],
+        [#text(size: 7.6pt, weight: 800, fill: tema_koyu)[Puanım:] #h(8pt) / 100],
+      )
+    ]
+  ]
 ]
 
 #baslik_karti()
-#v(6pt)
+#v(4mm)
 """
 
-    blocks: list[str] = [header_block]
+    blocks = [preamble]
     q_count = len(data["sorular"])
-
-    # Sayfa kırılımları: ferah ve dengeli (5: 3 sayfa, 6: 3 sayfa, 7: 4 sayfa, 8: 4 sayfa!)
-    if g in (5, 6):
-        page_breaks_after = {2, 4}
-    elif g == 7:
-        page_breaks_after = {2, 4, 6}
-    else:  # 8. sınıf 11 soru -> 4 sayfa (3 + 2 + 3 + 3)
-        page_breaks_after = {3, 5, 8}
+    # Öğrenci nüshası: her sayfada en fazla 2 ferah soru! (2, 4, 6, 8, 10...)
+    page_breaks_after = {i for i in range(2, q_count, 2)}
 
     for q in data["sorular"]:
         no = q["no"]
         puan = q["puan"]
         zorluk = q.get("zorluk", 2)
+        z_lbl = ZORLUK_LABEL.get(zorluk, "Orta")
         kaz = q["kazanim_kodu"]
         baslik = typ_escape_plain(q["baslik"])
         metin = fmt_text(q["metin"])
         alt_puanlar = q.get("alt_puanlar", [])
 
-        # Görsel bloğu
-        visual_typ = ""
         b_info = BLENDER_ASSETS.get(g, {}).get(no)
         s_info = SVG_ASSETS.get(g, {}).get(no)
-        if b_info:
-            fname, width = b_info
-            if (ASSETS_DIR / fname).exists():
-                visual_typ = f'#align(center)[#image("../assets/{fname}", width: {width})]'
-        elif s_info and (ASSETS_DIR / s_info).exists():
-            visual_typ = f'#align(center)[#image("../assets/{s_info}", width: 92%)]'
+        has_visual = bool((b_info and (ASSETS_DIR / b_info[0]).exists()) or (s_info and (ASSETS_DIR / s_info).exists()))
 
-        # Ek tablo veya boş daire çizim alanı
+        visual_typ = ""
+        if b_info and (ASSETS_DIR / b_info[0]).exists():
+            visual_typ = f'#align(center)[#image("../assets/{b_info[0]}", width: {b_info[1]})]'
+        elif s_info and (ASSETS_DIR / s_info).exists():
+            visual_typ = f'#align(center)[#image("../assets/{s_info}", width: 82%)]'
+
         extra_typ = ""
         gspec = q.get("gorsel_spec", {}) or {}
-        if q.get("gorsel_turu") == "tablo" and gspec.get("basliklar"):
-            extra_typ = build_table_typ(gspec["basliklar"], gspec["satirlar"], tema, tema_acik)
-        elif q.get("gorsel_turu") == "tablo" and gspec.get("sutunlar"):
-            extra_typ = build_table_typ(gspec["sutunlar"], gspec["satirlar"], tema, tema_acik)
+        if q.get("gorsel_turu") == "tablo" and (gspec.get("basliklar") or gspec.get("sutunlar")):
+            hdrs = gspec.get("basliklar") or gspec.get("sutunlar")
+            extra_typ = build_table_typ(hdrs, gspec["satirlar"], pal)
         elif gspec.get("tablo"):
             tb = gspec["tablo"]
             hdrs = tb.get("basliklar") or tb.get("sutunlar")
-            extra_typ = build_table_typ(hdrs, tb["satirlar"], tema, tema_acik)
+            extra_typ = build_table_typ(hdrs, tb["satirlar"], pal)
             if gspec.get("cizim_alani", {}).get("tur") == "bos_daire":
                 extra_typ = f"""#grid(
   columns: (1.15fr, 1fr),
-  gutter: 10pt,
+  gutter: 8pt,
   align: horizon,
   [{extra_typ}],
   [{build_empty_circle_typ()}],
 )"""
+        has_extra = bool(extra_typ)
 
-        # Alt maddeler (a, b)
-        sub_lines = []
-        for idx, sub in enumerate(q["alt_maddeler"]):
-            sp = f' #box[#text(size: 7.4pt, fill: rgb("#64748B"))[({alt_puanlar[idx]} puan)]]' if idx < len(alt_puanlar) else ""
-            sub_lines.append(f"  - *{fmt_text(sub[:2])}* {fmt_text(sub[2:].lstrip())}{sp}")
-        subs_typ = "#set list(marker: none, indent: 0pt, body-indent: 0pt)\n" + "\n".join(sub_lines)
-
-        # Öğrenci işlem alanı: AGENTS.md gereği TAMAMEN ÇERÇEVESİZ, ÇİZGİSİZ, DOLGUSUZ BEYAZ ALAN
-        if not is_teacher:
-            ws_mm = q.get("islem_alani_mm", 28)
-            if g == 8:
-                ws_mm = 10 if no in (4, 5, 6, 9, 10) else 13
-            elif g == 7:
-                ws_mm = min(ws_mm, 24)
-            else:
-                ws_mm = min(ws_mm, 24)
-            work_typ = f"#v({ws_mm}mm)"
-            # Görsel genişliğini öğrenci sayfasına tam sığacak dengede ayarla
-            img_w = b_info[1] if b_info else ""
-            if b_info and g == 5:
-                img_w = f"{min(int(b_info[1].rstrip('%')), 46)}%"
-            elif b_info and g == 7:
-                img_w = f"{min(int(b_info[1].rstrip('%')), 42)}%"
-            elif b_info and g == 8:
-                img_w = f"{min(int(b_info[1].rstrip('%')), 36)}%"
-            if b_info:
-                visual_typ = f'#align(center)[#image("../assets/{b_info[0]}", width: {img_w})]'
-            elif s_info and (ASSETS_DIR / s_info).exists():
-                visual_typ = f'#align(center)[#image("../assets/{s_info}", width: 70%)]'
-            # Soru içi görsel + metin yerleşimi (küçük vinyet ise sağda yan yana!)
-            if b_info and float(img_w.rstrip("%")) <= 44:
-                body_layout = f"""#grid(
-  columns: (1fr, {img_w}),
-  gutter: 10pt,
-  align: top,
-  [
-    {metin}
-    #v(3pt)
-    {subs_typ}
-  ],
-  [{visual_typ.replace(img_w, "100%")}],
-)
-{f"#v(3pt)\n{extra_typ}" if extra_typ else ""}"""
-            else:
-                body_layout = f"""{metin}
-{f"#v(3pt)\n{visual_typ}" if visual_typ else ""}
-{f"#v(3pt)\n{extra_typ}" if extra_typ else ""}
-#v(3pt)
-{subs_typ}"""
-
-            card = f"""#block(breakable: false, width: 100%, above: 5pt, below: 4pt)[
-  #grid(
-    columns: (auto, 1fr, auto),
+        # Soru üst başlık şeridi (Şablon 19)
+        q_header = f"""  #grid(
+    columns: (auto, 1fr, auto, auto),
     gutter: 6pt,
     align: horizon,
-    box(radius: 5pt, fill: rgb("{tema}"), inset: (x: 6.5pt, y: 2.5pt))[#text(size: 8.6pt, weight: 800, fill: white)[{no}]],
-    [#text(font: ("Baloo 2", "Outfit"), size: 10pt, weight: 700, fill: rgb("{tema_koyu}"))[{baslik}] #h(5pt) #text(size: 7pt, fill: rgb("#64748B"))[{kaz}] #h(4pt) #zorluk_nokta({zorluk})],
-    box(radius: 99pt, stroke: 0.7pt + rgb("{tema_kenar}"), fill: rgb("{tema_acik}"), inset: (x: 7pt, y: 2pt))[#text(size: 7.4pt, weight: 700, fill: rgb("{tema_koyu}"))[{puan} puan]],
+    box(radius: 4pt, fill: tema, inset: (x: 5.5pt, y: 2pt))[#text(font: font_baslik, size: 9.2pt, weight: 800, fill: white)[{no}]],
+    [#text(font: font_baslik, size: 10.2pt, weight: 700, fill: rgb("#0F172A"))[{baslik}] #h(5pt) #text(size: 7pt, weight: 600, fill: rgb("#64748B"))[{kaz}]],
+    zorluk_rozet({zorluk}, "{z_lbl}"),
+    box(radius: 99pt, stroke: 0.85pt + tema, fill: white, inset: (x: 7pt, y: 1.6pt))[#text(size: 7.2pt, weight: 800, fill: tema_koyu)[{puan} puan]],
   )
-  #line(length: 100%, stroke: 0.7pt + rgb("{tema_kenar}"))
-  #v(4pt)
-  {body_layout}
-  {work_typ}
+  #v(1.8pt)
+  #line(length: 100%, stroke: 0.75pt + kutu_kenar)"""
+
+        if not is_teacher:
+            # Görsel + soru metni yerleşimi
+            if b_info and (ASSETS_DIR / b_info[0]).exists():
+                stem_typ = f"""#grid(
+  columns: (1.28fr, 1fr),
+  gutter: 10pt,
+  align: horizon,
+  [{metin}],
+  [#align(center)[#image("../assets/{b_info[0]}", width: 96%)]],
+)"""
+                if float(b_info[1].rstrip("%")) >= 45:
+                    img_pct = "54%" if g == 6 else "60%"
+                    stem_typ = f"""{metin}
+#v(2pt)
+#align(center)[#image("../assets/{b_info[0]}", width: {img_pct})]"""
+            elif s_info and (ASSETS_DIR / s_info).exists():
+                stem_typ = f"""{metin}
+#v(2.5pt)
+{visual_typ}"""
+            else:
+                stem_typ = metin
+
+            grid_h = get_grid_height_mm(g, q, has_visual, has_extra)
+
+            # Şablon 19: Her alt madde (a, b) kendi kartında + aynı hizalı başlık + geniş kareli çözüm alanı + Cevap: kutusu!
+            max_chars = max(len(s) for s in q["alt_maddeler"])
+            if max_chars > 260:
+                hdr_h = "24mm"
+            elif max_chars > 200:
+                hdr_h = "20mm"
+            elif max_chars > 140:
+                hdr_h = "15mm"
+            elif max_chars > 85:
+                hdr_h = "11.5mm"
+            else:
+                hdr_h = "9mm"
+
+            sub_cards = []
+            for idx, sub in enumerate(q["alt_maddeler"]):
+                harf = sub[:2].strip()
+                txt = fmt_text(sub[2:].lstrip())
+                p_lbl = f"{alt_puanlar[idx]} p" if idx < len(alt_puanlar) else ""
+                sub_cards.append(f'alt_madde_karti("{harf}", [{txt}], "{p_lbl}", yukseklik: {grid_h}mm, baslik_yukseklik: {hdr_h})')
+
+            if len(sub_cards) == 2:
+                subs_grid = f"""#grid(
+  columns: (1fr, 1fr),
+  gutter: 4mm,
+  {sub_cards[0]},
+  {sub_cards[1]},
+)"""
+            else:
+                subs_grid = "\n#v(3mm)\n".join(sub_cards)
+
+            card = f"""#block(breakable: false, width: 100%)[
+{q_header}
+  #v(3mm)
+  {stem_typ}
+  {f"#v(2.5mm)\n  {extra_typ}" if extra_typ else ""}
+  #v(3mm)
+  {subs_grid}
 ]
 """
+            blocks.append(card)
+            if no in page_breaks_after and no < q_count:
+                blocks.append("#pagebreak()\n")
+            else:
+                blocks.append("#v(5.5mm)\n")
         else:
-            # Öğretmen Çözümlü Nüshası: yeşil çözüm kutusu + analitik puanlama baremi
+            # Çözümlü Öğretmen Nüshası
+            sub_lines = []
+            for idx, sub in enumerate(q["alt_maddeler"]):
+                sp = f' #box[#text(size: 7.2pt, fill: rgb("#64748B"))[({alt_puanlar[idx]} puan)]]' if idx < len(alt_puanlar) else ""
+                sub_lines.append(f"  - *{fmt_text(sub[:2])}* {fmt_text(sub[2:].lstrip())}{sp}")
+            subs_typ = "#set list(marker: none, indent: 0pt, body-indent: 0pt)\n" + "\n".join(sub_lines)
             sol_items = "\n".join(f"  + {fmt_text(st)}" for st in q["cozum_adimlari"])
             barem_rows = ", ".join(
                 f'[{fmt_text(b["kriter"])}], [*{b["puan"]} p*]' for b in q["puanlama_baremi"]
             )
-            card = f"""#block(breakable: false, width: 100%, above: 5pt, below: 7pt)[
-  #grid(
-    columns: (auto, 1fr, auto),
-    gutter: 6pt,
-    align: horizon,
-    box(radius: 5pt, fill: rgb("{tema}"), inset: (x: 6.5pt, y: 2.5pt))[#text(size: 8.6pt, weight: 800, fill: white)[{no}]],
-    [#text(font: ("Baloo 2", "Outfit"), size: 10pt, weight: 700, fill: rgb("{tema_koyu}"))[{baslik}] #h(5pt) #text(size: 7pt, fill: rgb("#64748B"))[{kaz}] #h(4pt) #zorluk_nokta({zorluk})],
-    box(radius: 99pt, stroke: 0.7pt + rgb("{tema_kenar}"), fill: rgb("{tema_acik}"), inset: (x: 7pt, y: 2pt))[#text(size: 7.4pt, weight: 700, fill: rgb("{tema_koyu}"))[{puan} puan]],
-  )
-  #line(length: 100%, stroke: 0.7pt + rgb("{tema_kenar}"))
+            card = f"""#block(breakable: false, width: 100%, above: 4pt, below: 7pt)[
+{q_header}
   #v(3pt)
   {metin}
-  {f"#v(3pt)\n{visual_typ}" if visual_typ else ""}
-  {f"#v(3pt)\n{extra_typ}" if extra_typ else ""}
+  {f"#v(3pt)\n  {visual_typ}" if visual_typ else ""}
+  {f"#v(3pt)\n  {extra_typ}" if extra_typ else ""}
   #v(3pt)
   {subs_typ}
   #v(4pt)
   #block(
     width: 100%,
-    radius: 6pt,
-    fill: rgb("#F0FDF4"),
-    stroke: 0.8pt + rgb("#86EFAC"),
-    inset: (x: 8pt, y: 6pt),
+    radius: 5pt,
+    fill: yesil_acik,
+    stroke: 0.8pt + yesil_kenar,
+    inset: (x: 8pt, y: 5.5pt),
   )[
-    #text(size: 8pt, weight: 700, fill: rgb("#166534"))[Çözüm Adımları] \\
-    #set text(size: 8pt, fill: rgb("#14532D"))
+    #text(size: 8pt, weight: 800, fill: yesil)[Çözüm Adımları] \\
+    #set text(size: 7.9pt, fill: rgb("#14532D"))
     {sol_items}
     #v(2pt)
-    #text(size: 8pt, weight: 700, fill: rgb("#166534"))[Cevap: ] #text(size: 8pt, fill: rgb("#0F172A"))[{fmt_text(q["cevap"])}]
+    #text(size: 8pt, weight: 800, fill: yesil)[Cevap: ] #text(size: 8pt, fill: rgb("#0F172A"))[{fmt_text(q["cevap"])}]
   ]
   #v(2pt)
   #table(
     columns: (1fr, auto),
-    inset: (x: 7pt, y: 3pt),
+    inset: (x: 7pt, y: 2.8pt),
     stroke: 0.5pt + rgb("#CBD5E1"),
     fill: (x, y) => if y == 0 {{ rgb("#F1F5F9") }} else {{ white }},
     table.header([*Puanlama Ölçütü ({kaz})*], [*Puan*]),
@@ -520,11 +639,8 @@ def build_typst_doc(data: dict, mode: str) -> str:
   )
 ]
 """
-        blocks.append(card)
-        if not is_teacher and no in page_breaks_after and no < q_count:
-            blocks.append("#pagebreak()\n")
+            blocks.append(card)
 
-    # Öğretmen nüshası sonuna özet kazanım tablosu
     if is_teacher:
         summary_rows = ", ".join(
             f'[{q["no"]}], [{typ_escape_plain(q["kazanim_kodu"])}], [{typ_escape_plain(q["konu"])}], [*{q["puan"]}*]'
@@ -532,13 +648,13 @@ def build_typst_doc(data: dict, mode: str) -> str:
         )
         blocks.append(f"""#v(8pt)
 #block(breakable: false, width: 100%)[
-  #text(font: ("Baloo 2", "Outfit"), size: 10pt, weight: 700, fill: rgb("{tema_koyu}"))[Sınav Kazanım ve Puan Dağılım Özeti ({typ_escape_plain(data["senaryo"])})]
+  #text(font: font_baslik, size: 10pt, weight: 800, fill: tema_koyu)[Sınav Kazanım ve Puan Dağılım Özeti ({typ_escape_plain(data["senaryo"])})]
   #v(3pt)
   #table(
     columns: (auto, auto, 1fr, auto),
     inset: (x: 8pt, y: 4pt),
     stroke: 0.5pt + rgb("#94A3B8"),
-    fill: (x, y) => if y == 0 {{ rgb("{tema_acik}") }} else {{ white }},
+    fill: (x, y) => if y == 0 {{ kutu_baslik }} else {{ white }},
     table.header([*Soru*], [*Kazanım*], [*Konu*], [*Puan*]),
     {summary_rows},
     [], [], [*Toplam*], [*100*]

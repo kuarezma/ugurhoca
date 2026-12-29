@@ -119,14 +119,16 @@ def check_pdfs_and_render() -> None:
         slug = sen.replace(" ", "_")
         base = f"{g}_Sinif_1_Donem_2_Yaziliya_Hazirlik_Orta_{slug}"
 
-        # AGENTS.md kuralı: öğrenci Typst dosyasında kesikli veya #FAFCFF kutu YASAK!
+        # Şablon 19: her alt maddede kareli çözüm alanı ve Cevap: kutusu zorunlu
+        # (AGENTS.md gereği kesikli veya #FAFCFF dolgulu kutu YASAK!)
         stu_typ = TYP_DIR / f"{base}_Ogrenci.typ"
         check(stu_typ.exists(), f"Typst eksik: {stu_typ.name}")
         if stu_typ.exists():
             src = stu_typ.read_text(encoding="utf-8")
             check("#FAFCFF" not in src.upper(), f"{stu_typ.name}: yasak #FAFCFF dolgulu işlem kutusu bulundu")
             check('dash: "dashed"' not in src, f"{stu_typ.name}: yasak kesikli işlem kutusu bulundu")
-            check("kareli_alan(" not in src, f"{stu_typ.name}: kareli kutu yerine boş beyaz alan olmalı")
+            check("kareli_alan(" in src, f"{stu_typ.name}: Şablon 19 kareli çözüm alanı eksik")
+            check("Cevap:" in src, f"{stu_typ.name}: Şablon 19 Cevap: kutusu eksik")
 
         for suffix, folder in (("Ogrenci", DIST_DIR), ("Cozumlu_Ogretmen", LOCAL_TEACHER_DIR)):
             pdf = folder / f"{base}_{suffix}.pdf"
