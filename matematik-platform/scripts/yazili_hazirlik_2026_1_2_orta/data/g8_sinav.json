@@ -1,0 +1,917 @@
+{
+  "sinif": 8,
+  "donem": "1. Dönem 2. Yazılıya Hazırlık",
+  "egitim_yili": "2026–2027",
+  "senaryo": "MEB Senaryo 1",
+  "duzey": "Orta Düzey",
+  "toplam_puan": 100,
+  "sorular": [
+    {
+      "no": 1,
+      "baslik": "Fırın Tabelası",
+      "puan": 9,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.1.3.4",
+      "kazanim_adi": "Kareköklü ifadelerde çarpma ve bölme işlemlerini yapar.",
+      "konu": "Kareköklü İfadelerde Çarpma ve Bölme",
+      "metin": "Bir fırının dikdörtgen biçimindeki ahşap tabelasının uzun kenarı 5√6 dm, kısa kenarı 2√3 dm’dir. Fırıncı, vitrin için bu tabelayla aynı alana sahip, yine dikdörtgen biçiminde ikinci bir tabela yaptıracaktır.",
+      "alt_maddeler": [
+        "a) Ahşap tabelanın alanının kaç desimetrekare olduğunu a√b biçiminde bulunuz. (a pozitif tam sayı, b > 1 doğal sayı ve b'nin 1 dışında tam kare böleni yoktur.)",
+        "b) İkinci tabelanın bir kenarı √50 dm olduğuna göre diğer kenarının uzunluğu kaç desimetredir?"
+      ],
+      "alt_puanlar": [
+        5,
+        4
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Fırın cephesinde asılı dikdörtgen ahşap tabela",
+        "nesneler": [
+          {
+            "tur": "dikdortgen_tabela",
+            "adet": 1,
+            "uzun_kenar_etiketi": "5√6 dm",
+            "kisa_kenar_etiketi": "2√3 dm",
+            "en_boy_orani": 3.54
+          }
+        ],
+        "kamera": "Tam karşıdan, perspektif bozulması çok az",
+        "notlar": "Yalnız iki kenar etiketi yazılır; alan değeri ve ikinci tabela gösterilmez."
+      },
+      "gorsel_aciklama": "Fırın duvarında asılı, uzun kenarı 5√6 dm ve kısa kenarı 2√3 dm olarak etiketlenmiş dikdörtgen ahşap tabela.",
+      "cevap": "a) 30√2 dm²; b) 6 dm",
+      "cozum_adimlari": [
+        "Alan = 5√6 · 2√3 = (5 · 2) · √(6 · 3) = 10√18",
+        "√18 = 3√2 olduğundan alan = 10 · 3√2 = 30√2 dm²",
+        "İkinci tabelanın verilen kenarı √50 = 5√2 dm",
+        "Diğer kenar = 30√2 ÷ 5√2 = 6 dm"
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Alan için 5√6 · 2√3 çarpımını kurup 10√18 sonucunu bulma",
+          "puan": 3
+        },
+        {
+          "kriter": "a) 10√18 ifadesini 30√2 biçiminde yazma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) √50 = 5√2 dönüşümünü yapma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Bölme işlemini yaparak 6 dm sonucunu bulma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 24
+    },
+    {
+      "no": 2,
+      "baslik": "Marangozun Çıtaları",
+      "puan": 9,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.1.3.5",
+      "kazanim_adi": "Kareköklü ifadelerde toplama ve çıkarma işlemlerini yapar.",
+      "konu": "Kareköklü İfadelerde Toplama ve Çıkarma",
+      "metin": "Bir marangoz; uzunlukları √108 dm, √75 dm ve √27 dm olan üç ahşap çıtayı aralarında boşluk kalmadan ve üst üste gelmeden uç uca yapıştırarak tek bir uzun çıta elde ediyor. (Kesim payı dikkate alınmayacaktır.) (Görsel temsilîdir, ölçekli değildir.)",
+      "alt_maddeler": [
+        "a) Elde edilen uzun çıtanın boyu kaç desimetredir? Sonucu a√b biçiminde yazınız. (a pozitif tam sayı, b > 1 doğal sayı ve b'nin 1 dışında tam kare böleni yoktur.)",
+        "b) Marangoz bu uzun çıtadan √48 dm ve √12 dm uzunluğunda iki parça kesip ayırıyor. Geriye kalan çıtanın boyu kaç desimetredir?"
+      ],
+      "alt_puanlar": [
+        5,
+        4
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "Marangoz tezgâhı üzerinde üç farklı uzunlukta ahşap çıta",
+        "nesneler": [
+          {
+            "tur": "ahsap_cita",
+            "etiket": "√108 dm",
+            "goreli_uzunluk": 6
+          },
+          {
+            "tur": "ahsap_cita",
+            "etiket": "√75 dm",
+            "goreli_uzunluk": 5
+          },
+          {
+            "tur": "ahsap_cita",
+            "etiket": "√27 dm",
+            "goreli_uzunluk": 3
+          }
+        ],
+        "kamera": "Üstten hafif eğimli",
+        "notlar": "Çıtalar birbirine paralel ve ayrık durur; toplam uzunluk ve sadeleşmiş değerler yazılmaz."
+      },
+      "gorsel_aciklama": "Tezgâhta yan yana duran, √108 dm, √75 dm ve √27 dm etiketli üç ahşap çıta.",
+      "cevap": "a) 14√3 dm; b) 8√3 dm",
+      "cozum_adimlari": [
+        "√108 = 6√3, √75 = 5√3, √27 = 3√3",
+        "Toplam boy = 6√3 + 5√3 + 3√3 = 14√3 dm",
+        "√48 = 4√3 ve √12 = 2√3; kesilen toplam = 6√3 dm",
+        "Kalan boy = 14√3 − 6√3 = 8√3 dm"
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Üç kareköklü ifadeyi 6√3, 5√3 ve 3√3 biçiminde yazma (her biri 1 puan)",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Toplamı 14√3 dm bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) √48 = 4√3 ve √12 = 2√3 dönüşümlerini yapma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Çıkarma işlemiyle 8√3 dm sonucunu bulma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 24
+    },
+    {
+      "no": 3,
+      "baslik": "Kare Masa Örtüsü",
+      "puan": 9,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.1.3.7",
+      "kazanim_adi": "Ondalık ifadelerin kareköklerini belirler.",
+      "konu": "Ondalık İfadelerin Karekökleri",
+      "metin": "Üst yüzeyi kare biçiminde ve alanı 0,81 m² olan bir masanın üzerine, alanı 1,44 m² olan kare biçiminde bir örtü seriliyor. Örtünün kenarları masanın kenarlarına paraleldir ve örtü masanın dört kenarından eşit miktarda sarkmaktadır.",
+      "alt_maddeler": [
+        "a) Örtünün ve masanın üst yüzeyinin birer kenar uzunluğunu metre cinsinden bulunuz.",
+        "b) Örtü düz kabul edildiğinde, masanın her bir kenarından dik doğrultuda kaç santimetre taşmaktadır?"
+      ],
+      "alt_puanlar": [
+        5,
+        4
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "Aydınlık bir odada, üzerine kare örtü serilmiş kare masa",
+        "nesneler": [
+          {
+            "tur": "kare_masa",
+            "adet": 1
+          },
+          {
+            "tur": "kare_ortu",
+            "adet": 1,
+            "yerlesim": "Masaya ortalanmış, dört kenardan eşit sarkıyor"
+          }
+        ],
+        "oran": {
+          "ortu_kenari": 4,
+          "masa_kenari": 3
+        },
+        "kamera": "Yukarıdan eğik açı, masanın iki yan kenarı görünür",
+        "notlar": "Kenar uzunluğu ve sarkma miktarı yazılmaz."
+      },
+      "gorsel_aciklama": "Kare masanın üzerine ortalanarak serilmiş, her kenardan eşit sarkan kare masa örtüsü.",
+      "cevap": "a) Örtünün kenarı 1,2 m, masanın kenarı 0,9 m; b) 15 cm",
+      "cozum_adimlari": [
+        "Örtünün kenarı = √1,44 = 1,2 m (1,2 · 1,2 = 1,44)",
+        "Masanın kenarı = √0,81 = 0,9 m (0,9 · 0,9 = 0,81)",
+        "Kenar uzunlukları farkı = 1,2 − 0,9 = 0,3 m = 30 cm",
+        "Fark karşılıklı iki kenara eşit paylaşılır: 30 ÷ 2 = 15 cm"
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) √1,44 = 1,2 m sonucunu bulma",
+          "puan": 3
+        },
+        {
+          "kriter": "a) √0,81 = 0,9 m sonucunu bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Kenar uzunlukları farkını 0,3 m (30 cm) bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Farkı iki kenara paylaştırıp 15 cm sonucunu bulma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 22
+    },
+    {
+      "no": 4,
+      "baslik": "Bisiklet Kiralama İstasyonları",
+      "puan": 9,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.4.1.1",
+      "kazanim_adi": "En fazla üç veri grubuna ait çizgi ve sütun grafiklerini yorumlar.",
+      "konu": "Çizgi Grafiği Yorumlama",
+      "metin": "Bir belediyenin Sahil ve Park istasyonlarından beş gün boyunca kiralanan bisiklet sayıları aşağıdaki çizgi grafiğinde gösterilmiştir.",
+      "alt_maddeler": [
+        "a) Sahil istasyonundan kiralanan bisiklet sayısının Park istasyonundan kiralanan bisiklet sayısından fazla olduğu günleri ve bu günlerin her birindeki farkı yazınız.",
+        "b) Beş günün sonunda hangi istasyondan toplam kaç bisiklet daha fazla kiralanmıştır?"
+      ],
+      "alt_puanlar": [
+        5,
+        4
+      ],
+      "gorsel_turu": "svg_grafik",
+      "gorsel_spec": {
+        "grafik_turu": "cizgi",
+        "baslik": "Günlere Göre Kiralanan Bisiklet Sayısı",
+        "x_ekseni": {
+          "baslik": "Günler",
+          "kategoriler": [
+            "Pazartesi",
+            "Salı",
+            "Çarşamba",
+            "Perşembe",
+            "Cuma"
+          ]
+        },
+        "y_ekseni": {
+          "baslik": "Bisiklet sayısı",
+          "min": 0,
+          "max": 90,
+          "adim": 10
+        },
+        "seriler": [
+          {
+            "ad": "Sahil",
+            "veri": [
+              30,
+              50,
+              40,
+              60,
+              80
+            ],
+            "cizgi": "düz",
+            "isaretci": "daire"
+          },
+          {
+            "ad": "Park",
+            "veri": [
+              50,
+              40,
+              60,
+              50,
+              30
+            ],
+            "cizgi": "kesikli",
+            "isaretci": "kare"
+          }
+        ],
+        "izgara": true,
+        "lejant": true,
+        "veri_etiketi": false
+      },
+      "gorsel_aciklama": "Pazartesiden cumaya Sahil ve Park istasyonlarından kiralanan bisiklet sayılarını gösteren, ızgaralı ve iki veri gruplu çizgi grafiği.",
+      "cevap": "a) Salı 10, perşembe 10, cuma 50 bisiklet; b) Sahil istasyonundan 30 bisiklet daha fazla",
+      "cozum_adimlari": [
+        "Salı: 50 − 40 = 10",
+        "Perşembe: 60 − 50 = 10",
+        "Cuma: 80 − 30 = 50",
+        "Pazartesi ve çarşamba günleri Park istasyonunun değeri daha büyüktür.",
+        "Sahil toplamı = 30 + 50 + 40 + 60 + 80 = 260",
+        "Park toplamı = 50 + 40 + 60 + 50 + 30 = 230",
+        "260 − 230 = 30; Sahil istasyonundan 30 bisiklet daha fazla kiralanmıştır."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Salı, perşembe ve cuma günlerini belirleme (her biri 1 puan)",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Farkları 10, 10 ve 50 olarak bulma (bir hata varsa 1 puan)",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Toplamları 260 ve 230 bulur (veya günlük işaretli farkları −20 + 10 − 20 + 10 + 50 = 30 biçiminde toplar).",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Sahil istasyonunun 30 fazla olduğunu belirtme",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 22
+    },
+    {
+      "no": 5,
+      "baslik": "Kütüphanede Ödünç Alınan Kitaplar",
+      "puan": 10,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.4.1.2",
+      "kazanim_adi": "Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",
+      "konu": "Daire Grafiğinden Sütun Grafiğine Dönüşüm",
+      "metin": "Bir ilçe kütüphanesinden bir hafta içinde ödünç alınan 120 kitabın türlerine göre dağılımı aşağıdaki daire grafiğinde verilmiştir. Grafikte her türe ait merkez açının ölçüsü yazılıdır.",
+      "alt_maddeler": [
+        "a) Her bir türden kaç kitap ödünç alındığını bulunuz.",
+        "b) Bulduğunuz verileri, verilen boş eksenler üzerinde sütun grafiği ile gösteriniz."
+      ],
+      "alt_puanlar": [
+        6,
+        4
+      ],
+      "gorsel_turu": "svg_grafik",
+      "gorsel_spec": {
+        "grafik_turu": "daire",
+        "baslik": "Ödünç Alınan Kitapların Türlere Göre Dağılımı",
+        "toplam": 120,
+        "dilimler": [
+          {
+            "ad": "Roman",
+            "aci": 135
+          },
+          {
+            "ad": "Öykü",
+            "aci": 90
+          },
+          {
+            "ad": "Bilim",
+            "aci": 75
+          },
+          {
+            "ad": "Şiir",
+            "aci": 60
+          }
+        ],
+        "aci_toplami": 360,
+        "etiket": "Dilim adı ve merkez açı ölçüsü",
+        "bos_eksen": {
+          "goster": true,
+          "x_ekseni": {
+            "baslik": "Kitap türü",
+            "kategoriler": [
+              "Roman",
+              "Öykü",
+              "Bilim",
+              "Şiir"
+            ]
+          },
+          "y_ekseni": {
+            "baslik": "Kitap sayısı",
+            "min": 0,
+            "max": 50,
+            "adim": 5
+          },
+          "izgara": true,
+          "sutunlar_cizili": false
+        }
+      },
+      "gorsel_aciklama": "Solda Roman 135°, Öykü 90°, Bilim 75° ve Şiir 60° dilimlerinden oluşan daire grafiği; sağda sütun grafiği çizimi için boş ve ızgaralı eksenler.",
+      "cevap": "a) Roman 45, Öykü 30, Bilim 25, Şiir 20; b) Sütun yükseklikleri Roman 45, Öykü 30, Bilim 25, Şiir 20 olan sütun grafiği",
+      "cozum_adimlari": [
+        "360° merkez açı 120 kitabı gösterdiğinden 360 ÷ 120 = 3; her 3° bir kitaba karşılık gelir.",
+        "Roman: 135 ÷ 3 = 45 ve Öykü: 90 ÷ 3 = 30",
+        "Bilim: 75 ÷ 3 = 25 ve Şiir: 60 ÷ 3 = 20",
+        "Kontrol: 45 + 30 + 25 + 20 = 120",
+        "Eksenlerde Roman 45, Öykü 30, Bilim 25, Şiir 20 yüksekliğinde eşit genişlikte sütunlar çizilir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Merkez açı ile kitap sayısı arasındaki ilişkiyi (3° = 1 kitap) kurma",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Dört türün kitap sayısını doğru bulma (her biri 1 puan)",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Dört sütunu doğru yükseklikte çizme (her biri 1 puan)",
+          "puan": 4
+        }
+      ],
+      "islem_alani_mm": 26
+    },
+    {
+      "no": 6,
+      "baslik": "Seradaki Saksılar",
+      "puan": 10,
+      "zorluk": 3,
+      "kazanim_kodu": "M.8.4.1.2",
+      "kazanim_adi": "Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",
+      "konu": "Tablodan Daire Grafiğine Dönüşüm",
+      "metin": "Bir serada lavanta, menekşe, sardunya ve kaktüs olmak üzere toplam 180 saksı bitki vardır. Bitki türlerine göre saksı sayıları tabloda verilmiş, sardunya saksılarının sayısı yazılmamıştır. Bu veriler daire grafiği ile gösterilecektir.",
+      "alt_maddeler": [
+        "a) Sardunya saksılarının sayısını ve dört bitki türünün daire grafiğindeki merkez açılarının ölçülerini bulunuz.",
+        "b) Bu verilere ait daire grafiğini çiziniz; her dilime bitki türünü ve merkez açısının ölçüsünü yazınız."
+      ],
+      "alt_puanlar": [
+        6,
+        4
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "Cam serada ahşap raf üzerinde dört tür saksı bitkisi",
+        "nesneler": [
+          {
+            "tur": "lavanta_saksisi",
+            "adet": 1
+          },
+          {
+            "tur": "menekse_saksisi",
+            "adet": 1
+          },
+          {
+            "tur": "sardunya_saksisi",
+            "adet": 1
+          },
+          {
+            "tur": "kaktus_saksisi",
+            "adet": 1
+          }
+        ],
+        "tablo": {
+          "baslik": "Seradaki Saksı Sayıları",
+          "sutunlar": [
+            "Bitki türü",
+            "Saksı sayısı"
+          ],
+          "satirlar": [
+            [
+              "Lavanta",
+              "60"
+            ],
+            [
+              "Menekşe",
+              "45"
+            ],
+            [
+              "Sardunya",
+              "?"
+            ],
+            [
+              "Kaktüs",
+              "35"
+            ],
+            [
+              "Toplam",
+              "180"
+            ]
+          ]
+        },
+        "cizim_alani": {
+          "tur": "bos_daire",
+          "merkez_isaretli": true
+        },
+        "notlar": "Sahne yalnız süslemedir; saksı sayıları tablodan okunur. Merkez açılar görselde yazılmaz."
+      },
+      "gorsel_aciklama": "Serada bir rafta duran lavanta, menekşe, sardunya ve kaktüs saksıları; yanında saksı sayılarını veren tablo ve çizim için merkezi işaretli boş daire.",
+      "cevap": "a) Sardunya 40 saksı; Lavanta 120°, Menekşe 90°, Sardunya 80°, Kaktüs 70°; b) Merkez açıları 120°, 90°, 80° ve 70° olan, dilimleri adlandırılmış daire grafiği",
+      "cozum_adimlari": [
+        "Sardunya = 180 − (60 + 45 + 35) = 180 − 140 = 40 saksı",
+        "360 ÷ 180 = 2; her saksı 2° ile gösterilir.",
+        "Lavanta: 60 · 2 = 120° ve Menekşe: 45 · 2 = 90°",
+        "Sardunya: 40 · 2 = 80° ve Kaktüs: 35 · 2 = 70°",
+        "Kontrol: 120 + 90 + 80 + 70 = 360",
+        "Daire, açıölçerle bu ölçülerde dört dilime ayrılır ve dilimler adlandırılır."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Sardunya saksılarının sayısını 40 bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Dört merkez açıyı doğru hesaplama (her biri 1 puan)",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Dilimleri açı ölçülerine uygun çizme",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Dilimlere bitki türünü ve açı ölçüsünü yazma",
+          "puan": 1
+        }
+      ],
+      "islem_alani_mm": 30
+    },
+    {
+      "no": 7,
+      "baslik": "Numaralı Ahşap Küpler",
+      "puan": 8,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.5.1.1",
+      "kazanim_adi": "Bir olaya ait olası durumları belirler.",
+      "konu": "Olası Durumlar",
+      "metin": "Görseldeki eş büyüklükteki ahşap küplerin ön yüzlerinde birbirinden farklı sayılar yazılıdır. Küplerin tamamı bir torbaya konuluyor ve torbadan rastgele bir küp çekiliyor.",
+      "alt_maddeler": [
+        "a) Çekilen küpün üzerinde yazan sayı için tüm olası durumları yazınız ve olası durum sayısını belirtiniz.",
+        "b) “Çekilen küpün üzerindeki sayının karekökünün bir doğal sayı olması” olayına ait olası durumları yazınız ve sayısını belirtiniz."
+      ],
+      "alt_puanlar": [
+        4,
+        4
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Masa üzerinde iki sıra hâlinde dizilmiş 8 eş ahşap küp, arkada boş bez torba",
+        "nesneler": [
+          {
+            "tur": "ahsap_kup",
+            "adet": 8,
+            "on_yuz_sayilari": [
+              4,
+              7,
+              12,
+              15,
+              16,
+              21,
+              25,
+              36
+            ],
+            "dizilim": [
+              [
+                4,
+                7,
+                12,
+                15
+              ],
+              [
+                16,
+                21,
+                25,
+                36
+              ]
+            ]
+          }
+        ],
+        "kamera": "Önden hafif yukarıdan, bütün ön yüzler tam görünür",
+        "notlar": "Küpler birbirini kapatmaz; her küpte yalnız ön yüzde sayı bulunur; bütün küpler aynı renktir."
+      },
+      "gorsel_aciklama": "Masada iki sıra hâlinde duran, ön yüzlerinde 4, 7, 12, 15, 16, 21, 25 ve 36 yazan sekiz eş ahşap küp ve arkalarında bez torba.",
+      "cevap": "a) 4, 7, 12, 15, 16, 21, 25, 36; 8 olası durum; b) 4, 16, 25, 36; 4 olası durum",
+      "cozum_adimlari": [
+        "Her küp farklı bir sayı taşıdığından olası durumlar 4, 7, 12, 15, 16, 21, 25 ve 36’dır; sayısı 8’dir.",
+        "√4 = 2, √16 = 4, √25 = 5 ve √36 = 6 doğal sayıdır.",
+        "7, 12, 15 ve 21 tam kare değildir.",
+        "Olaya ait olası durumlar 4, 16, 25 ve 36’dır; sayısı 4’tür."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Tüm olası durumları eksiksiz yazma",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Olası durum sayısını 8 olarak belirtme",
+          "puan": 1
+        },
+        {
+          "kriter": "b) 4, 16, 25 ve 36 sayılarını belirleme",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Olası durum sayısını 4 olarak belirtme",
+          "puan": 1
+        }
+      ],
+      "islem_alani_mm": 18
+    },
+    {
+      "no": 8,
+      "baslik": "Tepsideki Renkli Küreler",
+      "puan": 8,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.5.1.2",
+      "kazanim_adi": "“Daha fazla”, “eşit”, “daha az” olasılıklı olayları ayırt eder, örnek verir.",
+      "konu": "Olasılıkları Karşılaştırma",
+      "metin": "Bir tepside renkleri dışında özdeş 5 kırmızı, 5 mavi, 3 sarı ve 2 yeşil küre vardır. Kürelerin tamamı boş bir torbaya konuluyor ve torbadan rastgele bir küre çekiliyor.",
+      "alt_maddeler": [
+        "a) Çekilme olasılıkları eşit olan iki rengi ve çekilme olasılığı en az olan rengi nedenleriyle yazınız.",
+        "b) İlk durumdaki torbaya yalnızca, mevcut kürelerle renkleri dışında özdeş yeşil küreler eklenecektir. Yeşil küre çekilme olasılığının kırmızı küre çekilme olasılığından daha fazla olması için torbaya en az kaç yeşil küre eklenmelidir?"
+      ],
+      "alt_puanlar": [
+        4,
+        4
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Sığ, açık renkli tepside düzenli dizilmiş 15 küre",
+        "nesneler": [
+          {
+            "tur": "kure",
+            "renk": "kırmızı",
+            "adet": 5
+          },
+          {
+            "tur": "kure",
+            "renk": "mavi",
+            "adet": 5
+          },
+          {
+            "tur": "kure",
+            "renk": "sarı",
+            "adet": 3
+          },
+          {
+            "tur": "kure",
+            "renk": "yeşil",
+            "adet": 2
+          }
+        ],
+        "toplam": 15,
+        "dizilim": [
+          [
+            "kırmızı",
+            "kırmızı",
+            "kırmızı",
+            "kırmızı",
+            "kırmızı"
+          ],
+          [
+            "mavi",
+            "mavi",
+            "mavi",
+            "mavi",
+            "mavi"
+          ],
+          [
+            "sarı",
+            "sarı",
+            "sarı",
+            "yeşil",
+            "yeşil"
+          ]
+        ],
+        "kamera": "Tam üstten veya tama yakın üstten",
+        "notlar": "Küreler aynı boyda, aralıklı ve tek katmandır; hiçbir küre diğerini kapatmaz."
+      },
+      "gorsel_aciklama": "Tepside karışık sırada dizilmiş, tamamı aralıklı ve sayılabilir 15 renkli eş küre.",
+      "cevap": "a) Kırmızı ve mavi eşit olasılıklıdır; yeşil en az olasılıklıdır; b) En az 4 yeşil küre",
+      "cozum_adimlari": [
+        "Kırmızı ve mavi kürelerin sayıları eşittir (5 ve 5), bu yüzden çekilme olasılıkları eşittir.",
+        "Sayısı en az olan renk yeşildir (2), bu yüzden çekilme olasılığı en az olan renk yeşildir.",
+        "Yeşil kürenin daha olasılıklı olması için yeşil küre sayısı 5’ten fazla, yani en az 6 olmalıdır.",
+        "6 − 2 = 4; en az 4 yeşil küre eklenmelidir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Kırmızı ve mavinin eşit olasılıklı olduğunu nedeniyle yazma",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Yeşilin en az olasılıklı olduğunu nedeniyle yazma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Yeşil küre sayısının en az 6 olması gerektiğini belirleme",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Eklenecek küre sayısını 4 bulma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 18
+    },
+    {
+      "no": 9,
+      "baslik": "Spor Salonu Dolapları",
+      "puan": 9,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.5.1.5",
+      "kazanim_adi": "Basit bir olayın olma olasılığını hesaplar.",
+      "konu": "Basit Olayların Olasılığı",
+      "metin": "Bir spor salonunda 1’den 24’e kadar numaralandırılmış 24 eş dolap vardır. Her dolabın numarası farklıdır. Salona gelen bir sporcuya bu dolaplardan biri eşit olasılıkla rastgele veriliyor.",
+      "alt_maddeler": [
+        "a) Sporcuya verilen dolabın numarasının asal sayı olma olasılığını en sade biçimde bulunuz.",
+        "b) Sporcuya verilen dolabın numarasının 24’ün bir çarpanı olma olasılığını en sade biçimde bulunuz."
+      ],
+      "alt_puanlar": [
+        5,
+        4
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Spor salonu duvarında 4 sıra ve 6 sütundan oluşan metal dolap bloğu",
+        "nesneler": [
+          {
+            "tur": "numarali_dolap",
+            "adet": 24,
+            "satir": 4,
+            "sutun": 6,
+            "numaralar": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              [
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              [
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ]
+            ]
+          }
+        ],
+        "kamera": "Tam karşıdan, bütün kapaklar görünür",
+        "notlar": "Bütün kapaklar kapalı ve aynı renktir; dolapların önünde nesne bulunmaz; asal sayılar veya çarpanlar vurgulanmaz."
+      },
+      "gorsel_aciklama": "Dört sıra ve altı sütun hâlinde dizilmiş, kapaklarında 1’den 24’e kadar numaralar yazan 24 eş spor salonu dolabı.",
+      "cevap": "a) [[kesir:3:8]]; b) [[kesir:1:3]]",
+      "cozum_adimlari": [
+        "Tüm olası durumların sayısı 24’tür.",
+        "1’den 24’e kadar asal sayılar: 2, 3, 5, 7, 11, 13, 17, 19, 23; toplam 9 tane",
+        "Asal sayı olma olasılığı = [[kesir:9:24]] = [[kesir:3:8]]",
+        "24’ün çarpanları: 1, 2, 3, 4, 6, 8, 12, 24; toplam 8 tane",
+        "24’ün çarpanı olma olasılığı = [[kesir:8:24]] = [[kesir:1:3]]"
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) 9 asal sayıyı eksiksiz belirleme",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Olasılığı [[kesir:9:24]] = [[kesir:3:8]] olarak bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 24’ün 8 çarpanını belirleme",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Olasılığı [[kesir:8:24]] = [[kesir:1:3]] olarak bulma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 22
+    },
+    {
+      "no": 10,
+      "baslik": "Atölye Çalışmaları",
+      "puan": 10,
+      "zorluk": 3,
+      "kazanim_kodu": "M.8.5.1.5",
+      "kazanim_adi": "Basit bir olayın olma olasılığını hesaplar.",
+      "konu": "Tablodan Olasılık Hesaplama",
+      "metin": "Bir okulda hafta sonu atölyelerine katılan 7. ve 8. sınıf öğrencilerinin sayıları tabloda verilmiştir. Her öğrenci yalnızca bir atölyeye katılmıştır. Atölyelere katılan tüm öğrenciler arasından eşit olasılıkla rastgele bir öğrenci seçiliyor.",
+      "alt_maddeler": [
+        "a) Seçilen öğrencinin Robotik atölyesine katılmış olma olasılığını en sade biçimde bulunuz.",
+        "b) Seçilen öğrencinin 8. sınıfta okuyan ve Seramik atölyesine katılmamış bir öğrenci olma olasılığını en sade biçimde bulunuz."
+      ],
+      "alt_puanlar": [
+        5,
+        5
+      ],
+      "gorsel_turu": "tablo",
+      "gorsel_spec": {
+        "baslik": "Atölyelere Katılan Öğrenci Sayıları",
+        "sutunlar": [
+          "Sınıf",
+          "Robotik",
+          "Seramik",
+          "Satranç"
+        ],
+        "satirlar": [
+          [
+            "7. sınıf",
+            "9",
+            "14",
+            "7"
+          ],
+          [
+            "8. sınıf",
+            "12",
+            "6",
+            "12"
+          ]
+        ],
+        "notlar": "Toplam satırı ve toplam sütunu gösterilmez; toplamları öğrenci bulur."
+      },
+      "gorsel_aciklama": "7 ve 8. sınıf öğrencilerinin Robotik, Seramik ve Satranç atölyelerine katılım sayılarını gösteren iki satırlı tablo.",
+      "cevap": "a) [[kesir:7:20]]; b) [[kesir:2:5]]",
+      "cozum_adimlari": [
+        "7. sınıf toplamı = 9 + 14 + 7 = 30 ve 8. sınıf toplamı = 12 + 6 + 12 = 30",
+        "Tüm öğrencilerin sayısı = 30 + 30 = 60",
+        "Robotik atölyesine katılanlar = 9 + 12 = 21",
+        "Olasılık = [[kesir:21:60]] = [[kesir:7:20]]",
+        "8. sınıfta olup Seramik atölyesine katılmayanlar = 12 + 12 = 24",
+        "Olasılık = [[kesir:24:60]] = [[kesir:2:5]]"
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Toplam öğrenci sayısını 60 bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Robotik atölyesine katılanların sayısını 21 bulma",
+          "puan": 1
+        },
+        {
+          "kriter": "a) Olasılığı [[kesir:21:60]] = [[kesir:7:20]] olarak bulma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) İstenen koşula uyan öğrenci sayısını 24 bulma",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Olasılığı [[kesir:24:60]] = [[kesir:2:5]] olarak bulma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 24
+    },
+    {
+      "no": 11,
+      "baslik": "Cebir Karoları",
+      "puan": 9,
+      "zorluk": 2,
+      "kazanim_kodu": "M.8.2.1.1",
+      "kazanim_adi": "Basit cebirsel ifadeleri anlar ve farklı biçimlerde yazar.",
+      "konu": "Cebirsel İfadeler",
+      "metin": "Görseldeki cebir karolarında büyük kare karonun alanı x², dikdörtgen karonun alanı x ve küçük kare karonun alanı 1 birimkaredir. Masada 2 tane x² karosu, 4 tane x karosu ve 6 tane 1 karosu bulunmaktadır.",
+      "alt_maddeler": [
+        "a) Karoların toplam alanını gösteren cebirsel ifadeyi en sade biçimde yazınız. Bu ifadenin terim sayısını, değişkenli terimlerin katsayılarını ve sabit terimini belirtiniz.",
+        "b) Karoların tamamı, her karo türü iki grup arasında eşit paylaştırılarak iki eş gruba ayrılıyor. Bir gruptaki karoların toplam alanını gösteren cebirsel ifadeyi yazınız. Ardından tüm karoların toplam alanını, bu ifadeyi kullanarak bir doğal sayı ile parantezli bir ifadenin çarpımı biçiminde gösteriniz."
+      ],
+      "alt_puanlar": [
+        5,
+        4
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Açık renkli masa üzerinde türlerine göre ayrılmış düz 3B cebir karoları",
+        "nesneler": [
+          {
+            "tur": "buyuk_kare_karo",
+            "etiket": "x²",
+            "renk": "mavi",
+            "adet": 2,
+            "boyut": "x · x"
+          },
+          {
+            "tur": "dikdortgen_karo",
+            "etiket": "x",
+            "renk": "yeşil",
+            "adet": 4,
+            "boyut": "x · 1"
+          },
+          {
+            "tur": "kucuk_kare_karo",
+            "etiket": "1",
+            "renk": "sarı",
+            "adet": 6,
+            "boyut": "1 · 1"
+          }
+        ],
+        "toplam_karo": 12,
+        "kamera": "Tama yakın üstten, bütün etiketler okunur",
+        "notlar": "Karolar üst üste gelmez; x uzunluğu 1 biriminin tam katı gibi görünmez; iki eş grup ve cebirsel ifade gösterilmez."
+      },
+      "gorsel_aciklama": "Masada türlerine göre dizilmiş 2 mavi x² karosu, 4 yeşil x karosu ve 6 sarı 1 karosu.",
+      "cevap": "a) 2x² + 4x + 6; 3 terim; değişkenli terimlerin katsayıları 2 ve 4; sabit terim 6; b) Bir grup x² + 2x + 3; tamamı 2 · (x² + 2x + 3)",
+      "cozum_adimlari": [
+        "Toplam alan = 2 · x² + 4 · x + 6 · 1 = 2x² + 4x + 6",
+        "Terimler 2x², 4x ve 6 olduğundan terim sayısı 3’tür.",
+        "Değişkenli terimlerin katsayıları 2 ve 4; sabit terim 6’dır.",
+        "İki eş grubun her birinde 1 tane x², 2 tane x ve 3 tane 1 karosu bulunur: x² + 2x + 3",
+        "Tüm karolar bu gruptan iki tane olduğundan 2x² + 4x + 6 = 2 · (x² + 2x + 3)"
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) 2x² + 4x + 6 ifadesini yazma",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Terim sayısını (3), değişkenli terimlerin katsayılarını (2 ve 4) ve sabit terimi (6) belirtme (her biri 1 puan).",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Bir grubu x² + 2x + 3 olarak yazma",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Tüm ifadeyi 2 · (x² + 2x + 3) biçiminde yazma",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 24
+    }
+  ]
+}

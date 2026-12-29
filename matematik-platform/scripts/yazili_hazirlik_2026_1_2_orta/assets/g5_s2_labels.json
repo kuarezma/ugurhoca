@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "text": "A",
+      "px": [
+        408.89,
+        463.33
+      ],
+      "color": "#2563EB",
+      "shape": "circle",
+      "radius": 24,
+      "font_size": 30
+    },
+    {
+      "text": "B",
+      "px": [
+        970.67,
+        463.33
+      ],
+      "color": "#EA580C",
+      "shape": "circle",
+      "radius": 24,
+      "font_size": 30
+    },
+    {
+      "text": "C",
+      "px": [
+        760.8,
+        159.66
+      ],
+      "color": "#0F172A",
+      "shape": "circle",
+      "radius": 24,
+      "font_size": 30
+    }
+  ]
+}

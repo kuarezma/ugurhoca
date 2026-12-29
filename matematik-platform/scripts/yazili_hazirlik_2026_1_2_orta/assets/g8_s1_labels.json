@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "text": "5√6 dm",
+      "px": [
+        560.0,
+        446.16
+      ],
+      "color": "#065F46",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "2√3 dm",
+      "px": [
+        1021.25,
+        269.82
+      ],
+      "color": "#065F46",
+      "shape": "pill",
+      "font_size": 30
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "text": "4",
+      "px": [
+        120.91,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "7",
+      "px": [
+        286.36,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "12",
+      "px": [
+        451.82,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "15",
+      "px": [
+        617.27,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "16",
+      "px": [
+        782.73,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "21",
+      "px": [
+        948.18,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "25",
+      "px": [
+        1113.64,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    },
+    {
+      "text": "36",
+      "px": [
+        1279.09,
+        230.07
+      ],
+      "color": "#0F172A",
+      "shape": "plain",
+      "font_size": 46
+    }
+  ]
+}

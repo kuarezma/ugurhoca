@@ -1,0 +1,477 @@
+{
+  "sinif": 5,
+  "donem": "1. Dönem 2. Yazılıya Hazırlık",
+  "egitim_yili": "2026–2027",
+  "senaryo": "MEB Senaryo 4",
+  "duzey": "Orta Düzey",
+  "toplam_puan": 100,
+  "sorular": [
+    {
+      "no": 1,
+      "baslik": "Çubuk ve Küre Atölyesi",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.5.3.6",
+      "kazanim_adi": "Çokgenlerin özellikleri ile ilgili edindiği deneyimleri yansıtabilme",
+      "konu": "Çokgenlerin kenar ve köşe özellikleri",
+      "metin": "Defne'nin model setinde 20 eş uzunlukta ahşap çubuk ve 20 bağlantı küresi vardır. Defne, çokgen çerçeveler yaparken her kenar için bir çubuk, her köşe için bir küre kullanıyor. Görseldeki turuncu ve mavi çerçeveleri bu setin parçalarıyla yapmıştır. Çerçevelerin ortak çubuğu veya küresi yoktur.",
+      "alt_maddeler": [
+        "a) Turuncu ve mavi çerçevelerin hangi çokgenler olduğunu yazınız. Bu iki çerçeve yapıldıktan sonra sette kaç çubuk ve kaç küre kaldığını bulunuz.",
+        "b) Defne, kalan çubuk ve kürelerin tamamını kullanarak birbirinden ayrı iki çokgen çerçeve daha yapacaktır. Bu iki çokgen hangileri olabilir? Tüm durumları nedenleriyle yazınız."
+      ],
+      "alt_puanlar": [
+        8,
+        7
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Açık renkli ahşap atölye masası üzerinde birbirinden ayrı, masaya yatık iki düzlemsel çokgen çerçeve",
+        "kamera": "Yukarıdan, hafif eğik; bütün kenar ve köşeler eksiksiz görünür",
+        "nesneler": [
+          {
+            "ad": "turuncu çerçeve",
+            "kenar_sayisi": 5,
+            "kose_kuresi_sayisi": 5,
+            "dis_bukey": true,
+            "cubuk_rengi": "turuncu",
+            "kure_rengi": "krem"
+          },
+          {
+            "ad": "mavi çerçeve",
+            "kenar_sayisi": 6,
+            "kose_kuresi_sayisi": 6,
+            "dis_bukey": true,
+            "cubuk_rengi": "mavi",
+            "kure_rengi": "krem"
+          }
+        ],
+        "etiketler": [],
+        "kisitlar": [
+          "Çerçeveler birbirine değmez ve üst üste binmez",
+          "Sahnede başka çubuk veya küre bulunmaz",
+          "Görselde çokgen adı veya sayı yazmaz"
+        ]
+      },
+      "gorsel_aciklama": "Ahşap masa üzerinde çubuk ve bağlantı kürelerinden yapılmış, biri turuncu biri mavi iki ayrı çokgen çerçeve.",
+      "cevap": "a) Turuncu çerçeve beşgen, mavi çerçeve altıgendir; 9 çubuk ve 9 küre kalır.; b) Bir üçgen ile bir altıgen veya bir dörtgen ile bir beşgen olabilir.",
+      "cozum_adimlari": [
+        "Turuncu çerçevenin 5 kenarı ve 5 köşesi vardır; bu çerçeve beşgendir.",
+        "Mavi çerçevenin 6 kenarı ve 6 köşesi vardır; bu çerçeve altıgendir.",
+        "Kullanılan çubuk sayısı 5 + 6 = 11, kullanılan küre sayısı 5 + 6 = 11'dir.",
+        "Kalan çubuk sayısı 20 − 11 = 9, kalan küre sayısı 20 − 11 = 9'dur.",
+        "Bir çokgenin en az 3 kenarı vardır ve kenar sayısı köşe sayısına eşittir. Bu nedenle 9, her biri en az 3 olan iki sayının toplamı olarak yazılır.",
+        "9 = 3 + 6 olduğundan üçgen ve altıgen; 9 = 4 + 5 olduğundan dörtgen ve beşgen yapılabilir. Başka durum yoktur."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Turuncu çerçevenin beşgen, mavi çerçevenin altıgen olduğunu yazar (her biri 2 puan).",
+          "puan": 4
+        },
+        {
+          "kriter": "a) Kalan çubuk sayısını 9, kalan küre sayısını 9 bulur (her biri 2 puan).",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Bir çokgenin en az 3 kenarı olduğunu ve kenar sayıları toplamının 9 olması gerektiğini açıklar.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Üçgen–altıgen ve dörtgen–beşgen durumlarını yazar (her biri 2 puan).",
+          "puan": 4
+        }
+      ],
+      "islem_alani_mm": 32
+    },
+    {
+      "no": 2,
+      "baslik": "Kesişen Çemberler",
+      "puan": 20,
+      "zorluk": 3,
+      "kazanim_kodu": "MAT.5.3.7",
+      "kazanim_adi": "Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
+      "konu": "Kesişen çemberlerle oluşturulan üçgenlerin kenar özellikleri",
+      "metin": "Kuzey, dinamik geometri yazılımında A ve B merkezli iki çember çiziyor. A merkezli çemberin yarıçapı 10 cm, B merkezli çemberin yarıçapı 7 cm, merkezler arasındaki uzaklık ise 13 cm'dir. Çemberler iki noktada kesişmektedir. Kuzey, kesişim noktalarından birine C adını verip ABC üçgenini oluşturuyor. Görselde bu çizimin modeli verilmiştir.",
+      "alt_maddeler": [
+        "a) ABC üçgeninin kenar uzunluklarını nedenleriyle yazınız. Üçgenin çevresini bulunuz ve üçgeni kenarlarına göre sınıflandırınız.",
+        "b) Kuzey, A merkezli çemberin yarıçapını ve merkezler arasındaki uzaklığı değiştirmeden yalnızca B merkezli çemberin yarıçapını değiştiriyor. Yeni kesişim noktalarından biri yine C olarak alındığında oluşan yeni ABC üçgeninin ikizkenar olması için B merkezli çemberin yarıçapı kaç santimetre olabilir? Tüm değerleri bulunuz ve her durumda üçgenin çevresini hesaplayınız."
+      ],
+      "alt_puanlar": [
+        10,
+        10
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Açık renkli düz bir levha üzerinde iki noktada kesişen iki ince halka ve merkezler ile bir kesişim noktasını birleştiren üç ince çubuk",
+        "kamera": "Tam tepeden, ortografik",
+        "olcek": "1 birim = 1 cm",
+        "cemberler": [
+          {
+            "merkez": "A",
+            "merkez_koordinati": [
+              0,
+              0
+            ],
+            "yaricap": 10,
+            "renk": "mavi"
+          },
+          {
+            "merkez": "B",
+            "merkez_koordinati": [
+              13,
+              0
+            ],
+            "yaricap": 7,
+            "renk": "turuncu"
+          }
+        ],
+        "noktalar": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            13,
+            0
+          ],
+          "C": [
+            8.461538461538462,
+            5.32938710021193
+          ]
+        },
+        "dogru_parcalari": [
+          "AB",
+          "AC",
+          "BC"
+        ],
+        "etiketler": [
+          "A",
+          "B",
+          "C"
+        ],
+        "kisitlar": [
+          "C noktası iki halkanın üstteki kesişim noktasıyla tam çakışır",
+          "Görselde uzunluk değeri veya üçgen çeşidi yazmaz",
+          "Üç çubuk aynı nötr renktedir"
+        ]
+      },
+      "gorsel_aciklama": "A ve B merkezli, iki noktada kesişen iki halka ile A, B ve C noktalarını birleştiren üçgen modeli.",
+      "cevap": "a) |AB| = 13 cm, |AC| = 10 cm, |BC| = 7 cm; çevre 30 cm; çeşitkenar üçgen.; b) Yarıçap 10 cm olursa çevre 33 cm, yarıçap 13 cm olursa çevre 36 cm olur.",
+      "cozum_adimlari": [
+        "[AB] merkezleri birleştirir; |AB| = 13 cm'dir.",
+        "C noktası A merkezli çemberin üzerindedir; [AC] bu çemberin yarıçapıdır ve |AC| = 10 cm'dir.",
+        "C noktası B merkezli çemberin de üzerindedir; [BC] bu çemberin yarıçapıdır ve |BC| = 7 cm'dir.",
+        "Çevre 13 + 10 + 7 = 30 cm'dir. Üç kenarın uzunluğu birbirinden farklı olduğundan üçgen çeşitkenardır.",
+        "Yarıçap değiştiğinde |AB| = 13 cm ve |AC| = 10 cm aynı kalır. Bu iki kenar eşit olmadığından ikizkenar üçgen için [BC], bu kenarlardan birine eşit olmalıdır.",
+        "|BC| = 10 cm ise kenarlar 13 cm, 10 cm, 10 cm; çevre 33 cm olur. 10 + 10 > 13 olduğundan çemberler iki noktada kesişir ve üçgen oluşur.",
+        "|BC| = 13 cm ise kenarlar 13 cm, 10 cm, 13 cm; çevre 36 cm olur. 10 + 13 > 13 olduğundan çemberler iki noktada kesişir ve üçgen oluşur."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) |AB| = 13 cm, |AC| = 10 cm ve |BC| = 7 cm olduğunu merkez uzaklığı ve yarıçaplarla ilişkilendirerek yazar (her kenar 2 puan).",
+          "puan": 6
+        },
+        {
+          "kriter": "a) Çevreyi 30 cm bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Üçgenin çeşitkenar olduğunu belirtir.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) |AB| ile |AC| değişmediğinden |BC| uzunluğunun bunlardan birine eşit olması gerektiğini açıklar.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Yarıçapın 10 cm veya 13 cm olabileceğini bulur (her biri 2 puan).",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Çevreleri sırasıyla 33 cm ve 36 cm bulur (her biri 2 puan).",
+          "puan": 4
+        }
+      ],
+      "islem_alani_mm": 42
+    },
+    {
+      "no": 3,
+      "baslik": "Baraj Göstergesi",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.5.1.1",
+      "kazanim_adi": "Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
+      "konu": "Çok basamaklı doğal sayıları okuma ve yazma",
+      "metin": "Bir barajın kontrol odasındaki görevli, barajda biriken su miktarını metreküp cinsinden not ediyor. Görevli, mart ayındaki miktarı deftere yazıyla “üç yüz kırk milyon yetmiş bin altı yüz beş” olarak yazmıştır. Nisan ayında ise dijital göstergede 352 008 040 sayısını okumuştur.",
+      "alt_maddeler": [
+        "a) Mart ayında not edilen sayıyı rakamlarla, bölüklerine ayırarak yazınız.",
+        "b) Nisan ayında göstergede görülen sayının okunuşunu yazınız. Bu sayıdaki 5 rakamının bulunduğu basamağın adını ve bu rakamın basamak değerini belirtiniz."
+      ],
+      "alt_puanlar": [
+        7,
+        8
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "Yeşil tepeler arasında küçük bir baraj gövdesi, arkasında mavi göl ve yanında küçük bir kontrol kulübesi",
+        "kamera": "Hafif yukarıdan, üç çeyrek açı",
+        "boyut": "küçük vinyet",
+        "etiketler": [],
+        "kisitlar": [
+          "Görselde sayı, yazı veya gösterge değeri bulunmaz",
+          "Kurum adı veya logo bulunmaz"
+        ]
+      },
+      "gorsel_aciklama": "Tepeler arasında göl, baraj gövdesi ve kontrol kulübesinden oluşan küçük süsleme sahnesi.",
+      "cevap": "a) 340 070 605; b) Üç yüz elli iki milyon sekiz bin kırk; 5 rakamı on milyonlar basamağındadır ve basamak değeri 50 000 000'dur.",
+      "cozum_adimlari": [
+        "Mart ayı sayısında milyonlar bölüğü 340, binler bölüğü 070, birler bölüğü 605'tir.",
+        "Sayı rakamlarla 340 070 605 biçiminde yazılır.",
+        "352 008 040 sayısında milyonlar bölüğü 352, binler bölüğü 008, birler bölüğü 040'tır.",
+        "Sayının okunuşu “üç yüz elli iki milyon sekiz bin kırk”tır.",
+        "5 rakamı on milyonlar basamağındadır; basamak değeri 5 × 10 000 000 = 50 000 000'dur."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Milyonlar bölüğünü 340 olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Binler bölüğünü başındaki sıfırla birlikte 070 olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Birler bölüğünü 605 olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Sayının okunuşunu doğru yazar.",
+          "puan": 4
+        },
+        {
+          "kriter": "b) 5 rakamının on milyonlar basamağında olduğunu belirtir.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Basamak değerini 50 000 000 olarak yazar.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 26
+    },
+    {
+      "no": 4,
+      "baslik": "Bölükleri Doğru Yerleştirme",
+      "puan": 15,
+      "zorluk": 3,
+      "kazanim_kodu": "MAT.5.1.1",
+      "kazanim_adi": "Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
+      "konu": "Bölükler ve çok basamaklı sayılarda sıfırın yeri",
+      "metin": "Öğretmen, tahtaya yazıyla “yirmi altı milyon dört bin elli sekiz” sayısını yazıyor. Kerem bu sayıyı defterine rakamlarla 26 040 058 olarak geçiriyor. Öğretmen daha sonra başka bir sayının her bölüğündeki sayıyı aşağıdaki tabloda veriyor.",
+      "alt_maddeler": [
+        "a) Kerem'in yazdığı sayının okunuşunu yazınız. Kerem'in hatasını açıklayarak tahtadaki sayıyı rakamlarla doğru biçimde yazınız.",
+        "b) Tabloda bölükleri verilen sayıyı rakamlarla yazınız. Bu sayının kaç basamaklı olduğunu ve okunuşunu belirtiniz."
+      ],
+      "alt_puanlar": [
+        8,
+        7
+      ],
+      "gorsel_turu": "tablo",
+      "gorsel_spec": {
+        "basliklar": [
+          "Milyarlar bölüğü",
+          "Milyonlar bölüğü",
+          "Binler bölüğü",
+          "Birler bölüğü"
+        ],
+        "satirlar": [
+          [
+            "8",
+            "34",
+            "9",
+            "72"
+          ]
+        ],
+        "kisitlar": [
+          "Hücrelerdeki sayılar başlarına sıfır eklenmeden aynen yazılır"
+        ]
+      },
+      "gorsel_aciklama": "Bir sayının milyarlar, milyonlar, binler ve birler bölüklerindeki sayıları gösteren tek satırlık tablo.",
+      "cevap": "a) Kerem'in yazdığı sayı “yirmi altı milyon kırk bin elli sekiz” diye okunur. Kerem binler bölüğüne 004 yerine 040 yazmıştır; doğru yazılış 26 004 058'dir.; b) 8 034 009 072; 10 basamaklıdır; “sekiz milyar otuz dört milyon dokuz bin yetmiş iki” diye okunur.",
+      "cozum_adimlari": [
+        "26 040 058 sayısının binler bölüğü 040'tır; sayı “yirmi altı milyon kırk bin elli sekiz” diye okunur.",
+        "Tahtadaki sayının binler bölüğünde 4 vardır. En soldaki bölük dışındaki bölükler üç basamakla yazıldığından bu bölük 004 olmalıdır.",
+        "Kerem 4 rakamını binler basamağı yerine on binler basamağına yazmıştır. Doğru yazılış 26 004 058'dir.",
+        "Tablodaki sayının bölükleri sırasıyla 8, 034, 009 ve 072 olarak yazılır; sayı 8 034 009 072'dir.",
+        "En soldaki bölükte 1, diğer üç bölükte üçer basamak vardır: 1 + 3 + 3 + 3 = 10 basamak.",
+        "Sayının okunuşu “sekiz milyar otuz dört milyon dokuz bin yetmiş iki”dir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Kerem'in yazdığı sayının okunuşunu doğru yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Binler bölüğüne 004 yerine 040 yazıldığını veya 4 rakamının yanlış basamakta olduğunu açıklar.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Doğru sayıyı 26 004 058 olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Sayıyı 8 034 009 072 olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Sayının 10 basamaklı olduğunu belirtir.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Sayının okunuşunu doğru yazar.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 32
+    },
+    {
+      "no": 5,
+      "baslik": "Tramvay Seferleri",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.5.1.2",
+      "kazanim_adi": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+      "konu": "Doğal sayılarla çok adımlı problemler",
+      "metin": "Bir tramvay hattında hafta içi her gün 36 sefer, cumartesi ve pazar günlerinin her birinde 24 sefer yapılmaktadır. Bir seferde 18 km yol gidilmektedir. Hatta 6 tramvay çalışmakta ve bir haftanın sonunda seferlerde her tramvay eşit uzunlukta yol gitmiş olmaktadır.",
+      "alt_maddeler": [
+        "a) Bu hatta bir haftada toplam kaç sefer yapılır?",
+        "b) Seferlerde bir tramvayın bir haftada gittiği yol kaç kilometredir?"
+      ],
+      "alt_puanlar": [
+        7,
+        8
+      ],
+      "gorsel_turu": "yok",
+      "gorsel_spec": {},
+      "gorsel_aciklama": "",
+      "cevap": "a) 228 sefer; b) 684 km",
+      "cozum_adimlari": [
+        "Hafta içi 5 gündür: 5 × 36 = 180 sefer.",
+        "Hafta sonu 2 gündür: 2 × 24 = 48 sefer.",
+        "Bir haftadaki toplam sefer sayısı 180 + 48 = 228'dir.",
+        "Bir haftada gidilen toplam yol 228 × 18 = 4104 km'dir.",
+        "Bir tramvayın gittiği yol 4104 ÷ 6 = 684 km'dir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Hafta içi sefer sayısını 180 bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Hafta sonu sefer sayısını 48 bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Toplam sefer sayısını 228 bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Toplam yolu 4104 km bulur (veya bir tramvaya düşen 228 ÷ 6 = 38 sefer sayısını bulur).",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Bir tramvayın gittiği yolu 4104 ÷ 6 = 684 km (veya 38 × 18 = 684 km) olarak bulur.",
+          "puan": 4
+        }
+      ],
+      "islem_alani_mm": 34
+    },
+    {
+      "no": 6,
+      "baslik": "Mahalle Fırını",
+      "puan": 20,
+      "zorluk": 3,
+      "kazanim_kodu": "MAT.5.1.2",
+      "kazanim_adi": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+      "konu": "Doğal sayılarla çok adımlı problemler",
+      "metin": "Bir fırıncı, bir günde her biri görseldeki gibi dizilmiş 35 tepsi poğaça pişiriyor. Poğaçaların tamamını her kutuya tam 12 poğaça koyarak kutulara yerleştiriyor. Kutuların 46 tanesini gündüz, tanesi 180 TL'den satıyor. Kalan kutuların tamamını ise akşam indirim yaparak tanesi 150 TL'den satıyor. Fırıncının bu poğaçalar için yaptığı toplam gider 7450 TL'dir.",
+      "alt_maddeler": [
+        "a) Fırıncı o gün toplam kaç poğaça pişirmiş ve kaç kutu doldurmuştur?",
+        "b) Fırıncının bu satıştan elde ettiği kâr kaç Türk lirasıdır?"
+      ],
+      "alt_puanlar": [
+        8,
+        12
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "Ahşap fırın tezgâhı üzerinde dikdörtgen metal tepside düzenli dizilmiş poğaçalar; arka planda bulanık taş fırın",
+        "kamera": "Yukarıdan, hafif eğik; bütün poğaçalar tek tek sayılabilir",
+        "nesneler": [
+          {
+            "ad": "tepsi",
+            "adet": 1
+          },
+          {
+            "ad": "poğaça",
+            "satir": 4,
+            "sutun": 6,
+            "toplam": 24
+          }
+        ],
+        "etiketler": [],
+        "kisitlar": [
+          "Tepside boş yer veya üst üste binen poğaça yoktur",
+          "Tepsi dışında poğaça veya kutu görünmez",
+          "Görselde sayı veya yazı bulunmaz"
+        ]
+      },
+      "gorsel_aciklama": "Fırın tezgâhında, poğaçaların satır ve sütunlar hâlinde düzenli dizildiği dolu bir tepsi.",
+      "cevap": "a) 840 poğaça, 70 kutu; b) 4430 TL",
+      "cozum_adimlari": [
+        "Görseldeki tepside 4 sıra ve her sırada 6 poğaça vardır: 4 × 6 = 24 poğaça.",
+        "Toplam poğaça sayısı 35 × 24 = 840'tır.",
+        "Kutu sayısı 840 ÷ 12 = 70'tir.",
+        "Gündüz satışından elde edilen gelir 46 × 180 = 8280 TL'dir.",
+        "Akşama kalan kutu sayısı 70 − 46 = 24'tür.",
+        "Akşam satışından elde edilen gelir 24 × 150 = 3600 TL'dir.",
+        "Toplam gelir 8280 + 3600 = 11 880 TL'dir.",
+        "Kâr 11 880 − 7450 = 4430 TL'dir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Bir tepsideki poğaça sayısını 24 bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Toplam poğaça sayısını 840 bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Kutu sayısını 70 bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Gündüz gelirini 8280 TL bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Akşama kalan kutu sayısını 24 bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Akşam gelirini 3600 TL bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Toplam geliri 11 880 TL bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Gideri çıkararak kârı 4430 TL bulur (70 × 150 + 46 × 30 − 7450 = 4430 gibi eşdeğer doğru yollar tam puan alır).",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 44
+    }
+  ]
+}

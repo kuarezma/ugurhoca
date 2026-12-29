@@ -1,0 +1,838 @@
+{
+  "sinif": 7,
+  "donem": "1. Dönem 2. Yazılıya Hazırlık",
+  "egitim_yili": "2026–2027",
+  "senaryo": "MEB Senaryo 5",
+  "duzey": "Orta Düzey",
+  "toplam_puan": 100,
+  "sorular": [
+    {
+      "no": 1,
+      "baslik": "Dağ Teleferiği",
+      "puan": 14,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.7.1.4",
+      "kazanim_adi": "Rasyonel sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+      "konu": "Rasyonel Sayılarla Problemler",
+      "metin": "Bir dağ teleferiğinin alt istasyonunda hava sıcaklığı [[tam_kesir:4:1:2]] °C ölçülüyor. Teleferik hattı boyunca her 100 m yükseldikçe hava sıcaklığı [[kesir:3:5]] °C azalıyor. Üst istasyon, alt istasyondan 1500 m daha yüksektedir.",
+      "alt_maddeler": [
+        "a) Üst istasyondaki hava sıcaklığı kaç °C'dir?",
+        "b) Hat üzerindeki seyir terasında hava sıcaklığı −[[kesir:3:10]] °C ölçülüyor. Seyir terası, alt istasyondan kaç metre daha yüksektedir?"
+      ],
+      "alt_puanlar": [
+        7,
+        7
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "dag_teleferigi",
+        "birim": "sahne birimi",
+        "koordinat_sistemi": "x: sağ, y: arka, z: yukarı",
+        "zemin": {
+          "en": 16,
+          "boy": 8
+        },
+        "dag": {
+          "taban_en": 14,
+          "taban_boy": 7,
+          "yukseklik": 8,
+          "karli_bolum_baslangic_z": 5
+        },
+        "alt_istasyon": {
+          "merkez": [
+            -6,
+            -1,
+            0.6
+          ],
+          "en": 1.8,
+          "boy": 1.4,
+          "yukseklik": 1.2
+        },
+        "ust_istasyon": {
+          "merkez": [
+            5,
+            -1,
+            6.6
+          ],
+          "en": 1.8,
+          "boy": 1.4,
+          "yukseklik": 1.2
+        },
+        "halat": {
+          "baslangic": [
+            -6,
+            -1,
+            1.6
+          ],
+          "bitis": [
+            5,
+            -1,
+            7.6
+          ],
+          "kalinlik": 0.05
+        },
+        "kabin": {
+          "sayi": 1,
+          "merkez": [
+            -0.5,
+            -1,
+            3.8
+          ],
+          "en": 1.0,
+          "boy": 0.8,
+          "yukseklik": 1.0,
+          "renk": "kırmızı"
+        },
+        "etiketler": [
+          "Alt istasyon",
+          "Üst istasyon"
+        ],
+        "yazilmayacaklar": [
+          "sıcaklık değerleri",
+          "seyir terasının yüksekliği"
+        ]
+      },
+      "gorsel_aciklama": "Karlı bir dağın yamacında alt ve üst istasyon arasında gerilmiş halat ve halatta asılı tek kırmızı kabin. Yalnızca istasyon adları yazılıdır; görsel dekor amaçlıdır.",
+      "cevap": "a) −[[tam_kesir:4:1:2]] °C; b) 800 m",
+      "cozum_adimlari": [
+        "a) 1500 m yükseklikte 1500 ÷ 100 = 15 tane 100 m vardır.",
+        "Sıcaklıktaki toplam azalma 15 · [[kesir:3:5]] = 9 °C'dir.",
+        "Üst istasyonun sıcaklığı [[tam_kesir:4:1:2]] − 9 = −[[tam_kesir:4:1:2]] °C olur.",
+        "b) Seyir terasına kadar sıcaklıktaki azalma [[tam_kesir:4:1:2]] − (−[[kesir:3:10]]) = [[kesir:45:10]] + [[kesir:3:10]] = [[kesir:48:10]] = [[kesir:24:5]] °C'dir.",
+        "[[kesir:24:5]] ÷ [[kesir:3:5]] = 8 olduğundan 8 tane 100 m yükselmiştir.",
+        "Seyir terası alt istasyondan 8 · 100 = 800 m daha yüksektedir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) 1500 m içinde 15 tane 100 m olduğunu bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Toplam azalmayı 9 °C olarak hesaplar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Üst istasyonun sıcaklığını −[[tam_kesir:4:1:2]] °C bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) İki sıcaklık arasındaki farkı [[kesir:24:5]] °C bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Farkı [[kesir:3:5]] ile bölerek 8 sonucuna ulaşır.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Yükseklik farkını 800 m olarak yazar.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 26
+    },
+    {
+      "no": 2,
+      "baslik": "Arıcının Bal Kavanozları",
+      "puan": 14,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.7.1.4",
+      "kazanim_adi": "Rasyonel sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
+      "konu": "Rasyonel Sayılarla Problemler",
+      "metin": "Bir arıcı, kovanlarından 36 kg bal elde ediyor. Balın [[kesir:2:9]] kadarını ailesi için ayırıyor. Kalan balın tamamını, her birine [[kesir:7:8]] kg bal koyarak eş kavanozlara dolduruyor.",
+      "alt_maddeler": [
+        "a) Arıcı kaç kavanoz bal doldurmuştur?",
+        "b) Arıcı, doldurduğu kavanozların [[kesir:3:4]] kadarını tanesi 212,50 TL'den, geri kalanını tanesi 187,50 TL'den satıyor. Arıcının bu satıştan elde ettiği toplam para kaç TL'dir?"
+      ],
+      "alt_puanlar": [
+        7,
+        7
+      ],
+      "gorsel_turu": "yok",
+      "gorsel_spec": {},
+      "gorsel_aciklama": "Bu soruda görsel yoktur.",
+      "cevap": "a) 32 kavanoz; b) 6600 TL",
+      "cozum_adimlari": [
+        "a) Aile için ayrılan bal 36 · [[kesir:2:9]] = 8 kg'dır.",
+        "Kalan bal 36 − 8 = 28 kg'dır.",
+        "Kavanoz sayısı 28 ÷ [[kesir:7:8]] = 28 · [[kesir:8:7]] = 32'dir.",
+        "b) 212,50 TL'den satılan kavanoz sayısı 32 · [[kesir:3:4]] = 24, geri kalan kavanoz sayısı 32 − 24 = 8'dir.",
+        "24 · 212,50 = 5100 TL ve 8 · 187,50 = 1500 TL'dir.",
+        "Toplam para 5100 + 1500 = 6600 TL'dir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Aile için ayrılan balı 8 kg bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Kalan balı 28 kg bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) 28 ÷ [[kesir:7:8]] işlemini yaparak 32 kavanoz sonucuna ulaşır.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Kavanoz sayılarını 24 ve 8 olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) İki satış tutarını 5100 TL ve 1500 TL olarak hesaplar.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Toplam parayı 6600 TL bulur.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 28
+    },
+    {
+      "no": 3,
+      "baslik": "Şeffaf Kutu ve Birim Küpler",
+      "puan": 14,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.7.4.3",
+      "kazanim_adi": "Dikdörtgenler prizmasının hacmini eş nesneler aracılığıyla yorumlayabilme",
+      "konu": "Dikdörtgenler Prizmasının Hacmi",
+      "metin": "Görselde dikdörtgenler prizması biçiminde şeffaf bir kutu ve içine yerleştirilmiş eş birim küpler verilmiştir. Küpler, kutunun tabanında arka ve sol kenar boyunca bir duvardan diğerine kadar aralıksız dizilmiştir. Sağ arka köşede ise küpler tabandan kutunun üst yüzüne kadar üst üste konmuştur.",
+      "alt_maddeler": [
+        "a) Kutu tamamen dolduğunda, görseldeki küpler de dâhil, içinde toplam kaç birim küp bulunur? Bir katmandaki küp sayısından yararlanarak bulunuz.",
+        "b) Kutu boşaltılıyor ve 4 birim küpün 2 × 2 × 1 biçiminde birleştirilmesiyle oluşan eş bloklarla boşluk kalmadan dolduruluyor. Kaç blok kullanılır? Blok sayısının birim küp sayısından neden farklı olduğunu açıklayınız."
+      ],
+      "alt_puanlar": [
+        7,
+        7
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "seffaf_kutu_birim_kupler",
+        "birim": "birim küp ayrıtı",
+        "koordinat_sistemi": "Köken kutunun ön sol alt köşesi; x: sağ, y: arka, z: yukarı. Küp koordinatı küpün en küçük x, y, z köşesidir.",
+        "kutu": {
+          "en": 6,
+          "boy": 4,
+          "yukseklik": 5,
+          "malzeme": "şeffaf cam",
+          "saydamlik": 0.92,
+          "cerceve_kalinligi": 0.05
+        },
+        "kup_ayriti": 1,
+        "kup_kenar_cizgisi": "koyu, belirgin",
+        "kupler": {
+          "arka_sira": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ]
+          ],
+          "sol_sira": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "sag_arka_sutun": [
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              5,
+              3,
+              2
+            ],
+            [
+              5,
+              3,
+              3
+            ],
+            [
+              5,
+              3,
+              4
+            ]
+          ]
+        },
+        "toplam_cizilecek_kup": 13,
+        "kamera": {
+          "konum": [
+            14,
+            -11,
+            11
+          ],
+          "hedef": [
+            3,
+            2,
+            2.2
+          ],
+          "izdusum": "ortografik",
+          "kosul": "13 küpün her birinin en az bir yüzü görünür olmalı"
+        },
+        "etiketler": [],
+        "yazilmayacaklar": [
+          "ayrıtlardaki küp sayıları",
+          "toplam küp sayısı",
+          "hacim"
+        ]
+      },
+      "gorsel_aciklama": "Şeffaf kutunun tabanında arka ve sol kenar boyunca dizili eş birim küpler ve sağ arka köşede tabandan üst yüze kadar çıkan sütun.",
+      "cevap": "a) 120 birim küp; b) 30 blok. Bir blok 4 birim küp hacminde olduğundan blok sayısı, birim küp sayısının dörtte biridir.",
+      "cozum_adimlari": [
+        "a) Görselde arka kenar boyunca 6, sol kenar boyunca 4, yükseklik boyunca 5 küp sayılır.",
+        "Bir katmanda 6 · 4 = 24 birim küp vardır.",
+        "5 katman olduğundan toplam 24 · 5 = 120 birim küp gerekir.",
+        "b) Bir bloğun hacmi 4 birim küptür; 120 ÷ 4 = 30 blok kullanılır.",
+        "Bloklar tabana 3 · 2 = 6 tane yerleşir ve 5 katman oluşur; 6 · 5 = 30 olduğundan kutu boşluksuz dolar.",
+        "Kutunun hacmi değişmez. Kullanılan parçanın hacmi 4 katına çıktığı için gereken parça sayısı dörtte birine iner."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Ayrıtlar boyunca 6, 4 ve 5 küp olduğunu görselden okur.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Bir katmandaki küp sayısını 24 bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Toplam küp sayısını 120 bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Blok sayısını 30 bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Kutunun hacmi aynı kalırken parça hacmi büyüdüğü için parça sayısının azaldığını açıklar.",
+          "puan": 3
+        }
+      ],
+      "islem_alani_mm": 26
+    },
+    {
+      "no": 4,
+      "baslik": "Mum Atölyesi",
+      "puan": 14,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.7.4.4",
+      "kazanim_adi": "Dikdörtgenler prizmasının hacim bağıntısını değerlendirebilme",
+      "konu": "Dikdörtgenler Prizmasının Hacim Bağıntısı",
+      "metin": "Bir mum atölyesinde dikdörtgenler prizması biçiminde iki farklı mum üretiliyor. A mumunun taban ayrıtları 8 cm ve 6 cm, yüksekliği 15 cm'dir. B mumunun taban ayrıtları 10 cm ve 9 cm'dir. İki mumun hacimleri birbirine eşittir. (Çizim ölçekli değildir.)",
+      "alt_maddeler": [
+        "a) B mumunun yüksekliği kaç cm'dir?",
+        "b) Atölye, A mumunun yüksekliğini değiştirmeden iki taban ayrıtını da 2 katına çıkararak yeni bir mum tasarlıyor. Yeni mumun hacmi, A mumunun hacminin kaç katıdır? Hacim bağıntısını kullanarak gösteriniz."
+      ],
+      "alt_puanlar": [
+        7,
+        7
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "iki_prizma_mum",
+        "birim": "cm",
+        "koordinat_sistemi": "x: sağ, y: arka, z: yukarı; konum prizmanın ön sol alt köşesidir",
+        "prizmalar": [
+          {
+            "ad": "A",
+            "en": 8,
+            "boy": 6,
+            "yukseklik": 15,
+            "konum": [
+              0,
+              0,
+              0
+            ],
+            "renk": "lavanta",
+            "etiketler": {
+              "en": "8 cm",
+              "boy": "6 cm",
+              "yukseklik": "15 cm"
+            }
+          },
+          {
+            "ad": "B",
+            "en": 10,
+            "boy": 9,
+            "yukseklik": 8,
+            "konum": [
+              16,
+              0,
+              0
+            ],
+            "renk": "bal sarısı",
+            "etiketler": {
+              "en": "10 cm",
+              "boy": "9 cm",
+              "yukseklik": "?"
+            }
+          }
+        ],
+        "fitil": {
+          "yukseklik": 1.5,
+          "yaricap": 0.15,
+          "alev": false
+        },
+        "zemin": "açık renk ahşap tezgâh",
+        "kamera": {
+          "konum": [
+            42,
+            -38,
+            30
+          ],
+          "hedef": [
+            13,
+            4,
+            6
+          ],
+          "izdusum": "ortografik"
+        },
+        "yazilmayacaklar": [
+          "B mumunun yüksekliği",
+          "hacim değerleri"
+        ]
+      },
+      "gorsel_aciklama": "Ahşap tezgâhta yan yana duran, dikdörtgenler prizması biçiminde iki mum. A mumunun üç ayrıtı, B mumunun iki taban ayrıtı etiketlidir. B mumunun yüksekliğinde soru işareti vardır.",
+      "cevap": "a) 8 cm; b) 4 katı",
+      "cozum_adimlari": [
+        "a) A mumunun hacmi 8 · 6 · 15 = 720 cm³'tür.",
+        "B mumunun taban alanı 10 · 9 = 90 cm²'dir.",
+        "Hacimler eşit olduğundan B mumunun yüksekliği 720 ÷ 90 = 8 cm'dir.",
+        "b) Yeni mumun taban ayrıtları 16 cm ve 12 cm, yüksekliği 15 cm'dir.",
+        "Yeni mumun hacmi 16 · 12 · 15 = 2880 cm³'tür.",
+        "2880 ÷ 720 = 4 olduğundan yeni hacim, A mumunun hacminin 4 katıdır. Bağıntıyla: (2 · 8) · (2 · 6) · 15 = 4 · (8 · 6 · 15)."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) A mumunun hacmini 720 cm³ bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) B mumunun taban alanını 90 cm² bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) B mumunun yüksekliğini 8 cm bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Yeni taban ayrıtlarını 16 cm ve 12 cm olarak belirler.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Yeni hacmi 2880 cm³ bulur veya hacim bağıntısında 2 · 2 çarpanını gösterir.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Yeni hacmin 4 kat olduğunu yazar.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 26
+    },
+    {
+      "no": 5,
+      "baslik": "Yağmur Suyu Deposu",
+      "puan": 14,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.7.4.5",
+      "kazanim_adi": "Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme",
+      "konu": "Hacim Ölçme Birimleri",
+      "metin": "Bir okulun bahçesindeki depoda 1,2 m³ yağmur suyu birikmiştir. Öğrenciler bu suyla, her biri 16 L su alan 45 sulama bidonunu tamamen dolduruyor. Depoda kalan suyu ise fideleri sulamak için kullanacaklardır.",
+      "alt_maddeler": [
+        "a) Bidonlar doldurulduktan sonra depoda kaç dm³ su kalır?",
+        "b) Depoda kalan suyun tamamı, 750 mL su alan ölçülü bir şişeyle fidelere veriliyor. Her fideye bir dolu şişe su verildiğine göre kaç fide sulanır?"
+      ],
+      "alt_puanlar": [
+        7,
+        7
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "yagmur_suyu_deposu",
+        "birim": "cm",
+        "koordinat_sistemi": "x: sağ, y: arka, z: yukarı; konum cismin ön sol alt köşesidir",
+        "depo": {
+          "en": 150,
+          "boy": 100,
+          "yukseklik": 100,
+          "su_yuksekligi": 80,
+          "konum": [
+            0,
+            0,
+            0
+          ],
+          "malzeme": "yarı saydam plastik",
+          "musluk": true
+        },
+        "bidonlar": {
+          "cizilecek_sayi": 3,
+          "en": 20,
+          "boy": 20,
+          "yukseklik": 40,
+          "konumlar": [
+            [
+              175,
+              0,
+              0
+            ],
+            [
+              205,
+              0,
+              0
+            ],
+            [
+              235,
+              0,
+              0
+            ]
+          ],
+          "renk": "yeşil"
+        },
+        "olculu_sise": {
+          "yukseklik": 24,
+          "yaricap": 3.6,
+          "merkez": [
+            275,
+            10,
+            0
+          ],
+          "malzeme": "şeffaf"
+        },
+        "arka_plan": "okul bahçesi, fide sırası, depoya inen yağmur oluğu",
+        "etiketler": [
+          "Depo",
+          "Bidon",
+          "Ölçülü şişe"
+        ],
+        "yazilmayacaklar": [
+          "kalan su miktarı",
+          "fide sayısı",
+          "birim dönüşümleri"
+        ]
+      },
+      "gorsel_aciklama": "Okul bahçesinde yağmur oluğuna bağlı yarı saydam depo, yanında üç örnek sulama bidonu ve bir ölçülü şişe. Yalnızca nesne adları yazılıdır; bidonların tamamı çizilmemiştir ve görsel dekor amaçlıdır.",
+      "cevap": "a) 480 dm³; b) 640 fide",
+      "cozum_adimlari": [
+        "a) 1 m³ = 1000 dm³ ve 1 dm³ = 1 L olduğundan 1,2 m³ = 1200 dm³ = 1200 L'dir.",
+        "Bidonlara doldurulan su 45 · 16 = 720 L = 720 dm³'tür.",
+        "Depoda kalan su 1200 − 720 = 480 dm³'tür.",
+        "b) 480 dm³ = 480 L = 480 000 mL'dir.",
+        "Sulanan fide sayısı 480 000 ÷ 750 = 640'tır."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) 1,2 m³ suyu 1200 dm³ veya 1200 L olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Bidonlara doldurulan suyu 720 L bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Kalan suyu 480 dm³ bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 480 dm³ suyu 480 000 mL'ye (veya 750 mL'yi 0,75 L'ye) dönüştürür.",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Fide sayısını 640 bulur (480 ÷ 0,75 = 640 yolu da tam puan alır).",
+          "puan": 3
+        }
+      ],
+      "islem_alani_mm": 26
+    },
+    {
+      "no": 6,
+      "baslik": "Üstü Açık Cam Teraryum",
+      "puan": 15,
+      "zorluk": 3,
+      "kazanim_kodu": "MAT.7.4.6",
+      "kazanim_adi": "Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme",
+      "konu": "Yüzey Alanı ve Hacim Problemleri",
+      "metin": "Bir öğrenci, bitkileri için dikdörtgenler prizması biçiminde üstü açık bir cam teraryum yapıyor. Teraryumun taban ayrıtları 60 cm ve 30 cm, yüksekliği 40 cm'dir. Camın kalınlığı önemsenmeyecektir.",
+      "alt_maddeler": [
+        "a) Teraryumun yapımında kullanılan camın alanı toplam kaç cm²'dir?",
+        "b) Boş teraryuma 27 L toprak dökülüp toprağın üst yüzeyi düz hâle getiriliyor. Toprağın üst yüzeyi, teraryumun üst kenarından kaç cm aşağıda kalır?"
+      ],
+      "alt_puanlar": [
+        7,
+        8
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "ustu_acik_teraryum",
+        "birim": "cm",
+        "koordinat_sistemi": "Köken teraryumun ön sol alt köşesi; x: sağ, y: arka, z: yukarı",
+        "teraryum": {
+          "en": 60,
+          "boy": 30,
+          "yukseklik": 40,
+          "konum": [
+            0,
+            0,
+            0
+          ],
+          "ust_yuz": "açık",
+          "malzeme": "şeffaf cam",
+          "cerceve_kalinligi": 0.6,
+          "ic": "boş"
+        },
+        "toprak_torbasi": {
+          "en": 30,
+          "boy": 18,
+          "yukseklik": 36,
+          "konum": [
+            78,
+            4,
+            0
+          ],
+          "yazi": "27 L"
+        },
+        "saksi_bitkisi": {
+          "sayi": 2,
+          "yukseklik": 18,
+          "merkezler": [
+            [
+              -14,
+              8,
+              0
+            ],
+            [
+              -14,
+              26,
+              0
+            ]
+          ]
+        },
+        "etiketler": {
+          "en": "60 cm",
+          "boy": "30 cm",
+          "yukseklik": "40 cm"
+        },
+        "kamera": {
+          "konum": [
+            130,
+            -125,
+            100
+          ],
+          "hedef": [
+            42,
+            12,
+            16
+          ],
+          "izdusum": "ortografik"
+        },
+        "yazilmayacaklar": [
+          "toprak yüksekliği",
+          "cam alanı",
+          "teraryumun hacmi"
+        ]
+      },
+      "gorsel_aciklama": "Masada boş ve üstü açık cam teraryum; üç ayrıtı 60 cm, 30 cm ve 40 cm olarak etiketlidir. Sağında üzerinde 27 L yazan toprak torbası, solunda iki küçük bitki vardır.",
+      "cevap": "a) 9000 cm²; b) 25 cm",
+      "cozum_adimlari": [
+        "a) Taban camının alanı 60 · 30 = 1800 cm²'dir.",
+        "Ön ve arka yüzlerin alanı 2 · 60 · 40 = 4800 cm²'dir.",
+        "Sağ ve sol yüzlerin alanı 2 · 30 · 40 = 2400 cm²'dir.",
+        "Üst yüz açık olduğundan toplam cam alanı 1800 + 4800 + 2400 = 9000 cm²'dir.",
+        "b) 27 L = 27 dm³ = 27 000 cm³'tür.",
+        "Toprağın yüksekliği 27 000 ÷ 1800 = 15 cm'dir.",
+        "Toprağın üst yüzeyi, üst kenardan 40 − 15 = 25 cm aşağıdadır."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Üst yüzü katmadan taban alanını 1800 cm² bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Yan yüzlerin alanlarını 4800 cm² ve 2400 cm² bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Toplam cam alanını 9000 cm² bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 27 L'yi 27 000 cm³'e dönüştürür.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Toprağın yüksekliğini 15 cm bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Üst kenara olan uzaklığı 25 cm bulur.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 30
+    },
+    {
+      "no": 7,
+      "baslik": "Sergi Kaidesi",
+      "puan": 15,
+      "zorluk": 3,
+      "kazanim_kodu": "MAT.7.4.6",
+      "kazanim_adi": "Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme",
+      "konu": "Yüzey Alanı ve Hacim Problemleri",
+      "metin": "Bir sanat salonunda heykel sergilemek için içi dolu beton bir kaide yapılıyor. Kaide, üst üste konmuş iki dikdörtgenler prizmasından oluşuyor. Alttaki prizmanın taban ayrıtları 10 dm ve 6 dm, yüksekliği 3 dm'dir. Üstteki prizmanın taban ayrıtları 5 dm ve 4 dm, yüksekliği 6 dm'dir. Üstteki prizmanın tabanının tamamı, alttaki prizmanın üst yüzüne oturmaktadır.",
+      "alt_maddeler": [
+        "a) Kaidenin hacmi kaç dm³'tür?",
+        "b) Kaide zemine yerleştirildikten sonra dışarıdan görünen bütün yüzeyleri boyanıyor. Zemine değen yüz ile iki prizmanın birbirine değen bölümleri boyanmıyor. Boyanan yüzeyin alanı kaç dm²'dir?"
+      ],
+      "alt_puanlar": [
+        6,
+        9
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "iki_prizmali_sergi_kaidesi",
+        "birim": "dm",
+        "koordinat_sistemi": "Köken alt prizmanın ön sol alt köşesi; x: sağ, y: arka, z: yukarı; konum prizmanın ön sol alt köşesidir",
+        "prizmalar": [
+          {
+            "ad": "alt",
+            "en": 10,
+            "boy": 6,
+            "yukseklik": 3,
+            "konum": [
+              0,
+              0,
+              0
+            ],
+            "renk": "açık gri",
+            "etiketler": {
+              "en": "10 dm",
+              "boy": "6 dm",
+              "yukseklik": "3 dm"
+            }
+          },
+          {
+            "ad": "ust",
+            "en": 5,
+            "boy": 4,
+            "yukseklik": 6,
+            "konum": [
+              2.5,
+              1,
+              3
+            ],
+            "renk": "krem",
+            "etiketler": {
+              "en": "5 dm",
+              "boy": "4 dm",
+              "yukseklik": "6 dm"
+            }
+          }
+        ],
+        "heykel": {
+          "goster": false
+        },
+        "zemin": "sanat salonu, mat açık zemin",
+        "kamera": {
+          "konum": [
+            24,
+            -22,
+            19
+          ],
+          "hedef": [
+            5,
+            3,
+            3.8
+          ],
+          "izdusum": "ortografik"
+        },
+        "etiket_kurali": "Üst prizmanın en ve boy etiketleri üst yüzünün kenarlarına yazılmalı",
+        "yazilmayacaklar": [
+          "hacim",
+          "yüzey alanı",
+          "değme bölgesinin alanı"
+        ]
+      },
+      "gorsel_aciklama": "Sanat salonunda, geniş ve alçak bir prizmanın üst yüzünün ortasına oturan daha dar ve yüksek ikinci prizmadan oluşan kaide. Her iki prizmanın üç ayrıtı da dm cinsinden etiketlidir; heykel gösterilmez.",
+      "cevap": "a) 300 dm³; b) 264 dm²",
+      "cozum_adimlari": [
+        "a) Alttaki prizmanın hacmi 10 · 6 · 3 = 180 dm³'tür.",
+        "Üstteki prizmanın hacmi 5 · 4 · 6 = 120 dm³'tür.",
+        "Kaidenin hacmi 180 + 120 = 300 dm³'tür.",
+        "b) Alttaki prizmanın yan yüzlerinin alanı 2 · (10 · 3 + 6 · 3) = 96 dm²'dir.",
+        "Üstteki prizmanın yan yüzlerinin alanı 2 · (5 · 6 + 4 · 6) = 108 dm²'dir.",
+        "Alttaki prizmanın üst yüzünde boyanan bölüm 10 · 6 − 5 · 4 = 40 dm²'dir.",
+        "Üstteki prizmanın üst yüzünün alanı 5 · 4 = 20 dm²'dir.",
+        "Boyanan yüzeyin alanı 96 + 108 + 40 + 20 = 264 dm²'dir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Alttaki prizmanın hacmini 180 dm³ bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Üstteki prizmanın hacmini 120 dm³ bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Kaidenin hacmini 300 dm³ bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Alttaki prizmanın yan yüzlerinin alanını 96 dm² bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Üstteki prizmanın yan yüzlerinin alanını 108 dm² bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Değme bölgesini çıkararak üstten görünen alanları 40 dm² ve 20 dm² (toplam 60 dm²; doğrudan üst yüz korunumuyla 10 × 6 = 60 dm² da tam puan alır) bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Boyanan toplam alanı 264 dm² bulur.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 32
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "text": "A",
+      "px": [
+        360.53,
+        353.47
+      ],
+      "color": "#5B21B6",
+      "shape": "circle",
+      "radius": 26,
+      "font_size": 32
+    },
+    {
+      "text": "B",
+      "px": [
+        878.51,
+        462.0
+      ],
+      "color": "#B45309",
+      "shape": "circle",
+      "radius": 26,
+      "font_size": 32
+    },
+    {
+      "text": "8 cm",
+      "px": [
+        375.02,
+        569.77
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "6 cm",
+      "px": [
+        563.85,
+        516.82
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "15 cm",
+      "px": [
+        243.78,
+        324.37
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "10 cm",
+      "px": [
+        866.64,
+        664.21
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "9 cm",
+      "px": [
+        1100.79,
+        596.75
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "?",
+      "px": [
+        707.57,
+        408.57
+      ],
+      "color": "#DC2626",
+      "shape": "circle",
+      "radius": 26,
+      "font_size": 34
+    }
+  ]
+}

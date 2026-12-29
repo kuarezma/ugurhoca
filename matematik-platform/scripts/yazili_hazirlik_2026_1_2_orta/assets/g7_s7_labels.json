@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "text": "10 dm",
+      "px": [
+        506.08,
+        743.16
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "6 dm",
+      "px": [
+        916.89,
+        743.17
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "3 dm",
+      "px": [
+        236.84,
+        514.84
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "5 dm",
+      "px": [
+        555.82,
+        136.07
+      ],
+      "color": "#92400E",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "4 dm",
+      "px": [
+        805.56,
+        183.69
+      ],
+      "color": "#92400E",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "6 dm",
+      "px": [
+        386.98,
+        280.53
+      ],
+      "color": "#92400E",
+      "shape": "pill",
+      "font_size": 30
+    }
+  ]
+}

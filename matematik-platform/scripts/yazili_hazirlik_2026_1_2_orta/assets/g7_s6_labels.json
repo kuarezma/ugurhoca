@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "text": "60 cm",
+      "px": [
+        505.46,
+        538.15
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "30 cm",
+      "px": [
+        771.16,
+        522.06
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "40 cm",
+      "px": [
+        335.05,
+        208.12
+      ],
+      "color": "#0F172A",
+      "shape": "pill",
+      "font_size": 30
+    },
+    {
+      "text": "27 L Toprak",
+      "px": [
+        908.59,
+        437.03
+      ],
+      "color": "#78350F",
+      "shape": "pill",
+      "font_size": 26
+    }
+  ]
+}

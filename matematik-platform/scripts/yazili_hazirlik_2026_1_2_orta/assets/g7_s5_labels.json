@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "text": "Depo",
+      "px": [
+        262.19,
+        80.91
+      ],
+      "color": "#0369A1",
+      "shape": "pill",
+      "font_size": 28
+    },
+    {
+      "text": "Bidon",
+      "px": [
+        721.35,
+        270.3
+      ],
+      "color": "#15803D",
+      "shape": "pill",
+      "font_size": 28
+    },
+    {
+      "text": "Ölçülü şişe",
+      "px": [
+        1034.03,
+        338.36
+      ],
+      "color": "#334155",
+      "shape": "pill",
+      "font_size": 26
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "sinif": 6,
+  "donem": "1. Dönem 2. Yazılıya Hazırlık",
+  "egitim_yili": "2026–2027",
+  "senaryo": "MEB Senaryo 5",
+  "duzey": "Orta Düzey",
+  "toplam_puan": 100,
+  "sorular": [
+    {
+      "no": 1,
+      "baslik": "Seramik Atölyesinde Kil Modeli",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.6.1.5",
+      "kazanim_adi": "Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme",
+      "konu": "Ondalık gösterimlerde basamak değeri",
+      "metin": "Bir seramik atölyesinde Elif, vazo yapımında kullanacağı kilin kütlesini görseldeki bloklarla modellemiştir. Modelde bir büyük plaka 1 kilogramı göstermektedir. Bir büyük plaka 10 eş çubuktan, bir çubuk ise 10 eş küçük küpten oluşmaktadır. Görseldeki blokların tamamı, Elif'in kullanacağı kilin kütlesini göstermektedir.",
+      "alt_maddeler": [
+        "a) Modeldeki çubukların toplamının ve küçük küplerin toplamının gösterdiği kütleleri kilogram cinsinden ayrı ayrı kesirle ifade ediniz. Kilin toplam kütlesini ondalık gösterimle yazınız.",
+        "b) Elif modele 5 küçük küp daha eklerse kilin kütlesi kaç kilogram olur? Onda birler ve yüzde birler basamaklarındaki rakamların nasıl değiştiğini, bloklar arasındaki ilişkiden yararlanarak açıklayınız."
+      ],
+      "alt_puanlar": [
+        8,
+        7
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "onluk_blok_modeli",
+        "plaka_sayisi": 2,
+        "cubuk_sayisi": 4,
+        "kup_sayisi": 7,
+        "plaka_yapisi": "10 x 10 birim, 1 birim kalınlık",
+        "cubuk_yapisi": "10 x 1 birim, 1 birim kalınlık",
+        "kup_yapisi": "1 x 1 x 1 birim",
+        "temsil_edilen_sayi": "2,47",
+        "gorselde_yazi": false
+      },
+      "gorsel_aciklama": "Açık renk ahşap atölye masasında soldan sağa üç ayrı grup: 2 büyük plaka, 4 çubuk ve 7 küçük küp. Plakalar 10 x 10, çubuklar 10 birimlik ve birim çizgileri belirgindir. Bloklar üst üste binmez, hepsi tek tek sayılabilir. Görselde sayı, harf veya etiket yoktur.",
+      "cevap": "a) Çubuklar [[kesir:4:10]] kg, küçük küpler [[kesir:7:100]] kg, toplam kütle 2,47 kg; b) 2,52 kg. 12 küçük küpün 10 tanesi 1 çubuk eder; onda birler basamağındaki 4 rakamı 5, yüzde birler basamağındaki 7 rakamı 2 olur.",
+      "cozum_adimlari": [
+        "Bir plaka 10 çubuktan oluştuğu için bir çubuk [[kesir:1:10]] kg gösterir. 4 çubuk [[kesir:4:10]] kg eder.",
+        "Bir plaka 100 küçük küpten oluştuğu için bir küp [[kesir:1:100]] kg gösterir. 7 küp [[kesir:7:100]] kg eder.",
+        "Toplam kütle 2 + [[kesir:4:10]] + [[kesir:7:100]] = 2,47 kg olur.",
+        "5 küp eklenince 7 + 5 = 12 küçük küp olur. 10 küp 1 çubuğa eşit olduğundan 12 küp, 1 çubuk ve 2 küp eder.",
+        "Yeni model 2 plaka, 5 çubuk ve 2 küpe karşılık gelir: 2,52 kg. Onda birler basamağı 4'ten 5'e, yüzde birler basamağı 7'den 2'ye değişir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Çubukların gösterdiği kütleyi [[kesir:4:10]] kg olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Küçük küplerin gösterdiği kütleyi [[kesir:7:100]] kg olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Toplam kütleyi 2,47 kg olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 12 küçük küpün 1 çubuk ve 2 küçük küpe eşit olduğunu belirtir.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Yeni kütleyi 2,52 kg olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Onda birler ve yüzde birler basamaklarındaki değişimi açıklar.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 30
+    },
+    {
+      "no": 2,
+      "baslik": "Kızak Yarışında Kronometre",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.6.1.5",
+      "kazanim_adi": "Gerçek yaşam durumlarında ondalık gösterimlerin basamak değerlerini kesirlerden yararlanarak yorumlayabilme",
+      "konu": "Ondalık gösterimleri çözümleme ve karşılaştırma",
+      "metin": "Bir kızak yarışında sporcuların parkuru tamamlama süreleri, saniyenin binde birini ölçebilen bir kronometreyle belirlenmektedir. Ece parkuru 52,386 saniyede tamamlamıştır. Kerem'in parkuru tamamlama süresi ise 52 + [[kesir:3:10]] + [[kesir:9:1000]] saniyedir.",
+      "alt_maddeler": [
+        "a) Ece'nin süresini gösteren sayıdaki 3, 8 ve 6 rakamlarının basamak değerlerini kesirle yazınız. Bu kesirlerden yararlanarak 52,386 sayısını çözümleyiniz.",
+        "b) Kerem'in süresini ondalık gösterimle yazınız. Parkuru hangi sporcunun daha kısa sürede tamamladığını basamak değerlerini karşılaştırarak açıklayınız."
+      ],
+      "alt_puanlar": [
+        8,
+        7
+      ],
+      "gorsel_turu": "yok",
+      "gorsel_spec": {},
+      "gorsel_aciklama": "Görsel kullanılmaz.",
+      "cevap": "a) 3 rakamı [[kesir:3:10]], 8 rakamı [[kesir:8:100]], 6 rakamı [[kesir:6:1000]] değerindedir; 52,386 = 50 + 2 + [[kesir:3:10]] + [[kesir:8:100]] + [[kesir:6:1000]]; b) Kerem'in süresi 52,309 saniyedir. Kerem parkuru daha kısa sürede tamamlamıştır.",
+      "cozum_adimlari": [
+        "3 rakamı onda birler basamağındadır, basamak değeri [[kesir:3:10]] olur.",
+        "8 rakamı yüzde birler basamağındadır, basamak değeri [[kesir:8:100]] olur.",
+        "6 rakamı binde birler basamağındadır, basamak değeri [[kesir:6:1000]] olur.",
+        "Çözümleme: 52,386 = 50 + 2 + [[kesir:3:10]] + [[kesir:8:100]] + [[kesir:6:1000]].",
+        "Kerem'in süresinde 3 onda bir ve 9 binde bir vardır, yüzde birlik yoktur. Bu nedenle yüzde birler basamağına 0 yazılır: 52,309.",
+        "Sürelerin tam kısımları ve onda birler basamakları eşittir. Yüzde birler basamağında 0 < 8 olduğundan 52,309 < 52,386 olur. Kerem daha kısa sürede tamamlamıştır."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) 3 rakamının basamak değerini [[kesir:3:10]] olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) 8 rakamının basamak değerini [[kesir:8:100]] (veya eşdeğeri [[kesir:2:25]]) olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) 6 rakamının basamak değerini [[kesir:6:1000]] (veya eşdeğeri [[kesir:3:500]]) olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) 52,386 sayısını doğru çözümler.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Kerem'in süresini 52,309 saniye olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Yüzde birler basamaklarını karşılaştırarak gerekçe sunar.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Kerem'in daha kısa sürede tamamladığını belirtir.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 32
+    },
+    {
+      "no": 3,
+      "baslik": "Mahalle Şenliğinde Börek Paylaşımı",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.6.1.6",
+      "kazanim_adi": "Kesir ve bölme işlemi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme",
+      "konu": "Kesir ve bölme ilişkisi, sonlu ve devirli ondalık gösterimler",
+      "metin": "Bir mahalle şenliğinde özdeş tepsilerdeki börekler 9 masaya eşit olarak paylaştırılacaktır. Tepsi sayısına göre bir masaya düşen börek miktarı aşağıdaki tabloda incelenmektedir. Tablonun ilk satırı örnek olarak doldurulmuştur.",
+      "alt_maddeler": [
+        "a) Tabloda boş bırakılan yerleri uygun bölme işlemi, kesir ve ondalık gösterimlerle doldurunuz.",
+        "b) Tablodaki örüntüden yararlanarak, 1 ile 8 arasında (1 ve 8 dâhil) tam tepsi sayısı olduğunda bir masaya düşen miktarın ondalık gösterimi için bir genelleme yazınız ve bu genellemeyle 7 tepsi için sonucu bulunuz. 3 tepsi börek 5 masaya eşit paylaştırılsaydı bir masaya düşen miktarın ondalık gösterimi sonlu mu, devirli mi olurdu? Bölme işlemi yaparak gösteriniz."
+      ],
+      "alt_puanlar": [
+        9,
+        6
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "senlik_borek_masalari",
+        "gorselde_yazi": false,
+        "tablo": {
+          "basliklar": [
+            "Tepsi sayısı",
+            "Bölme işlemi",
+            "Bir masaya düşen miktar (kesir)",
+            "Bir masaya düşen miktar (ondalık gösterim)"
+          ],
+          "satirlar": [
+            [
+              "1",
+              "1 ÷ 9",
+              "[[kesir:1:9]]",
+              "0,[[devirli:1]]"
+            ],
+            [
+              "2",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      },
+      "gorsel_aciklama": "Şenlik alanında ahşap bir servis masası üzerinde dilimlenmemiş, üstü kızarmış börek dolu bir tepsi; arka planda bulanık yuvarlak masalar ve renkli flamalar. Sahne yalnızca dekor amaçlıdır, sayısal veri taşımaz ve yazı içermez. Doldurulacak tablo görselin altında yer alır.",
+      "cevap": "a) 2 tepsi: 2 ÷ 9, [[kesir:2:9]], 0,[[devirli:2]]. 4 tepsi: 4 ÷ 9, [[kesir:4:9]], 0,[[devirli:4]]. 5 tepsi: 5 ÷ 9, [[kesir:5:9]], 0,[[devirli:5]]; b) 1–8 tam tepsi için ondalık gösterimin tam kısmı 0'dır ve tepsi sayısını gösteren rakam devreder. 7 tepsi için 0,[[devirli:7]] olur. 3 ÷ 5 = 0,6 olduğundan bu gösterim sonludur.",
+      "cozum_adimlari": [
+        "Tepsi sayısı masa sayısına bölünür. Bölünen kesrin payı, bölen kesrin paydası olur.",
+        "2 ÷ 9 = [[kesir:2:9]] = 0,[[devirli:2]]",
+        "4 ÷ 9 = [[kesir:4:9]] = 0,[[devirli:4]]",
+        "5 ÷ 9 = [[kesir:5:9]] = 0,[[devirli:5]]",
+        "Genelleme: 1–8 arası tam sayıda tepsi 9 masaya paylaştırıldığında tam kısım 0 olur ve virgülden sonra tepsi sayısını gösteren rakam devreder (0 tepsi için sonuç 0'dır).",
+        "7 tepsi için [[kesir:7:9]] = 0,[[devirli:7]] bulunur. 7 ÷ 9 işleminde kalan her adımda 7 olduğundan sonuç doğrulanır.",
+        "3 ÷ 5 işleminde 30 onda bir 5'e bölünür, 6 onda bir bulunur ve kalan 0 olur. 3 ÷ 5 = 0,6 sonlu bir ondalık gösterimdir."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) 2 tepsi satırındaki üç boşluğu doğru doldurur (her boşluk 1 puan).",
+          "puan": 3
+        },
+        {
+          "kriter": "a) 4 tepsi satırındaki üç boşluğu doğru doldurur (her boşluk 1 puan).",
+          "puan": 3
+        },
+        {
+          "kriter": "a) 5 tepsi satırındaki üç boşluğu doğru doldurur (her boşluk 1 puan).",
+          "puan": 3
+        },
+        {
+          "kriter": "b) 1–8 tam tepsi için tepsi sayısını gösteren rakamın devrettiğini belirten genelleme yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 7 tepsi için 0,[[devirli:7]] sonucunu bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 3 ÷ 5 = 0,6 işlemini yapar ve gösterimin sonlu olduğunu belirtir.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 30
+    },
+    {
+      "no": 4,
+      "baslik": "Kamp Malzemesi Alışverişi",
+      "puan": 20,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.6.1.7",
+      "kazanim_adi": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+      "konu": "Kesir, ondalık ve yüzde problemleri",
+      "metin": "Bir kamp malzemeleri mağazasında indirimden önce bir çadırın fiyatı 3200 TL, bir uyku tulumunun fiyatı 1250 TL'dir. Mağaza, çadırın fiyatında %25 indirim yapmıştır. Uyku tulumunun fiyatında ise indirimden önceki fiyatının [[kesir:1:5]]'i kadar indirim yapmıştır. Bir kamp feneri indirimsiz olarak 149,75 TL'ye satılmaktadır.",
+      "alt_maddeler": [
+        "a) Bir çadırın ve bir uyku tulumunun indirimli fiyatlarını ayrı ayrı bulunuz.",
+        "b) Bu mağazadan indirimli fiyatlarla 1 çadır ve 2 uyku tulumu ile birlikte 2 kamp feneri alan bir aile kasaya 5000 TL verirse kaç TL para üstü alır?"
+      ],
+      "alt_puanlar": [
+        10,
+        10
+      ],
+      "gorsel_turu": "blender_dekor",
+      "gorsel_spec": {
+        "sahne": "kamp_malzemeleri",
+        "nesneler": [
+          "kurulu çadır",
+          "rulo uyku tulumu",
+          "kamp feneri"
+        ],
+        "gorselde_yazi": false
+      },
+      "gorsel_aciklama": "Çam ağaçlarının önünde çimenlik zeminde kurulu turuncu bir çadır, yanında rulo yapılmış mavi bir uyku tulumu ve sıcak ışık veren bir kamp feneri. Her üründen birer tane örnek gösterilir. Sahne dekor amaçlıdır; fiyat etiketi, sayı veya yazı içermez.",
+      "cevap": "a) Çadır 2400 TL, uyku tulumu 1000 TL; b) 300,50 TL",
+      "cozum_adimlari": [
+        "Çadırdaki indirim: 3200 TL'nin %25'i 3200 × [[kesir:25:100]] = 800 TL.",
+        "Çadırın indirimli fiyatı: 3200 − 800 = 2400 TL.",
+        "Uyku tulumundaki indirim: 1250 × [[kesir:1:5]] = 250 TL.",
+        "Uyku tulumunun indirimli fiyatı: 1250 − 250 = 1000 TL.",
+        "2 uyku tulumu: 2 × 1000 = 2000 TL. 2 kamp feneri: 2 × 149,75 = 299,50 TL.",
+        "Toplam tutar: 2400 + 2000 + 299,50 = 4699,50 TL.",
+        "Para üstü: 5000 − 4699,50 = 300,50 TL."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Çadırdaki indirim tutarını 800 TL bulur (veya 3200 × 0,75 yolunu kurar).",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Çadırın indirimli fiyatını 2400 TL olarak bulur (doğrudan 3200 × 0,75 = 2400 tam puan alır).",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Uyku tulumundaki indirim tutarını 250 TL bulur (veya 1250 × 0,8 yolunu kurar).",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Uyku tulumunun indirimli fiyatını 1000 TL olarak bulur (doğrudan 1250 × 0,8 = 1000 tam puan alır).",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 2 uyku tulumunun tutarını 2000 TL olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) 2 kamp fenerinin tutarını 299,50 TL olarak bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Toplam tutarı 4699,50 TL bulur (tek işlemle para üstünü doğru hesaplayan çözümler de tam puan alır).",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Para üstünü 300,50 TL olarak bulur.",
+          "puan": 2
+        }
+      ],
+      "islem_alani_mm": 38
+    },
+    {
+      "no": 5,
+      "baslik": "Okul Kermesinde Meyveli İçecek",
+      "puan": 20,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.6.1.7",
+      "kazanim_adi": "Gerçek yaşam durumlarında karşılaşılan kesir, ondalık ve yüzde gösterimleri ile ilgili dört işlem gerektiren problemleri çözebilme",
+      "konu": "Kesir, ondalık ve yüzde problemleri",
+      "metin": "Bir okulun kermesi için elma suyu, su ve nar suyu karıştırılarak 18 litre meyveli içecek hazırlanmıştır. İçeceğin [[kesir:1:3]]'i elma suyu, %45'i su, geri kalanı nar suyudur. Hazırlanan içeceğin 1,5 litresi görevli öğrencilere ikram edilmiş, kalanı ise her birine 0,25 litre konularak bardaklara doldurulmuştur.",
+      "alt_maddeler": [
+        "a) Hazırlanan içecekte kaç litre elma suyu, kaç litre su ve kaç litre nar suyu vardır?",
+        "b) İkramdan sonra kalan içecekle kaç bardak doldurulmuştur? Bir bardak içecek 12,50 TL'ye satılmış ve bardakların tamamı satılmışsa kaç TL gelir elde edilmiştir?"
+      ],
+      "alt_puanlar": [
+        10,
+        10
+      ],
+      "gorsel_turu": "yok",
+      "gorsel_spec": {},
+      "gorsel_aciklama": "Görsel kullanılmaz.",
+      "cevap": "a) 6 L elma suyu, 8,1 L su, 3,9 L nar suyu; b) 66 bardak, 825 TL",
+      "cozum_adimlari": [
+        "Elma suyu: 18 × [[kesir:1:3]] = 6 L.",
+        "Su: 18 × 0,45 = 8,1 L.",
+        "Nar suyu: 18 − (6 + 8,1) = 18 − 14,1 = 3,9 L.",
+        "İkramdan sonra kalan içecek: 18 − 1,5 = 16,5 L.",
+        "Bardak sayısı: 16,5 ÷ 0,25 = 1650 ÷ 25 = 66.",
+        "Gelir: 66 × 12,50 = 825 TL."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Elma suyu miktarını 6 L olarak bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Su miktarını 8,1 L olarak bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "a) Nar suyu miktarını 3,9 L olarak bulur.",
+          "puan": 3
+        },
+        {
+          "kriter": "b) Kalan içecek miktarını 16,5 L olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Bardak sayısını 66 olarak bulur.",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Elde edilen geliri 825 TL olarak bulur.",
+          "puan": 4
+        }
+      ],
+      "islem_alani_mm": 38
+    },
+    {
+      "no": 6,
+      "baslik": "Oyuncak Tren Rayı",
+      "puan": 15,
+      "zorluk": 2,
+      "kazanim_kodu": "MAT.6.1.8",
+      "kazanim_adi": "Karşılaştığı günlük hayat ya da matematiksel durumlarda standart uzunluk ölçme birimlerini değerlendirebilme",
+      "konu": "Uzunluk ölçme birimleri",
+      "metin": "Mert, oyuncak treni için görseldeki kırmızı, mavi ve sarı ray parçalarını uç uca ekleyerek düz bir ray hattı kurmuştur. Kırmızı parçanın uzunluğu 1,2 m, mavi parçanın uzunluğu 85 cm, sarı parçanın uzunluğu 640 mm'dir. Parçalar birleştirilirken aralarında boşluk kalmamış ve parçalar üst üste gelmemiştir. (Görsel temsilîdir, ölçekli değildir.)",
+      "alt_maddeler": [
+        "a) Her bir ray parçasının uzunluğunu santimetre cinsinden yazınız ve ray hattının toplam uzunluğunun kaç santimetre olduğunu bulunuz.",
+        "b) Mert, ray hattının toplam uzunluğunu 0,00269 km olarak not etmiştir. Mert'in yazdığı ölçünün doğru olup olmadığını birim dönüşümü yaparak gösteriniz. Kilometrenin bu uzunluğu ifade etmek için uygun bir birim olup olmadığını gerekçesiyle açıklayınız ve daha uygun bir birim öneriniz."
+      ],
+      "alt_puanlar": [
+        8,
+        7
+      ],
+      "gorsel_turu": "blender",
+      "gorsel_spec": {
+        "sahne": "oyuncak_tren_rayi",
+        "parcalar": [
+          {
+            "renk": "kırmızı",
+            "uzunluk_cm": 120
+          },
+          {
+            "renk": "mavi",
+            "uzunluk_cm": 85
+          },
+          {
+            "renk": "sarı",
+            "uzunluk_cm": 64
+          }
+        ],
+        "dizilis": "soldan sağa kırmızı, mavi, sarı; uç uca, düz hat",
+        "olcek": "parça uzunlukları 120 : 85 : 64 oranında",
+        "gorselde_yazi": false
+      },
+      "gorsel_aciklama": "Açık renk parke zemin üzerinde soldan sağa uç uca eklenmiş kırmızı, mavi ve sarı ray parçalarından oluşan düz bir hat (şekiller ölçekli değildir). Birleşim yerleri belirgindir ve lokomotif uçları kapatmaz.",
+      "cevap": "a) Kırmızı 120 cm, mavi 85 cm, sarı 64 cm, toplam 269 cm; b) Ölçü doğrudur, çünkü 269 cm = 2,69 m = 0,00269 km. Kilometre uzun mesafeler için kullanıldığından bu uzunluk için uygun değildir; metre veya santimetre daha uygundur.",
+      "cozum_adimlari": [
+        "Kırmızı parça: 1,2 m = 1,2 × 100 = 120 cm.",
+        "Mavi parça 85 cm'dir.",
+        "Sarı parça: 640 mm = 640 ÷ 10 = 64 cm.",
+        "Toplam uzunluk: 120 + 85 + 64 = 269 cm.",
+        "269 cm = 269 ÷ 100 = 2,69 m ve 2,69 m = 2,69 ÷ 1000 = 0,00269 km olur. Mert'in yazdığı ölçü doğrudur.",
+        "Kilometre, şehirler arası yol gibi uzun mesafeleri ifade etmek için uygundur. Ray hattı kısa olduğundan ölçü çok küçük bir ondalık sayı olur ve yorumlanması zorlaşır. Metre (2,69 m) veya santimetre (269 cm) daha uygundur."
+      ],
+      "puanlama_baremi": [
+        {
+          "kriter": "a) Kırmızı parçanın uzunluğunu 120 cm olarak yazar.",
+          "puan": 3
+        },
+        {
+          "kriter": "a) Mavi parçanın uzunluğunu 85 cm olarak belirtir veya toplama işleminde doğru kullanır.",
+          "puan": 1
+        },
+        {
+          "kriter": "a) Sarı parçanın uzunluğunu 64 cm olarak yazar.",
+          "puan": 2
+        },
+        {
+          "kriter": "a) Toplam uzunluğu 269 cm olarak bulur.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Birim dönüşümünü yaparak 0,00269 km ölçüsünün doğru olduğunu gösterir.",
+          "puan": 4
+        },
+        {
+          "kriter": "b) Kilometrenin uygun olmadığını gerekçesiyle açıklar.",
+          "puan": 2
+        },
+        {
+          "kriter": "b) Metre veya santimetreyi daha uygun birim olarak önerir.",
+          "puan": 1
+        }
+      ],
+      "islem_alani_mm": 32
+    }
+  ]
+}

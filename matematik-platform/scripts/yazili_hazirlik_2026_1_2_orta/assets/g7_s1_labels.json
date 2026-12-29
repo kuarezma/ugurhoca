@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "text": "Alt istasyon",
+      "px": [
+        245.94,
+        574.77
+      ],
+      "color": "#3730A3",
+      "shape": "pill",
+      "font_size": 24
+    },
+    {
+      "text": "Üst istasyon",
+      "px": [
+        909.47,
+        101.38
+      ],
+      "color": "#3730A3",
+      "shape": "pill",
+      "font_size": 24
+    }
+  ]
+}

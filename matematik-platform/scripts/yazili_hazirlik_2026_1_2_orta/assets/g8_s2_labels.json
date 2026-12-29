@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "text": "√108 dm",
+      "px": [
+        514.37,
+        104.91
+      ],
+      "color": "#065F46",
+      "shape": "pill",
+      "font_size": 32
+    },
+    {
+      "text": "√75 dm",
+      "px": [
+        643.17,
+        252.33
+      ],
+      "color": "#065F46",
+      "shape": "pill",
+      "font_size": 32
+    },
+    {
+      "text": "√27 dm",
+      "px": [
+        449.89,
+        430.19
+      ],
+      "color": "#065F46",
+      "shape": "pill",
+      "font_size": 32
+    }
+  ]
+}

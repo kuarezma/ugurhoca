@@ -1,0 +1,8 @@
+assets/*_raw.png
+qa_png/
+blender_scripts/*.log
+data/*_raw.txt
+data/sol_review_*.txt
+data/opus_qa_*.txt
+__pycache__/
+*.pyc
