@@ -27,14 +27,29 @@
 )
 
 #set text(font: font_metin, size: 8.5pt, weight: 600, fill: rgb("#0F172A"), lang: "tr")
-#set par(leading: 0.48em, spacing: 0.45em)
+#set par(leading: 0.50em, spacing: 0.45em)
 
-#let kesir(a, b) = box(baseline: 0.34em, inset: (x: 1pt), $frac(#a, #b)$)
-#let tam_kesir(t, a, b) = box(baseline: 0.0em)[#t#h(0.8pt)#kesir(a, b)]
-#let devirli(d) = box(stack(dir: ttb, spacing: 1.4pt,
-  align(center, line(length: 0.56em, stroke: 0.75pt + rgb("#0F172A"))),
-  align(center)[#d],
-))
+// Şablon 19 — Yatay çizgili, Quicksand fontlu, sıfır-kayma kesir makroları
+#let kesir(a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 36%, inset: (x: 0.9pt))[
+  #table(
+    columns: (auto,),
+    rows: auto,
+    inset: (x: 1.5pt, y: 0.9pt),
+    align: center + horizon,
+    stroke: (col, row) => if row == 0 { (bottom: 0.72pt + renk) } else { none },
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#a],
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#b]
+  )
+]
+#let tam_kesir(t, a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 0%, inset: (x: 0.6pt))[
+  #text(font: font_metin, weight: 600, fill: renk)[#t]#h(0.8pt)#kesir(a, b, renk: renk, boyut: boyut)
+]
+#let devirli(d, renk: rgb("#0F172A")) = box(inset: (x: 0.2pt))[
+  #stack(dir: ttb, spacing: 1.0pt,
+    line(length: 4.8pt, stroke: 0.82pt + renk),
+    text(font: font_metin, weight: 700, fill: renk)[#d]
+  )
+]
 #let kok(x) = box(baseline: 0.02em, $sqrt(#x)$)
 
 // Şablon 19 — 5 mm kareli defter çözüm alanı + sağ altta Cevap: kutusu
@@ -88,7 +103,7 @@
   )[
     #set text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#0F172A"))
     #set par(leading: 0.36em)
-    #align(left + horizon)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
+    #align(left + top)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
   ]
   #kareli_alan(yukseklik: yukseklik)
 ]
@@ -226,6 +241,7 @@
   #align(center)[
   #table(
     columns: (auto, auto, auto, auto),
+    rows: (auto, auto, 10.5mm, 10.5mm, 10.5mm),
     inset: (x: 8pt, y: 4pt),
     align: center + horizon,
     stroke: 0.6pt + rgb("#94A3B8"),
@@ -237,8 +253,8 @@
   #grid(
   columns: (1fr, 1fr),
   gutter: 4mm,
-  alt_madde_karti("a)", [Tabloda boş bırakılan yerleri uygun bölme işlemi, kesir ve ondalık gösterimlerle doldurunuz.], "9 p", yukseklik: 26mm, baslik_yukseklik: 24mm),
-  alt_madde_karti("b)", [Tablodaki örüntüden yararlanarak, 1 ile 8 arasında (1 ve 8 dâhil) tam tepsi sayısı olduğunda bir masaya düşen miktarın ondalık gösterimi için bir genelleme yazınız ve bu genellemeyle 7 tepsi için sonucu bulunuz. 3 tepsi börek 5 masaya eşit paylaştırılsaydı bir masaya düşen miktarın ondalık gösterimi sonlu mu, devirli mi olurdu? Bölme işlemi yaparak gösteriniz.], "6 p", yukseklik: 26mm, baslik_yukseklik: 24mm),
+  alt_madde_karti("a)", [Tabloda boş bırakılan yerleri uygun bölme işlemi, kesir ve ondalık gösterimlerle doldurunuz.], "9 p", yukseklik: 19mm, baslik_yukseklik: 24mm),
+  alt_madde_karti("b)", [Tablodaki örüntüden yararlanarak, 1 ile 8 arasında (1 ve 8 dâhil) tam tepsi sayısı olduğunda bir masaya düşen miktarın ondalık gösterimi için bir genelleme yazınız ve bu genellemeyle 7 tepsi için sonucu bulunuz. 3 tepsi börek 5 masaya eşit paylaştırılsaydı bir masaya düşen miktarın ondalık gösterimi sonlu mu, devirli mi olurdu? Bölme işlemi yaparak gösteriniz.], "6 p", yukseklik: 19mm, baslik_yukseklik: 24mm),
 )
 ]
 
@@ -269,8 +285,8 @@
   #grid(
   columns: (1fr, 1fr),
   gutter: 4mm,
-  alt_madde_karti("a)", [Bir çadırın ve bir uyku tulumunun indirimli fiyatlarını ayrı ayrı bulunuz.], "10 p", yukseklik: 38mm, baslik_yukseklik: 15mm),
-  alt_madde_karti("b)", [Bu mağazadan indirimli fiyatlarla 1 çadır ve 2 uyku tulumu ile birlikte 2 kamp feneri alan bir aile kasaya 5000 TL verirse kaç TL para üstü alır?], "10 p", yukseklik: 38mm, baslik_yukseklik: 15mm),
+  alt_madde_karti("a)", [Bir çadırın ve bir uyku tulumunun indirimli fiyatlarını ayrı ayrı bulunuz.], "10 p", yukseklik: 26mm, baslik_yukseklik: 15mm),
+  alt_madde_karti("b)", [Bu mağazadan indirimli fiyatlarla 1 çadır ve 2 uyku tulumu ile birlikte 2 kamp feneri alan bir aile kasaya 5000 TL verirse kaç TL para üstü alır?], "10 p", yukseklik: 26mm, baslik_yukseklik: 15mm),
 )
 ]
 

@@ -27,14 +27,29 @@
 )
 
 #set text(font: font_metin, size: 8.5pt, weight: 600, fill: rgb("#0F172A"), lang: "tr")
-#set par(leading: 0.48em, spacing: 0.45em)
+#set par(leading: 0.50em, spacing: 0.45em)
 
-#let kesir(a, b) = box(baseline: 0.34em, inset: (x: 1pt), $frac(#a, #b)$)
-#let tam_kesir(t, a, b) = box(baseline: 0.0em)[#t#h(0.8pt)#kesir(a, b)]
-#let devirli(d) = box(stack(dir: ttb, spacing: 1.4pt,
-  align(center, line(length: 0.56em, stroke: 0.75pt + rgb("#0F172A"))),
-  align(center)[#d],
-))
+// Şablon 19 — Yatay çizgili, Quicksand fontlu, sıfır-kayma kesir makroları
+#let kesir(a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 36%, inset: (x: 0.9pt))[
+  #table(
+    columns: (auto,),
+    rows: auto,
+    inset: (x: 1.5pt, y: 0.9pt),
+    align: center + horizon,
+    stroke: (col, row) => if row == 0 { (bottom: 0.72pt + renk) } else { none },
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#a],
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#b]
+  )
+]
+#let tam_kesir(t, a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 0%, inset: (x: 0.6pt))[
+  #text(font: font_metin, weight: 600, fill: renk)[#t]#h(0.8pt)#kesir(a, b, renk: renk, boyut: boyut)
+]
+#let devirli(d, renk: rgb("#0F172A")) = box(inset: (x: 0.2pt))[
+  #stack(dir: ttb, spacing: 1.0pt,
+    line(length: 4.8pt, stroke: 0.82pt + renk),
+    text(font: font_metin, weight: 700, fill: renk)[#d]
+  )
+]
 #let kok(x) = box(baseline: 0.02em, $sqrt(#x)$)
 
 // Şablon 19 — 5 mm kareli defter çözüm alanı + sağ altta Cevap: kutusu
@@ -88,7 +103,7 @@
   )[
     #set text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#0F172A"))
     #set par(leading: 0.36em)
-    #align(left + horizon)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
+    #align(left + top)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
   ]
   #kareli_alan(yukseklik: yukseklik)
 ]
@@ -173,7 +188,7 @@
   #grid(
   columns: (1fr, 1fr),
   gutter: 4mm,
-  alt_madde_karti("a)", [Ahşap tabelanın alanının kaç desimetrekare olduğunu a√b biçiminde bulunuz. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.)], "5 p", yukseklik: 42mm, baslik_yukseklik: 15mm),
+  alt_madde_karti("a)", [Ahşap tabelanın alanının kaç desimetrekare olduğunu a#kok[b] biçiminde bulunuz. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.)], "5 p", yukseklik: 42mm, baslik_yukseklik: 15mm),
   alt_madde_karti("b)", [İkinci tabelanın bir kenarı #kok[50] dm olduğuna göre diğer kenarının uzunluğu kaç desimetredir?], "4 p", yukseklik: 42mm, baslik_yukseklik: 15mm),
 )
 ]
@@ -205,7 +220,7 @@
   #grid(
   columns: (1fr, 1fr),
   gutter: 4mm,
-  alt_madde_karti("a)", [Elde edilen uzun çıtanın boyu kaç desimetredir? Sonucu a√b biçiminde yazınız. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.)], "5 p", yukseklik: 42mm, baslik_yukseklik: 15mm),
+  alt_madde_karti("a)", [Elde edilen uzun çıtanın boyu kaç desimetredir? Sonucu a#kok[b] biçiminde yazınız. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.)], "5 p", yukseklik: 42mm, baslik_yukseklik: 15mm),
   alt_madde_karti("b)", [Marangoz bu uzun çıtadan #kok[48] dm ve #kok[12] dm uzunluğunda iki parça kesip ayırıyor. Geriye kalan çıtanın boyu kaç desimetredir?], "4 p", yukseklik: 42mm, baslik_yukseklik: 15mm),
 )
 ]
@@ -328,6 +343,7 @@
   [#align(center)[
   #table(
     columns: (auto, auto),
+    rows: (auto, auto, auto, auto, auto, auto),
     inset: (x: 8pt, y: 4pt),
     align: center + horizon,
     stroke: 0.6pt + rgb("#94A3B8"),
@@ -339,11 +355,11 @@
   #stack(
     dir: ttb,
     spacing: 3pt,
-    box(width: 3.1cm, height: 3.1cm)[
-      #place(center + horizon, circle(radius: 1.42cm, fill: white, stroke: 1.1pt + rgb("#334155")))
-      #place(center + horizon, circle(radius: 1.8pt, fill: rgb("#0F172A")))
+    box(width: 4.3cm, height: 4.3cm)[
+      #place(center + horizon, circle(radius: 2.0cm, fill: white, stroke: 1.15pt + rgb("#334155")))
+      #place(center + horizon, circle(radius: 2.0pt, fill: rgb("#0F172A")))
     ],
-    align(center, text(size: 6.8pt, fill: rgb("#475569"))[Çizim alanı (merkez işaretlidir)]),
+    align(center, text(size: 6.9pt, fill: rgb("#475569"))[Çizim alanı (merkez işaretlidir)]),
   )
 ]],
 )
@@ -351,8 +367,8 @@
   #grid(
   columns: (1fr, 1fr),
   gutter: 4mm,
-  alt_madde_karti("a)", [Sardunya saksılarının sayısını ve dört bitki türünün daire grafiğindeki merkez açılarının ölçülerini bulunuz.], "6 p", yukseklik: 32mm, baslik_yukseklik: 11.5mm),
-  alt_madde_karti("b)", [Bu verilere ait daire grafiğini çiziniz; her dilime bitki türünü ve merkez açısının ölçüsünü yazınız.], "4 p", yukseklik: 32mm, baslik_yukseklik: 11.5mm),
+  alt_madde_karti("a)", [Sardunya saksılarının sayısını ve dört bitki türünün daire grafiğindeki merkez açılarının ölçülerini bulunuz.], "6 p", yukseklik: 24mm, baslik_yukseklik: 11.5mm),
+  alt_madde_karti("b)", [Bu verilere ait daire grafiğini çiziniz; her dilime bitki türünü ve merkez açısının ölçüsünü yazınız.], "4 p", yukseklik: 24mm, baslik_yukseklik: 11.5mm),
 )
 ]
 
@@ -468,6 +484,7 @@
   #align(center)[
   #table(
     columns: (auto, auto, auto, auto),
+    rows: (auto, auto, auto),
     inset: (x: 8pt, y: 4pt),
     align: center + horizon,
     stroke: 0.6pt + rgb("#94A3B8"),

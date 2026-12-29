@@ -27,14 +27,29 @@
 )
 
 #set text(font: font_metin, size: 8.5pt, weight: 600, fill: rgb("#0F172A"), lang: "tr")
-#set par(leading: 0.48em, spacing: 0.45em)
+#set par(leading: 0.50em, spacing: 0.45em)
 
-#let kesir(a, b) = box(baseline: 0.34em, inset: (x: 1pt), $frac(#a, #b)$)
-#let tam_kesir(t, a, b) = box(baseline: 0.0em)[#t#h(0.8pt)#kesir(a, b)]
-#let devirli(d) = box(stack(dir: ttb, spacing: 1.4pt,
-  align(center, line(length: 0.56em, stroke: 0.75pt + rgb("#0F172A"))),
-  align(center)[#d],
-))
+// Şablon 19 — Yatay çizgili, Quicksand fontlu, sıfır-kayma kesir makroları
+#let kesir(a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 36%, inset: (x: 0.9pt))[
+  #table(
+    columns: (auto,),
+    rows: auto,
+    inset: (x: 1.5pt, y: 0.9pt),
+    align: center + horizon,
+    stroke: (col, row) => if row == 0 { (bottom: 0.72pt + renk) } else { none },
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#a],
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#b]
+  )
+]
+#let tam_kesir(t, a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 0%, inset: (x: 0.6pt))[
+  #text(font: font_metin, weight: 600, fill: renk)[#t]#h(0.8pt)#kesir(a, b, renk: renk, boyut: boyut)
+]
+#let devirli(d, renk: rgb("#0F172A")) = box(inset: (x: 0.2pt))[
+  #stack(dir: ttb, spacing: 1.0pt,
+    line(length: 4.8pt, stroke: 0.82pt + renk),
+    text(font: font_metin, weight: 700, fill: renk)[#d]
+  )
+]
 #let kok(x) = box(baseline: 0.02em, $sqrt(#x)$)
 
 // Şablon 19 — 5 mm kareli defter çözüm alanı + sağ altta Cevap: kutusu
@@ -88,7 +103,7 @@
   )[
     #set text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#0F172A"))
     #set par(leading: 0.36em)
-    #align(left + horizon)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
+    #align(left + top)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
   ]
   #kareli_alan(yukseklik: yukseklik)
 ]
@@ -189,7 +204,7 @@
     #set text(size: 7.1pt, fill: rgb("#14532D"))
     • 1500 m içinde 15 tane 100 m olduğunu bulur. (*2 p*) \
     • Toplam azalmayı 9 °C olarak hesaplar. (*3 p*) \
-    • Üst istasyonun sıcaklığını #box[−#tam_kesir[4][1][2]] °C bulur. (*2 p*)
+    • Üst istasyonun sıcaklığını #box[#text(weight: 600)[−]#h(0.25pt)#tam_kesir[4][1][2]] °C bulur. (*2 p*)
   ]
 ],
     block(
@@ -206,7 +221,7 @@
     inset: (x: 2.5mm, y: 1.5mm),
   )[
     #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
-    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Hat üzerindeki seyir terasında hava sıcaklığı #box[−#kesir[3][10]] °C ölçülüyor. Seyir terası, alt istasyondan kaç metre daha yüksektedir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Hat üzerindeki seyir terasında hava sıcaklığı #box[#text(weight: 600)[−]#h(0.25pt)#kesir[3][10]] °C ölçülüyor. Seyir terası, alt istasyondan kaç metre daha yüksektedir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
   ]
   #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
     #set text(size: 7.1pt, fill: rgb("#14532D"))
@@ -228,12 +243,12 @@
     #set text(size: 7.9pt, fill: rgb("#14532D"))
       + a) 1500 m yükseklikte 1500 ÷ 100 = 15 tane 100 m vardır.
   + Sıcaklıktaki toplam azalma 15 · #box[#kesir[3][5]] = 9 °C’dir.
-  + Üst istasyonun sıcaklığı #box[#tam_kesir[4][1][2]] − 9 = #box[−#tam_kesir[4][1][2]] °C olur.
-  + b) Seyir terasına kadar sıcaklıktaki azalma #box[#tam_kesir[4][1][2]] − (#box[−#kesir[3][10]]) = #box[#kesir[45][10]] + #box[#kesir[3][10]] = #box[#kesir[48][10]] = #box[#kesir[24][5]] °C’dir.
+  + Üst istasyonun sıcaklığı #box[#tam_kesir[4][1][2]] − 9 = #box[#text(weight: 600)[−]#h(0.25pt)#tam_kesir[4][1][2]] °C olur.
+  + b) Seyir terasına kadar sıcaklıktaki azalma #box[#tam_kesir[4][1][2]] − (#box[#text(weight: 600)[−]#h(0.25pt)#kesir[3][10]]) = #box[#kesir[45][10]] + #box[#kesir[3][10]] = #box[#kesir[48][10]] = #box[#kesir[24][5]] °C’dir.
   + #box[#kesir[24][5]] ÷ #box[#kesir[3][5]] = 8 olduğundan 8 tane 100 m yükselmiştir.
   + Seyir terası alt istasyondan 8 · 100 = 800 m daha yüksektedir.
     #v(2pt)
-    #text(size: 8pt, weight: 800, fill: yesil)[Cevap: ] #text(size: 8pt, fill: rgb("#0F172A"))[a) #box[−#tam_kesir[4][1][2]] °C; b) 800 m]
+    #text(size: 8pt, weight: 800, fill: yesil)[Cevap: ] #text(size: 8pt, fill: rgb("#0F172A"))[a) #box[#text(weight: 600)[−]#h(0.25pt)#tam_kesir[4][1][2]] °C; b) 800 m]
   ]
   #v(2pt)
   #table(
@@ -242,7 +257,7 @@
     stroke: 0.5pt + rgb("#CBD5E1"),
     fill: (x, y) => if y == 0 { rgb("#F1F5F9") } else { white },
     table.header([*Puanlama Ölçütü (MAT.7.1.4)*], [*Puan*]),
-    [a) 1500 m içinde 15 tane 100 m olduğunu bulur.], [*2 p*], [a) Toplam azalmayı 9 °C olarak hesaplar.], [*3 p*], [a) Üst istasyonun sıcaklığını #box[−#tam_kesir[4][1][2]] °C bulur.], [*2 p*], [b) İki sıcaklık arasındaki farkı #box[#kesir[24][5]] °C bulur.], [*3 p*], [b) Farkı #box[#kesir[3][5]] ile bölerek 8 sonucuna ulaşır.], [*2 p*], [b) Yükseklik farkını 800 m olarak yazar.], [*2 p*]
+    [a) 1500 m içinde 15 tane 100 m olduğunu bulur.], [*2 p*], [a) Toplam azalmayı 9 °C olarak hesaplar.], [*3 p*], [a) Üst istasyonun sıcaklığını #box[#text(weight: 600)[−]#h(0.25pt)#tam_kesir[4][1][2]] °C bulur.], [*2 p*], [b) İki sıcaklık arasındaki farkı #box[#kesir[24][5]] °C bulur.], [*3 p*], [b) Farkı #box[#kesir[3][5]] ile bölerek 8 sonucuna ulaşır.], [*2 p*], [b) Yükseklik farkını 800 m olarak yazar.], [*2 p*]
   )
 ]
 
@@ -303,7 +318,7 @@
     inset: (x: 2.5mm, y: 1.5mm),
   )[
     #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
-    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Arıcı, doldurduğu kavanozların #box[#kesir[3][4]] kadarını tanesi 212,50 TL’den, geri kalanını tanesi 187,50 TL’den satıyor. Arıcının bu satıştan elde ettiği toplam para kaç TL’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Arıcı, doldurduğu kavanozların #box[#kesir[3][4]] kadarını tanesi 212,50 TL’den, geri kalanını tanesi 187,50 TL’den satıyor. Arıcının bu satıştan elde ettiği toplam para kaç TL’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
   ]
   #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
     #set text(size: 7.1pt, fill: rgb("#14532D"))
@@ -326,7 +341,7 @@
       + a) Aile için ayrılan bal 36 · #box[#kesir[2][9]] = 8 kg’dır.
   + Kalan bal 36 − 8 = 28 kg’dır.
   + Kavanoz sayısı 28 ÷ #box[#kesir[7][8]] = 28 · #box[#kesir[8][7]] = 32’dir.
-  + b) 212,50 TL’den satılan kavanoz sayısı 32 · #box[#kesir[3][4]] = 24, geri kalan kavanoz sayısı 32 − 24 = 8’dir.
+  + b) 212,50 TL’den satılan kavanoz sayısı 32 · #box[#kesir[3][4]] = 24, geri kalan kavanoz sayısı 32 − 24 = 8’dir.
   + 24 · 212,50 = 5100 TL ve 8 · 187,50 = 1500 TL’dir.
   + Toplam para 5100 + 1500 = 6600 TL’dir.
     #v(2pt)
@@ -551,7 +566,7 @@
   #v(1.8pt)
   #line(length: 100%, stroke: 0.75pt + kutu_kenar)
   #v(3pt)
-  Bir okulun bahçesindeki depoda 1,2 m#super[3] yağmur suyu birikmiştir. Öğrenciler bu suyla, her biri 16 L su alan 45 sulama bidonunu tamamen dolduruyor. Depoda kalan suyu ise fideleri sulamak için kullanacaklardır.
+  Bir okulun bahçesindeki depoda 1,2 m#super[3] yağmur suyu birikmiştir. Öğrenciler bu suyla, her biri 16 L su alan 45 sulama bidonunu tamamen dolduruyor. Depoda kalan suyu ise fideleri sulamak için kullanacaklardır. (Görsel temsilîdir.)
   #v(3pt)
   #align(center)[#image("../assets/g7_s5_yagmur_depo_3d.png", width: 38%)]
   

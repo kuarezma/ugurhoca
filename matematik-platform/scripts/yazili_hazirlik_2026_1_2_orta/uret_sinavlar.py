@@ -85,7 +85,7 @@ TOKEN_RE = re.compile(
     r"(−)?\[\[tam_kesir:([^:\]]+):([^:\]]+):([^:\]]+)\]\]"
     r"|(−)?\[\[kesir:([^:\]]+):([^:\]]+)\]\]"
     r"|\[\[devirli:([^\]]+)\]\]"
-    r"|√(\d+(?:,\d+)?)"
+    r"|√([a-zA-Z0-9,]+)"
 )
 
 
@@ -109,6 +109,7 @@ def typ_escape_plain(text: str) -> str:
     res = "".join(out)
     res = re.sub(r"^(\d+)\.\s+", r"\1\\. ", res)
     res = re.sub(r"^(\+)\s+", r"\\+ ", res)
+    res = res.replace("212,50 TL", "212,50\u00a0TL").replace("187,50 TL", "187,50\u00a0TL")
     return res
 
 
@@ -123,11 +124,13 @@ def fmt_text(text: str) -> str:
         if m.group(2) is not None:
             sgn = m.group(1) or ""
             t, a, b = m.group(2), m.group(3), m.group(4)
-            parts.append(f"#box[{sgn}#tam_kesir[{typ_escape_plain(t)}][{typ_escape_plain(a)}][{typ_escape_plain(b)}]]")
+            sgn_typ = f"#text(weight: 600)[{sgn}]#h(0.25pt)" if sgn else ""
+            parts.append(f"#box[{sgn_typ}#tam_kesir[{typ_escape_plain(t)}][{typ_escape_plain(a)}][{typ_escape_plain(b)}]]")
         elif m.group(6) is not None:
             sgn = m.group(5) or ""
             a, b = m.group(6), m.group(7)
-            parts.append(f"#box[{sgn}#kesir[{typ_escape_plain(a)}][{typ_escape_plain(b)}]]")
+            sgn_typ = f"#text(weight: 600)[{sgn}]#h(0.25pt)" if sgn else ""
+            parts.append(f"#box[{sgn_typ}#kesir[{typ_escape_plain(a)}][{typ_escape_plain(b)}]]")
         elif m.group(8) is not None:
             d = m.group(8)
             parts.append(f"#devirli[{typ_escape_plain(d)}]")
@@ -227,17 +230,22 @@ def generate_svgs(g8_data: dict) -> None:
     make_g8_s5_composite_svg(s5, ASSETS_DIR / "g8_s5_daire_ve_bos_sutun.svg")
 
 
-def build_table_typ(headers: list[str], rows: list[list[str]], pal: dict) -> str:
+def build_table_typ(headers: list[str], rows: list[list[str]], pal: dict, blank_row_mm: float = 0.0) -> str:
     cols = ", ".join(["auto"] * len(headers))
     head_cells = ", ".join(f'table.cell(fill: rgb("{pal["kutu_baslik"]}"))[#text(weight: 800, size: 7.8pt, fill: rgb("{pal["tema_koyu"]}"))[{typ_escape_plain(h)}]]' for h in headers)
     body_cells = []
+    row_heights = ["auto"]
     for r in rows:
+        has_blank = any(str(c).strip() == "" for c in r)
+        row_heights.append(f"{blank_row_mm}mm" if (blank_row_mm > 0 and has_blank) else "auto")
         for cell in r:
             body_cells.append(f'[#text(size: 7.8pt, weight: 600)[{fmt_text(str(cell)) if str(cell) else " "}]]')
     body = ", ".join(body_cells)
+    rows_arg = ", ".join(row_heights)
     return f"""#align(center)[
   #table(
     columns: ({cols}),
+    rows: ({rows_arg}),
     inset: (x: 8pt, y: 4pt),
     align: center + horizon,
     stroke: 0.6pt + rgb("#94A3B8"),
@@ -252,11 +260,11 @@ def build_empty_circle_typ() -> str:
   #stack(
     dir: ttb,
     spacing: 3pt,
-    box(width: 3.1cm, height: 3.1cm)[
-      #place(center + horizon, circle(radius: 1.42cm, fill: white, stroke: 1.1pt + rgb("#334155")))
-      #place(center + horizon, circle(radius: 1.8pt, fill: rgb("#0F172A")))
+    box(width: 4.3cm, height: 4.3cm)[
+      #place(center + horizon, circle(radius: 2.0cm, fill: white, stroke: 1.15pt + rgb("#334155")))
+      #place(center + horizon, circle(radius: 2.0pt, fill: rgb("#0F172A")))
     ],
-    align(center, text(size: 6.8pt, fill: rgb("#475569"))[Çizim alanı (merkez işaretlidir)]),
+    align(center, text(size: 6.9pt, fill: rgb("#475569"))[Çizim alanı (merkez işaretlidir)]),
   )
 ]"""
 
@@ -273,9 +281,9 @@ def get_grid_height_mm(g: int, q: dict, has_visual: bool, has_extra: bool) -> in
     if g == 6 and no == 2:
         return 42
     if g == 6 and no == 3:
-        return 26
+        return 19
     if g == 6 and no == 4:
-        return 38
+        return 26
     if g == 6 and no == 5:
         return 48
     if g == 6 and no == 6:
@@ -295,7 +303,7 @@ def get_grid_height_mm(g: int, q: dict, has_visual: bool, has_extra: bool) -> in
     if g == 8 and no in (4, 5):
         return 32
     if g == 8 and no == 6:
-        return 32
+        return 24
     if is_page1:
         if has_visual:
             return 42
@@ -348,14 +356,29 @@ def build_typst_doc(data: dict, mode: str) -> str:
 )
 
 #set text(font: font_metin, size: 8.5pt, weight: 600, fill: rgb("#0F172A"), lang: "tr")
-#set par(leading: 0.48em, spacing: 0.45em)
+#set par(leading: 0.50em, spacing: 0.45em)
 
-#let kesir(a, b) = box(baseline: 0.34em, inset: (x: 1pt), $frac(#a, #b)$)
-#let tam_kesir(t, a, b) = box(baseline: 0.0em)[#t#h(0.8pt)#kesir(a, b)]
-#let devirli(d) = box(stack(dir: ttb, spacing: 1.4pt,
-  align(center, line(length: 0.56em, stroke: 0.75pt + rgb("#0F172A"))),
-  align(center)[#d],
-))
+// Şablon 19 — Yatay çizgili, Quicksand fontlu, sıfır-kayma kesir makroları
+#let kesir(a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 36%, inset: (x: 0.9pt))[
+  #table(
+    columns: (auto,),
+    rows: auto,
+    inset: (x: 1.5pt, y: 0.9pt),
+    align: center + horizon,
+    stroke: (col, row) => if row == 0 {{ (bottom: 0.72pt + renk) }} else {{ none }},
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#a],
+    text(font: font_metin, weight: 700, size: boyut, fill: renk)[#b]
+  )
+]
+#let tam_kesir(t, a, b, renk: rgb("#0F172A"), boyut: 0.85em) = box(baseline: 0%, inset: (x: 0.6pt))[
+  #text(font: font_metin, weight: 600, fill: renk)[#t]#h(0.8pt)#kesir(a, b, renk: renk, boyut: boyut)
+]
+#let devirli(d, renk: rgb("#0F172A")) = box(inset: (x: 0.2pt))[
+  #stack(dir: ttb, spacing: 1.0pt,
+    line(length: 4.8pt, stroke: 0.82pt + renk),
+    text(font: font_metin, weight: 700, fill: renk)[#d]
+  )
+]
 #let kok(x) = box(baseline: 0.02em, $sqrt(#x)$)
 
 // Şablon 19 — 5 mm kareli defter çözüm alanı + sağ altta Cevap: kutusu
@@ -409,7 +432,7 @@ def build_typst_doc(data: dict, mode: str) -> str:
   )[
     #set text(font: font_metin, size: 7.75pt, weight: 700, fill: rgb("#0F172A"))
     #set par(leading: 0.36em)
-    #align(left + horizon)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
+    #align(left + top)[#text(weight: 800, fill: tema_koyu)[#harf] #h(0.8mm) #metin_icerik #h(1.0mm) #box[#text(size: 6.9pt, weight: 700, fill: rgb("#64748B"))[(#puan_lbl)]]]
   ]
   #kareli_alan(yukseklik: yukseklik)
 ]
@@ -503,7 +526,8 @@ def build_typst_doc(data: dict, mode: str) -> str:
         elif gspec.get("tablo"):
             tb = gspec["tablo"]
             hdrs = tb.get("basliklar") or tb.get("sutunlar")
-            extra_typ = build_table_typ(hdrs, tb["satirlar"], pal)
+            b_mm = 10.5 if (g == 6 and no == 3) else 0.0
+            extra_typ = build_table_typ(hdrs, tb["satirlar"], pal, blank_row_mm=b_mm)
             if gspec.get("cizim_alani", {}).get("tur") == "bos_daire":
                 extra_typ = f"""#grid(
   columns: (1.15fr, 1fr),

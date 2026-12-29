@@ -1,0 +1,56 @@
+> 🎯 **Model & Efor:** `claude-sonnet-5-6` (mevcut oturum) | **Zeka:** 🟡3
+> 💡 **Gerekçe:** Salt okuma denetimi; hiçbir dosyayı değiştirmedim.
+
+**Sınav seti henüz sıfır kusurlu değil.** Matematik ve puanlamada hata bulmadım, ama görsel tarafta yayından önce düzeltilmesi gereken kusurlar var. 16 sayfanın hepsini okudum; PNG'ler güncel PDF'lerden sonra üretilmiş.
+
+## Yayından önce düzeltilmeli
+
+| # | Yer | Kusur | Öneri |
+|---|---|---|---|
+| 1 | 8. sınıf s.1, S1 ve S2 görselleri (`5√6`, `2√3`, `√108`, `√75`, `√27`) | **Beş etiketin hepsinde kök üst çizgisi kopuk.** Çizgi kök işaretinin tepesinden aşağıda başlıyor, işaretin ucu çizginin üstüne taşıyor. | `blender_etiketle.py:71` satırında yükseklik sayıya (`rb`) göre hesaplanıyor. Kök işaretinin tepesine (`sb[1]`) göre hesaplanmalı; `sb` hesaplanıyor ama kullanılmıyor. |
+| 2 | 6. sınıf s.2, S3 tablosu | 2, 4 ve 5 tepsi satırları yaklaşık **4,8 mm**. Öğrenci buraya alt alta kesir ve devirli sayı yazamaz. | Boş satırlar en az 10 mm olmalı. |
+| 3 | 7. sınıf s.3, S6 teraryum | **`40 cm` etiketi sol üst köşede duruyor**, yükseklik değil üst ayrıt gibi okunuyor. | Etiket dikey ayrıtın ortasına alınmalı (`blender_g7.py:254`). |
+
+## Orta önemde
+
+**Kesir gösterimi**
+- Metin içi kesirler çevresindeki yazıdan belirgin küçük, özellikle paydalar zor okunuyor: 6. sınıf S2, S3 tablosu, S4, S5; 7. sınıf S1, S2.
+- Kesirli satırlarda satır aralığı düzensiz: 7. sınıf S1 metni, S1 b) ve en belirgin olarak S2 b); 6. sınıf S4 metni.
+- 7. sınıf S1 b): `− 3/10` ifadesinde eksi ile kesir arasında fazla boşluk var.
+- 7. sınıf S1: `4 1/2` ifadesinde "4" çevresinden koyu görünüyor ve kesirden kopuk duruyor.
+
+**Kök ve yazı tipi**
+- 8. sınıf s.1: `a√b` ifadesinde "a" gövde fontunda, "b" matematik fontunda. `5√6`, `√50` gibi ifadelerin rakamları da metinden farklı fontta.
+
+**Görseller**
+- 5. sınıf s.2, S3: Görsel baraja benzemiyor, yeşil bloklar ve gri bir duvar gibi duruyor. Metinde geçen gösterge de yok.
+- 6. sınıf s.2, S3: Flama direkleri ve ip görselin üstünden ve sağından kesilmiş.
+- 7. sınıf s.2, S3: Kutunun ön tel kenarları sütunun en üst küpünün ve arka sıradaki bir küpün üzerinden geçiyor. Küpler bölünmüş gibi görünüyor, sayma zorlaşıyor.
+- 7. sınıf s.3, S6: Camın arkasından görünen zemin kenarı, boş teraryumda su ya da toprak seviyesi varmış izlenimi veriyor. b) şıkkı toprak seviyesini sorduğu için yanıltıcı.
+- 8. sınıf s.2, S3: Masanın ön ayağı alttan kesilmiş.
+
+**Yazım ve dizgi**
+- 7. sınıf s.1, S2 b): "212,50" satır sonunda, "TL'den" alt satırda kalmış.
+- 5. sınıf s.3, S5: "bir haftanın sonunda seferlerde her tramvay eşit uzunlukta yol gitmiş olmaktadır" cümlesi bozuk. Öneri: "Hafta boyunca tramvayların her biri seferlerde eşit uzunlukta yol gitmektedir."
+
+**Çizim alanı**
+- 8. sınıf s.3, S6: Daire grafiği için verilen çemberin çapı yaklaşık 28 mm. Açıölçerle çizmek için küçük.
+
+## Küçük (isteğe bağlı)
+- 7. sınıf S7: `5 dm` etiketi üst yüzün ortasında, hangi ayrıta ait olduğu ilk bakışta net değil. `4 dm` etiketi ayrıtın ve köşenin üstünü örtüyor.
+- 7. sınıf S5: Metinde 45 bidon var, görselde 3; "görsel temsilîdir" notu eklenebilir.
+- 6. sınıf S4: Görselin zemini alttan ve sağdan kesilmiş.
+- 8. sınıf S4: Grafik açıklamasında Park çizgisi düz görünüyor, grafikte ise kesikli. Siyah beyaz baskıda eşleştirme zorlaşabilir.
+- Tüm sayfalar: Kareli alanın alt ve sağ kenarında yarım kareler kalıyor.
+- a/b kartları: Kart ve `Cevap:` kutuları hizalı, ancak soru metinleri dikey ortalandığı için a) ve b) farklı yükseklikte başlıyor.
+
+## Sorun bulmadıklarım
+- **Matematik:** Tüm şıkları çözdüm; veriler tutarlı ve sorular çözülebilir.
+- **Puan:** Dört sınavın her biri 100 ediyor, a ve b puanları soru puanlarıyla uyuşuyor.
+- **Devirli sayı çizgisi:** 6. sınıftaki `0,1` üzerindeki çizgi düzgün. Görsel etiketlerinde devirli sayı yok.
+- **Metindeki kökler:** Üst çizgiler düzgün; kopukluk yalnız görsel etiketlerinde.
+- **Sayılan nesneler:** Çubuk, küp, küre, poğaça ve karo sayıları metinle uyuşuyor. 6. sınıf S1 bloklarının 10×10 yapısını çizim kodundan doğruladım.
+- **Çözüm alanları:** Her şıkta kareli alan ve `Cevap:` kutusu var, taşma yok.
+- **İpucu sızıntısı ve gizlilik:** Cevabı ele veren görsel görmedim. Okul müdürü ya da özel ders ifadesi yok.
+
+Kurallarınıza göre bu sayfaları bir Claude modeli ürettiyse görsel kontrolü `Sol Med` yapmalı; bu rapor onun yerine geçmez. Plan modu açık olduğu için düzeltme yapmadım; isterseniz ilk üç maddeden başlayabilirim.

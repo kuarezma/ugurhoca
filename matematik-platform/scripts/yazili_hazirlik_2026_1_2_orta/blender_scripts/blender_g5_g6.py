@@ -249,7 +249,7 @@ def build_g6_s3_borek_tepsi() -> None:
         add_box(f"Flag_{i}", (fx, 2.0, 1.82), (0.42, 0.03, 0.34), make_material(f"FM_{i}", hex_rgba(col)), rot_deg=(0, 0, 0))
 
     setup_studio_lights((0.0, 0.2, 0.6), radius=7.5)
-    add_camera((3.8, -5.8, 4.8), (0.0, 0.2, 0.5), lens=44.0)
+    add_camera((4.4, -7.2, 5.4), (0.0, 0.35, 0.75), lens=34.0)
     render_to("g6_s3_borek_tepsi_3d_raw.png")
 
 
@@ -309,7 +309,7 @@ def build_g6_s4_kamp() -> None:
         bpy.context.active_object.data.materials.append(mat_pine)
 
     setup_studio_lights((0.0, 0.0, 0.8), radius=8.5)
-    add_camera((4.2, -7.2, 4.4), (0.2, 0.2, 0.65), lens=44.0)
+    add_camera((5.2, -8.8, 5.4), (0.2, 0.2, 0.65), lens=36.0)
     render_to("g6_s4_kamp_3d_raw.png")
 
 

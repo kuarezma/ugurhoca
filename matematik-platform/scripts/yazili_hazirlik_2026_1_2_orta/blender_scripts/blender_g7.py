@@ -216,16 +216,15 @@ def build_g7_s6_teraryum() -> None:
     clear_scene()
     res_x, res_y = 1280, 760
     set_render_engine(samples=36, res_x=res_x, res_y=res_y)
-    add_ground_plate((0.0, 0.0, 0.0), (11.2, 5.4), 0.22, "#F4EBE1", "#D4C2AD")
+    # Geniş nötr taban: camın arkasından kenar çizgisi geçip sahte su/toprak seviyesi oluşturmaz!
+    add_ground_plate((0.0, 1.4, 0.0), (14.5, 11.5), 0.20, "#F5EFE6", "#DDD0BF")
 
-    mat_glass = make_material("Glass", hex_rgba("#BAE6FD"), roughness=0.25, specular=0.35, alpha=0.24)
+    mat_glass = make_material("Glass", hex_rgba("#BAE6FD"), roughness=0.25, specular=0.35, alpha=0.20)
     mat_frame = make_material("TFrame", hex_rgba("#0F172A"), roughness=0.55)
     mat_bag = make_material("SoilBag", hex_rgba("#78350F"), roughness=0.72)
-    mat_pot = make_material("Pot", hex_rgba("#C2410C"), roughness=0.58)
-    mat_leaf = make_material("Leaf", hex_rgba("#16A34A"), roughness=0.65)
 
     # Teraryum 60:30:40 -> 3.6 : 1.8 : 2.4
-    ox, oy, oz = -3.0, -0.9, 0.0
+    ox, oy, oz = -2.8, -0.9, 0.0
     sx, sy, sz = 3.6, 1.8, 2.4
     # Taban ve 4 yan yüz (ÜST YÜZ AÇIK!)
     add_box("GBot", (ox + sx / 2, oy + sy / 2, 0.03), (sx, sy, 0.06), mat_glass)
@@ -239,19 +238,13 @@ def build_g7_s6_teraryum() -> None:
     bag_c = (2.6, 0.0, 1.05)
     add_box("SoilBag", bag_c, (1.65, 0.95, 2.10), mat_bag, bevel=0.18)
 
-    # Solda iki küçük bitki saksısı
-    for i, (px, py) in enumerate(((-4.2, 0.45), (-4.2, -0.45))):
-        add_disc(f"Pot_{i}", (px, py, 0.28), 0.30, 0.56, mat_pot, vertices=20)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=0.34, location=(px, py, 0.80))
-        bpy.context.active_object.data.materials.append(mat_leaf)
-
     setup_studio_lights((0.0, 0.0, 1.5), radius=10.5)
-    cam = add_camera((4.4, -12.4, 6.4), (-0.2, 0.0, 1.0), lens=40.0)
+    cam = add_camera((4.4, -12.4, 6.4), (-0.1, 0.0, 1.05), lens=40.0)
 
     items = [
-        {"text": "60 cm", "px": project_px(cam, (ox + sx * 0.5, oy - 0.25, -0.40), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
-        {"text": "30 cm", "px": project_px(cam, (ox + sx + 0.68, oy + sy * 0.35, -0.20), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
-        {"text": "40 cm", "px": project_px(cam, (ox + 0.15, oy - 0.25, sz + 0.42), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
+        {"text": "60 cm", "px": project_px(cam, (ox + sx * 0.5, oy - 0.28, -0.38), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
+        {"text": "30 cm", "px": project_px(cam, (ox + sx + 0.72, oy + sy * 0.45, -0.18), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
+        {"text": "40 cm", "px": project_px(cam, (ox - 0.78, oy, sz * 0.5), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
         {"text": "27 L Toprak", "px": project_px(cam, (bag_c[0], -0.55, 1.05), res_x, res_y), "color": "#78350F", "shape": "pill", "font_size": 26},
     ]
     (ASSETS_DIR / "g7_s6_labels.json").write_text(json.dumps({"items": items}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -282,12 +275,12 @@ def build_g7_s7_kaide() -> None:
     cam = add_camera((9.5, -10.2, 8.2), (0.0, 0.0, 2.3), ortho_scale=11.4)
 
     items = [
-        {"text": "10 dm", "px": project_px(cam, (0.0, -ld * 0.5 - 0.1, -0.38), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
-        {"text": "6 dm", "px": project_px(cam, (lw * 0.5 + 0.62, 0.0, 0.05), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
-        {"text": "3 dm", "px": project_px(cam, (-lw * 0.5 - 0.62, -ld * 0.5, lh * 0.5), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
-        {"text": "5 dm", "px": project_px(cam, (0.0, -ud * 0.5, lh + uh + 0.34), res_x, res_y), "color": "#92400E", "shape": "pill", "font_size": 30},
-        {"text": "4 dm", "px": project_px(cam, (uw * 0.5 + 0.64, 0.0, lh + uh + 0.12), res_x, res_y), "color": "#92400E", "shape": "pill", "font_size": 30},
-        {"text": "6 dm", "px": project_px(cam, (-uw * 0.5 - 0.68, -ud * 0.5, lh + uh * 0.5), res_x, res_y), "color": "#92400E", "shape": "pill", "font_size": 30},
+        {"text": "10 dm", "px": project_px(cam, (0.0, -ld * 0.5 - 0.15, -0.42), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
+        {"text": "6 dm", "px": project_px(cam, (lw * 0.5 + 0.68, 0.0, 0.0), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
+        {"text": "3 dm", "px": project_px(cam, (-lw * 0.5 - 0.68, -ld * 0.5, lh * 0.5), res_x, res_y), "color": "#0F172A", "shape": "pill", "font_size": 30},
+        {"text": "5 dm", "px": project_px(cam, (-0.35, -ud * 0.5 - 0.48, lh + uh + 0.50), res_x, res_y), "color": "#92400E", "shape": "pill", "font_size": 30},
+        {"text": "4 dm", "px": project_px(cam, (uw * 0.5 + 0.85, 0.0, lh + uh + 0.30), res_x, res_y), "color": "#92400E", "shape": "pill", "font_size": 30},
+        {"text": "6 dm", "px": project_px(cam, (-uw * 0.5 - 0.72, -ud * 0.5, lh + uh * 0.5), res_x, res_y), "color": "#92400E", "shape": "pill", "font_size": 30},
     ]
     (ASSETS_DIR / "g7_s7_labels.json").write_text(json.dumps({"items": items}, ensure_ascii=False, indent=2), encoding="utf-8")
     render_to("g7_s7_kaide_3d_raw.png")

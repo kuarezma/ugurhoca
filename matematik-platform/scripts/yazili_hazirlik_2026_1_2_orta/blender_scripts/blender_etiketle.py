@@ -45,6 +45,38 @@ def composite_on_white(raw_path: Path) -> Image.Image:
     return Image.alpha_composite(bg, rgba).convert("RGB")
 
 
+def draw_text_with_radicals(draw: ImageDraw.ImageDraw, pos: tuple[float, float], text: str, font: ImageFont.FreeTypeFont, color: str) -> None:
+    """Metinde '√<sayı>' varsa kök işaretinin üstüne tam kapsayıcı üst çizgi (vinculum) çizer."""
+    import re
+    x, y = pos
+    if "√" not in text:
+        draw.text((x, y), text, fill=color, font=font)
+        return
+    parts = re.split(r"(√\d+(?:,\d+)?)", text)
+    cx = x
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("√"):
+            rad_txt = part[1:]
+            # Kök sembolünü çiz
+            sb = draw.textbbox((0, 0), "√", font=font)
+            sw = draw.textlength("√", font=font)
+            draw.text((cx, y), "√", fill=color, font=font)
+            cx_r = cx + sw
+            rb = draw.textbbox((0, 0), rad_txt, font=font)
+            rw = draw.textlength(rad_txt, font=font)
+            draw.text((cx_r, y), rad_txt, fill=color, font=font)
+            # Kök sembolünün gerçek tepesinden (sb[1]) sayının sonuna kadar kesintisiz üst çizgi
+            line_y = y + sb[1] + max(1, int(round(font.size * 0.04)))
+            line_w = max(2, int(round(font.size * 0.08)))
+            draw.line([(cx_r - 1, line_y), (cx_r + rw + 2, line_y)], fill=color, width=line_w)
+            cx = cx_r + rw
+        else:
+            draw.text((cx, y), part, fill=color, font=font)
+            cx += draw.textlength(part, font=font)
+
+
 def process_one(raw_name: str, out_name: str, lbl_name: str | None = None) -> None:
     raw_path = ASSETS_DIR / raw_name
     if not raw_path.exists():
@@ -67,16 +99,16 @@ def process_one(raw_name: str, out_name: str, lbl_name: str | None = None) -> No
             if shape == "circle":
                 r = int(item.get("radius", max(tw, th) * 0.72 + 8))
                 draw.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255), outline=color, width=4)
-                draw.text((x - tw / 2 - bb[0], y - th / 2 - bb[1]), text, fill=color, font=font)
+                draw_text_with_radicals(draw, (x - tw / 2 - bb[0], y - th / 2 - bb[1]), text, font, color)
             elif shape == "plain":
-                draw.text((x - tw / 2 - bb[0], y - th / 2 - bb[1]), text, fill=color, font=font)
+                draw_text_with_radicals(draw, (x - tw / 2 - bb[0], y - th / 2 - bb[1]), text, font, color)
             else:
                 px_pad = int(item.get("pad_x", 14))
                 py_pad = int(item.get("pad_y", 7))
                 x0, y0 = x - tw / 2 - px_pad, y - th / 2 - py_pad
                 x1, y1 = x + tw / 2 + px_pad, y + th / 2 + py_pad
                 draw.rounded_rectangle([x0, y0, x1, y1], radius=12, fill=(255, 255, 255), outline=color, width=3)
-                draw.text((x - tw / 2 - bb[0], y - th / 2 - bb[1]), text, fill=color, font=font)
+                draw_text_with_radicals(draw, (x - tw / 2 - bb[0], y - th / 2 - bb[1]), text, font, color)
 
     cropped = trim_white(img, pad=18)
     out_path = ASSETS_DIR / out_name

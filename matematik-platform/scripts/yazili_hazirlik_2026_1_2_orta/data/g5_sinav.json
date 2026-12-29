@@ -341,7 +341,7 @@
       "kazanim_kodu": "MAT.5.1.2",
       "kazanim_adi": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
       "konu": "Doğal sayılarla çok adımlı problemler",
-      "metin": "Bir tramvay hattında hafta içi her gün 36 sefer, cumartesi ve pazar günlerinin her birinde 24 sefer yapılmaktadır. Bir seferde 18 km yol gidilmektedir. Hatta 6 tramvay çalışmakta ve bir haftanın sonunda seferlerde her tramvay eşit uzunlukta yol gitmiş olmaktadır.",
+      "metin": "Bir tramvay hattında hafta içi her gün 36 sefer, cumartesi ve pazar günlerinin her birinde 24 sefer yapılmaktadır. Bir seferde 18 km yol gidilmektedir. Hatta 6 tramvay çalışmakta ve hafta boyunca tramvayların her biri seferlerde eşit uzunlukta yol gitmektedir.",
       "alt_maddeler": [
         "a) Bu hatta bir haftada toplam kaç sefer yapılır?",
         "b) Seferlerde bir tramvayın bir haftada gittiği yol kaç kilometredir?"

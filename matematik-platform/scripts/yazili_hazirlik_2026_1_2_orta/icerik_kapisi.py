@@ -147,7 +147,7 @@ def check_pdfs_and_render() -> None:
                 check(term not in txt, f"{pdf.name}: gizlilik ihlali '{term}'")
             check("uğur yaşayan" in txt, f"{pdf.name}: öğretmen künyesi eksik")
 
-            if suffix == "Ogrenci":
+            if suffix.startswith("Ogrenci"):
                 out_prefix = PNG_DIR / f"{base}_{suffix}"
                 for old in PNG_DIR.glob(f"{base}_{suffix}-*.png"):
                     old.unlink()

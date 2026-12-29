@@ -125,7 +125,7 @@ def build_g8_s3_masa_ortu() -> None:
         add_box(name, c, sz, mat_hem)
 
     setup_studio_lights((0.0, 0.0, 1.4), radius=9.0)
-    add_camera((4.8, -5.8, 4.6), (0.0, 0.0, 1.35), lens=44.0)
+    add_camera((5.6, -7.2, 5.2), (0.0, 0.0, 1.15), lens=38.0)
     render_to("g8_s3_masa_ortu_3d_raw.png")
 
 

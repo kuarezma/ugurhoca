@@ -124,12 +124,14 @@ def render_line_chart_svg(spec: dict, out_path: Path) -> None:
         f'<text x="{w/2:.1f}" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">{esc(title)}</text>',
     ]
 
+    dash_styles = ["", "7,4", "2,4"]
     if len(series) > 1:
         lx = w / 2 - (len(series) * 130) / 2
-        for s in series:
-            lines.append(f'<line x1="{lx:.1f}" y1="45" x2="{lx+20:.1f}" y2="45" stroke="{esc(s["renk"])}" stroke-width="3.2"/>')
-            lines.append(f'<circle cx="{lx+10:.1f}" cy="45" r="4" fill="{esc(s["renk"])}"/>')
-            lines.append(f'<text x="{lx+26:.1f}" y="49" font-size="12" font-weight="600" fill="#334155">{esc(s["ad"])}</text>')
+        for s_idx, s in enumerate(series):
+            d_attr = f' stroke-dasharray="{dash_styles[s_idx % 3]}"' if dash_styles[s_idx % 3] else ""
+            lines.append(f'<line x1="{lx:.1f}" y1="45" x2="{lx+24:.1f}" y2="45" stroke="{esc(s["renk"])}" stroke-width="3.2"{d_attr}/>')
+            lines.append(f'<circle cx="{lx+12:.1f}" cy="45" r="4" fill="#FFFFFF" stroke="{esc(s["renk"])}" stroke-width="2.4"/>')
+            lines.append(f'<text x="{lx+30:.1f}" y="49" font-size="12" font-weight="600" fill="#334155">{esc(s["ad"])}</text>')
             lx += 135
 
     v = y_min
