@@ -166,10 +166,57 @@
   #align(center)[#image("../assets/g6_s1_onluk_blok_3d.png", width: 46%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Modeldeki çubukların toplamının ve küçük küplerin toplamının gösterdiği kütleleri kilogram cinsinden ayrı ayrı kesirle ifade ediniz. Kilin toplam kütlesini ondalık gösterimle yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  - *b)* Elif modele 5 küçük küp daha eklerse kilin kütlesi kaç kilogram olur? Onda birler ve yüzde birler basamaklarındaki rakamların nasıl değiştiğini, bloklar arasındaki ilişkiden yararlanarak açıklayınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Modeldeki çubukların toplamının ve küçük küplerin toplamının gösterdiği kütleleri kilogram cinsinden ayrı ayrı kesirle ifade ediniz. Kilin toplam kütlesini ondalık gösterimle yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Çubukların gösterdiği kütleyi #box[#kesir[4][10]] kg olarak yazar. (*3 p*) \
+    • Küçük küplerin gösterdiği kütleyi #box[#kesir[7][100]] kg olarak yazar. (*3 p*) \
+    • Toplam kütleyi 2,47 kg olarak yazar. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Elif modele 5 küçük küp daha eklerse kilin kütlesi kaç kilogram olur? Onda birler ve yüzde birler basamaklarındaki rakamların nasıl değiştiğini, bloklar arasındaki ilişkiden yararlanarak açıklayınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 12 küçük küpün 1 çubuk ve 2 küçük küpe eşit olduğunu belirtir. (*3 p*) \
+    • Yeni kütleyi 2,52 kg olarak bulur. (*2 p*) \
+    • Onda birler ve yüzde birler basamaklarındaki değişimi açıklar. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -215,10 +262,58 @@
   
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Ece’nin süresini gösteren sayıdaki 3, 8 ve 6 rakamlarının basamak değerlerini kesirle yazınız. Bu kesirlerden yararlanarak 52,386 sayısını çözümleyiniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  - *b)* Kerem’in süresini ondalık gösterimle yazınız. Parkuru hangi sporcunun daha kısa sürede tamamladığını basamak değerlerini karşılaştırarak açıklayınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Ece’nin süresini gösteren sayıdaki 3, 8 ve 6 rakamlarının basamak değerlerini kesirle yazınız. Bu kesirlerden yararlanarak 52,386 sayısını çözümleyiniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 3 rakamının basamak değerini #box[#kesir[3][10]] olarak yazar. (*2 p*) \
+    • 8 rakamının basamak değerini #box[#kesir[8][100]] (veya eşdeğeri #box[#kesir[2][25]]) olarak yazar. (*2 p*) \
+    • 6 rakamının basamak değerini #box[#kesir[6][1000]] (veya eşdeğeri #box[#kesir[3][500]]) olarak yazar. (*2 p*) \
+    • 52,386 sayısını doğru çözümler. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Kerem’in süresini ondalık gösterimle yazınız. Parkuru hangi sporcunun daha kısa sürede tamamladığını basamak değerlerini karşılaştırarak açıklayınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kerem’in süresini 52,309 saniye olarak yazar. (*3 p*) \
+    • Yüzde birler basamaklarını karşılaştırarak gerekçe sunar. (*2 p*) \
+    • Kerem’in daha kısa sürede tamamladığını belirtir. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -276,10 +371,57 @@
   )
 ]
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Tabloda boş bırakılan yerleri uygun bölme işlemi, kesir ve ondalık gösterimlerle doldurunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(9 puan)]]
-  - *b)* Tablodaki örüntüden yararlanarak, 1 ile 8 arasında (1 ve 8 dâhil) tam tepsi sayısı olduğunda bir masaya düşen miktarın ondalık gösterimi için bir genelleme yazınız ve bu genellemeyle 7 tepsi için sonucu bulunuz. 3 tepsi börek 5 masaya eşit paylaştırılsaydı bir masaya düşen miktarın ondalık gösterimi sonlu mu, devirli mi olurdu? Bölme işlemi yaparak gösteriniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(6 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Tabloda boş bırakılan yerleri uygun bölme işlemi, kesir ve ondalık gösterimlerle doldurunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(9 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 2 tepsi satırındaki üç boşluğu doğru doldurur (her boşluk 1 puan). (*3 p*) \
+    • 4 tepsi satırındaki üç boşluğu doğru doldurur (her boşluk 1 puan). (*3 p*) \
+    • 5 tepsi satırındaki üç boşluğu doğru doldurur (her boşluk 1 puan). (*3 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Tablodaki örüntüden yararlanarak, 1 ile 8 arasında (1 ve 8 dâhil) tam tepsi sayısı olduğunda bir masaya düşen miktarın ondalık gösterimi için bir genelleme yazınız ve bu genellemeyle 7 tepsi için sonucu bulunuz. 3 tepsi börek 5 masaya eşit paylaştırılsaydı bir masaya düşen miktarın ondalık gösterimi sonlu mu, devirli mi olurdu? Bölme işlemi yaparak gösteriniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(6 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 1–8 tam tepsi için tepsi sayısını gösteren rakamın devrettiğini belirten genelleme yazar. (*2 p*) \
+    • 7 tepsi için 0,#devirli[7] sonucunu bulur. (*2 p*) \
+    • 3 ÷ 5 = 0,6 işlemini yapar ve gösterimin sonlu olduğunu belirtir. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -328,10 +470,59 @@
   #align(center)[#image("../assets/g6_s4_kamp_3d.png", width: 32%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Bir çadırın ve bir uyku tulumunun indirimli fiyatlarını ayrı ayrı bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(10 puan)]]
-  - *b)* Bu mağazadan indirimli fiyatlarla 1 çadır ve 2 uyku tulumu ile birlikte 2 kamp feneri alan bir aile kasaya 5000 TL verirse kaç TL para üstü alır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(10 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Bir çadırın ve bir uyku tulumunun indirimli fiyatlarını ayrı ayrı bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(10 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Çadırdaki indirim tutarını 800 TL bulur (veya 3200 × 0,75 yolunu kurar). (*3 p*) \
+    • Çadırın indirimli fiyatını 2400 TL olarak bulur (doğrudan 3200 × 0,75 = 2400 tam puan alır). (*2 p*) \
+    • Uyku tulumundaki indirim tutarını 250 TL bulur (veya 1250 × 0,8 yolunu kurar). (*3 p*) \
+    • Uyku tulumunun indirimli fiyatını 1000 TL olarak bulur (doğrudan 1250 × 0,8 = 1000 tam puan alır). (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Bu mağazadan indirimli fiyatlarla 1 çadır ve 2 uyku tulumu ile birlikte 2 kamp feneri alan bir aile kasaya 5000 TL verirse kaç TL para üstü alır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(10 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 2 uyku tulumunun tutarını 2000 TL olarak bulur. (*2 p*) \
+    • 2 kamp fenerinin tutarını 299,50 TL olarak bulur. (*3 p*) \
+    • Toplam tutarı 4699,50 TL bulur (tek işlemle para üstünü doğru hesaplayan çözümler de tam puan alır). (*3 p*) \
+    • Para üstünü 300,50 TL olarak bulur. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -379,10 +570,57 @@
   
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Hazırlanan içecekte kaç litre elma suyu, kaç litre su ve kaç litre nar suyu vardır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(10 puan)]]
-  - *b)* İkramdan sonra kalan içecekle kaç bardak doldurulmuştur? Bir bardak içecek 12,50 TL’ye satılmış ve bardakların tamamı satılmışsa kaç TL gelir elde edilmiştir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(10 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Hazırlanan içecekte kaç litre elma suyu, kaç litre su ve kaç litre nar suyu vardır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(10 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Elma suyu miktarını 6 L olarak bulur. (*3 p*) \
+    • Su miktarını 8,1 L olarak bulur. (*4 p*) \
+    • Nar suyu miktarını 3,9 L olarak bulur. (*3 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) İkramdan sonra kalan içecekle kaç bardak doldurulmuştur? Bir bardak içecek 12,50 TL’ye satılmış ve bardakların tamamı satılmışsa kaç TL gelir elde edilmiştir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(10 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kalan içecek miktarını 16,5 L olarak bulur. (*2 p*) \
+    • Bardak sayısını 66 olarak bulur. (*4 p*) \
+    • Elde edilen geliri 825 TL olarak bulur. (*4 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -430,10 +668,58 @@
   #align(center)[#image("../assets/g6_s6_tren_ray_3d.png", width: 56%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Her bir ray parçasının uzunluğunu santimetre cinsinden yazınız ve ray hattının toplam uzunluğunun kaç santimetre olduğunu bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  - *b)* Mert, ray hattının toplam uzunluğunu 0,00269 km olarak not etmiştir. Mert’in yazdığı ölçünün doğru olup olmadığını birim dönüşümü yaparak gösteriniz. Kilometrenin bu uzunluğu ifade etmek için uygun bir birim olup olmadığını gerekçesiyle açıklayınız ve daha uygun bir birim öneriniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Her bir ray parçasının uzunluğunu santimetre cinsinden yazınız ve ray hattının toplam uzunluğunun kaç santimetre olduğunu bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kırmızı parçanın uzunluğunu 120 cm olarak yazar. (*3 p*) \
+    • Mavi parçanın uzunluğunu 85 cm olarak belirtir veya toplama işleminde doğru kullanır. (*1 p*) \
+    • Sarı parçanın uzunluğunu 64 cm olarak yazar. (*2 p*) \
+    • Toplam uzunluğu 269 cm olarak bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Mert, ray hattının toplam uzunluğunu 0,00269 km olarak not etmiştir. Mert’in yazdığı ölçünün doğru olup olmadığını birim dönüşümü yaparak gösteriniz. Kilometrenin bu uzunluğu ifade etmek için uygun bir birim olup olmadığını gerekçesiyle açıklayınız ve daha uygun bir birim öneriniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Birim dönüşümünü yaparak 0,00269 km ölçüsünün doğru olduğunu gösterir. (*4 p*) \
+    • Kilometrenin uygun olmadığını gerekçesiyle açıklar. (*2 p*) \
+    • Metre veya santimetreyi daha uygun birim olarak önerir. (*1 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,

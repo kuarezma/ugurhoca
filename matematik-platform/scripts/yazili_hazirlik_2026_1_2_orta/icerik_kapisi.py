@@ -121,7 +121,7 @@ def check_pdfs_and_render() -> None:
 
         # Şablon 19: her alt maddede kareli çözüm alanı ve Cevap: kutusu zorunlu
         # (AGENTS.md gereği kesikli veya #FAFCFF dolgulu kutu YASAK!)
-        stu_typ = TYP_DIR / f"{base}_Ogrenci.typ"
+        stu_typ = TYP_DIR / f"{base}_Ogrenci_Sablon19.typ"
         check(stu_typ.exists(), f"Typst eksik: {stu_typ.name}")
         if stu_typ.exists():
             src = stu_typ.read_text(encoding="utf-8")
@@ -130,7 +130,7 @@ def check_pdfs_and_render() -> None:
             check("kareli_alan(" in src, f"{stu_typ.name}: Şablon 19 kareli çözüm alanı eksik")
             check("Cevap:" in src, f"{stu_typ.name}: Şablon 19 Cevap: kutusu eksik")
 
-        for suffix, folder in (("Ogrenci", DIST_DIR), ("Cozumlu_Ogretmen", LOCAL_TEACHER_DIR)):
+        for suffix, folder in (("Ogrenci_Sablon19", DIST_DIR), ("Cozumlu_Ogretmen_Sablon19", LOCAL_TEACHER_DIR)):
             pdf = folder / f"{base}_{suffix}.pdf"
             check(pdf.exists(), f"PDF eksik: {pdf.name}")
             if not pdf.exists():

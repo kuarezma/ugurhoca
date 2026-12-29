@@ -166,10 +166,57 @@
   #align(center)[#image("../assets/g7_s1_teleferik_3d.png", width: 38%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Üst istasyondaki hava sıcaklığı kaç °C’dir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Hat üzerindeki seyir terasında hava sıcaklığı #box[−#kesir[3][10]] °C ölçülüyor. Seyir terası, alt istasyondan kaç metre daha yüksektedir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Üst istasyondaki hava sıcaklığı kaç °C’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 1500 m içinde 15 tane 100 m olduğunu bulur. (*2 p*) \
+    • Toplam azalmayı 9 °C olarak hesaplar. (*3 p*) \
+    • Üst istasyonun sıcaklığını #box[−#tam_kesir[4][1][2]] °C bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Hat üzerindeki seyir terasında hava sıcaklığı #box[−#kesir[3][10]] °C ölçülüyor. Seyir terası, alt istasyondan kaç metre daha yüksektedir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • İki sıcaklık arasındaki farkı #box[#kesir[24][5]] °C bulur. (*3 p*) \
+    • Farkı #box[#kesir[3][5]] ile bölerek 8 sonucuna ulaşır. (*2 p*) \
+    • Yükseklik farkını 800 m olarak yazar. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -216,10 +263,57 @@
   
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Arıcı kaç kavanoz bal doldurmuştur? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Arıcı, doldurduğu kavanozların #box[#kesir[3][4]] kadarını tanesi 212,50 TL’den, geri kalanını tanesi 187,50 TL’den satıyor. Arıcının bu satıştan elde ettiği toplam para kaç TL’dir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Arıcı kaç kavanoz bal doldurmuştur? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Aile için ayrılan balı 8 kg bulur. (*2 p*) \
+    • Kalan balı 28 kg bulur. (*2 p*) \
+    • 28 ÷ #box[#kesir[7][8]] işlemini yaparak 32 kavanoz sonucuna ulaşır. (*3 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Arıcı, doldurduğu kavanozların #box[#kesir[3][4]] kadarını tanesi 212,50 TL’den, geri kalanını tanesi 187,50 TL’den satıyor. Arıcının bu satıştan elde ettiği toplam para kaç TL’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kavanoz sayılarını 24 ve 8 olarak bulur. (*2 p*) \
+    • İki satış tutarını 5100 TL ve 1500 TL olarak hesaplar. (*3 p*) \
+    • Toplam parayı 6600 TL bulur. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -267,10 +361,56 @@
   #align(center)[#image("../assets/g7_s3_birim_kup_3d.png", width: 34%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Kutu tamamen dolduğunda, görseldeki küpler de dâhil, içinde toplam kaç birim küp bulunur? Bir katmandaki küp sayısından yararlanarak bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Kutu boşaltılıyor ve 4 birim küpün 2 × 2 × 1 biçiminde birleştirilmesiyle oluşan eş bloklarla boşluk kalmadan dolduruluyor. Kaç blok kullanılır? Blok sayısının birim küp sayısından neden farklı olduğunu açıklayınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Kutu tamamen dolduğunda, görseldeki küpler de dâhil, içinde toplam kaç birim küp bulunur? Bir katmandaki küp sayısından yararlanarak bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Ayrıtlar boyunca 6, 4 ve 5 küp olduğunu görselden okur. (*3 p*) \
+    • Bir katmandaki küp sayısını 24 bulur. (*2 p*) \
+    • Toplam küp sayısını 120 bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Kutu boşaltılıyor ve 4 birim küpün 2 × 2 × 1 biçiminde birleştirilmesiyle oluşan eş bloklarla boşluk kalmadan dolduruluyor. Kaç blok kullanılır? Blok sayısının birim küp sayısından neden farklı olduğunu açıklayınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Blok sayısını 30 bulur. (*4 p*) \
+    • Kutunun hacmi aynı kalırken parça hacmi büyüdüğü için parça sayısının azaldığını açıklar. (*3 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -318,10 +458,57 @@
   #align(center)[#image("../assets/g7_s4_mumlar_3d.png", width: 38%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* B mumunun yüksekliği kaç cm’dir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Atölye, A mumunun yüksekliğini değiştirmeden iki taban ayrıtını da 2 katına çıkararak yeni bir mum tasarlıyor. Yeni mumun hacmi, A mumunun hacminin kaç katıdır? Hacim bağıntısını kullanarak gösteriniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) B mumunun yüksekliği kaç cm’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • A mumunun hacmini 720 cm#super[3] bulur. (*3 p*) \
+    • B mumunun taban alanını 90 cm#super[2] bulur. (*2 p*) \
+    • B mumunun yüksekliğini 8 cm bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Atölye, A mumunun yüksekliğini değiştirmeden iki taban ayrıtını da 2 katına çıkararak yeni bir mum tasarlıyor. Yeni mumun hacmi, A mumunun hacminin kaç katıdır? Hacim bağıntısını kullanarak gösteriniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Yeni taban ayrıtlarını 16 cm ve 12 cm olarak belirler. (*2 p*) \
+    • Yeni hacmi 2880 cm#super[3] bulur veya hacim bağıntısında 2 · 2 çarpanını gösterir. (*3 p*) \
+    • Yeni hacmin 4 kat olduğunu yazar. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -369,10 +556,56 @@
   #align(center)[#image("../assets/g7_s5_yagmur_depo_3d.png", width: 38%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Bidonlar doldurulduktan sonra depoda kaç dm#super[3] su kalır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Depoda kalan suyun tamamı, 750 mL su alan ölçülü bir şişeyle fidelere veriliyor. Her fideye bir dolu şişe su verildiğine göre kaç fide sulanır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Bidonlar doldurulduktan sonra depoda kaç dm#super[3] su kalır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 1,2 m#super[3] suyu 1200 dm#super[3] veya 1200 L olarak yazar. (*3 p*) \
+    • Bidonlara doldurulan suyu 720 L bulur. (*2 p*) \
+    • Kalan suyu 480 dm#super[3] bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Depoda kalan suyun tamamı, 750 mL su alan ölçülü bir şişeyle fidelere veriliyor. Her fideye bir dolu şişe su verildiğine göre kaç fide sulanır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 480 dm#super[3] suyu 480 000 mL’ye (veya 750 mL’yi 0,75 L’ye) dönüştürür. (*4 p*) \
+    • Fide sayısını 640 bulur (480 ÷ 0,75 = 640 yolu da tam puan alır). (*3 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -419,10 +652,57 @@
   #align(center)[#image("../assets/g7_s6_teraryum_3d.png", width: 40%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Teraryumun yapımında kullanılan camın alanı toplam kaç cm#super[2]’dir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Boş teraryuma 27 L toprak dökülüp toprağın üst yüzeyi düz hâle getiriliyor. Toprağın üst yüzeyi, teraryumun üst kenarından kaç cm aşağıda kalır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Teraryumun yapımında kullanılan camın alanı toplam kaç cm#super[2]’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Üst yüzü katmadan taban alanını 1800 cm#super[2] bulur. (*2 p*) \
+    • Yan yüzlerin alanlarını 4800 cm#super[2] ve 2400 cm#super[2] bulur. (*3 p*) \
+    • Toplam cam alanını 9000 cm#super[2] bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Boş teraryuma 27 L toprak dökülüp toprağın üst yüzeyi düz hâle getiriliyor. Toprağın üst yüzeyi, teraryumun üst kenarından kaç cm aşağıda kalır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 27 L’yi 27 000 cm#super[3]’e dönüştürür. (*2 p*) \
+    • Toprağın yüksekliğini 15 cm bulur. (*4 p*) \
+    • Üst kenara olan uzaklığı 25 cm bulur. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -471,10 +751,58 @@
   #align(center)[#image("../assets/g7_s7_kaide_3d.png", width: 40%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Kaidenin hacmi kaç dm#super[3]’tür? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(6 puan)]]
-  - *b)* Kaide zemine yerleştirildikten sonra dışarıdan görünen bütün yüzeyleri boyanıyor. Zemine değen yüz ile iki prizmanın birbirine değen bölümleri boyanmıyor. Boyanan yüzeyin alanı kaç dm#super[2]’dir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(9 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Kaidenin hacmi kaç dm#super[3]’tür? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(6 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Alttaki prizmanın hacmini 180 dm#super[3] bulur. (*2 p*) \
+    • Üstteki prizmanın hacmini 120 dm#super[3] bulur. (*2 p*) \
+    • Kaidenin hacmini 300 dm#super[3] bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Kaide zemine yerleştirildikten sonra dışarıdan görünen bütün yüzeyleri boyanıyor. Zemine değen yüz ile iki prizmanın birbirine değen bölümleri boyanmıyor. Boyanan yüzeyin alanı kaç dm#super[2]’dir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(9 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Alttaki prizmanın yan yüzlerinin alanını 96 dm#super[2] bulur. (*2 p*) \
+    • Üstteki prizmanın yan yüzlerinin alanını 108 dm#super[2] bulur. (*2 p*) \
+    • Değme bölgesini çıkararak üstten görünen alanları 40 dm#super[2] ve 20 dm#super[2] (toplam 60 dm#super[2]; doğrudan üst yüz korunumuyla 10 × 6 = 60 dm#super[2] da tam puan alır) bulur. (*3 p*) \
+    • Boyanan toplam alanı 264 dm#super[2] bulur. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,

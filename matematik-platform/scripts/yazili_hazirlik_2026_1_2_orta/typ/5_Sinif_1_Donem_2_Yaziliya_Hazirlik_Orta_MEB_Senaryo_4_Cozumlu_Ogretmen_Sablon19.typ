@@ -166,10 +166,55 @@
   #align(center)[#image("../assets/g5_s1_cokgenler_3d.png", width: 38%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Turuncu ve mavi çerçevelerin hangi çokgenler olduğunu yazınız. Bu iki çerçeve yapıldıktan sonra sette kaç çubuk ve kaç küre kaldığını bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  - *b)* Defne, kalan çubuk ve kürelerin tamamını kullanarak birbirinden ayrı iki çokgen çerçeve daha yapacaktır. Bu iki çokgen hangileri olabilir? Tüm durumları nedenleriyle yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Turuncu ve mavi çerçevelerin hangi çokgenler olduğunu yazınız. Bu iki çerçeve yapıldıktan sonra sette kaç çubuk ve kaç küre kaldığını bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Turuncu çerçevenin beşgen, mavi çerçevenin altıgen olduğunu yazar (her biri 2 puan). (*4 p*) \
+    • Kalan çubuk sayısını 9, kalan küre sayısını 9 bulur (her biri 2 puan). (*4 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Defne, kalan çubuk ve kürelerin tamamını kullanarak birbirinden ayrı iki çokgen çerçeve daha yapacaktır. Bu iki çokgen hangileri olabilir? Tüm durumları nedenleriyle yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Bir çokgenin en az 3 kenarı olduğunu ve kenar sayıları toplamının 9 olması gerektiğini açıklar. (*3 p*) \
+    • Üçgen–altıgen ve dörtgen–beşgen durumlarını yazar (her biri 2 puan). (*4 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -217,10 +262,57 @@
   #align(center)[#image("../assets/g5_s2_cemberler_3d.png", width: 42%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* ABC üçgeninin kenar uzunluklarını nedenleriyle yazınız. Üçgenin çevresini bulunuz ve üçgeni kenarlarına göre sınıflandırınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(10 puan)]]
-  - *b)* Kuzey, A merkezli çemberin yarıçapını ve merkezler arasındaki uzaklığı değiştirmeden yalnızca B merkezli çemberin yarıçapını değiştiriyor. Yeni kesişim noktalarından biri yine C olarak alındığında oluşan yeni ABC üçgeninin ikizkenar olması için B merkezli çemberin yarıçapı kaç santimetre olabilir? Tüm değerleri bulunuz ve her durumda üçgenin çevresini hesaplayınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(10 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) ABC üçgeninin kenar uzunluklarını nedenleriyle yazınız. Üçgenin çevresini bulunuz ve üçgeni kenarlarına göre sınıflandırınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(10 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • |AB| = 13 cm, |AC| = 10 cm ve |BC| = 7 cm olduğunu merkez uzaklığı ve yarıçaplarla ilişkilendirerek yazar (her kenar 2 puan). (*6 p*) \
+    • Çevreyi 30 cm bulur. (*2 p*) \
+    • Üçgenin çeşitkenar olduğunu belirtir. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Kuzey, A merkezli çemberin yarıçapını ve merkezler arasındaki uzaklığı değiştirmeden yalnızca B merkezli çemberin yarıçapını değiştiriyor. Yeni kesişim noktalarından biri yine C olarak alındığında oluşan yeni ABC üçgeninin ikizkenar olması için B merkezli çemberin yarıçapı kaç santimetre olabilir? Tüm değerleri bulunuz ve her durumda üçgenin çevresini hesaplayınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(10 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • |AB| ile |AC| değişmediğinden |BC| uzunluğunun bunlardan birine eşit olması gerektiğini açıklar. (*2 p*) \
+    • Yarıçapın 10 cm veya 13 cm olabileceğini bulur (her biri 2 puan). (*4 p*) \
+    • Çevreleri sırasıyla 33 cm ve 36 cm bulur (her biri 2 puan). (*4 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -269,10 +361,57 @@
   #align(center)[#image("../assets/g5_s3_baraj_3d.png", width: 32%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Mart ayında not edilen sayıyı rakamlarla, bölüklerine ayırarak yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Nisan ayında göstergede görülen sayının okunuşunu yazınız. Bu sayıdaki 5 rakamının bulunduğu basamağın adını ve bu rakamın basamak değerini belirtiniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Mart ayında not edilen sayıyı rakamlarla, bölüklerine ayırarak yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Milyonlar bölüğünü 340 olarak yazar. (*2 p*) \
+    • Binler bölüğünü başındaki sıfırla birlikte 070 olarak yazar. (*3 p*) \
+    • Birler bölüğünü 605 olarak yazar. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Nisan ayında göstergede görülen sayının okunuşunu yazınız. Bu sayıdaki 5 rakamının bulunduğu basamağın adını ve bu rakamın basamak değerini belirtiniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Sayının okunuşunu doğru yazar. (*4 p*) \
+    • 5 rakamının on milyonlar basamağında olduğunu belirtir. (*2 p*) \
+    • Basamak değerini 50 000 000 olarak yazar. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -328,10 +467,57 @@
   )
 ]
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Kerem’in yazdığı sayının okunuşunu yazınız. Kerem’in hatasını açıklayarak tahtadaki sayıyı rakamlarla doğru biçimde yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  - *b)* Tabloda bölükleri verilen sayıyı rakamlarla yazınız. Bu sayının kaç basamaklı olduğunu ve okunuşunu belirtiniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Kerem’in yazdığı sayının okunuşunu yazınız. Kerem’in hatasını açıklayarak tahtadaki sayıyı rakamlarla doğru biçimde yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kerem’in yazdığı sayının okunuşunu doğru yazar. (*3 p*) \
+    • Binler bölüğüne 004 yerine 040 yazıldığını veya 4 rakamının yanlış basamakta olduğunu açıklar. (*2 p*) \
+    • Doğru sayıyı 26 004 058 olarak yazar. (*3 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Tabloda bölükleri verilen sayıyı rakamlarla yazınız. Bu sayının kaç basamaklı olduğunu ve okunuşunu belirtiniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Sayıyı 8 034 009 072 olarak yazar. (*3 p*) \
+    • Sayının 10 basamaklı olduğunu belirtir. (*2 p*) \
+    • Sayının okunuşunu doğru yazar. (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -378,10 +564,56 @@
   
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Bu hatta bir haftada toplam kaç sefer yapılır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(7 puan)]]
-  - *b)* Seferlerde bir tramvayın bir haftada gittiği yol kaç kilometredir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Bu hatta bir haftada toplam kaç sefer yapılır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(7 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Hafta içi sefer sayısını 180 bulur. (*3 p*) \
+    • Hafta sonu sefer sayısını 48 bulur. (*2 p*) \
+    • Toplam sefer sayısını 228 bulur. (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Seferlerde bir tramvayın bir haftada gittiği yol kaç kilometredir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Toplam yolu 4104 km bulur (veya bir tramvaya düşen 228 ÷ 6 = 38 sefer sayısını bulur). (*4 p*) \
+    • Bir tramvayın gittiği yolu 4104 ÷ 6 = 684 km (veya 38 × 18 = 684 km) olarak bulur. (*4 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -428,10 +660,59 @@
   #align(center)[#image("../assets/g5_s6_pogaca_tepsi_3d.png", width: 40%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Fırıncı o gün toplam kaç poğaça pişirmiş ve kaç kutu doldurmuştur? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(8 puan)]]
-  - *b)* Fırıncının bu satıştan elde ettiği kâr kaç Türk lirasıdır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(12 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Fırıncı o gün toplam kaç poğaça pişirmiş ve kaç kutu doldurmuştur? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(8 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Bir tepsideki poğaça sayısını 24 bulur. (*2 p*) \
+    • Toplam poğaça sayısını 840 bulur. (*3 p*) \
+    • Kutu sayısını 70 bulur. (*3 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Fırıncının bu satıştan elde ettiği kâr kaç Türk lirasıdır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(12 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Gündüz gelirini 8280 TL bulur. (*3 p*) \
+    • Akşama kalan kutu sayısını 24 bulur. (*2 p*) \
+    • Akşam gelirini 3600 TL bulur. (*3 p*) \
+    • Toplam geliri 11 880 TL bulur. (*2 p*) \
+    • Gideri çıkararak kârı 4430 TL bulur (70 × 150 + 46 × 30 − 7450 = 4430 gibi eşdeğer doğru yollar tam puan alır). (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,

@@ -166,10 +166,55 @@
   #align(center)[#image("../assets/g8_s1_tabela_3d.png", width: 36%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Ahşap tabelanın alanının kaç desimetrekare olduğunu a√b biçiminde bulunuz. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.) #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* İkinci tabelanın bir kenarı #kok[50] dm olduğuna göre diğer kenarının uzunluğu kaç desimetredir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Ahşap tabelanın alanının kaç desimetrekare olduğunu a√b biçiminde bulunuz. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.) #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Alan için 5#kok[6] · 2#kok[3] çarpımını kurup 10#kok[18] sonucunu bulma (*3 p*) \
+    • 10#kok[18] ifadesini 30#kok[2] biçiminde yazma (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) İkinci tabelanın bir kenarı #kok[50] dm olduğuna göre diğer kenarının uzunluğu kaç desimetredir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • #kok[50] = 5#kok[2] dönüşümünü yapma (*2 p*) \
+    • Bölme işlemini yaparak 6 dm sonucunu bulma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -215,10 +260,55 @@
   #align(center)[#image("../assets/g8_s2_citalar_3d.png", width: 38%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Elde edilen uzun çıtanın boyu kaç desimetredir? Sonucu a√b biçiminde yazınız. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.) #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* Marangoz bu uzun çıtadan #kok[48] dm ve #kok[12] dm uzunluğunda iki parça kesip ayırıyor. Geriye kalan çıtanın boyu kaç desimetredir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Elde edilen uzun çıtanın boyu kaç desimetredir? Sonucu a√b biçiminde yazınız. (a pozitif tam sayı, b \> 1 doğal sayı ve b’nin 1 dışında tam kare böleni yoktur.) #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Üç kareköklü ifadeyi 6#kok[3], 5#kok[3] ve 3#kok[3] biçiminde yazma (her biri 1 puan) (*3 p*) \
+    • Toplamı 14#kok[3] dm bulma (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Marangoz bu uzun çıtadan #kok[48] dm ve #kok[12] dm uzunluğunda iki parça kesip ayırıyor. Geriye kalan çıtanın boyu kaç desimetredir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • #kok[48] = 4#kok[3] ve #kok[12] = 2#kok[3] dönüşümlerini yapma (*2 p*) \
+    • Çıkarma işlemiyle 8#kok[3] dm sonucunu bulma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -264,10 +354,55 @@
   #align(center)[#image("../assets/g8_s3_masa_ortu_3d.png", width: 30%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Örtünün ve masanın üst yüzeyinin birer kenar uzunluğunu metre cinsinden bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* Örtü düz kabul edildiğinde, masanın her bir kenarından dik doğrultuda kaç santimetre taşmaktadır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Örtünün ve masanın üst yüzeyinin birer kenar uzunluğunu metre cinsinden bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • #kok[1,44] = 1,2 m sonucunu bulma (*3 p*) \
+    • #kok[0,81] = 0,9 m sonucunu bulma (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Örtü düz kabul edildiğinde, masanın her bir kenarından dik doğrultuda kaç santimetre taşmaktadır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kenar uzunlukları farkını 0,3 m (30 cm) bulma (*2 p*) \
+    • Farkı iki kenara paylaştırıp 15 cm sonucunu bulma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -313,10 +448,55 @@
   #align(center)[#image("../assets/g8_s4_cizgi_grafigi.svg", width: 82%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Sahil istasyonundan kiralanan bisiklet sayısının Park istasyonundan kiralanan bisiklet sayısından fazla olduğu günleri ve bu günlerin her birindeki farkı yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* Beş günün sonunda hangi istasyondan toplam kaç bisiklet daha fazla kiralanmıştır? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Sahil istasyonundan kiralanan bisiklet sayısının Park istasyonundan kiralanan bisiklet sayısından fazla olduğu günleri ve bu günlerin her birindeki farkı yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Salı, perşembe ve cuma günlerini belirleme (her biri 1 puan) (*3 p*) \
+    • Farkları 10, 10 ve 50 olarak bulma (bir hata varsa 1 puan) (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Beş günün sonunda hangi istasyondan toplam kaç bisiklet daha fazla kiralanmıştır? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Toplamları 260 ve 230 bulur (veya günlük işaretli farkları −20 + 10 − 20 + 10 + 50 = 30 biçiminde toplar). (*2 p*) \
+    • Sahil istasyonunun 30 fazla olduğunu belirtme (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -365,10 +545,54 @@
   #align(center)[#image("../assets/g8_s5_daire_ve_bos_sutun.svg", width: 82%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Her bir türden kaç kitap ödünç alındığını bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(6 puan)]]
-  - *b)* Bulduğunuz verileri, verilen boş eksenler üzerinde sütun grafiği ile gösteriniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Her bir türden kaç kitap ödünç alındığını bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(6 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Merkez açı ile kitap sayısı arasındaki ilişkiyi (3° = 1 kitap) kurma (*2 p*) \
+    • Dört türün kitap sayısını doğru bulma (her biri 1 puan) (*4 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Bulduğunuz verileri, verilen boş eksenler üzerinde sütun grafiği ile gösteriniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Dört sütunu doğru yükseklikte çizme (her biri 1 puan) (*4 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -441,10 +665,55 @@
 ]],
 )
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Sardunya saksılarının sayısını ve dört bitki türünün daire grafiğindeki merkez açılarının ölçülerini bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(6 puan)]]
-  - *b)* Bu verilere ait daire grafiğini çiziniz; her dilime bitki türünü ve merkez açısının ölçüsünü yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Sardunya saksılarının sayısını ve dört bitki türünün daire grafiğindeki merkez açılarının ölçülerini bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(6 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Sardunya saksılarının sayısını 40 bulma (*2 p*) \
+    • Dört merkez açıyı doğru hesaplama (her biri 1 puan) (*4 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Bu verilere ait daire grafiğini çiziniz; her dilime bitki türünü ve merkez açısının ölçüsünü yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Dilimleri açı ölçülerine uygun çizme (*3 p*) \
+    • Dilimlere bitki türünü ve açı ölçüsünü yazma (*1 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -492,10 +761,55 @@
   #align(center)[#image("../assets/g8_s7_ahsap_kupler_3d.png", width: 50%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Çekilen küpün üzerinde yazan sayı için tüm olası durumları yazınız ve olası durum sayısını belirtiniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  - *b)* “Çekilen küpün üzerindeki sayının karekökünün bir doğal sayı olması” olayına ait olası durumları yazınız ve sayısını belirtiniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Çekilen küpün üzerinde yazan sayı için tüm olası durumları yazınız ve olası durum sayısını belirtiniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Tüm olası durumları eksiksiz yazma (*3 p*) \
+    • Olası durum sayısını 8 olarak belirtme (*1 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) “Çekilen küpün üzerindeki sayının karekökünün bir doğal sayı olması” olayına ait olası durumları yazınız ve sayısını belirtiniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 4, 16, 25 ve 36 sayılarını belirleme (*3 p*) \
+    • Olası durum sayısını 4 olarak belirtme (*1 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -541,10 +855,55 @@
   #align(center)[#image("../assets/g8_s8_kureler_3d.png", width: 36%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Çekilme olasılıkları eşit olan iki rengi ve çekilme olasılığı en az olan rengi nedenleriyle yazınız. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  - *b)* İlk durumdaki torbaya yalnızca, mevcut kürelerle renkleri dışında özdeş yeşil küreler eklenecektir. Yeşil küre çekilme olasılığının kırmızı küre çekilme olasılığından daha fazla olması için torbaya en az kaç yeşil küre eklenmelidir? #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Çekilme olasılıkları eşit olan iki rengi ve çekilme olasılığı en az olan rengi nedenleriyle yazınız. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Kırmızı ve mavinin eşit olasılıklı olduğunu nedeniyle yazma (*2 p*) \
+    • Yeşilin en az olasılıklı olduğunu nedeniyle yazma (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) İlk durumdaki torbaya yalnızca, mevcut kürelerle renkleri dışında özdeş yeşil küreler eklenecektir. Yeşil küre çekilme olasılığının kırmızı küre çekilme olasılığından daha fazla olması için torbaya en az kaç yeşil küre eklenmelidir? #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Yeşil küre sayısının en az 6 olması gerektiğini belirleme (*2 p*) \
+    • Eklenecek küre sayısını 4 bulma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -590,10 +949,55 @@
   #align(center)[#image("../assets/g8_s9_dolaplar_3d.png", width: 38%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Sporcuya verilen dolabın numarasının asal sayı olma olasılığını en sade biçimde bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* Sporcuya verilen dolabın numarasının 24’ün bir çarpanı olma olasılığını en sade biçimde bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Sporcuya verilen dolabın numarasının asal sayı olma olasılığını en sade biçimde bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 9 asal sayıyı eksiksiz belirleme (*3 p*) \
+    • Olasılığı #box[#kesir[9][24]] = #box[#kesir[3][8]] olarak bulma (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Sporcuya verilen dolabın numarasının 24’ün bir çarpanı olma olasılığını en sade biçimde bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 24’ün 8 çarpanını belirleme (*2 p*) \
+    • Olasılığı #box[#kesir[8][24]] = #box[#kesir[1][3]] olarak bulma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -649,10 +1053,56 @@
   )
 ]
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Seçilen öğrencinin Robotik atölyesine katılmış olma olasılığını en sade biçimde bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* Seçilen öğrencinin 8. sınıfta okuyan ve Seramik atölyesine katılmamış bir öğrenci olma olasılığını en sade biçimde bulunuz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Seçilen öğrencinin Robotik atölyesine katılmış olma olasılığını en sade biçimde bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Toplam öğrenci sayısını 60 bulma (*2 p*) \
+    • Robotik atölyesine katılanların sayısını 21 bulma (*1 p*) \
+    • Olasılığı #box[#kesir[21][60]] = #box[#kesir[7][20]] olarak bulma (*2 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Seçilen öğrencinin 8. sınıfta okuyan ve Seramik atölyesine katılmamış bir öğrenci olma olasılığını en sade biçimde bulunuz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • İstenen koşula uyan öğrenci sayısını 24 bulma (*3 p*) \
+    • Olasılığı #box[#kesir[24][60]] = #box[#kesir[2][5]] olarak bulma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -700,10 +1150,55 @@
   #align(center)[#image("../assets/g8_s11_cebir_karo_3d.png", width: 44%)]
   
   #v(3pt)
-  #set list(marker: none, indent: 0pt, body-indent: 0pt)
-  - *a)* Karoların toplam alanını gösteren cebirsel ifadeyi en sade biçimde yazınız. Bu ifadenin terim sayısını, değişkenli terimlerin katsayılarını ve sabit terimini belirtiniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(5 puan)]]
-  - *b)* Karoların tamamı, her karo türü iki grup arasında eşit paylaştırılarak iki eş gruba ayrılıyor. Bir gruptaki karoların toplam alanını gösteren cebirsel ifadeyi yazınız. Ardından tüm karoların toplam alanını, bu ifadeyi kullanarak bir doğal sayı ile parantezli bir ifadenin çarpımı biçiminde gösteriniz. #box[#text(size: 7.2pt, fill: rgb("#64748B"))[(4 puan)]]
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[a)] #h(0.8mm) Karoların toplam alanını gösteren cebirsel ifadeyi en sade biçimde yazınız. Bu ifadenin terim sayısını, değişkenli terimlerin katsayılarını ve sabit terimini belirtiniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(5 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • 2x#super[2] + 4x + 6 ifadesini yazma (*2 p*) \
+    • Terim sayısını (3), değişkenli terimlerin katsayılarını (2 ve 4) ve sabit terimi (6) belirtme (her biri 1 puan). (*3 p*)
+  ]
+],
+    block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[b)] #h(0.8mm) Karoların tamamı, her karo türü iki grup arasında eşit paylaştırılarak iki eş gruba ayrılıyor. Bir gruptaki karoların toplam alanını gösteren cebirsel ifadeyi yazınız. Ardından tüm karoların toplam alanını, bu ifadeyi kullanarak bir doğal sayı ile parantezli bir ifadenin çarpımı biçiminde gösteriniz. #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[(4 p)]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    • Bir grubu x#super[2] + 2x + 3 olarak yazma (*2 p*) \
+    • Tüm ifadeyi 2 · (x#super[2] + 2x + 3) biçiminde yazma (*2 p*)
+  ]
+],
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,

@@ -596,12 +596,38 @@ def build_typst_doc(data: dict, mode: str) -> str:
             else:
                 blocks.append("#v(5.5mm)\n")
         else:
-            # Çözümlü Öğretmen Nüshası
-            sub_lines = []
+            # Çözümlü Öğretmen Nüshası: Şablon 19 yeşil a)/b) kartları + çözüm adımları + barem tablosu
+            sub_cards_t = []
             for idx, sub in enumerate(q["alt_maddeler"]):
-                sp = f' #box[#text(size: 7.2pt, fill: rgb("#64748B"))[({alt_puanlar[idx]} puan)]]' if idx < len(alt_puanlar) else ""
-                sub_lines.append(f"  - *{fmt_text(sub[:2])}* {fmt_text(sub[2:].lstrip())}{sp}")
-            subs_typ = "#set list(marker: none, indent: 0pt, body-indent: 0pt)\n" + "\n".join(sub_lines)
+                harf = sub[:2].strip()
+                txt = fmt_text(sub[2:].lstrip())
+                p_lbl = f"{alt_puanlar[idx]} p" if idx < len(alt_puanlar) else ""
+                match_barem = [b for b in q["puanlama_baremi"] if b["kriter"].strip().lower().startswith(harf.lower())]
+                if match_barem:
+                    b_lines = " \\\n    ".join(f'• {fmt_text(b["kriter"].split(")", 1)[-1].strip())} (*{b["puan"]} p*)' for b in match_barem)
+                else:
+                    b_lines = "Çözüm adımlarına bakınız."
+                sub_cards_t.append(f"""block(
+  width: 100%,
+  radius: 4.5pt,
+  stroke: 0.8pt + yesil_kenar,
+  clip: true,
+  breakable: false,
+)[
+  #block(
+    width: 100%,
+    fill: kutu_baslik,
+    stroke: (bottom: 0.65pt + kutu_kenar),
+    inset: (x: 2.5mm, y: 1.5mm),
+  )[
+    #set text(font: font_metin, size: 7.4pt, weight: 700, fill: rgb("#0F172A"))
+    #text(weight: 800, fill: tema_koyu)[{harf}] #h(0.8mm) {txt} #h(1mm) #box[#text(size: 6.7pt, fill: rgb("#64748B"))[({p_lbl})]]
+  ]
+  #block(width: 100%, fill: yesil_acik, inset: (x: 2.5mm, y: 1.8mm))[
+    #set text(size: 7.1pt, fill: rgb("#14532D"))
+    {b_lines}
+  ]
+]""")
             sol_items = "\n".join(f"  + {fmt_text(st)}" for st in q["cozum_adimlari"])
             barem_rows = ", ".join(
                 f'[{fmt_text(b["kriter"])}], [*{b["puan"]} p*]' for b in q["puanlama_baremi"]
@@ -613,8 +639,13 @@ def build_typst_doc(data: dict, mode: str) -> str:
   {f"#v(3pt)\n  {visual_typ}" if visual_typ else ""}
   {f"#v(3pt)\n  {extra_typ}" if extra_typ else ""}
   #v(3pt)
-  {subs_typ}
-  #v(4pt)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 3.5mm,
+    {sub_cards_t[0]},
+    {sub_cards_t[1] if len(sub_cards_t) > 1 else "[]"},
+  )
+  #v(3.5pt)
   #block(
     width: 100%,
     radius: 5pt,
@@ -673,8 +704,8 @@ def compile_grade(g: int) -> None:
     base = f"{g}_Sinif_1_Donem_2_Yaziliya_Hazirlik_Orta_{sen_slug}"
 
     for mode, suffix, target_dir in (
-        ("ogrenci", "Ogrenci", DIST_DIR),
-        ("cozumlu", "Cozumlu_Ogretmen", LOCAL_TEACHER_DIR),
+        ("ogrenci", "Ogrenci_Sablon19", DIST_DIR),
+        ("cozumlu", "Cozumlu_Ogretmen_Sablon19", LOCAL_TEACHER_DIR),
     ):
         typ_src = build_typst_doc(data, mode)
         typ_path = TYP_DIR / f"{base}_{suffix}.typ"
