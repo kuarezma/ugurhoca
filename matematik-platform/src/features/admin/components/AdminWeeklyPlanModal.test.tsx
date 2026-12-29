@@ -63,7 +63,7 @@ const documents: AdminDocument[] = [
 ];
 
 describe('AdminWeeklyPlanModal', () => {
-  it('prefills fields from existingPlan for a single student and supports linked resources plus custom tasks', async () => {
+  it('prefills fields from existingPlan for a single student and keeps legacy assignments and supports quiz/document resources plus custom tasks', async () => {
     const existingPlan: StudentWeeklyPlan = {
       id: 'plan-1',
       status: 'active',
@@ -86,6 +86,15 @@ describe('AdminWeeklyPlanModal', () => {
           plan_id: 'plan-1',
           sort_order: 0,
           title: 'İlk Test',
+        },
+        {
+          id: 'item-2',
+          kind: 'assignment',
+          linked_id: 'legacy-assignment',
+          plan_id: 'plan-1',
+          sort_order: 2,
+          title: 'Eski Ödev',
+          due_at: '2026-05-01T12:00:00Z',
         },
       ],
     };
@@ -116,9 +125,14 @@ describe('AdminWeeklyPlanModal', () => {
     expect(screen.getByText('7., 8. Sınıf')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Ekle' }));
 
-    // Testler ve Ödevler sekmeleri
-    fireEvent.click(screen.getByRole('button', { name: 'Ödevler' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Ekle' }));
+    // Dondurulan ödevler yeni kaynak olarak eklenemez; mevcut maddeler korunur.
+    expect(
+      screen.queryByRole('button', { name: 'Ödevler' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Kareköklü Sayılar Ödevi'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText('Eski Ödev')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Testler' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ekle' }));
@@ -156,17 +170,17 @@ describe('AdminWeeklyPlanModal', () => {
           title: 'İlk Test',
         },
         {
+          due_at: '2026-05-01T12:00:00Z',
+          href: null,
+          kind: 'assignment',
+          linked_id: 'legacy-assignment',
+          title: 'Eski Ödev',
+        },
+        {
           href: '/icerikler?id=doc-1',
           kind: 'content',
           linked_id: 'doc-1',
           title: '7-8 Karma Föy',
-        },
-        {
-          due_at: '2026-05-01T12:00:00Z',
-          href: '/odevler',
-          kind: 'assignment',
-          linked_id: 'assn-1',
-          title: 'Kareköklü Sayılar Ödevi',
         },
         {
           href: '/testler?quizId=quiz-1',
