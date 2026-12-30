@@ -10,6 +10,7 @@ interface ThemeSelectorDropdownProps {
   buttonClassName?: string;
   align?: 'left' | 'right';
   compact?: boolean;
+  variant?: 'default' | 'ghost';
 }
 
 export function ThemeSelectorDropdown({
@@ -17,6 +18,7 @@ export function ThemeSelectorDropdown({
   buttonClassName = '',
   align = 'right',
   compact = false,
+  variant = 'default',
 }: ThemeSelectorDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -65,9 +67,13 @@ export function ThemeSelectorDropdown({
         aria-haspopup="true"
         aria-label="Tema ve Renk Paleti Seçimi"
         title="Tema ve Renk Paleti Seçimi"
-        className={`inline-flex items-center justify-center gap-1.5 border border-strong bg-surface-2/85 ${
-          compact ? 'h-11 rounded-full px-2.5' : 'rounded-xl px-2.5 py-1.5'
-        } text-xs font-semibold text-primary shadow-xs transition-colors hover:bg-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-info ${buttonClassName}`}
+        className={`inline-flex items-center justify-center gap-1.5 ${
+          variant === 'ghost'
+            ? 'h-10 rounded-full border border-transparent bg-transparent px-2.5 text-secondary hover:bg-surface-2 hover:text-primary'
+            : `border border-strong bg-surface-2/85 shadow-xs hover:bg-surface-3 text-primary ${
+                compact ? 'h-11 rounded-full px-2.5' : 'rounded-xl px-2.5 py-1.5'
+              }`
+        } text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${buttonClassName}`}
       >
         <Palette className="h-4 w-4 text-accent-fg shrink-0" />
         <span
