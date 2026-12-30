@@ -794,61 +794,72 @@ export function HomeHeroSection({
               />
             </SafeLink>
           )}
+        </div>
+      </div>
 
-          <div className="grid gap-4 lg:grid-cols-3">
-            <FeatureCard
-              title="Yazılıya hazırlık"
-              subtitle={`${activeGrade}. sınıf örnek yazılı sınavları`}
-              href={examHref}
-              image="yazili"
-            />
-            <FeatureCard
-              title="Takıldın mı?"
-              subtitle="Sorunu Uğur Hoca'ya yaz"
-              href="#hocaya-yaz"
-              image="soru"
-            />
-            <FeatureCard
-              title="Zihin oyunları"
-              subtitle={user ? 'Oynayarak pratik yap' : 'Giriş yaparak oyna'}
-              href="/oyunlar"
-              image="oyun"
-            />
-          </div>
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            <AccessLink
-              title="Konu anlatımları"
-              subtitle="Örneklerle öğren"
-              href={topicsHref}
-              icon={BookOpen}
-            />
-            {activeQuizCountPromise ? (
-              <Suspense
-                fallback={
-                  <OnlineTestsAccessLink
-                    user={user}
-                    activeQuizCount={activeQuizCount ?? null}
-                  />
-                }
-              >
-                <ResolvedOnlineTestsAccessLink
+      {recentDocumentsSlot}
+
+      <div
+        hidden={waitingForUser}
+        className={
+          !user
+            ? "mt-6 space-y-4 [[data-auth='1']_&]:hidden"
+            : 'mt-6 space-y-4'
+        }
+      >
+        <div className="grid gap-4 lg:grid-cols-3">
+          <FeatureCard
+            title="Yazılıya hazırlık"
+            subtitle={`${activeGrade}. sınıf örnek yazılı sınavları`}
+            href={examHref}
+            image="yazili"
+          />
+          <FeatureCard
+            title="Takıldın mı?"
+            subtitle="Sorunu Uğur Hoca'ya yaz"
+            href="#hocaya-yaz"
+            image="soru"
+          />
+          <FeatureCard
+            title="Zihin oyunları"
+            subtitle={user ? 'Oynayarak pratik yap' : 'Giriş yaparak oyna'}
+            href="/oyunlar"
+            image="oyun"
+          />
+        </div>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <AccessLink
+            title="Konu anlatımları"
+            subtitle="Örneklerle öğren"
+            href={topicsHref}
+            icon={BookOpen}
+          />
+          {activeQuizCountPromise ? (
+            <Suspense
+              fallback={
+                <OnlineTestsAccessLink
                   user={user}
-                  activeQuizCountPromise={activeQuizCountPromise}
+                  activeQuizCount={activeQuizCount ?? null}
                 />
-              </Suspense>
-            ) : (
-              <OnlineTestsAccessLink
+              }
+            >
+              <ResolvedOnlineTestsAccessLink
                 user={user}
-                activeQuizCount={activeQuizCount}
+                activeQuizCountPromise={activeQuizCountPromise}
               />
-            )}
-            <AccessLink
-              title={user ? 'Rozetlerim' : 'Meydan okuma'}
-              subtitle={user ? 'Kazandığın rozetler' : 'Günlük hedef ve rozet'}
-              href={user ? '/profil' : '/meydan-okuma'}
-              icon={Award}
+            </Suspense>
+          ) : (
+            <OnlineTestsAccessLink
+              user={user}
+              activeQuizCount={activeQuizCount}
             />
-          </div>
+          )}
+          <AccessLink
+            title={user ? 'Rozetlerim' : 'Meydan okuma'}
+            subtitle={user ? 'Kazandığın rozetler' : 'Günlük hedef ve rozet'}
+            href={user ? '/profil' : '/meydan-okuma'}
+            icon={Award}
+          />
         </div>
       </div>
       <nav
@@ -872,7 +883,6 @@ export function HomeHeroSection({
             ),
         )}
       </nav>
-      {recentDocumentsSlot}
     </section>
   );
 }

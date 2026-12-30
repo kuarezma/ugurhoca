@@ -195,7 +195,7 @@ export const fetchHomeDocuments = async (limit = 16, grade?: 5 | 6 | 7 | 8) => {
   if (grade) query = query.contains('grade', [grade]);
 
   const { data, error } = await query
-    .order('created_at', { ascending: false })
+    .order('created_at', { ascending: false, nullsFirst: false })
     .limit(limit)
     .abortSignal(AbortSignal.timeout(10_000));
 
