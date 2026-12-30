@@ -21,7 +21,11 @@ import {
 loadEnv();
 const supabase = createAdminClient();
 
-const BASE_DIR = path.resolve(process.cwd(), 'scripts', 'yazili_hazirlik_2026_1_2_orta');
+const BASE_DIR = path.resolve(
+  process.cwd(),
+  'scripts',
+  'yazili_hazirlik_2026_1_2_orta',
+);
 const DATA_DIR = path.join(BASE_DIR, 'data');
 const DIST_DIR = path.join(BASE_DIR, 'dist');
 const TEACHER_DIR = path.join(BASE_DIR, 'ogretmen_yerel');
@@ -49,7 +53,10 @@ function buildItem(grade, senNo, summaryDesc) {
     title: `${grade}. Sınıf Matematik 1. Dönem 2. Yazılıya Hazırlık Sınavı 9 (Senaryo ${senNo} - Orta)`,
     type: 'deneme-sinav',
     srcStudentPath: path.join(DIST_DIR, `${srcBase}_Ogrenci_Sablon19.pdf`),
-    srcSolutionPath: path.join(TEACHER_DIR, `${srcBase}_Cozumlu_Ogretmen_Sablon19.pdf`),
+    srcSolutionPath: path.join(
+      TEACHER_DIR,
+      `${srcBase}_Cozumlu_Ogretmen_Sablon19.pdf`,
+    ),
     driveStudent: `${grade}_Sinif_Matematik_1_Donem_2_Yaziliya_Hazirlik_Sinavi_9_Senaryo_${senNo}_Ogrenci_Ugur_Yasayan.pdf`,
     driveSolution: `${grade}_Sinif_Matematik_1_Donem_2_Yaziliya_Hazirlik_Sinavi_9_Senaryo_${senNo}_Cozumlu_Ogretmen_Ugur_Yasayan.pdf`,
     description: summaryDesc,
@@ -113,7 +120,9 @@ function uploadToDrive(srcPath, destName) {
 
 async function main() {
   const { dryRun } = resolveWriteMode(process.argv);
-  console.log('=== 1. DÖNEM 2. YAZILI SINAV 9 (5–8. SINIF, ORTA, ŞABLON 19) — GOOGLE DRIVE + SUPABASE ===');
+  console.log(
+    '=== 1. DÖNEM 2. YAZILI SINAV 9 (5–8. SINIF, ORTA, ŞABLON 19) — GOOGLE DRIVE + SUPABASE ===',
+  );
   console.log(`Mod: ${dryRun ? 'DRY-RUN' : 'CANLI (--confirm)'}\n`);
 
   if (!fs.existsSync(DRIVE_DIR)) {
@@ -127,9 +136,13 @@ async function main() {
     if (!fs.existsSync(item.srcSolutionPath)) {
       throw new Error(`Çözümlü Öğretmen PDF eksik: ${item.srcSolutionPath}`);
     }
-    [item.title, item.description, item.answer_key_text, item.driveStudent, item.driveSolution].forEach((t) =>
-      assertTextPrivacy(t, item.title),
-    );
+    [
+      item.title,
+      item.description,
+      item.answer_key_text,
+      item.driveStudent,
+      item.driveSolution,
+    ].forEach((t) => assertTextPrivacy(t, item.title));
     assertPdfPrivacy(item.srcStudentPath);
     assertPdfPrivacy(item.srcSolutionPath);
 
@@ -145,7 +158,9 @@ async function main() {
   }
 
   if (dryRun) {
-    console.log('\nDRY-RUN GEÇTİ. Canlıya almak için: node scripts/publish-yazili-hazirlik-2026-1-2-sinav9.mjs --confirm');
+    console.log(
+      '\nDRY-RUN GEÇTİ. Canlıya almak için: node scripts/publish-yazili-hazirlik-2026-1-2-sinav9.mjs --confirm',
+    );
     return;
   }
 
