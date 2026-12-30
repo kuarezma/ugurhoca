@@ -127,7 +127,10 @@ export function HomeNavbar({ onLogout, user }: HomeNavbarProps) {
               title="Konu veya test ara (⌘K)"
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-secondary transition-colors duration-150 hover:bg-surface-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
-              <Search className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+              <Search
+                className="h-[18px] w-[18px] shrink-0"
+                aria-hidden="true"
+              />
             </button>
             <ThemeSelectorDropdown compact variant="ghost" />
             {showBell && user?.id ? (
