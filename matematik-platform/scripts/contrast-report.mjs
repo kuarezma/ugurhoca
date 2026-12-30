@@ -306,6 +306,9 @@ function resolveBackground(element, point) {
 
     const imageLayers = splitTopLevel(style.backgroundImage);
     for (const imageLayer of [...imageLayers].reverse()) {
+      // CSS background shorthand can emit a trailing "none" alongside real
+      // gradient layers. It paints nothing; still measure every other layer.
+      if (imageLayer === 'none') continue;
       const gradient = resolveGradientLayer(imageLayer, layerElement, point);
       if (!gradient.color) return gradient;
       const layerColors = gradient.candidates ?? [gradient.color];
@@ -497,24 +500,37 @@ export function collectComputedContrast() {
 
       const style = getComputedStyle(element);
       const isClippedText =
-        style.webkitBackgroundClip === 'text' || style.backgroundClip === 'text';
-      const clippedAncestor =
-        isClippedText
-          ? element
-          : (element.closest?.('[style*="background-clip: text"], [style*="-webkit-background-clip: text"]') ||
-             element.closest?.('.bg-clip-text'));
+        style.webkitBackgroundClip === 'text' ||
+        style.backgroundClip === 'text';
+      const clippedAncestor = isClippedText
+        ? element
+        : element.closest?.(
+            '[style*="background-clip: text"], [style*="-webkit-background-clip: text"]',
+          ) || element.closest?.('.bg-clip-text');
 
       const point = pointFor(element);
       const background = clippedAncestor
-        ? resolveBackground(clippedAncestor.parentElement ?? clippedAncestor, point)
+        ? resolveBackground(
+            clippedAncestor.parentElement ?? clippedAncestor,
+            point,
+          )
         : resolveBackground(element, point);
 
       let rawForeground = null;
       if (clippedAncestor) {
         const ancestorStyle = getComputedStyle(clippedAncestor);
-        if (ancestorStyle.backgroundImage && ancestorStyle.backgroundImage !== 'none') {
-          const firstLayer = splitTopLevel(ancestorStyle.backgroundImage)[0] || ancestorStyle.backgroundImage;
-          const gradient = resolveGradientLayer(firstLayer, clippedAncestor, point);
+        if (
+          ancestorStyle.backgroundImage &&
+          ancestorStyle.backgroundImage !== 'none'
+        ) {
+          const firstLayer =
+            splitTopLevel(ancestorStyle.backgroundImage)[0] ||
+            ancestorStyle.backgroundImage;
+          const gradient = resolveGradientLayer(
+            firstLayer,
+            clippedAncestor,
+            point,
+          );
           rawForeground = gradient.color;
         }
       }

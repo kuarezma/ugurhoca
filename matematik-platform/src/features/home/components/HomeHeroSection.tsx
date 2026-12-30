@@ -802,9 +802,7 @@ export function HomeHeroSection({
       <div
         hidden={waitingForUser}
         className={
-          !user
-            ? "mt-6 space-y-4 [[data-auth='1']_&]:hidden"
-            : 'mt-6 space-y-4'
+          !user ? "mt-6 space-y-4 [[data-auth='1']_&]:hidden" : 'mt-6 space-y-4'
         }
       >
         <div className="grid gap-4 lg:grid-cols-3">

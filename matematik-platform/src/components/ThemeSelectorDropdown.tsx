@@ -69,9 +69,11 @@ export function ThemeSelectorDropdown({
         title="Tema ve Renk Paleti Seçimi"
         className={`inline-flex items-center justify-center gap-1.5 ${
           variant === 'ghost'
-            ? 'h-10 rounded-full border border-transparent bg-transparent px-2.5 text-secondary hover:bg-surface-2 hover:text-primary'
+            ? 'h-10 rounded-full bg-transparent px-2.5 text-secondary hover:bg-surface-2 hover:text-primary'
             : `border border-strong bg-surface-2/85 shadow-xs hover:bg-surface-3 text-primary ${
-                compact ? 'h-11 rounded-full px-2.5' : 'rounded-xl px-2.5 py-1.5'
+                compact
+                  ? 'h-11 rounded-full px-2.5'
+                  : 'rounded-xl px-2.5 py-1.5'
               }`
         } text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${buttonClassName}`}
       >

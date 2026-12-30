@@ -267,7 +267,10 @@ export function HomeRecentDocumentsSection({
     return { solvedCount, answerKeyCount, types };
   }, [filteredDocuments]);
 
-  const filterOptions: readonly HomeGradeFilter[] = ['all', ...SUPPORTED_GRADES];
+  const filterOptions: readonly HomeGradeFilter[] = [
+    'all',
+    ...SUPPORTED_GRADES,
+  ];
   const handleTabKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
     currentIndex: number,
@@ -349,8 +352,8 @@ export function HomeRecentDocumentsSection({
             Son Eklenen Yaprak Testler ve Çalışma Kağıtları
           </h2>
           <p className="text-sm text-secondary max-w-[60ch]">
-            Sınıfını seç, en son yüklenen yazılı, yaprak test ve çözümlü
-            çalışma kağıtlarını tek tıkla aç veya indir.
+            Sınıfını seç, en son yüklenen yazılı, yaprak test ve çözümlü çalışma
+            kağıtlarını tek tıkla aç veya indir.
           </p>
         </div>
 
@@ -404,9 +407,7 @@ export function HomeRecentDocumentsSection({
                 <span
                   aria-hidden="true"
                   className={`size-2 shrink-0 rounded-full ${
-                    isSelected
-                      ? 'bg-current opacity-85'
-                      : 'week-grade-mark'
+                    isSelected ? 'bg-current opacity-85' : 'week-grade-mark'
                   }`}
                 />
                 <span>{GRADE_LABELS[grade]}</span>

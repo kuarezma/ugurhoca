@@ -454,3 +454,43 @@ test.describe('Açık/koyu tema kontrast kapısı', () => {
     ).toBe(true);
   });
 });
+
+test('Katmanlı arka planda boş CSS görseli kontrast ölçümünü engellemez', async ({
+  page,
+}) => {
+  await page.setContent(`
+    <div style="background: radial-gradient(rgba(0, 0, 0, 0.1), transparent), #fff; color: #111">
+      <p>Okunabilir metin</p>
+      <p style="color: #aaa">Yetersiz kontrast</p>
+    </div>
+    <div style="background-image: url('about:blank'); color: #111">
+      <p>Bilinmeyen görsel zemini</p>
+    </div>
+  `);
+  await page.addScriptTag({ content: createBrowserContrastCollectorScript() });
+  const measurement = await page.evaluate(() => {
+    const collector = (
+      globalThis as typeof globalThis & {
+        __ugurhocaCollectComputedContrast?: () => ContrastMeasurement;
+      }
+    ).__ugurhocaCollectComputedContrast;
+    if (!collector) throw new Error('Kontrast toplayıcısı yüklenemedi.');
+    return collector();
+  });
+
+  expect(measurement.text.indeterminate).not.toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ content: 'Okunabilir metin' }),
+    ]),
+  );
+  expect(measurement.text.indeterminate).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ content: 'Bilinmeyen görsel zemini' }),
+    ]),
+  );
+  expect(measurement.text.violations).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ content: 'Yetersiz kontrast' }),
+    ]),
+  );
+});
