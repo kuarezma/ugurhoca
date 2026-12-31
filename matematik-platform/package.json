@@ -98,10 +98,13 @@
     "source-map-js": "^1.2.2",
     "exceljs": {
       "archiver-utils": {
-        "glob": "^14.0.7"
+        "glob": "^15.0.14"
       },
       "unzipper": "^0.12.5",
       "uuid": "^11.1.1"
+    },
+    "@sentry/bundler-plugins": {
+      "glob": "^15.0.14"
     }
   }
 }
