@@ -62,10 +62,14 @@ export async function sendDueAssignmentReminders(): Promise<AssignmentReminderRe
       .eq('assignment_id', assignment.id);
 
     const submittedStudentIds = new Set(
-      (submissions || []).map((sub: Pick<Submission, 'student_id'>) => sub.student_id),
+      (submissions || []).map(
+        (sub: Pick<Submission, 'student_id'>) => sub.student_id,
+      ),
     );
 
-    const pendingStudentIds = studentIds.filter((id) => !submittedStudentIds.has(id));
+    const pendingStudentIds = studentIds.filter(
+      (id) => !submittedStudentIds.has(id),
+    );
     if (pendingStudentIds.length === 0) continue;
 
     // 3. Daha önce bu ödev için hatırlatma gitmiş mi kontrol et (mükerrer bildirim önleme)
@@ -100,7 +104,9 @@ export async function sendDueAssignmentReminders(): Promise<AssignmentReminderRe
       },
     }));
 
-    const { error: insertError } = await supabase.from('notifications').insert(rows);
+    const { error: insertError } = await supabase
+      .from('notifications')
+      .insert(rows);
 
     if (insertError) {
       log.error('Failed to insert assignment reminders', insertError);

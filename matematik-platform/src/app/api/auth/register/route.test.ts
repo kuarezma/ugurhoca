@@ -240,7 +240,9 @@ describe('POST /api/auth/register', () => {
   });
 
   it('creates auth user, profile, consent record, and returns session on success', async () => {
-    const res = await POST(makeRequest({ ...validBody, grade: 0, consentType: 'adult_ack' }));
+    const res = await POST(
+      makeRequest({ ...validBody, grade: 0, consentType: 'adult_ack' }),
+    );
     expect(res.status).toBe(201);
     const json = await res.json();
     expect(json).toEqual({

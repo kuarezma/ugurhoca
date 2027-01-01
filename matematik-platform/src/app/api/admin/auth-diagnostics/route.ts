@@ -24,8 +24,18 @@ type RawResetRequestRow = {
   created_at: string;
   resolved_at: string | null;
   profiles?:
-    | { id: string; name: string | null; grade: number | null; email: string | null }
-    | Array<{ id: string; name: string | null; grade: number | null; email: string | null }>
+    | {
+        id: string;
+        name: string | null;
+        grade: number | null;
+        email: string | null;
+      }
+    | Array<{
+        id: string;
+        name: string | null;
+        grade: number | null;
+        email: string | null;
+      }>
     | null;
 };
 
@@ -33,10 +43,14 @@ export async function GET(request: Request) {
   const auth = await requireAdmin(request);
   if ('error' in auth && auth.error) return auth.error;
 
-  const limited = await enforceRateLimit('admin-auth-diagnostics', auth.user.id, {
-    limit: 60,
-    windowSeconds: 60,
-  });
+  const limited = await enforceRateLimit(
+    'admin-auth-diagnostics',
+    auth.user.id,
+    {
+      limit: 60,
+      windowSeconds: 60,
+    },
+  );
   if (limited) return limited;
 
   const sinceDay = getIstanbulDayDaysAgo(13);
@@ -45,7 +59,9 @@ export async function GET(request: Request) {
     const [pendingRes, countsRes] = await Promise.all([
       auth.serviceRole
         .from('password_reset_requests')
-        .select('id, student_id, created_at, resolved_at, profiles(id, name, grade, email)')
+        .select(
+          'id, student_id, created_at, resolved_at, profiles(id, name, grade, email)',
+        )
         .is('resolved_at', null)
         .order('created_at', { ascending: false }),
       auth.serviceRole
@@ -57,7 +73,10 @@ export async function GET(request: Request) {
     ]);
 
     if (pendingRes.error) {
-      log.error('pending password_reset_requests sorgusu başarısız', pendingRes.error);
+      log.error(
+        'pending password_reset_requests sorgusu başarısız',
+        pendingRes.error,
+      );
       return apiError(
         'Şifre sıfırlama talepleri yüklenemedi.',
         500,
@@ -74,28 +93,28 @@ export async function GET(request: Request) {
       );
     }
 
-    const pendingResetRequests = ((pendingRes.data ?? []) as RawResetRequestRow[]).map(
-      (row) => {
-        const rawProfile = Array.isArray(row.profiles)
-          ? row.profiles[0] ?? null
-          : row.profiles ?? null;
+    const pendingResetRequests = (
+      (pendingRes.data ?? []) as RawResetRequestRow[]
+    ).map((row) => {
+      const rawProfile = Array.isArray(row.profiles)
+        ? (row.profiles[0] ?? null)
+        : (row.profiles ?? null);
 
-        return {
-          id: row.id,
-          student_id: row.student_id,
-          created_at: row.created_at,
-          resolved_at: row.resolved_at,
-          student: rawProfile
-            ? {
-                id: rawProfile.id,
-                name: rawProfile.name ?? '',
-                grade: toDisplayGrade(rawProfile.grade),
-                email: rawProfile.email ?? '',
-              }
-            : null,
-        };
-      },
-    );
+      return {
+        id: row.id,
+        student_id: row.student_id,
+        created_at: row.created_at,
+        resolved_at: row.resolved_at,
+        student: rawProfile
+          ? {
+              id: rawProfile.id,
+              name: rawProfile.name ?? '',
+              grade: toDisplayGrade(rawProfile.grade),
+              email: rawProfile.email ?? '',
+            }
+          : null,
+      };
+    });
 
     const authEventCounts = (countsRes.data ?? []) as Array<{
       day: string;

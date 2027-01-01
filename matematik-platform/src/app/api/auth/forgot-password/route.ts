@@ -22,7 +22,11 @@ const log = createLogger('api:auth:forgot-password');
 export const runtime = 'nodejs';
 
 const IP_RATE_LIMIT = { limit: 30, windowSeconds: 60, failClosed: true };
-const IDENTIFIER_RATE_LIMIT = { limit: 3, windowSeconds: 900, failClosed: true };
+const IDENTIFIER_RATE_LIMIT = {
+  limit: 3,
+  windowSeconds: 900,
+  failClosed: true,
+};
 
 export async function POST(request: Request) {
   try {

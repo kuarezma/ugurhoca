@@ -73,7 +73,9 @@ export function filterSpeedInsightsEvent<T extends VitalEvent>(
 
 // The SDK leaves its collector installed after the React component unmounts.
 function filterConsentedEvent(event: VitalEvent): VitalEvent | null {
-  return readCookieConsent() === 'accepted' ? filterSpeedInsightsEvent(event) : null;
+  return readCookieConsent() === 'accepted'
+    ? filterSpeedInsightsEvent(event)
+    : null;
 }
 
 export function PublicSpeedInsights() {

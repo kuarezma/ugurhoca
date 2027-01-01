@@ -115,7 +115,9 @@ describe('ConsentGate', () => {
       </div>,
     );
 
-    const outerButton = screen.getByRole('button', { name: 'Dışarıdaki düğme' });
+    const outerButton = screen.getByRole('button', {
+      name: 'Dışarıdaki düğme',
+    });
     outerButton.focus();
 
     const dialog = await screen.findByRole('dialog');
@@ -126,7 +128,9 @@ describe('ConsentGate', () => {
       name: 'Onayla ve devam et',
     });
 
-    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    await waitFor(() =>
+      expect(dialog.contains(document.activeElement)).toBe(true),
+    );
     expect(document.activeElement).toBe(firstLink);
 
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });

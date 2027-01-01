@@ -72,7 +72,13 @@ describe('/api/auth/session', () => {
   });
 
   it('gövdede token yoksa veya biçim bozuksa 400 döner, Supabase çağrılmaz', async () => {
-    for (const body of [{}, { access_token: '' }, { access_token: 42 }, 'not-json', { access_token: 'x'.repeat(5000) }]) {
+    for (const body of [
+      {},
+      { access_token: '' },
+      { access_token: 42 },
+      'not-json',
+      { access_token: 'x'.repeat(5000) },
+    ]) {
       const res = await POST(post(body));
       expect(res.status).toBe(400);
       expect(tokenCookie(res)).toBeUndefined();
@@ -81,7 +87,10 @@ describe('/api/auth/session', () => {
   });
 
   it('geçerli token için HttpOnly + SameSite=Lax + Path=/ çerezi yazar', async () => {
-    mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null });
+    mockGetUser.mockResolvedValue({
+      data: { user: { id: 'user-1' } },
+      error: null,
+    });
 
     const res = await POST(post({ access_token: 'valid.jwt.token' }));
 
@@ -89,7 +98,9 @@ describe('/api/auth/session', () => {
     expect(res.headers.get('cache-control')).toContain('no-store');
     const cookie = tokenCookie(res);
     expect(cookie).toBeDefined();
-    expect(cookie).toContain(`${AUTH_ACCESS_TOKEN_COOKIE_NAME}=valid.jwt.token`);
+    expect(cookie).toContain(
+      `${AUTH_ACCESS_TOKEN_COOKIE_NAME}=valid.jwt.token`,
+    );
     expect(cookie).toMatch(/;\s*HttpOnly/i);
     expect(cookie).toMatch(/;\s*SameSite=Lax/i);
     expect(cookie).toMatch(/;\s*Path=\//i);
@@ -98,7 +109,10 @@ describe('/api/auth/session', () => {
 
   it('production ortamında çereze Secure bayrağı ekler', async () => {
     vi.stubEnv('NODE_ENV', 'production');
-    mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null });
+    mockGetUser.mockResolvedValue({
+      data: { user: { id: 'user-1' } },
+      error: null,
+    });
 
     const res = await POST(post({ access_token: 'valid.jwt.token' }));
 
@@ -107,7 +121,10 @@ describe('/api/auth/session', () => {
 
   it('production dışında Secure bayrağı eklemez (http://localhost geliştirme)', async () => {
     vi.stubEnv('NODE_ENV', 'test');
-    mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null });
+    mockGetUser.mockResolvedValue({
+      data: { user: { id: 'user-1' } },
+      error: null,
+    });
 
     const res = await POST(post({ access_token: 'valid.jwt.token' }));
 
@@ -118,18 +135,27 @@ describe('/api/auth/session', () => {
     ['yabancı Origin', { origin: 'https://evil.example' }],
     ['Origin başlığı yok', { origin: '' }],
     ['Sec-Fetch-Site cross-site', { 'sec-fetch-site': 'cross-site' }],
-    ['Sec-Fetch-Site same-site (alt alan adı)', { 'sec-fetch-site': 'same-site' }],
-  ] as Array<[string, Record<string, string>]>)('çapraz kaynaklı POST isteğini reddeder: %s', async (_label, headers) => {
-    mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null });
-    const request = post({ access_token: 'valid.jwt.token' }, headers);
-    if (headers.origin === '') request.headers.delete('origin');
+    [
+      'Sec-Fetch-Site same-site (alt alan adı)',
+      { 'sec-fetch-site': 'same-site' },
+    ],
+  ] as Array<[string, Record<string, string>]>)(
+    'çapraz kaynaklı POST isteğini reddeder: %s',
+    async (_label, headers) => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: 'user-1' } },
+        error: null,
+      });
+      const request = post({ access_token: 'valid.jwt.token' }, headers);
+      if (headers.origin === '') request.headers.delete('origin');
 
-    const res = await POST(request);
+      const res = await POST(request);
 
-    expect(res.status).toBe(403);
-    expect(tokenCookie(res)).toBeUndefined();
-    expect(mockGetUser).not.toHaveBeenCalled();
-  });
+      expect(res.status).toBe(403);
+      expect(tokenCookie(res)).toBeUndefined();
+      expect(mockGetUser).not.toHaveBeenCalled();
+    },
+  );
 
   it('rate limit aşılınca 429 döner ve token doğrulanmaz', async () => {
     mockEnforceRateLimit.mockResolvedValue(
@@ -167,8 +193,12 @@ describe('/api/auth/session', () => {
     await POST(post({ access_token: 'valid.jwt.token' }));
 
     expect(mockLogError).toHaveBeenCalledTimes(1);
-    const logged = JSON.stringify(mockLogError.mock.calls[0], (_key, value: unknown) =>
-      value instanceof Error ? { message: value.message, stack: value.stack } : value,
+    const logged = JSON.stringify(
+      mockLogError.mock.calls[0],
+      (_key, value: unknown) =>
+        value instanceof Error
+          ? { message: value.message, stack: value.stack }
+          : value,
     );
     expect(logged).not.toContain('valid.jwt.token');
   });
@@ -186,7 +216,9 @@ describe('/api/auth/session', () => {
   });
 
   it('çapraz kaynaklı DELETE isteğini reddeder', async () => {
-    const res = await DELETE(del({ origin: 'https://evil.example', 'sec-fetch-site': 'cross-site' }));
+    const res = await DELETE(
+      del({ origin: 'https://evil.example', 'sec-fetch-site': 'cross-site' }),
+    );
 
     expect(res.status).toBe(403);
     expect(tokenCookie(res)).toBeUndefined();

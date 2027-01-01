@@ -193,7 +193,9 @@ describe('auth-server', () => {
           actorHash: expect.stringMatching(/^[a-f0-9]{16}$/),
         }),
       );
-      expect(JSON.stringify(mockLogInfo.mock.calls)).not.toContain('sukruyilmaz');
+      expect(JSON.stringify(mockLogInfo.mock.calls)).not.toContain(
+        'sukruyilmaz',
+      );
     });
 
     it('warns and does not throw when RPC fails', async () => {

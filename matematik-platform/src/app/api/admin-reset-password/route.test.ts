@@ -64,7 +64,10 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
   it('token yoksa 401 döner', async () => {
     const req = new Request('https://ugurhoca.com/api/admin-reset-password', {
       method: 'POST',
-      body: JSON.stringify({ student_id: 'stu-1', new_password: 'newpassword123' }),
+      body: JSON.stringify({
+        student_id: 'stu-1',
+        new_password: 'newpassword123',
+      }),
     });
     const res = await POST(req);
     expect(res.status).toBe(401);
@@ -80,7 +83,10 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
     const req = new Request('https://ugurhoca.com/api/admin-reset-password', {
       method: 'POST',
       headers: { authorization: 'Bearer valid-token' },
-      body: JSON.stringify({ student_id: 'stu-1', new_password: 'newpassword123' }),
+      body: JSON.stringify({
+        student_id: 'stu-1',
+        new_password: 'newpassword123',
+      }),
     });
     const res = await POST(req);
     expect(res.status).toBe(403);
@@ -199,7 +205,10 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
     vi.mocked(isAdminEmail).mockReturnValue(true);
     mockUpdateUserById.mockResolvedValue({
       data: { user: null },
-      error: { message: 'Database connection failed: fatal socket error', code: 'PGRST500' },
+      error: {
+        message: 'Database connection failed: fatal socket error',
+        code: 'PGRST500',
+      },
     });
 
     const req = new Request('https://ugurhoca.com/api/admin-reset-password', {
@@ -215,7 +224,8 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
     const body = await res.json();
     expect(body.error).not.toContain('Database connection failed');
     expect(body.error).not.toContain('socket');
-    expect(body.error).toBe('Şifre güncellenemedi. Lütfen daha sonra tekrar deneyin.');
+    expect(body.error).toBe(
+      'Şifre güncellenemedi. Lütfen daha sonra tekrar deneyin.',
+    );
   });
 });
-

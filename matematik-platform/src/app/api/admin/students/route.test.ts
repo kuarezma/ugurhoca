@@ -41,8 +41,12 @@ describe('GET /api/admin/students', () => {
   });
 
   it('yetkisiz istekte veritabanını sorgulamaz', async () => {
-    vi.mocked(requireAdmin).mockResolvedValueOnce({ error: apiError('Yetkiniz yok.', 403) });
-    const response = await GET(new Request('http://localhost/api/admin/students'));
+    vi.mocked(requireAdmin).mockResolvedValueOnce({
+      error: apiError('Yetkiniz yok.', 403),
+    });
+    const response = await GET(
+      new Request('http://localhost/api/admin/students'),
+    );
     expect(response.status).toBe(403);
     expect(from).not.toHaveBeenCalled();
   });
@@ -52,9 +56,13 @@ describe('GET /api/admin/students', () => {
       JSON.stringify({ error: 'Çok fazla istek.' }),
       { status: 429, headers: { 'content-type': 'application/json' } },
     );
-    vi.mocked(enforceRateLimit).mockResolvedValueOnce(rateLimitResponse as never);
+    vi.mocked(enforceRateLimit).mockResolvedValueOnce(
+      rateLimitResponse as never,
+    );
 
-    const response = await GET(new Request('http://localhost/api/admin/students'));
+    const response = await GET(
+      new Request('http://localhost/api/admin/students'),
+    );
     expect(response.status).toBe(429);
     expect(from).not.toHaveBeenCalled();
     expect(enforceRateLimit).toHaveBeenCalledWith(
@@ -65,7 +73,9 @@ describe('GET /api/admin/students', () => {
   });
 
   it('geçersiz sayfayı reddeder', async () => {
-    const response = await GET(new Request('http://localhost/api/admin/students?page=-1'));
+    const response = await GET(
+      new Request('http://localhost/api/admin/students?page=-1'),
+    );
     expect(response.status).toBe(400);
     expect(from).not.toHaveBeenCalled();
   });
@@ -85,14 +95,24 @@ describe('GET /api/admin/students', () => {
     });
     allNamesQuery.neq.mockResolvedValueOnce({
       data: [
-        { id: 'student-1', name: 'Ayşe Yılmaz', name_normalized: 'ayşe yılmaz' },
-        { id: 'student-41', name: 'Ayşe Yılmaz K-1234', name_normalized: 'ayşe yılmaz k-1234' },
+        {
+          id: 'student-1',
+          name: 'Ayşe Yılmaz',
+          name_normalized: 'ayşe yılmaz',
+        },
+        {
+          id: 'student-41',
+          name: 'Ayşe Yılmaz K-1234',
+          name_normalized: 'ayşe yılmaz k-1234',
+        },
       ],
       error: null,
     });
-    const response = await GET(new Request(
-      'http://localhost/api/admin/students?page=1&search=Ay%C5%9Fe&favorite=1&grade=Mezun&sort=created_at',
-    ));
+    const response = await GET(
+      new Request(
+        'http://localhost/api/admin/students?page=1&search=Ay%C5%9Fe&favorite=1&grade=Mezun&sort=created_at',
+      ),
+    );
 
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('private, no-store');

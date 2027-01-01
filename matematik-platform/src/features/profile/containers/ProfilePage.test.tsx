@@ -182,9 +182,7 @@ describe('ProfilePage', () => {
         grade: 8,
         isAdmin: false,
       },
-      assignments: [
-        { id: 'asgn-99', title: 'Üslü ifadeler ödevi' },
-      ],
+      assignments: [{ id: 'asgn-99', title: 'Üslü ifadeler ödevi' }],
     });
 
     render(<ProfilePage />);

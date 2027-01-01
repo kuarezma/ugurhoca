@@ -31,7 +31,8 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            parsed.error.issues[0]?.message || 'Geçersiz şifre sıfırlama isteği.',
+            parsed.error.issues[0]?.message ||
+            'Geçersiz şifre sıfırlama isteği.',
         },
         { status: 400 },
       );
@@ -89,7 +90,9 @@ export async function POST(request: Request) {
   } catch (err) {
     log.error('Admin reset password unexpected error', err);
     return NextResponse.json(
-      { error: 'İşlem şu anda tamamlanamadı. Lütfen daha sonra tekrar deneyin.' },
+      {
+        error: 'İşlem şu anda tamamlanamadı. Lütfen daha sonra tekrar deneyin.',
+      },
       { status: 500 },
     );
   }

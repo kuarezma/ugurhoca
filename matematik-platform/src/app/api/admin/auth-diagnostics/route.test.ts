@@ -53,17 +53,23 @@ describe('GET /api/admin/auth-diagnostics', () => {
       error: apiError('Yetkiniz yok.', 403),
     });
 
-    const res = await GET(new Request('http://localhost/api/admin/auth-diagnostics'));
+    const res = await GET(
+      new Request('http://localhost/api/admin/auth-diagnostics'),
+    );
     expect(res.status).toBe(403);
     expect(from).not.toHaveBeenCalled();
   });
 
   it('rate limit aşılınca 429 döner', async () => {
     vi.mocked(enforceRateLimit).mockResolvedValueOnce(
-      new Response(JSON.stringify({ error: 'Çok fazla istek.' }), { status: 429 }) as never,
+      new Response(JSON.stringify({ error: 'Çok fazla istek.' }), {
+        status: 429,
+      }) as never,
     );
 
-    const res = await GET(new Request('http://localhost/api/admin/auth-diagnostics'));
+    const res = await GET(
+      new Request('http://localhost/api/admin/auth-diagnostics'),
+    );
     expect(res.status).toBe(429);
     expect(from).not.toHaveBeenCalled();
   });
@@ -94,7 +100,9 @@ describe('GET /api/admin/auth-diagnostics', () => {
       error: null,
     });
 
-    const res = await GET(new Request('http://localhost/api/admin/auth-diagnostics'));
+    const res = await GET(
+      new Request('http://localhost/api/admin/auth-diagnostics'),
+    );
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('private, no-store');
     await expect(res.json()).resolves.toEqual({

@@ -123,9 +123,9 @@ const createSupabaseMock = ({
 describe('extractSupportAttachmentPath', () => {
   it('göreceli yolu ve support-attachments Storage URL’sini güvenli yola indirger', () => {
     expect(extractSupportAttachmentPath(`${uid}/a.png`)).toBe(`${uid}/a.png`);
-    expect(extractSupportAttachmentPath(`support-attachments/${uid}/b.pdf`)).toBe(
-      `${uid}/b.pdf`,
-    );
+    expect(
+      extractSupportAttachmentPath(`support-attachments/${uid}/b.pdf`),
+    ).toBe(`${uid}/b.pdf`);
     expect(extractSupportAttachmentPath(storageUrl(`${uid}/c.png`))).toBe(
       `${uid}/c.png`,
     );

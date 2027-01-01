@@ -97,8 +97,8 @@ export default function CerezPage() {
                   </h3>
                   <p className="mt-1 text-sm text-secondary">
                     Sayfa geçişlerinde öğrencinin kullanıcı adını ve sınıfını
-                    hızlıca arayüze yansıtarak gecikmesiz bir deneyim sunmak için
-                    kullanılan hafif önbellek çerezidir. Güvenlik ve yetki
+                    hızlıca arayüze yansıtarak gecikmesiz bir deneyim sunmak
+                    için kullanılan hafif önbellek çerezidir. Güvenlik ve yetki
                     kararları her zaman sunucu tarafında doğrulanır.
                   </p>
                 </div>
@@ -165,10 +165,10 @@ export default function CerezPage() {
                 Çerez tercihini yönet
               </h2>
               <p className="text-sm text-secondary">
-                Çerez tercihinizi dilediğiniz zaman değiştirebilirsiniz.
-                İsteğe bağlı performans ölçümü yalnızca “Tümünü kabul et”
-                seçildiğinde etkinleşir; “Sadece zorunlu” seçildiğinde veya
-                bildirim kapatıldığında devre dışı kalır.
+                Çerez tercihinizi dilediğiniz zaman değiştirebilirsiniz. İsteğe
+                bağlı performans ölçümü yalnızca “Tümünü kabul et” seçildiğinde
+                etkinleşir; “Sadece zorunlu” seçildiğinde veya bildirim
+                kapatıldığında devre dışı kalır.
               </p>
               <p className="text-sm text-secondary">
                 Ayrıca tarayıcınızın gizlilik ayarlarından kayıtlı çerezleri ve

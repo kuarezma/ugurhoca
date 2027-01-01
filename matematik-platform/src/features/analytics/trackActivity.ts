@@ -74,7 +74,13 @@ const sanitizePrimitive = (
 
 const sanitizeMetadataValue = (
   value: unknown,
-): string | number | boolean | null | Array<string | number | boolean | null> | undefined => {
+):
+  | string
+  | number
+  | boolean
+  | null
+  | Array<string | number | boolean | null>
+  | undefined => {
   if (Array.isArray(value)) {
     const cleaned: Array<string | number | boolean | null> = [];
     for (const item of value.slice(0, MAX_ARRAY_LENGTH)) {

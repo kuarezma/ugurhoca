@@ -222,12 +222,8 @@ export function ConsentGate({ userId }: ConsentGateProps) {
 
         if (!res.ok) {
           const errMsg =
-            typeof json?.error === 'string'
-              ? json.error
-              : json?.error?.message;
-          setError(
-            errMsg || 'Beyanın kaydedilemedi. Lütfen tekrar dene.',
-          );
+            typeof json?.error === 'string' ? json.error : json?.error?.message;
+          setError(errMsg || 'Beyanın kaydedilemedi. Lütfen tekrar dene.');
           return;
         }
 
@@ -265,7 +261,10 @@ export function ConsentGate({ userId }: ConsentGateProps) {
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             )}
           </div>
-          <h2 id={headingId} className="font-display text-xl font-bold text-primary">
+          <h2
+            id={headingId}
+            className="font-display text-xl font-bold text-primary"
+          >
             Aydınlatma ve Yaş Beyanı
           </h2>
         </div>
@@ -336,8 +335,8 @@ export function ConsentGate({ userId }: ConsentGateProps) {
                   className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--action-primary-bg)]"
                 />
                 <span>
-                  18 yaşından küçüğüm; velim bilgilendirildi ve kayıt olmama onay
-                  verdi
+                  18 yaşından küçüğüm; velim bilgilendirildi ve kayıt olmama
+                  onay verdi
                 </span>
               </label>
               <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border-subtle bg-surface-2 p-3 text-sm leading-snug text-primary transition-colors hover:bg-surface-3">

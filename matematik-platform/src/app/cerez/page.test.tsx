@@ -19,8 +19,12 @@ describe('CerezPage (/cerez)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /çerez politikası/i,
     );
-    expect(screen.getByText(new RegExp(LEGAL_LAST_UPDATED_LABEL))).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(LEGAL_TEXT_VERSION))).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(LEGAL_LAST_UPDATED_LABEL)),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(LEGAL_TEXT_VERSION)),
+    ).toBeInTheDocument();
     expect(screen.getByText(DATA_CONTROLLER_NAME)).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: DATA_CONTROLLER_EMAIL }),
@@ -45,9 +49,11 @@ describe('CerezPage (/cerez)', () => {
       screen.getByRole('heading', { name: /çerez tercihini yönet/i }),
     ).toBeInTheDocument();
     const section = document.getElementById('cerez-tercihini-yonet')!;
-    expect(within(section).getByRole('button', {
-      name: 'Çerez tercihimi değiştir',
-    })).toBeInTheDocument();
+    expect(
+      within(section).getByRole('button', {
+        name: 'Çerez tercihimi değiştir',
+      }),
+    ).toBeInTheDocument();
   });
 
   it('contains links to privacy policy and kvkk', () => {

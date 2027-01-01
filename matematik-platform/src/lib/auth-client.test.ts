@@ -78,12 +78,18 @@ describe('auth-client', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // Sunucu oturum senkronu modül/global durumda tekilleştirilir; testler arası sızmasın.
-    delete (globalThis as { __ugurhoca_auth_store__?: unknown }).__ugurhoca_auth_store__;
+    delete (globalThis as { __ugurhoca_auth_store__?: unknown })
+      .__ugurhoca_auth_store__;
     clearUserProfileCache();
     localStorage.clear();
     // Kilit içindeki ön kontrol güncel oturumu okur; varsayılan: token-123 ile oturum açık.
-    mockGetSession.mockResolvedValue({ data: { session: createSession() }, error: null });
-    mockFetch.mockImplementation(async () => new Response(null, { status: 200 }));
+    mockGetSession.mockResolvedValue({
+      data: { session: createSession() },
+      error: null,
+    });
+    mockFetch.mockImplementation(
+      async () => new Response(null, { status: 200 }),
+    );
     vi.stubGlobal('fetch', mockFetch);
 
     document.cookie = `${AUTH_ACCESS_TOKEN_COOKIE_NAME}=; path=/; max-age=0`;
@@ -200,11 +206,16 @@ describe('auth-client', () => {
     const [, init] = sessionCalls()[0] as [string, RequestInit];
     expect(init.method).toBe('POST');
     expect(init.credentials).toBe('same-origin');
-    expect(JSON.parse(String(init.body))).toEqual({ access_token: 'token-123' });
+    expect(JSON.parse(String(init.body))).toEqual({
+      access_token: 'token-123',
+    });
   });
 
   it('posts the same token only once while it is in flight or already synced', async () => {
-    mockGetSession.mockResolvedValue({ data: { session: createSession() }, error: null });
+    mockGetSession.mockResolvedValue({
+      data: { session: createSession() },
+      error: null,
+    });
 
     await Promise.all([
       getClientSession({ forceRefresh: true }),
@@ -225,7 +236,9 @@ describe('auth-client', () => {
     await writeAccessTokenCookie('token-456');
 
     expect(sessionCallMethods()).toEqual(['POST', 'POST']);
-    expect(JSON.parse(String((sessionCalls()[1][1] as RequestInit).body))).toEqual({
+    expect(
+      JSON.parse(String((sessionCalls()[1][1] as RequestInit).body)),
+    ).toEqual({
       access_token: 'token-456',
     });
   });
@@ -278,7 +291,10 @@ describe('auth-client', () => {
       tail = run.catch(() => undefined);
       return run;
     });
-    Object.defineProperty(navigator, 'locks', { configurable: true, value: { request } });
+    Object.defineProperty(navigator, 'locks', {
+      configurable: true,
+      value: { request },
+    });
 
     try {
       // Diğer sekme: kilidi tutar, bu sırada çıkış yapar (ortak localStorage oturumu silinir).
@@ -295,12 +311,18 @@ describe('auth-client', () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
       expect(sessionCalls()).toHaveLength(0);
 
-      mockGetSession.mockResolvedValue({ data: { session: null }, error: null });
+      mockGetSession.mockResolvedValue({
+        data: { session: null },
+        error: null,
+      });
       releaseOtherTab();
       await otherTab;
 
       await expect(thisTab).resolves.toBe(false);
-      expect(request).toHaveBeenCalledWith('ugurhoca-auth-session', expect.any(Function));
+      expect(request).toHaveBeenCalledWith(
+        'ugurhoca-auth-session',
+        expect.any(Function),
+      );
       expect(sessionCallMethods()).toEqual(['DELETE']);
     } finally {
       delete (navigator as { locks?: unknown }).locks;
@@ -318,11 +340,16 @@ describe('auth-client', () => {
     await signOutClient();
 
     expect(localStorage.getItem(PENDING_COOKIE_CLEANUP_KEY)).toBe('1');
-    expect(JSON.stringify(Object.entries(localStorage))).not.toContain('token-123');
+    expect(JSON.stringify(Object.entries(localStorage))).not.toContain(
+      'token-123',
+    );
 
     // Sonraki sayfa yüklemesi: yeni modül durumu, snapshot çerezi yok, oturum yok.
-    delete (globalThis as { __ugurhoca_auth_store__?: unknown }).__ugurhoca_auth_store__;
-    mockFetch.mockImplementation(async () => new Response(null, { status: 200 }));
+    delete (globalThis as { __ugurhoca_auth_store__?: unknown })
+      .__ugurhoca_auth_store__;
+    mockFetch.mockImplementation(
+      async () => new Response(null, { status: 200 }),
+    );
     mockGetSession.mockResolvedValue({ data: { session: null }, error: null });
 
     await getClientSession();
@@ -334,7 +361,9 @@ describe('auth-client', () => {
 
   it('falls back to a local sign-out when Supabase sign-out returns an error and never re-posts the old token', async () => {
     mockSignOut.mockImplementation(async (options?: { scope?: string }) =>
-      options?.scope === 'local' ? { error: null } : { error: new Error('network') },
+      options?.scope === 'local'
+        ? { error: null }
+        : { error: new Error('network') },
     );
     await getClientSession();
     await writeAccessTokenCookie('token-123');
@@ -351,7 +380,9 @@ describe('auth-client', () => {
     localStorage.setItem(SUPABASE_STORAGE_KEY, JSON.stringify(createSession()));
     localStorage.setItem(`${SUPABASE_STORAGE_KEY}-code-verifier`, 'verifier');
     // Kurulu SDK: 'local' kapsamı da sunucuya gider ve 503'te yerel oturumu silmez.
-    mockSignOut.mockResolvedValue({ error: new Error('503 Service Unavailable') });
+    mockSignOut.mockResolvedValue({
+      error: new Error('503 Service Unavailable'),
+    });
     await getClientSession();
     await writeAccessTokenCookie('token-123');
 
@@ -359,13 +390,18 @@ describe('auth-client', () => {
 
     expect(mockSignOut).toHaveBeenNthCalledWith(2, { scope: 'local' });
     expect(localStorage.getItem(SUPABASE_STORAGE_KEY)).toBeNull();
-    expect(localStorage.getItem(`${SUPABASE_STORAGE_KEY}-code-verifier`)).toBeNull();
+    expect(
+      localStorage.getItem(`${SUPABASE_STORAGE_KEY}-code-verifier`),
+    ).toBeNull();
     expect(localStorage.getItem(SIGNED_OUT_MARKER_KEY)).toBe('1');
-    expect(JSON.stringify(Object.entries(localStorage))).not.toContain('token-123');
+    expect(JSON.stringify(Object.entries(localStorage))).not.toContain(
+      'token-123',
+    );
     expect(sessionCallMethods()).toEqual(['POST', 'DELETE']);
 
     // Yeniden yükleme: yeni modül durumu; en kötü durumda SDK eski oturumu hâlâ veriyor.
-    delete (globalThis as { __ugurhoca_auth_store__?: unknown }).__ugurhoca_auth_store__;
+    delete (globalThis as { __ugurhoca_auth_store__?: unknown })
+      .__ugurhoca_auth_store__;
     mockFetch.mockClear();
 
     await expect(getClientSession()).resolves.not.toBeNull();
@@ -390,8 +426,14 @@ describe('auth-client', () => {
     mockSignOut.mockImplementation(async (options?: { scope?: string }) => {
       if (options?.scope === 'local') {
         // A'nın ikinci denemesi beklerken B sekmesinde giriş başarılı oldu.
-        localStorage.setItem(SUPABASE_STORAGE_KEY, JSON.stringify(otherTabSession));
-        mockGetSession.mockResolvedValue({ data: { session: otherTabSession }, error: null });
+        localStorage.setItem(
+          SUPABASE_STORAGE_KEY,
+          JSON.stringify(otherTabSession),
+        );
+        mockGetSession.mockResolvedValue({
+          data: { session: otherTabSession },
+          error: null,
+        });
       }
       return { error: new Error('503 Service Unavailable') };
     });
@@ -400,13 +442,17 @@ describe('auth-client', () => {
 
     await signOutClient();
 
-    expect(JSON.parse(localStorage.getItem(SUPABASE_STORAGE_KEY) ?? 'null')).toMatchObject({
+    expect(
+      JSON.parse(localStorage.getItem(SUPABASE_STORAGE_KEY) ?? 'null'),
+    ).toMatchObject({
       access_token: 'token-b',
     });
     expect(localStorage.getItem(SIGNED_OUT_MARKER_KEY)).toBeNull();
     // A'nın temizlik isteği B'nin oturumunu silmez, onu yazar.
     expect(sessionCallMethods()).toEqual(['POST', 'POST']);
-    expect(JSON.parse(String((sessionCalls()[1][1] as RequestInit).body))).toEqual({
+    expect(
+      JSON.parse(String((sessionCalls()[1][1] as RequestInit).body)),
+    ).toEqual({
       access_token: 'token-b',
     });
     await expect(writeAccessTokenCookie('token-b')).resolves.toBe(true);
@@ -415,7 +461,11 @@ describe('auth-client', () => {
   it('does not set the signed-out marker on SIGNED_OUT cleanup when a different session is stored', () => {
     localStorage.setItem(
       SUPABASE_STORAGE_KEY,
-      JSON.stringify({ ...createSession(), access_token: 'token-b', user: { id: 'user-b' } }),
+      JSON.stringify({
+        ...createSession(),
+        access_token: 'token-b',
+        user: { id: 'user-b' },
+      }),
     );
 
     clearClientAuthSnapshotCookie();
@@ -430,10 +480,16 @@ describe('auth-client', () => {
       tail = run.catch(() => undefined);
       return run;
     });
-    Object.defineProperty(navigator, 'locks', { configurable: true, value: { request } });
+    Object.defineProperty(navigator, 'locks', {
+      configurable: true,
+      value: { request },
+    });
 
     try {
-      mockGetSession.mockResolvedValue({ data: { session: null }, error: null });
+      mockGetSession.mockResolvedValue({
+        data: { session: null },
+        error: null,
+      });
       let releaseOtherTab: () => void = () => undefined;
       const otherTab = request(
         'ugurhoca-auth-session',
@@ -457,7 +513,9 @@ describe('auth-client', () => {
       await cleanup;
 
       expect(sessionCallMethods()).toEqual(['POST']);
-      expect(JSON.parse(String((sessionCalls()[0][1] as RequestInit).body))).toEqual({
+      expect(
+        JSON.parse(String((sessionCalls()[0][1] as RequestInit).body)),
+      ).toEqual({
         access_token: 'token-456',
       });
     } finally {
@@ -483,7 +541,9 @@ describe('auth-client', () => {
     mockFetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
 
     await expect(writeAccessTokenCookie('token-123')).resolves.toBe(false);
-    await expect(getClientSession({ forceRefresh: true })).resolves.toBe(session);
+    await expect(getClientSession({ forceRefresh: true })).resolves.toBe(
+      session,
+    );
 
     expect(sessionCallMethods()).toEqual(['POST', 'POST']);
   });

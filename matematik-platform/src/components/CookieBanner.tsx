@@ -27,7 +27,9 @@ export function readCookieConsent(): CookieConsentValue | null {
 }
 
 export function dispatchCookieConsentChange(value: CookieConsentValue | null) {
-  window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_CHANGE_EVENT, { detail: value }));
+  window.dispatchEvent(
+    new CustomEvent(COOKIE_CONSENT_CHANGE_EVENT, { detail: value }),
+  );
 }
 
 export function subscribeToCookieConsent(
@@ -37,7 +39,8 @@ export function subscribeToCookieConsent(
     onChange((event as CustomEvent<CookieConsentValue | null>).detail);
   };
   const onStorage = (event: StorageEvent) => {
-    if (event.storageArea !== null && event.storageArea !== window.localStorage) return;
+    if (event.storageArea !== null && event.storageArea !== window.localStorage)
+      return;
     if (event.key === COOKIE_CONSENT_STORAGE_KEY || event.key === null) {
       onChange(readCookieConsent());
     }
@@ -70,7 +73,9 @@ export default function CookieBanner() {
       if (value === null) {
         setExiting(false);
         setVisible(true);
-      } else if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      } else if (
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ) {
         setVisible(false);
       } else {
         setExiting(true);

@@ -26,9 +26,7 @@ describe('student-identity', () => {
   });
 
   it('builds a deterministic local login email', () => {
-    expect(studentLoginEmail('Çağrı Şenol')).toBe(
-      'cagri_senol@ugurhoca.local',
-    );
+    expect(studentLoginEmail('Çağrı Şenol')).toBe('cagri_senol@ugurhoca.local');
     expect(studentLoginEmail('Ahmet Yılmaz 8-A')).toBe(
       'ahmet_yilmaz_8a@ugurhoca.local',
     );

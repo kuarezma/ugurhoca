@@ -104,8 +104,18 @@ export default function AdminUsersTab({
       }
     })();
 
-    return () => { active = false; };
-  }, [debouncedSearch, gradeFilter, page, refreshVersion, retryCount, studentFilter, studentSort]);
+    return () => {
+      active = false;
+    };
+  }, [
+    debouncedSearch,
+    gradeFilter,
+    page,
+    refreshVersion,
+    retryCount,
+    studentFilter,
+    studentSort,
+  ]);
 
   const gradeOptions = useMemo(() => {
     const grades = new Set([
@@ -155,7 +165,10 @@ export default function AdminUsersTab({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={searchQuery}
-            onChange={(event) => { setPage(0); setSearchQuery(event.target.value); }}
+            onChange={(event) => {
+              setPage(0);
+              setSearchQuery(event.target.value);
+            }}
             placeholder="Öğrenci ismi ara..."
             className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 py-2.5 pl-10 pr-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25"
           />
@@ -165,7 +178,10 @@ export default function AdminUsersTab({
           <span className="sr-only">Favori filtresi</span>
           <select
             value={studentFilter}
-            onChange={(event) => { setPage(0); setStudentFilter(event.target.value as StudentFilter); }}
+            onChange={(event) => {
+              setPage(0);
+              setStudentFilter(event.target.value as StudentFilter);
+            }}
             className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 px-3 py-2.5 text-sm text-slate-900 dark:text-white outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25 lg:w-44"
           >
             <option value="all">Tüm öğrenciler</option>
@@ -177,7 +193,10 @@ export default function AdminUsersTab({
           <span className="sr-only">Sınıf filtresi</span>
           <select
             value={gradeFilter}
-            onChange={(event) => { setPage(0); setGradeFilter(event.target.value); }}
+            onChange={(event) => {
+              setPage(0);
+              setGradeFilter(event.target.value);
+            }}
             className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 px-3 py-2.5 text-sm text-slate-900 dark:text-white outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25 lg:w-36"
           >
             <option value="all">Tüm sınıflar</option>
@@ -193,7 +212,10 @@ export default function AdminUsersTab({
           <span className="sr-only">Sıralama</span>
           <select
             value={studentSort}
-            onChange={(event) => { setPage(0); setStudentSort(event.target.value as StudentSort); }}
+            onChange={(event) => {
+              setPage(0);
+              setStudentSort(event.target.value as StudentSort);
+            }}
             className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 px-3 py-2.5 text-sm text-slate-900 dark:text-white outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25 lg:w-52"
           >
             <option value="name">Alfabetik sırala</option>
@@ -259,10 +281,15 @@ export default function AdminUsersTab({
                   </span>
                 )}
               </div>
-              <p className="break-all text-slate-600 dark:text-slate-400 text-sm">{user.email}</p>
+              <p className="break-all text-slate-600 dark:text-slate-400 text-sm">
+                {user.email}
+              </p>
               <div className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-secondary">
                 <p className="min-w-0 break-words">
-                  Giriş adı: <span className="font-semibold text-primary">{user.login_name || user.name || 'Belirtilmemiş'}</span>
+                  Giriş adı:{' '}
+                  <span className="font-semibold text-primary">
+                    {user.login_name || user.name || 'Belirtilmemiş'}
+                  </span>
                 </p>
                 {user.is_legacy_code && (
                   <span className="rounded-full border border-tone-info-border bg-tone-info-bg px-2 py-0.5 text-xs font-semibold text-tone-info-fg">
@@ -283,7 +310,11 @@ export default function AdminUsersTab({
           </div>
           <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
             <button
-              onClick={() => { void Promise.resolve(onToggleFavorite(user)).then(() => setRetryCount((value) => value + 1)).catch(() => setLoadError(true)); }}
+              onClick={() => {
+                void Promise.resolve(onToggleFavorite(user))
+                  .then(() => setRetryCount((value) => value + 1))
+                  .catch(() => setLoadError(true));
+              }}
               className={`justify-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] border ${
                 user.is_favorite
                   ? 'bg-amber-100 dark:bg-amber-400/20 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-400/30 hover:bg-amber-200 dark:hover:bg-amber-400/30'
@@ -340,10 +371,15 @@ export default function AdminUsersTab({
             ) : (
               <Download className="w-4 h-4" />
             )}
-            {pdfStudentsLoading ? 'PDF Hazırlanıyor...' : 'Bu Sayfayı PDF İndir'}
+            {pdfStudentsLoading
+              ? 'PDF Hazırlanıyor...'
+              : 'Bu Sayfayı PDF İndir'}
           </button>
           <button
-            onClick={() => { void onRefresh(); setRetryCount((value) => value + 1); }}
+            onClick={() => {
+              void onRefresh();
+              setRetryCount((value) => value + 1);
+            }}
             className="justify-center px-3 py-2 sm:px-4 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/10 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] text-xs sm:text-sm flex items-center gap-2"
           >
             <RefreshCw className="w-4 h-4" />
@@ -355,12 +391,23 @@ export default function AdminUsersTab({
       {renderControls()}
 
       {loadError ? (
-        <div className="rounded-2xl border border-border-subtle bg-surface-1 p-6 text-center text-secondary" role="alert">
+        <div
+          className="rounded-2xl border border-border-subtle bg-surface-1 p-6 text-center text-secondary"
+          role="alert"
+        >
           <p>Öğrenciler yüklenemedi.</p>
-          <button className="btn-secondary mt-3" onClick={() => setRetryCount((value) => value + 1)} type="button">Yeniden dene</button>
+          <button
+            className="btn-secondary mt-3"
+            onClick={() => setRetryCount((value) => value + 1)}
+            type="button"
+          >
+            Yeniden dene
+          </button>
         </div>
       ) : loading ? (
-        <p className="p-6 text-center text-secondary" role="status">Öğrenciler yükleniyor...</p>
+        <p className="p-6 text-center text-secondary" role="status">
+          Öğrenciler yükleniyor...
+        </p>
       ) : visibleStudents.length === 0 ? (
         renderEmptyState()
       ) : (
@@ -400,10 +447,29 @@ export default function AdminUsersTab({
         </div>
       )}
       {!loadError && !loading && totalStudents > pageSize && (
-        <nav aria-label="Öğrenci sayfaları" className="flex items-center justify-center gap-3 text-sm text-secondary">
-          <button className="btn-secondary" disabled={page === 0} onClick={() => setPage(page - 1)} type="button">Önceki</button>
-          <span>{page + 1} / {Math.ceil(totalStudents / pageSize)}</span>
-          <button className="btn-secondary" disabled={(page + 1) * pageSize >= totalStudents} onClick={() => setPage(page + 1)} type="button">Sonraki</button>
+        <nav
+          aria-label="Öğrenci sayfaları"
+          className="flex items-center justify-center gap-3 text-sm text-secondary"
+        >
+          <button
+            className="btn-secondary"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+            type="button"
+          >
+            Önceki
+          </button>
+          <span>
+            {page + 1} / {Math.ceil(totalStudents / pageSize)}
+          </span>
+          <button
+            className="btn-secondary"
+            disabled={(page + 1) * pageSize >= totalStudents}
+            onClick={() => setPage(page + 1)}
+            type="button"
+          >
+            Sonraki
+          </button>
         </nav>
       )}
     </div>

@@ -21,18 +21,39 @@ const PROVIDERS = [
   ['Supabase', 'veritabanı, kimlik doğrulama ve özel dosya depolama.'],
   ['Vercel', 'web uygulaması barındırma ve onaylı performans ölçümü.'],
   ['Upstash', 'Redis tabanlı hız sınırlama ve kötüye kullanım koruması.'],
-  ['Google', 'Google Drive üzerinden paylaşılan herkese açık ders dokümanlarının ve çalışma kâğıtlarının önizlenmesi.'],
-  ['Resend', 'yöneticiye iletilen şifre sıfırlama talebi ve sistem bildirim e-postaları.'],
+  [
+    'Google',
+    'Google Drive üzerinden paylaşılan herkese açık ders dokümanlarının ve çalışma kâğıtlarının önizlenmesi.',
+  ],
+  [
+    'Resend',
+    'yöneticiye iletilen şifre sıfırlama talebi ve sistem bildirim e-postaları.',
+  ],
   ['LiveKit Cloud', 'canlı ders ses ve görüntü aktarımı.'],
   ['Sentry', 'kişisel veriden arındırılmış hata izleme.'],
 ] as const;
 
 const DATA_CATEGORIES = [
-  ['Kimlik ve hesap:', 'ad soyad, sınıf/seviye (5–12 veya Mezun), avatar seçimi, oyun rumuzu (game_aliases), teknik hesap tanımlayıcısı (@ugurhoca.local) ve tek yönlü şifre özeti.'],
-  ['Öğrenme ve etkinlik kayıtları:', 'çözülen test sonuçları (quiz_results), arşivlenmiş ödev teslim kayıtları, çalışma oturumları ve hedefler, notlar, haftalık çalışma planı ve platform içi etkinlik kayıtları (student_activity_events).'],
-  ['Destek ve iletişim:', 'öğretmenle birebir destek sohbeti mesajları ve eklenen görsel/ses dosyaları (support-attachments).'],
-  ['Onay/beyan ve şifre talepleri:', 'kayıt veya ilk girişte verilen yaş/veli bilgilendirme beyanı kaydı (consent_records: beyan türü parental_ack veya adult_ack, metin sürümü ve zaman damgası) ve şifre sıfırlama talepleri (password_reset_requests).'],
-  ['Teknik ve güvenlik kayıtları:', 'oturum çerezleri, hız sınırlama sayaçları için özetlenmiş IP/istek verileri, kişisel veri içermeyen günlük giriş/kayıt aşama sayaçları (auth_event_counts) ve çerez tercihinde kabul edilirse anonim performans ölçümleri.'],
+  [
+    'Kimlik ve hesap:',
+    'ad soyad, sınıf/seviye (5–12 veya Mezun), avatar seçimi, oyun rumuzu (game_aliases), teknik hesap tanımlayıcısı (@ugurhoca.local) ve tek yönlü şifre özeti.',
+  ],
+  [
+    'Öğrenme ve etkinlik kayıtları:',
+    'çözülen test sonuçları (quiz_results), arşivlenmiş ödev teslim kayıtları, çalışma oturumları ve hedefler, notlar, haftalık çalışma planı ve platform içi etkinlik kayıtları (student_activity_events).',
+  ],
+  [
+    'Destek ve iletişim:',
+    'öğretmenle birebir destek sohbeti mesajları ve eklenen görsel/ses dosyaları (support-attachments).',
+  ],
+  [
+    'Onay/beyan ve şifre talepleri:',
+    'kayıt veya ilk girişte verilen yaş/veli bilgilendirme beyanı kaydı (consent_records: beyan türü parental_ack veya adult_ack, metin sürümü ve zaman damgası) ve şifre sıfırlama talepleri (password_reset_requests).',
+  ],
+  [
+    'Teknik ve güvenlik kayıtları:',
+    'oturum çerezleri, hız sınırlama sayaçları için özetlenmiş IP/istek verileri, kişisel veri içermeyen günlük giriş/kayıt aşama sayaçları (auth_event_counts) ve çerez tercihinde kabul edilirse anonim performans ölçümleri.',
+  ],
 ] as const;
 
 const RETENTION_ITEMS = [
@@ -82,14 +103,16 @@ export default function GizlilikPage() {
               </h2>
               <p>
                 Öğrencilerden gerçek bir <strong>e-posta adresi</strong> veya{' '}
-                <strong>okul bilgisi</strong> istenmez ve saklanmaz. Arka
-                planda kimlik doğrulama amacıyla yalnızca ad ve soyaddan
-                türetilen <code className={codeCls}>@ugurhoca.local</code>{' '}
-                teknik hesap tanımlayıcısı kullanılır.
+                <strong>okul bilgisi</strong> istenmez ve saklanmaz. Arka planda
+                kimlik doğrulama amacıyla yalnızca ad ve soyaddan türetilen{' '}
+                <code className={codeCls}>@ugurhoca.local</code> teknik hesap
+                tanımlayıcısı kullanılır.
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 {DATA_CATEGORIES.map(([label, desc]) => (
-                  <li key={label}><strong className="text-primary">{label}</strong> {desc}</li>
+                  <li key={label}>
+                    <strong className="text-primary">{label}</strong> {desc}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -163,9 +186,9 @@ export default function GizlilikPage() {
                 </li>
                 <li>
                   Satır bazlı erişim denetimi (RLS) ile her öğrenci yalnızca
-                  kendi hesabına ait verilere erişebilir; mesajlar, ödevler, test
-                  sonuçları, çalışma verileri ve haftalık plan başka öğrencilerle
-                  paylaşılmaz.
+                  kendi hesabına ait verilere erişebilir; mesajlar, ödevler,
+                  test sonuçları, çalışma verileri ve haftalık plan başka
+                  öğrencilerle paylaşılmaz.
                 </li>
                 <li>
                   Oyun liderlik tablosunda öğrencinin gerçek adı gösterilmez;
@@ -187,8 +210,8 @@ export default function GizlilikPage() {
                 >
                   {DATA_CONTROLLER_EMAIL}
                 </a>{' '}
-                adresinden kullanabilirsiniz. KVKK md. 13 uyarınca başvurular
-                en kısa sürede ve en geç 30 (otuz) gün içinde ücretsiz olarak
+                adresinden kullanabilirsiniz. KVKK md. 13 uyarınca başvurular en
+                kısa sürede ve en geç 30 (otuz) gün içinde ücretsiz olarak
                 yanıtlanır. Ayrıntılar için{' '}
                 <Link
                   href="/kvkk"

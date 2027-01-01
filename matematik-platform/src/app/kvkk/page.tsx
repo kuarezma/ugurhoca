@@ -18,35 +18,83 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const LEGAL_BASES = [
-  { purpose: 'Hesap oluşturma, giriş, eğitim içerikleri, testler, ödev takibi ve destek mesajlaşması', basis: 'KVKK md. 5/2-c', detail: 'Sözleşmenin kurulması ve ifası / Platform hizmetinin sunulması.' },
-  { purpose: 'Yaş/veli bilgilendirme beyanı kayıtları, KVKK başvuruları ve yasal saklama/güvenlik yükümlülükleri', basis: 'KVKK md. 5/2-ç', detail: 'Veri sorumlusunun hukuki yükümlülüğünü yerine getirmesi.' },
-  { purpose: 'Hız sınırlama, kaba kuvvet koruması, hata ayıklama ve platform güvenliği', basis: 'KVKK md. 5/2-f', detail: 'İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati.' },
-  { purpose: 'İsteğe bağlı performans ve hız ölçümü (Vercel Speed Insights)', basis: 'KVKK md. 5/1', detail: 'Açık rıza — yalnızca çerez tercihinde kabul seçilirse etkinleşir. Reklam veya pazarlama amaçlı veri işleme yapılmaz.' },
+  {
+    purpose:
+      'Hesap oluşturma, giriş, eğitim içerikleri, testler, ödev takibi ve destek mesajlaşması',
+    basis: 'KVKK md. 5/2-c',
+    detail: 'Sözleşmenin kurulması ve ifası / Platform hizmetinin sunulması.',
+  },
+  {
+    purpose:
+      'Yaş/veli bilgilendirme beyanı kayıtları, KVKK başvuruları ve yasal saklama/güvenlik yükümlülükleri',
+    basis: 'KVKK md. 5/2-ç',
+    detail: 'Veri sorumlusunun hukuki yükümlülüğünü yerine getirmesi.',
+  },
+  {
+    purpose:
+      'Hız sınırlama, kaba kuvvet koruması, hata ayıklama ve platform güvenliği',
+    basis: 'KVKK md. 5/2-f',
+    detail:
+      'İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati.',
+  },
+  {
+    purpose: 'İsteğe bağlı performans ve hız ölçümü (Vercel Speed Insights)',
+    basis: 'KVKK md. 5/1',
+    detail:
+      'Açık rıza — yalnızca çerez tercihinde kabul seçilirse etkinleşir. Reklam veya pazarlama amaçlı veri işleme yapılmaz.',
+  },
 ] as const;
 
 const PROVIDERS = [
   ['Supabase', 'veritabanı, kimlik doğrulama ve özel dosya depolama.'],
   ['Vercel', 'web uygulaması barındırma ve onaylı performans ölçümü.'],
   ['Upstash', 'Redis tabanlı hız sınırlama ve kötüye kullanım koruması.'],
-  ['Google', 'Google Drive üzerinden paylaşılan herkese açık ders dokümanlarının ve çalışma kâğıtlarının önizlenmesi.'],
-  ['Resend', 'yöneticiye iletilen şifre sıfırlama talebi ve sistem bildirim e-postaları.'],
+  [
+    'Google',
+    'Google Drive üzerinden paylaşılan herkese açık ders dokümanlarının ve çalışma kâğıtlarının önizlenmesi.',
+  ],
+  [
+    'Resend',
+    'yöneticiye iletilen şifre sıfırlama talebi ve sistem bildirim e-postaları.',
+  ],
   ['LiveKit Cloud', 'canlı ders ses ve görüntü aktarımı.'],
   ['Sentry', 'kişisel veriden arındırılmış hata izleme.'],
 ] as const;
 
 const RETENTION_ROWS = [
-  ['Hesap profili ve KVKK beyan kayıtları (consent_records)', 'Hesap aktif olduğu sürece saklanır; hesap silindiğinde otomatik olarak silinir.'],
+  [
+    'Hesap profili ve KVKK beyan kayıtları (consent_records)',
+    'Hesap aktif olduğu sürece saklanır; hesap silindiğinde otomatik olarak silinir.',
+  ],
   ['Şifre sıfırlama talepleri (password_reset_requests)', '90 gün'],
-  ['Destek mesajları, destek ekleri (support-attachments) ve etkinlik kayıtları (student_activity_events)', '12 ay (365 gün)'],
+  [
+    'Destek mesajları, destek ekleri (support-attachments) ve etkinlik kayıtları (student_activity_events)',
+    '12 ay (365 gün)',
+  ],
   ['Test sonuçları ve arşivlenmiş ödev kayıtları', 'Akademik yıl + 2 yıl'],
 ] as const;
 
 const DATA_CATEGORIES = [
-  ['Kimlik ve hesap:', 'ad soyad, sınıf/seviye (5–12 veya Mezun), avatar seçimi, oyun rumuzu (game_aliases), teknik hesap tanımlayıcısı (@ugurhoca.local) ve tek yönlü şifre özeti.'],
-  ['Öğrenme ve etkinlik kayıtları:', 'çözülen test sonuçları (quiz_results), arşivlenmiş ödev teslim kayıtları, çalışma oturumları ve hedefler, kişisel notlar, haftalık çalışma planı ve platform içi etkinlik kayıtları (student_activity_events).'],
-  ['Destek ve iletişim:', 'öğretmenle birebir destek sohbeti mesajları ve eklenen görsel/ses dosyaları (support-attachments).'],
-  ['Onay/beyan ve şifre talebi kayıtları:', 'kayıt veya ilk girişte verilen yaş/veli bilgilendirme beyanı kaydı (consent_records: beyan türü parental_ack veya adult_ack, metin sürümü ve zaman damgası) ile şifre sıfırlama talepleri (password_reset_requests).'],
-  ['Teknik ve güvenlik kayıtları:', 'oturum çerezleri, hız sınırlama sayaçları için özetlenmiş IP/istek verileri, kişisel veri içermeyen günlük giriş/kayıt aşama sayaçları (auth_event_counts) ve çerez tercihinde kabul edilirse anonim performans ölçümleri.'],
+  [
+    'Kimlik ve hesap:',
+    'ad soyad, sınıf/seviye (5–12 veya Mezun), avatar seçimi, oyun rumuzu (game_aliases), teknik hesap tanımlayıcısı (@ugurhoca.local) ve tek yönlü şifre özeti.',
+  ],
+  [
+    'Öğrenme ve etkinlik kayıtları:',
+    'çözülen test sonuçları (quiz_results), arşivlenmiş ödev teslim kayıtları, çalışma oturumları ve hedefler, kişisel notlar, haftalık çalışma planı ve platform içi etkinlik kayıtları (student_activity_events).',
+  ],
+  [
+    'Destek ve iletişim:',
+    'öğretmenle birebir destek sohbeti mesajları ve eklenen görsel/ses dosyaları (support-attachments).',
+  ],
+  [
+    'Onay/beyan ve şifre talebi kayıtları:',
+    'kayıt veya ilk girişte verilen yaş/veli bilgilendirme beyanı kaydı (consent_records: beyan türü parental_ack veya adult_ack, metin sürümü ve zaman damgası) ile şifre sıfırlama talepleri (password_reset_requests).',
+  ],
+  [
+    'Teknik ve güvenlik kayıtları:',
+    'oturum çerezleri, hız sınırlama sayaçları için özetlenmiş IP/istek verileri, kişisel veri içermeyen günlük giriş/kayıt aşama sayaçları (auth_event_counts) ve çerez tercihinde kabul edilirse anonim performans ölçümleri.',
+  ],
 ] as const;
 
 const LEGAL_RIGHTS = [
@@ -82,14 +130,23 @@ export default function KvkkPage() {
 
           <section className="space-y-6 text-sm leading-relaxed text-secondary sm:text-base">
             <div className="space-y-3">
-              <h2 className="font-display text-xl font-bold text-primary">1. Veri sorumlusu</h2>
+              <h2 className="font-display text-xl font-bold text-primary">
+                1. Veri sorumlusu
+              </h2>
               <p>
-                6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca veri sorumlusu, tamamen ücretsiz bir
-                matematik öğrenme ortamı olan Uğur Hoca Matematik platformunu (“Platform”) işleten{' '}
-                <strong className="font-semibold text-primary">{DATA_CONTROLLER_NAME}</strong> (Matematik Öğretmeni)
-                olup kişisel verileriniz aşağıda açıklanan esaslar çerçevesinde işlenir. Veri sorumlusuna Platform içi
+                6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca
+                veri sorumlusu, tamamen ücretsiz bir matematik öğrenme ortamı
+                olan Uğur Hoca Matematik platformunu (“Platform”) işleten{' '}
+                <strong className="font-semibold text-primary">
+                  {DATA_CONTROLLER_NAME}
+                </strong>{' '}
+                (Matematik Öğretmeni) olup kişisel verileriniz aşağıda açıklanan
+                esaslar çerçevesinde işlenir. Veri sorumlusuna Platform içi
                 destek sohbeti üzerinden veya doğrudan{' '}
-                <a href={`mailto:${DATA_CONTROLLER_EMAIL}`} className="font-semibold text-accent-fg underline underline-offset-4 transition-colors hover:text-primary">
+                <a
+                  href={`mailto:${DATA_CONTROLLER_EMAIL}`}
+                  className="font-semibold text-accent-fg underline underline-offset-4 transition-colors hover:text-primary"
+                >
                   {DATA_CONTROLLER_EMAIL}
                 </a>{' '}
                 adresinden ulaşabilirsiniz.
@@ -109,7 +166,9 @@ export default function KvkkPage() {
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 {DATA_CATEGORIES.map(([label, desc]) => (
-                  <li key={label}><strong className="text-primary">{label}</strong> {desc}</li>
+                  <li key={label}>
+                    <strong className="text-primary">{label}</strong> {desc}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -122,16 +181,26 @@ export default function KvkkPage() {
                 <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
                   <thead className="border-b border-border-default bg-surface-2 text-primary">
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-semibold">İşleme amacı</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">Hukuki sebep</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">Açıklama</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        İşleme amacı
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Hukuki sebep
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Açıklama
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-subtle text-secondary">
                     {LEGAL_BASES.map((row) => (
                       <tr key={row.basis}>
-                        <td className="px-4 py-3 font-medium text-primary">{row.purpose}</td>
-                        <td className="whitespace-nowrap px-4 py-3 font-semibold text-primary">{row.basis}</td>
+                        <td className="px-4 py-3 font-medium text-primary">
+                          {row.purpose}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 font-semibold text-primary">
+                          {row.basis}
+                        </td>
                         <td className="px-4 py-3">{row.detail}</td>
                       </tr>
                     ))}
@@ -170,8 +239,12 @@ export default function KvkkPage() {
                 <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
                   <thead className="border-b border-border-default bg-surface-2 text-primary">
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-semibold">Veri grubu</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">Saklama süresi</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Veri grubu
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Saklama süresi
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-subtle text-secondary">

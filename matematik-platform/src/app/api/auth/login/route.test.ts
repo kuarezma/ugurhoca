@@ -55,7 +55,10 @@ describe('POST /api/auth/login', () => {
       }
       return { data: [], error: null };
     });
-    mocks.selectEqMaybeSingle.mockResolvedValue({ data: { id: 'stu-1' }, error: null });
+    mocks.selectEqMaybeSingle.mockResolvedValue({
+      data: { id: 'stu-1' },
+      error: null,
+    });
     mocks.upsert.mockResolvedValue({ error: null });
     mocks.from.mockReturnValue({
       select: () => ({
@@ -96,7 +99,10 @@ describe('POST /api/auth/login', () => {
     const missingJson = await missingRes.json();
 
     mocks.rpc.mockImplementationOnce(async () => ({
-      data: [{ id: '1', email: 'a@x.local' }, { id: '2', email: 'b@x.local' }],
+      data: [
+        { id: '1', email: 'a@x.local' },
+        { id: '2', email: 'b@x.local' },
+      ],
       error: null,
     }));
     const dupRes = await POST(
@@ -146,7 +152,11 @@ describe('POST /api/auth/login', () => {
     });
     mocks.signInWithPassword.mockResolvedValueOnce({
       data: {
-        user: { id: 'legacy-1', email: 'ahmet_yilmaz_k1234@ugurhoca.local', user_metadata: {} },
+        user: {
+          id: 'legacy-1',
+          email: 'ahmet_yilmaz_k1234@ugurhoca.local',
+          user_metadata: {},
+        },
         session: { access_token: 'acc-legacy', refresh_token: 'ref-legacy' },
       },
       error: null,
@@ -204,16 +214,25 @@ describe('POST /api/auth/login', () => {
       2,
       'auth-login-name-ip',
       expect.stringMatching(/^[a-f0-9]{64}$/),
-      expect.objectContaining({ limit: 3, windowSeconds: 300, failClosed: true }),
+      expect.objectContaining({
+        limit: 3,
+        windowSeconds: 300,
+        failClosed: true,
+      }),
     );
   });
 
   it('self-heals missing profile row with idempotent upsert after successful signIn', async () => {
     mocks.rpc.mockResolvedValueOnce({
-      data: [{ id: 'stu-heal', email: 'ada@ugurhoca.local', name: 'Ada Öğrenci' }],
+      data: [
+        { id: 'stu-heal', email: 'ada@ugurhoca.local', name: 'Ada Öğrenci' },
+      ],
       error: null,
     });
-    mocks.selectEqMaybeSingle.mockResolvedValueOnce({ data: null, error: null });
+    mocks.selectEqMaybeSingle.mockResolvedValueOnce({
+      data: null,
+      error: null,
+    });
     mocks.signInWithPassword.mockResolvedValueOnce({
       data: {
         user: {

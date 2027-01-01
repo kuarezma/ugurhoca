@@ -45,7 +45,11 @@ vi.mock('@/lib/supabase/server', () => ({
 
 import { GET, POST } from './route';
 
-const postReq = (body: unknown, origin = 'https://ugurhoca.com', fetchSite = 'same-origin') =>
+const postReq = (
+  body: unknown,
+  origin = 'https://ugurhoca.com',
+  fetchSite = 'same-origin',
+) =>
   new Request('https://ugurhoca.com/api/user/consent', {
     method: 'POST',
     headers: {
@@ -112,7 +116,13 @@ describe('/api/user/consent', () => {
   });
 
   it('POST rejects cross-origin requests with 403', async () => {
-    const res = await POST(postReq({ consentType: 'adult_ack' }, 'https://evil.example', 'cross-site'));
+    const res = await POST(
+      postReq(
+        { consentType: 'adult_ack' },
+        'https://evil.example',
+        'cross-site',
+      ),
+    );
     expect(res.status).toBe(403);
     expect(mocks.insert).not.toHaveBeenCalled();
   });

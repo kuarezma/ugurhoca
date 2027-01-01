@@ -161,7 +161,10 @@ export async function POST(request: Request) {
 
   // Redis anahtarında ve günlüklerde öğrenci adı/IP yerine sunucu sırlı HMAC-SHA256 tutulur.
   const nameGlobalKey = hmacAuthKey('login-name', canonicalSlug);
-  const nameIpKey = hmacAuthKey('login-name-ip', `${clientIp}:${canonicalSlug}`);
+  const nameIpKey = hmacAuthKey(
+    'login-name-ip',
+    `${clientIp}:${canonicalSlug}`,
+  );
 
   // Adaptif hız sınırı: küresel başarısızlık eşiği (30/5dk) dolduysa hesap kilitlenmez;
   // IP+ad kovası 10 → 3 / 5dk seviyesine daraltılır.

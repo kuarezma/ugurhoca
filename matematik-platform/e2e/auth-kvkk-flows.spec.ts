@@ -264,7 +264,9 @@ test.describe('Kimlik doğrulama ve KVKK akışları', () => {
     );
     await expect(page.getByRole('heading', { name: 'Harika!' })).toBeVisible();
     await expect(
-      page.getByText('Hesabın oluşturuldu. Profilin hazırlanıyor, bir saniye...'),
+      page.getByText(
+        'Hesabın oluşturuldu. Profilin hazırlanıyor, bir saniye...',
+      ),
     ).toBeVisible();
   });
 
@@ -446,7 +448,9 @@ test.describe('Kimlik doğrulama ve KVKK akışları', () => {
     await expect(bannerDialog).toBeHidden();
 
     // Tercihi değiştir -> localStorage temizlenip banner aynı sayfada hemen açılmalı.
-    await page.getByRole('button', { name: 'Çerez tercihimi değiştir' }).click();
+    await page
+      .getByRole('button', { name: 'Çerez tercihimi değiştir' })
+      .click();
 
     await expect(bannerDialog).toBeVisible({ timeout: 500 });
     await expect(page).toHaveURL(/\/cerez$/);
@@ -466,9 +470,7 @@ test.describe('Kimlik doğrulama ve KVKK akışları', () => {
       COOKIE_STORAGE_KEY,
     );
     expect(storedAfterReject).toBe('rejected');
-    await expect(
-      page.getByText('Mevcut tercih: Sadece zorunlu'),
-    ).toBeVisible();
+    await expect(page.getByText('Mevcut tercih: Sadece zorunlu')).toBeVisible();
   });
 
   test('anonim kullanıcı /profil istediğinde /giris sayfasına yönlendirilir', async ({

@@ -19,13 +19,19 @@ describe('KvkkPage (/kvkk)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /kvkk aydınlatma metni/i,
     );
-    expect(screen.getByText(new RegExp(LEGAL_LAST_UPDATED_LABEL))).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(LEGAL_TEXT_VERSION))).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(LEGAL_LAST_UPDATED_LABEL)),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(LEGAL_TEXT_VERSION)),
+    ).toBeInTheDocument();
     expect(screen.getAllByText(DATA_CONTROLLER_NAME).length).toBeGreaterThan(0);
     expect(
       screen.getAllByRole('link', { name: DATA_CONTROLLER_EMAIL }).length,
     ).toBeGreaterThan(0);
-    expect(container.textContent).not.toMatch(/okul müdürü|özel ders|bireysel kurs/i);
+    expect(container.textContent).not.toMatch(
+      /okul müdürü|özel ders|bireysel kurs/i,
+    );
   });
 
   it('reflects real data inventory, legal bases, processors, retention, and 30-day response', () => {

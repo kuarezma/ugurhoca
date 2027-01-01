@@ -123,7 +123,9 @@ export async function POST(request: Request) {
         }
       } finally {
         if (typeof adminClient.removeChannel === 'function') {
-          await adminClient.removeChannel(broadcastChannel).catch(() => undefined);
+          await adminClient
+            .removeChannel(broadcastChannel)
+            .catch(() => undefined);
         }
       }
     } catch (broadcastError) {

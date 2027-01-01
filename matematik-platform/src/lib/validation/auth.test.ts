@@ -65,12 +65,22 @@ describe('strictGradeSchema', () => {
     expect(strictGradeSchema.safeParse(grade).success).toBe(true);
   });
 
-  it.each(['', ' ', '0', '9', null, undefined, Number.NaN, false, true, 4, 13, 7.5])(
-    'rejects coerced or invalid grade %p',
-    (grade) => {
-      expect(strictGradeSchema.safeParse(grade).success).toBe(false);
-    },
-  );
+  it.each([
+    '',
+    ' ',
+    '0',
+    '9',
+    null,
+    undefined,
+    Number.NaN,
+    false,
+    true,
+    4,
+    13,
+    7.5,
+  ])('rejects coerced or invalid grade %p', (grade) => {
+    expect(strictGradeSchema.safeParse(grade).success).toBe(false);
+  });
 });
 
 describe('serverRegisterSchema & consentTypeSchema', () => {

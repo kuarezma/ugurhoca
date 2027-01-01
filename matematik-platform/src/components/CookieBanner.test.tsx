@@ -1,6 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import CookieBanner, { COOKIE_CONSENT_CHANGE_EVENT, dispatchCookieConsentChange } from './CookieBanner';
+import CookieBanner, {
+  COOKIE_CONSENT_CHANGE_EVENT,
+  dispatchCookieConsentChange,
+} from './CookieBanner';
 
 const storageKey = 'ugurhoca:cookie-consent';
 
@@ -31,9 +34,13 @@ describe('CookieBanner', () => {
       });
       const dialog = screen.getByRole('dialog');
       const listener = vi.fn();
-      window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, listener, { once: true });
+      window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, listener, {
+        once: true,
+      });
       fireEvent.click(screen.getByRole('button', { name: button }));
-      expect(listener).toHaveBeenCalledWith(expect.objectContaining({ detail: consent }));
+      expect(listener).toHaveBeenCalledWith(
+        expect.objectContaining({ detail: consent }),
+      );
       expect(localStorage.getItem(storageKey)).toBe(consent);
       expect(dialog).toBeInTheDocument();
       fireEvent.animationEnd(dialog.querySelector('button')!);

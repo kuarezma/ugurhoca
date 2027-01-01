@@ -28,7 +28,9 @@ async function authenticateUser(request: Request) {
   if (!accessToken) {
     return {
       error: NextResponse.json(
-        { error: { message: 'Oturum açmanız gerekiyor.', code: 'unauthorized' } },
+        {
+          error: { message: 'Oturum açmanız gerekiyor.', code: 'unauthorized' },
+        },
         { status: 401, headers: noStore },
       ),
     } as const;
@@ -43,7 +45,9 @@ async function authenticateUser(request: Request) {
   if (error || !user?.id) {
     return {
       error: NextResponse.json(
-        { error: { message: 'Oturum doğrulanamadı.', code: 'invalid_session' } },
+        {
+          error: { message: 'Oturum doğrulanamadı.', code: 'invalid_session' },
+        },
         { status: 401, headers: noStore },
       ),
     } as const;
@@ -73,7 +77,12 @@ export async function GET(request: Request) {
     if (error) {
       log.error('consent_records lookup failed', error);
       return NextResponse.json(
-        { error: { message: 'Onay durumu alınamadı.', code: 'consent_read_failed' } },
+        {
+          error: {
+            message: 'Onay durumu alınamadı.',
+            code: 'consent_read_failed',
+          },
+        },
         { status: 500, headers: noStore },
       );
     }
@@ -152,7 +161,12 @@ export async function POST(request: Request) {
     if (selectError) {
       log.error('consent_records existing check failed', selectError);
       return NextResponse.json(
-        { error: { message: 'Onay kaydı kontrol edilemedi.', code: 'consent_check_failed' } },
+        {
+          error: {
+            message: 'Onay kaydı kontrol edilemedi.',
+            code: 'consent_check_failed',
+          },
+        },
         { status: 500, headers: noStore },
       );
     }
@@ -182,7 +196,12 @@ export async function POST(request: Request) {
     if (insertError) {
       log.error('consent_records insert failed', insertError);
       return NextResponse.json(
-        { error: { message: 'Onay kaydedilemedi.', code: 'consent_write_failed' } },
+        {
+          error: {
+            message: 'Onay kaydedilemedi.',
+            code: 'consent_write_failed',
+          },
+        },
         { status: 500, headers: noStore },
       );
     }

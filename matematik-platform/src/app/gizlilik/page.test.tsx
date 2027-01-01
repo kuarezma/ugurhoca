@@ -20,14 +20,20 @@ describe('GizlilikPage (/gizlilik)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /gizlilik politikası/i,
     );
-    expect(screen.getByText(new RegExp(LEGAL_LAST_UPDATED_LABEL))).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(LEGAL_TEXT_VERSION))).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(LEGAL_LAST_UPDATED_LABEL)),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(LEGAL_TEXT_VERSION)),
+    ).toBeInTheDocument();
     expect(screen.getByText(DATA_CONTROLLER_NAME)).toBeInTheDocument();
     expect(
       screen.getAllByRole('link', { name: DATA_CONTROLLER_EMAIL }).length,
     ).toBeGreaterThan(0);
 
-    expect(text).not.toMatch(/okul müdürü|özel ders|bireysel kurs|abonelik|ücretli paket|premium/i);
+    expect(text).not.toMatch(
+      /okul müdürü|özel ders|bireysel kurs|abonelik|ücretli paket|premium/i,
+    );
     expect(text).toMatch(/@ugurhoca\.local/);
     for (const provider of [
       'Supabase',

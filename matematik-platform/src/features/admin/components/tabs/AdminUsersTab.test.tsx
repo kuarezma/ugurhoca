@@ -13,17 +13,21 @@ it('öğrenci aralığını sunucudan sayfalar ve toplamı gösterir', async () 
     ok: true,
     json: async () => ({
       data: {
-        items: [{
-          id: url.includes('page=1') ? 'student-41' : 'student-1',
-          name: url.includes('page=1') ? 'Betül' : 'Ayşe',
-          email: 'student@example.com',
-          grade: 7,
-          ...(url.includes('page=1') ? {} : {
-            login_name: 'Ayşe 8A',
-            is_legacy_code: true,
-            has_duplicate_name: true,
-          }),
-        }],
+        items: [
+          {
+            id: url.includes('page=1') ? 'student-41' : 'student-1',
+            name: url.includes('page=1') ? 'Betül' : 'Ayşe',
+            email: 'student@example.com',
+            grade: 7,
+            ...(url.includes('page=1')
+              ? {}
+              : {
+                  login_name: 'Ayşe 8A',
+                  is_legacy_code: true,
+                  has_duplicate_name: true,
+                }),
+          },
+        ],
         pageSize: 40,
         total: 41,
       },
@@ -49,14 +53,20 @@ it('öğrenci aralığını sunucudan sayfalar ve toplamı gösterir', async () 
   await screen.findByText('Ayşe');
   expect(screen.getByText('Ayşe 8A')).toBeInTheDocument();
   expect(screen.getByText('Kodlu giriş adı')).toBeInTheDocument();
-  expect(screen.getByText('Aynı adlı başka hesap var')).toHaveClass('bg-tone-warn-bg');
+  expect(screen.getByText('Aynı adlı başka hesap var')).toHaveClass(
+    'bg-tone-warn-bg',
+  );
   expect(screen.getAllByText(/41 öğrenci/).length).toBeGreaterThan(0);
   fireEvent.click(screen.getByRole('button', { name: 'Sonraki' }));
   await screen.findByRole('heading', { name: 'Betül' });
   expect(screen.getAllByText('Betül')).toHaveLength(2);
   expect(screen.queryByText('Kodlu giriş adı')).not.toBeInTheDocument();
-  await waitFor(() => expect(fetchMock).toHaveBeenCalledWith(
-    expect.stringContaining('page=1'),
-    expect.objectContaining({ headers: { Authorization: 'Bearer test-token' } }),
-  ));
+  await waitFor(() =>
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('page=1'),
+      expect.objectContaining({
+        headers: { Authorization: 'Bearer test-token' },
+      }),
+    ),
+  );
 });

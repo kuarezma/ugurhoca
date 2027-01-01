@@ -7,7 +7,10 @@ import {
   PublicSpeedInsights,
 } from './PublicSpeedInsights';
 
-import { COOKIE_CONSENT_STORAGE_KEY, dispatchCookieConsentChange } from './CookieBanner';
+import {
+  COOKIE_CONSENT_STORAGE_KEY,
+  dispatchCookieConsentChange,
+} from './CookieBanner';
 
 vi.mock('@vercel/speed-insights/next', () => ({
   SpeedInsights: vi.fn(() => <div data-testid="speed-insights" />),

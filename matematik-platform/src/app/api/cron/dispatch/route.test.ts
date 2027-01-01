@@ -416,7 +416,9 @@ describe('Cron Dispatch Route (/api/cron/dispatch)', () => {
       expect(response.status).toBe(207);
       await expect(response.json()).resolves.toMatchObject({
         ok: false,
-        errors: { personalDataRetention: expect.stringMatching(/storage down/) },
+        errors: {
+          personalDataRetention: expect.stringMatching(/storage down/),
+        },
       });
     });
 

@@ -3,13 +3,7 @@ import path from 'node:path';
 
 const PROJECT_ROOT = process.cwd();
 const SCAN_ROOTS = ['src/app', 'src/components', 'src/features', 'public'];
-const SCAN_EXTENSIONS = new Set([
-  '.css',
-  '.html',
-  '.json',
-  '.ts',
-  '.tsx',
-]);
+const SCAN_EXTENSIONS = new Set(['.css', '.html', '.json', '.ts', '.tsx']);
 const EXCLUDED_SUFFIXES = [
   '.test.ts',
   '.test.tsx',
