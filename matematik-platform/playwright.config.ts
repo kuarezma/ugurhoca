@@ -36,7 +36,12 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: {
+        ...devices['Desktop Safari'],
+        // WebKit'te PWA Service Worker, Playwright page.route() yakalayıcılarını
+        // atlayabildiği için deterministik ağ mock'ları adına SW engellenir.
+        serviceWorkers: 'block',
+      },
     },
   ],
   webServer:
