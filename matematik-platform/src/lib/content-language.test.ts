@@ -19,6 +19,11 @@ const EXCLUDED_SUFFIXES = [
 ];
 const WORD_CHARS = 'A-Za-zÇĞİÖŞÜçğıöşü0-9_';
 
+const LEGAL_PARENTAL_ALLOWLIST = new Set([
+  path.join('src', 'app', 'gizlilik', 'page.tsx'),
+  path.join('src', 'app', 'kvkk', 'page.tsx'),
+]);
+
 const prohibitedPatterns = [
   'abonelik',
   'odeme',
@@ -69,10 +74,20 @@ const walkTextFiles = (root: string): string[] => {
 describe('content language rules', () => {
   it('keeps public application copy free of paid or parent-focused wording', () => {
     const violations = SCAN_ROOTS.flatMap(walkTextFiles).flatMap((filePath) => {
+      const relativePath = path.relative(PROJECT_ROOT, filePath);
       const content = fs.readFileSync(filePath, 'utf8');
       return prohibitedPatterns
+        .filter(({ term }) => {
+          if (
+            term === 'veli(ler|ye|nin)?' &&
+            LEGAL_PARENTAL_ALLOWLIST.has(relativePath)
+          ) {
+            return false;
+          }
+          return true;
+        })
         .filter(({ pattern }) => pattern.test(content))
-        .map(({ term }) => `${path.relative(PROJECT_ROOT, filePath)}: ${term}`);
+        .map(({ term }) => `${relativePath}: ${term}`);
     });
 
     expect(violations).toEqual([]);

@@ -96,7 +96,7 @@ export async function sendDueAssignmentReminders(): Promise<AssignmentReminderRe
       metadata: {
         assignment_id: assignment.id,
         due_date: assignment.due_date,
-        href: '/odevler',
+        href: '/profil',
       },
     }));
 

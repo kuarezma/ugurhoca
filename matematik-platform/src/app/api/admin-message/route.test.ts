@@ -28,12 +28,14 @@ describe('POST /api/admin-message', () => {
   const mockSelect = vi.fn();
   const mockInsert = vi.fn();
   const mockFrom = vi.fn();
-  const mockChannelSend = vi.fn();
+  const mockChannelHttpSend = vi.fn();
+  const mockRemoveChannel = vi.fn();
   const mockChannel = vi.fn();
 
   const mockAdminClient = {
     from: mockFrom,
     channel: mockChannel,
+    removeChannel: mockRemoveChannel,
   };
 
   beforeEach(() => {
@@ -47,8 +49,9 @@ describe('POST /api/admin-message', () => {
     mockFrom.mockReturnValue({ insert: mockInsert });
     mockInsert.mockReturnValue({ select: mockSelect });
     mockSelect.mockReturnValue({ single: mockSingle });
-    mockChannel.mockReturnValue({ send: mockChannelSend });
-    mockChannelSend.mockResolvedValue('ok');
+    mockChannel.mockReturnValue({ httpSend: mockChannelHttpSend });
+    mockChannelHttpSend.mockResolvedValue({ success: true });
+    mockRemoveChannel.mockResolvedValue('ok');
     mockSingle.mockResolvedValue({
       data: { id: 'notif-1', user_id: 'stu-1' },
       error: null,
@@ -163,11 +166,12 @@ describe('POST /api/admin-message', () => {
     };
     expect(insertedArg.metadata).not.toHaveProperty('ip');
     expect(insertedArg.metadata).not.toHaveProperty('user_agent');
-    expect(mockChannelSend).toHaveBeenCalledTimes(1);
+    expect(mockChannelHttpSend).toHaveBeenCalledTimes(1);
+    expect(mockRemoveChannel).toHaveBeenCalledTimes(1);
   });
 
   it('realtime broadcast hata verse bile bildirim kaydedilmişse 200 döner (graceful degradation)', async () => {
-    mockChannelSend.mockRejectedValueOnce(
+    mockChannelHttpSend.mockRejectedValueOnce(
       new Error('WebSocket broadcast failed'),
     );
 

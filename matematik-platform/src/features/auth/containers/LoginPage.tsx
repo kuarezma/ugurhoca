@@ -1,9 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Eye, EyeOff, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
 import {
   clearUserProfileCache,
@@ -23,6 +30,21 @@ const log = createLogger('login-page');
 
 const SESSION_START_ERROR =
   'Oturum başlatılamadı, lütfen birkaç saniye sonra tekrar deneyin.';
+const REGISTERED_BANNER_MESSAGE =
+  'Hesabın oluşturuldu. Ad soyadın ve şifrenle giriş yapabilirsin.';
+const SUPPORT_CODE_SESSION = 'AUTH-SESSION';
+const COOKIE_RETRY_DELAY_MS = 400;
+
+const delay = (ms: number) =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+const writeAccessTokenWithRetry = async (token: string): Promise<boolean> => {
+  if (await writeAccessTokenCookie(token)) return true;
+  await delay(COOKIE_RETRY_DELAY_MS);
+  return writeAccessTokenCookie(token);
+};
 
 const getTargetRedirect = () => {
   if (typeof window === 'undefined') return '/profil';
@@ -43,9 +65,16 @@ export default function LoginPage() {
     password?: string;
   }>({});
   const [error, setError] = useState('');
+  const [errorSupportCode, setErrorSupportCode] = useState<string | null>(null);
+  const [pendingCookieToken, setPendingCookieToken] = useState<string | null>(
+    null,
+  );
+  const [retryingCookie, setRetryingCookie] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showTrialBanner, setShowTrialBanner] = useState(false);
+  const [showRegisteredBanner, setShowRegisteredBanner] = useState(false);
   const router = useRouter();
+  const hasCheckedSessionRef = useRef(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -54,10 +83,15 @@ export default function LoginPage() {
       if (redirect === '/testler' || redirect === '/oyunlar') {
         setShowTrialBanner(true);
       }
+      if (searchParams.get('registered') === '1') {
+        setShowRegisteredBanner(true);
+      }
     }
   }, []);
 
   useEffect(() => {
+    if (hasCheckedSessionRef.current) return;
+    hasCheckedSessionRef.current = true;
     const checkSession = async () => {
       const session = await getClientSession();
       if (session) {
@@ -65,9 +99,11 @@ export default function LoginPage() {
         // Yazılamazsa yönlendirme proxy'den /giris'e geri döner (ör. 429'da döngü).
         if (
           session.access_token &&
-          !(await writeAccessTokenCookie(session.access_token))
+          !(await writeAccessTokenWithRetry(session.access_token))
         ) {
+          setPendingCookieToken(session.access_token);
           setError(SESSION_START_ERROR);
+          setErrorSupportCode(SUPPORT_CODE_SESSION);
           return;
         }
         router.push(getTargetRedirect());
@@ -76,10 +112,35 @@ export default function LoginPage() {
     checkSession();
   }, [router]);
 
+  const handleRetryCookieSync = async () => {
+    if (!pendingCookieToken || retryingCookie) return;
+    setRetryingCookie(true);
+    setError('');
+    setErrorSupportCode(null);
+    try {
+      const latestSession = await getClientSession({ forceRefresh: false });
+      const ok = await writeAccessTokenCookie(
+        latestSession?.access_token || pendingCookieToken,
+      );
+      if (!ok) {
+        setError(SESSION_START_ERROR);
+        setErrorSupportCode(SUPPORT_CODE_SESSION);
+        return;
+      }
+      setPendingCookieToken(null);
+      await syncCurrentUserSnapshotCookie();
+      router.push(getTargetRedirect());
+    } finally {
+      setRetryingCookie(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
     setError('');
+    setErrorSupportCode(null);
+    setPendingCookieToken(null);
     setFieldErrors({});
 
     const parsed = loginSchema.safeParse(formData);
@@ -109,14 +170,20 @@ export default function LoginPage() {
         data?: {
           session?: { access_token?: string; refresh_token?: string };
         };
-        error?: { message?: string } | string;
+        error?: { message?: string; supportCode?: string } | string;
       };
       if (!loginRes.ok) {
         const errMsg =
           typeof loginJson.error === 'string'
             ? loginJson.error
             : loginJson.error?.message;
+        const supportCode =
+          typeof loginJson.error === 'object' &&
+          typeof loginJson.error?.supportCode === 'string'
+            ? loginJson.error.supportCode
+            : null;
         setError(errMsg || 'Ad soyad veya şifre hatalı.');
+        setErrorSupportCode(supportCode);
         return;
       }
 
@@ -124,6 +191,7 @@ export default function LoginPage() {
       const refreshToken = loginJson.data?.session?.refresh_token;
       if (!accessToken || !refreshToken) {
         setError(SESSION_START_ERROR);
+        setErrorSupportCode(SUPPORT_CODE_SESSION);
         return;
       }
 
@@ -134,8 +202,10 @@ export default function LoginPage() {
       if (sessionError) throw sessionError;
 
       clearUserProfileCache();
-      if (!(await writeAccessTokenCookie(accessToken))) {
+      if (!(await writeAccessTokenWithRetry(accessToken))) {
+        setPendingCookieToken(accessToken);
         setError(SESSION_START_ERROR);
+        setErrorSupportCode(SUPPORT_CODE_SESSION);
         return;
       }
       await syncCurrentUserSnapshotCookie();
@@ -205,6 +275,19 @@ export default function LoginPage() {
               </div>
             </div>
 
+            {showRegisteredBanner && (
+              <div
+                role="status"
+                className="mb-5 flex items-start gap-2.5 rounded-2xl border border-tone-success-border bg-tone-success-bg px-4 py-3 text-sm font-medium text-tone-success-fg"
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{REGISTERED_BANNER_MESSAGE}</span>
+              </div>
+            )}
+
             {showTrialBanner && (
               <div
                 role="note"
@@ -228,12 +311,15 @@ export default function LoginPage() {
                 label="Ad ve soyad"
                 type="text"
                 autoComplete="name"
+                autoCorrect="off"
+                autoCapitalize="words"
+                spellCheck={false}
                 placeholder="Örn: Ahmet Yılmaz"
                 value={formData.fullName}
                 onChange={(e) =>
                   setFormData((form) => ({ ...form, fullName: e.target.value }))
                 }
-                hint="Kayıttaki ad soyadın ile aynı olmalı. Büyük/küçük harf fark etmez."
+                hint="Kayıttaki ad soyadın ile aynı olmalı. Büyük/küçük harf fark etmez. Kayıtta adının sonuna sınıf eklediysen (ör. 8-A) onu da yaz."
                 error={fieldErrors.fullName}
                 required
               />
@@ -270,9 +356,28 @@ export default function LoginPage() {
               {error && (
                 <div
                   role="alert"
-                  className="animate-fade-in rounded-xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm font-medium text-tone-danger-fg"
+                  className="animate-fade-in space-y-2.5 rounded-xl border border-tone-danger-border bg-tone-danger-bg px-4 py-3 text-sm font-medium text-tone-danger-fg"
                 >
-                  {error}
+                  <p>{error}</p>
+                  {errorSupportCode && (
+                    <p className="inline-block rounded-md border border-tone-danger-border bg-surface-1 px-2 py-0.5 text-xs font-semibold text-secondary">
+                      Destek kodu: {errorSupportCode}
+                    </p>
+                  )}
+                  {pendingCookieToken && (
+                    <div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        loading={retryingCookie}
+                        disabled={retryingCookie}
+                        onClick={handleRetryCookieSync}
+                      >
+                        Bağlantın yavaş, tekrar dene
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
 

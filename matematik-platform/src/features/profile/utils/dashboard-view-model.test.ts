@@ -226,7 +226,7 @@ describe('dashboard view model', () => {
     expect(viewModel.tasks[1]).toMatchObject({
       action: {
         type: 'open-document',
-        url: '/odevler?assignmentId=assignment-2',
+        url: '/profil?assignmentId=assignment-2',
       },
       actionLabel: 'Teslimi İncele',
       badge: 'Geri Bildirim',
@@ -250,7 +250,7 @@ describe('dashboard view model', () => {
     expect(onlyReturnedViewModel.primaryTask).toMatchObject({
       action: {
         type: 'open-document',
-        url: '/odevler?assignmentId=assignment-2',
+        url: '/profil?assignmentId=assignment-2',
       },
       actionLabel: 'Teslimi İncele',
       id: 'returned-assignment:assignment-2',

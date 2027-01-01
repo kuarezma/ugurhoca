@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const chromiumLaunchOptions = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+  ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+  : undefined;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -12,20 +16,27 @@ export default defineConfig({
     // Public CI artifact'larına şifre/oturum bilgisi düşmemesi için trace yalnız yerelde açık.
     trace: process.env.CI ? 'off' : 'on-first-retry',
     screenshot: 'only-on-failure',
-    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
-      : undefined,
   },
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: chromiumLaunchOptions,
+      },
     },
     // Mobil gerçekliği: kullanıcıların önemli kısmı telefonda. Spec'lerde
     // viewport sabiti yok, o yüzden tüm E2E mobilde de koşar.
     {
       name: 'mobile',
-      use: { ...devices['Pixel 7'] },
+      use: {
+        ...devices['Pixel 7'],
+        launchOptions: chromiumLaunchOptions,
+      },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
     },
   ],
   webServer:

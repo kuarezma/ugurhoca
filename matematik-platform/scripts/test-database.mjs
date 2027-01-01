@@ -72,12 +72,16 @@ try {
     'supabase/tests/fixtures/supabase_platform.sql',
     ...migrations,
     'supabase/tests/quiz_result_topic.sql',
+    // Paket A: KVKK onay, şifre talebi, giriş sayaçları ve saklama sözleşmesi.
+    'supabase/tests/auth_kvkk_retention.sql',
   ]) {
     await quizTopicDatabase.exec(
       await readFile(resolve(projectRoot, relativePath), 'utf8'),
     );
+    if (relativePath.startsWith('supabase/tests/')) {
+      process.stdout.write(`OK ${relativePath}\n`);
+    }
   }
-  process.stdout.write('OK supabase/tests/quiz_result_topic.sql\n');
 } finally {
   await quizTopicDatabase.close();
 }

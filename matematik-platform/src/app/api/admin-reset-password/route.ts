@@ -54,6 +54,28 @@ export async function POST(request: Request) {
       );
     }
 
+    if (typeof adminClient.from === 'function') {
+      try {
+        const { error: resolveError } = await adminClient
+          .from('password_reset_requests')
+          .update({ resolved_at: new Date().toISOString() })
+          .eq('student_id', student_id)
+          .is('resolved_at', null);
+        if (resolveError) {
+          log.warn('Failed to resolve password_reset_requests', {
+            student_id,
+            code: resolveError.code,
+          });
+        }
+      } catch (resolveErr) {
+        log.warn('password_reset_requests resolve threw', {
+          student_id,
+          errorName:
+            resolveErr instanceof Error ? resolveErr.name : typeof resolveErr,
+        });
+      }
+    }
+
     log.info('Admin successfully reset student password', {
       admin_email: user.email,
       student_id,

@@ -735,7 +735,7 @@ export const signOutClient = async () => {
   markSignedOutIfSameSession(storedSession);
   clearUserProfileCache();
   try {
-    const result = await supabase.auth.signOut();
+    const result = await supabase.auth.signOut({ scope: 'local' });
     if (result?.error) {
       throw result.error;
     }

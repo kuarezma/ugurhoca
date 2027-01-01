@@ -1,13 +1,17 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
+import { AlertCircle } from 'lucide-react';
 import { signOutClient } from '@/lib/auth-client';
 import { useTheme } from '@/components/ThemeProvider';
 import DashboardHero from '@/components/dashboard/DashboardHero';
 import { quickActionIcons } from '@/components/dashboard/QuickActionGrid';
+import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { ConsentGate } from '@/features/auth/components/ConsentGate';
 import {
   getSavedMistakes,
   getDueMistakes,
@@ -96,6 +100,8 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
     notifications,
     progressRows,
     quizResults,
+    retryLoad,
+    sessionError,
     setWeeklyPlans,
     setUser,
     sharedDocs,
@@ -126,6 +132,24 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
   const [isTimeCapsuleOpen, setIsTimeCapsuleOpen] = useState(false);
   const [isAuthoringModalOpen, setIsAuthoringModalOpen] = useState(false);
   const [isFeynmanModalOpen, setIsFeynmanModalOpen] = useState(false);
+  const handledAssignmentIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || assignments.length === 0) return;
+    const assignmentId = new URLSearchParams(window.location.search).get(
+      'assignmentId',
+    );
+    if (!assignmentId || handledAssignmentIdRef.current === assignmentId) {
+      return;
+    }
+    const matched = assignments.find(
+      (assignment) => assignment.id === assignmentId,
+    );
+    if (matched) {
+      handledAssignmentIdRef.current = assignmentId;
+      setSelectedAssignment(matched);
+    }
+  }, [assignments]);
 
   useEffect(() => {
     let active = true;
@@ -487,7 +511,38 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
     );
   }
 
-  if (!user) return null;
+  if (!user) {
+    return (
+      <main className="profil-page page-surface flex min-h-screen items-center justify-center px-4 py-16">
+        <div
+          role="alert"
+          className="study-panel w-full max-w-md space-y-4 p-6 text-center sm:p-8"
+        >
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-tone-warn-border bg-tone-warn-bg text-tone-warn-fg">
+            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h1 className="font-display text-2xl font-bold text-primary">
+            Oturumunu doğrulayamadık
+          </h1>
+          <p className="text-sm leading-relaxed text-secondary">
+            {sessionError ||
+              'Bağlantı geçici olarak kesildi veya oturum süren dolmuş olabilir.'}
+          </p>
+          <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+            <Button type="button" variant="action" onClick={retryLoad}>
+              Tekrar dene
+            </Button>
+            <Link
+              href="/giris"
+              className="inline-flex min-h-11 items-center justify-center rounded-2xl border-2 border-border-default bg-surface-1 px-5 py-2.5 font-display text-sm font-bold text-primary transition-colors hover:bg-surface-2"
+            >
+              Giriş sayfasına git
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="profil-page page-surface min-h-screen">
@@ -499,7 +554,10 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
       />
 
       {!user.isAdmin ? (
-        <WelcomeTour userId={user.id} userName={user.name} />
+        <>
+          <WelcomeTour userId={user.id} userName={user.name} />
+          <ConsentGate userId={user.id} />
+        </>
       ) : null}
 
       {showNotifications && !user.isAdmin && (
@@ -514,6 +572,30 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
 
       <div className="px-4 pb-24 pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-24">
         <div className="mx-auto max-w-6xl">
+          {sessionError && (
+            <div
+              role="alert"
+              className="mb-6 flex flex-col gap-3 rounded-2xl border border-tone-warn-border bg-tone-warn-bg px-4 py-3 text-sm text-tone-warn-fg sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex items-start gap-2.5">
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <p className="font-medium leading-relaxed">{sessionError}</p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={retryLoad}
+                className="shrink-0"
+              >
+                Tekrar dene
+              </Button>
+            </div>
+          )}
+
           {user.isAdmin ? (
             <AdminProfileHero name={user.name} email={user.email} />
           ) : (
@@ -631,7 +713,7 @@ export default function ProfilePage({ initialData }: ProfilePageProps) {
                 onCloseFeynmanModal={() => setIsFeynmanModalOpen(false)}
                 selectedAssignment={selectedAssignment}
                 onCloseAssignment={() => setSelectedAssignment(null)}
-                onOpenAssignments={() => router.push('/odevler')}
+                onOpenAssignments={() => router.push('/icerikler')}
                 selectedMessage={selectedMessage}
                 onCloseMessage={() => setSelectedMessage(null)}
               />

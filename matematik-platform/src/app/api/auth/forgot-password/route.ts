@@ -1,29 +1,48 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-import { escapeEmailHtml } from '@/lib/email';
+import {
+  canonicalAuthSlug,
+  hmacAuthKey,
+  recordAuthStageEvent,
+  resolveStudentAuthTarget,
+} from '@/lib/auth-server';
+import {
+  DEFAULT_FROM_ADDRESS,
+  escapeEmailHtml,
+  sendEmailNotification,
+} from '@/lib/email';
 import { createLogger } from '@/lib/logger';
 import { forgotPasswordSchema } from '@/lib/route-schemas';
-import { enforceRateLimit } from '@/lib/rate-limit';
+import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
 import { ADMIN_EMAIL } from '@/lib/admin';
 import { SITE_URL } from '@/lib/site-metadata';
-import { normalizeFullNameForMatch } from '@/lib/student-identity';
 import { createServiceRoleClient } from '@/lib/supabase/server';
-import { getResendApiKey } from '@/lib/env.server';
 
 const log = createLogger('api:auth:forgot-password');
 
 export const runtime = 'nodejs';
 
+const IP_RATE_LIMIT = { limit: 30, windowSeconds: 60, failClosed: true };
+const IDENTIFIER_RATE_LIMIT = { limit: 3, windowSeconds: 900, failClosed: true };
+
 export async function POST(request: Request) {
   try {
-    const ip =
-      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
-    const rateLimited = await enforceRateLimit('forgot-password', ip, {
-      limit: 5,
-      windowSeconds: 60,
-      failClosed: true,
-    });
-    if (rateLimited) return rateLimited;
+    const clientIp = getClientIp(request);
+    const rateLimited = await enforceRateLimit(
+      'forgot-password',
+      clientIp,
+      IP_RATE_LIMIT,
+    );
+    if (rateLimited) {
+      try {
+        await recordAuthStageEvent(createServiceRoleClient(), {
+          stage: 'rate_limited',
+          route: '/api/auth/forgot-password',
+        });
+      } catch {
+        // Servis yapılandırması yoksa hız sınırı yanıtını yine dön.
+      }
+      return rateLimited;
+    }
 
     const body = await request.json().catch(() => null);
     const parsed = forgotPasswordSchema.safeParse(body);
@@ -48,9 +67,33 @@ export async function POST(request: Request) {
       );
     }
 
+    const canonicalSlug = canonicalAuthSlug(identifier);
+    if (canonicalSlug) {
+      const identifierLimited = await enforceRateLimit(
+        'forgot-password-name',
+        hmacAuthKey('forgot-name', canonicalSlug),
+        IDENTIFIER_RATE_LIMIT,
+      );
+      if (identifierLimited) {
+        await recordAuthStageEvent(adminClient, {
+          stage: 'rate_limited',
+          route: '/api/auth/forgot-password',
+          identifierSlug: canonicalSlug,
+        });
+        return identifierLimited;
+      }
+    }
+
     let targetEmail = '';
     let studentName = '';
     let studentId = '';
+
+    const genericResponse = () =>
+      NextResponse.json({
+        success: true,
+        message:
+          'Talebiniz alındı. Bu ad soyad veya e-posta ile kayıtlı bir hesap varsa, sıfırlama bilgisi kısa süre içinde iletilecek. Hesabınız yoksa veya bilgileri hatalı girdiyseniz herhangi bir işlem yapılmaz.',
+      });
 
     if (isEmailInput) {
       targetEmail = identifier.toLowerCase().trim();
@@ -64,51 +107,38 @@ export async function POST(request: Request) {
         studentName = profile.name || '';
         studentId = profile.id;
       } else {
-        // Eşleşme yoksa bu adres hakkında bir sonraki adıma hiç geçilmez —
-        // fonksiyon en altta, bulunsa da bulunmasa da aynı jenerik yanıtı
-        // döner (hesap varlığını sızdırmamak için).
+        await recordAuthStageEvent(adminClient, {
+          stage: 'forgot_no_match',
+          route: '/api/auth/forgot-password',
+          identifierSlug: canonicalSlug || undefined,
+        });
         targetEmail = '';
       }
     } else {
       const displayName = identifier.trim();
       studentName = displayName;
-      const nameNormalized = normalizeFullNameForMatch(displayName);
+      const resolved = await resolveStudentAuthTarget(adminClient, displayName);
 
-      // Yalnızca tam eşleşme kabul edilir. Daha önce burada bir de bulanık
-      // `.ilike('name', '%ad%')` düşüşü vardı: "Ahmet" yazan biri "Ahmet
-      // Yılmaz"ın hesabına eşleşip ona ait sıfırlama bildirimini
-      // tetikleyebiliyordu.
-      const { data: rpcMatches, error: rpcError } = await adminClient.rpc(
-        'find_login_email',
-        {
-          p_name_normalized: nameNormalized,
-          p_display_name: displayName,
-        },
-      );
-
-      if (rpcError) {
-        log.error('find_login_email RPC error', rpcError);
+      if (resolved.status === 'error') {
+        log.error('resolve_student_auth RPC error', resolved.error);
+      } else if (resolved.status === 'no_match') {
+        await recordAuthStageEvent(adminClient, {
+          stage: 'forgot_no_match',
+          route: '/api/auth/forgot-password',
+          identifierSlug: canonicalSlug || undefined,
+        });
+      } else if (resolved.status === 'multi_match') {
+        await recordAuthStageEvent(adminClient, {
+          stage: 'forgot_multi_match',
+          route: '/api/auth/forgot-password',
+          identifierSlug: canonicalSlug || undefined,
+        });
+      } else {
+        targetEmail = resolved.target.email;
+        studentId = resolved.target.id;
+        studentName = resolved.target.name || displayName;
       }
-
-      const matches = (rpcMatches ?? []) as Array<{
-        email: string;
-        id?: string;
-      }>;
-      if (matches.length === 1) {
-        targetEmail = matches[0].email;
-      }
-      // matches.length > 1 (aynı isimde birden fazla öğrenci) durumunda da
-      // kasıtlı olarak hiçbir hesap seçilmez — hangi öğrenciye bildirim
-      // gideceğine dair belirsiz bir tahminde bulunmaktansa jenerik yanıta
-      // düşülür; öğrenci öğretmeniyle iletişime geçer.
     }
-
-    const genericResponse = () =>
-      NextResponse.json({
-        success: true,
-        message:
-          'Talebiniz alındı. Bu ad soyad veya e-posta ile kayıtlı bir hesap varsa, sıfırlama bilgisi kısa süre içinde iletilecek. Hesabınız yoksa veya bilgileri hatalı girdiyseniz herhangi bir işlem yapılmaz.',
-      });
 
     if (!targetEmail) {
       return genericResponse();
@@ -117,39 +147,50 @@ export async function POST(request: Request) {
     const isLocalStudentEmail = targetEmail.endsWith('@ugurhoca.local');
 
     if (isLocalStudentEmail) {
-      const resendApiKey = getResendApiKey();
-      if (!resendApiKey) {
-        // Sessiz düşme yok: admin, şifre talebinden haberdar edilemediğini
-        // logdan görür; öğrenciye yine jenerik yanıt döner (hesap sızdırmama).
-        log.warn(
-          'RESEND_API_KEY tanımsız: şifre talebi admin e-postasına iletilemedi',
-        );
-      }
-      if (resendApiKey) {
-        try {
-          const resend = new Resend(resendApiKey);
-          const adminEmail = process.env.ADMIN_EMAIL || ADMIN_EMAIL;
-          await resend.emails.send({
-            from: 'Uğur Hoca Platformu <noreply@resend.dev>',
-            to: adminEmail,
-            subject: `🔑 Şifre Sıfırlama Talebi: ${studentName}`,
-            html: `
-              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
-                <h2 style="color: #4f46e5; margin-top: 0;">Şifre Sıfırlama Talebi</h2>
-                <p><strong>Öğrenci:</strong> ${escapeEmailHtml(studentName)}</p>
-                <p><strong>Sistem E-postası:</strong> ${escapeEmailHtml(targetEmail)}</p>
-                ${studentId ? `<p><strong>Öğrenci ID:</strong> ${studentId}</p>` : ''}
-                <p>Öğrenciniz giriş şifresini unuttuğunu bildirdi. Admin panelinden tek tıkla öğrencinin şifresini sıfırlayabilirsiniz.</p>
-                <div style="margin-top: 24px;">
-                  <a href="${SITE_URL}/admin" style="background: #4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold;">Admin Paneline Git</a>
-                </div>
-              </div>
-            `,
+      // 1. Önce e-postadan tamamen bağımsız olarak veritabanı talebi oluşturulur.
+      if (studentId) {
+        const { error: insertError } = await adminClient
+          .from('password_reset_requests')
+          .insert({ student_id: studentId });
+        // Açık talep zaten varsa kısmi tekil indeks (23505) idempotent kabul edilir.
+        if (insertError && insertError.code !== '23505') {
+          log.warn('password_reset_requests insert failed', {
+            code: insertError.code,
           });
-          log.info('Admin notified via Resend for password reset');
-        } catch (mailErr) {
-          log.warn('Resend notification failed', { error: String(mailErr) });
         }
+      }
+
+      await recordAuthStageEvent(adminClient, {
+        stage: 'forgot_queued',
+        route: '/api/auth/forgot-password',
+        identifierSlug: canonicalSlug || undefined,
+      });
+
+      // 2. Ardından ortak e-posta bildirimi ile öğretmene haber verilir.
+      const adminEmail = process.env.ADMIN_EMAIL || ADMIN_EMAIL;
+      const mailResult = await sendEmailNotification({
+        from: DEFAULT_FROM_ADDRESS,
+        to: adminEmail,
+        subject: `🔑 Şifre Sıfırlama Talebi: ${studentName}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <h2 style="color: #4f46e5; margin-top: 0;">Şifre Sıfırlama Talebi</h2>
+            <p><strong>Öğrenci:</strong> ${escapeEmailHtml(studentName)}</p>
+            <p><strong>Sistem E-postası:</strong> ${escapeEmailHtml(targetEmail)}</p>
+            ${studentId ? `<p><strong>Öğrenci ID:</strong> ${escapeEmailHtml(studentId)}</p>` : ''}
+            <p>Öğrenciniz giriş şifresini unuttuğunu bildirdi. Admin panelinden tek tıkla öğrencinin şifresini sıfırlayabilirsiniz.</p>
+            <div style="margin-top: 24px;">
+              <a href="${SITE_URL}/admin" style="background: #4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold;">Admin Paneline Git</a>
+            </div>
+          </div>
+        `,
+      });
+
+      if (!mailResult.delivered) {
+        log.warn('Password reset notification email not delivered', {
+          skipped: Boolean(mailResult.skipped),
+          error: mailResult.error,
+        });
       }
 
       return genericResponse();

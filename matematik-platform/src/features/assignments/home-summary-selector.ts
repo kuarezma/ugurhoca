@@ -218,7 +218,7 @@ export const selectHomeAssignmentSummary = ({
           dueAt: primary.due_date ?? null,
           isOverdue,
           badgeLabel: formatAssignmentDueBadge(primary.due_date, now),
-          href: `/odevler?assignmentId=${primary.id}`,
+          href: `/profil?assignmentId=${primary.id}`,
         };
       })()
     : null;
@@ -242,7 +242,7 @@ export const selectHomeAssignmentSummary = ({
     ? {
         id: returnedTarget.id,
         title: returnedTarget.title,
-        href: `/odevler?assignmentId=${returnedTarget.id}`,
+        href: `/profil?assignmentId=${returnedTarget.id}`,
       }
     : null;
 

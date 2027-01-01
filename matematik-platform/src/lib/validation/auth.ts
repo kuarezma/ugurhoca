@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CONSENT_TYPES } from '@/lib/legal';
 
 // CSP script-src has no 'unsafe-eval'; without this Zod probes Function("") and
 // every page load files a csp-violation report.
@@ -14,12 +15,17 @@ export const fullNameSchema = z
     message: 'Lütfen ad ve soyadı birlikte girin (örn: Ahmet Yılmaz).',
   });
 
-export const passwordSchema = z
+// Girişte eski 6-7 karakterli mevcut öğrenci şifrelerini kabul eder.
+export const loginPasswordSchema = z
   .string({ message: 'Şifre gerekli.' })
-  .min(6, 'Şifre en az 6 karakter olmalı.')
-  .max(100, 'Şifre en fazla 100 karakter olabilir.');
+  .min(1, 'Şifre gerekli.')
+  .max(200, 'Şifre en fazla 200 karakter olabilir.');
 
-export const strongPasswordSchema = passwordSchema
+// Yeni şifre / kayıt / şifre sıfırlama için güçlendirilmiş tek kaynak politika.
+export const newPasswordSchema = z
+  .string({ message: 'Şifre gerekli.' })
+  .min(8, 'Şifre en az 8 karakter olmalı.')
+  .max(100, 'Şifre en fazla 100 karakter olabilir.')
   .refine((value) => /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(value), {
     message: 'Şifre en az bir harf içermeli.',
   })
@@ -27,31 +33,60 @@ export const strongPasswordSchema = passwordSchema
     message: 'Şifre en az bir rakam içermeli.',
   });
 
+export const passwordSchema = z
+  .string({ message: 'Şifre gerekli.' })
+  .min(6, 'Şifre en az 6 karakter olmalı.')
+  .max(100, 'Şifre en fazla 100 karakter olabilir.');
+
+export const strongPasswordSchema = newPasswordSchema;
+
 export const emailSchema = z
   .string({ message: 'E-posta gerekli.' })
   .trim()
   .email('Geçerli bir e-posta girin.');
 
-export const gradeSchema = z.coerce
-  .number({ message: 'Sınıf seçimi gerekli.' })
-  .int('Sınıf tam sayı olmalı.')
-  .min(5, 'Sınıf 5 ile 12 arasında olmalı.')
-  .max(12, 'Sınıf 5 ile 12 arasında olmalı.');
+// Coercion kesinlikle yasak: "", null, undefined, NaN, false asla 0 (Mezun) olmamalı.
+export const strictGradeSchema = z.union(
+  [
+    z.literal(0),
+    z
+      .number({ message: 'Sınıf seçimi gerekli.' })
+      .int('Sınıf tam sayı olmalı.')
+      .min(5, 'Sınıf 5 ile 12 arasında olmalı.')
+      .max(12, 'Sınıf 5 ile 12 arasında olmalı.'),
+  ],
+  { message: 'Geçerli bir sınıf seçin (5–12 veya Mezun).' },
+);
+
+export const gradeSchema = strictGradeSchema;
+
+export const consentTypeSchema = z.enum(CONSENT_TYPES, {
+  message: 'Aydınlatma onayı türü geçersiz.',
+});
 
 export const loginSchema = z.object({
   fullName: fullNameSchema,
-  password: passwordSchema,
+  password: loginPasswordSchema,
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
+
+export const serverRegisterSchema = z.object({
+  fullName: fullNameSchema,
+  grade: strictGradeSchema,
+  password: newPasswordSchema,
+  consentType: consentTypeSchema,
+});
+
+export type ServerRegisterInput = z.infer<typeof serverRegisterSchema>;
 
 export const registerSchema = z
   .object({
     fullName: fullNameSchema,
     email: emailSchema,
-    password: strongPasswordSchema,
+    password: newPasswordSchema,
     confirmPassword: z.string({ message: 'Şifre tekrarı gerekli.' }),
-    grade: gradeSchema,
+    grade: strictGradeSchema,
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ['confirmPassword'],
@@ -62,8 +97,8 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: passwordSchema,
-    newPassword: strongPasswordSchema,
+    currentPassword: loginPasswordSchema,
+    newPassword: newPasswordSchema,
     confirmNewPassword: z.string({ message: 'Yeni şifre tekrarı gerekli.' }),
   })
   .refine((data) => data.newPassword === data.confirmNewPassword, {

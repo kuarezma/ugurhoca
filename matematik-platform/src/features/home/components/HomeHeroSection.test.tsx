@@ -156,8 +156,8 @@ describe('HomeHeroSection', () => {
       '/odevler?assignmentId=assignment-1',
     );
     expect(
-      screen.getByRole('link', { name: '3 ödevin tümünü gör' }),
-    ).toHaveAttribute('href', '/odevler');
+      screen.getByRole('link', { name: 'Profilde görüntüle' }),
+    ).toHaveAttribute('href', '/profil');
     const weeklyLink = screen.getByRole('link', {
       name: /Sıradaki hafta · 14–18 Aralık Uzunluk ölçme/,
     });

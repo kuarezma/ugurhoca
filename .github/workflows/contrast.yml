@@ -73,7 +73,7 @@ jobs:
         id: contrast_gate
         if: steps.secrets_check.outputs.available == 'true'
         continue-on-error: true
-        run: npx playwright test e2e/contrast.spec.ts
+        run: npx playwright test e2e/contrast.spec.ts --project=chromium --project=mobile
         working-directory: matematik-platform
 
       - name: JSON kontrast raporunu doğrula

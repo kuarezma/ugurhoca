@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { isSafeStorageObjectPath } from '@/lib/storage/private-files';
+import { newPasswordSchema } from '@/lib/validation/auth';
 
 const difficultySchema = z.enum(['Kolay', 'Orta', 'Zor']);
 
@@ -171,16 +172,7 @@ export const adminAnnouncementDeleteSchema = z.object({
 
 export const adminResetPasswordSchema = z.object({
   student_id: z.string().trim().uuid('Geçerli bir öğrenci ID giriniz.'),
-  new_password: z
-    .string()
-    .min(8, 'Şifre en az 8 karakter olmalıdır.')
-    .max(100, 'Şifre en fazla 100 karakter olabilir.')
-    .refine((val) => /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(val), {
-      message: 'Şifre en az bir harf içermelidir.',
-    })
-    .refine((val) => /\d/.test(val), {
-      message: 'Şifre en az bir rakam içermelidir.',
-    }),
+  new_password: newPasswordSchema,
 });
 
 export const forgotPasswordSchema = z.object({

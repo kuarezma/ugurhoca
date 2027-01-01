@@ -101,7 +101,7 @@ function checkMemoryRateLimit(
   limit: number,
   windowSeconds: number,
   now: number = Date.now(),
-): { success: boolean; reset: number } {
+): { success: boolean; reset: number; count: number } {
   // Bellek sızıntısını önleme: mağaza büyüdükçe süresi dolanları temizle
   if (memoryStore.size > 200) {
     cleanupExpiredMemoryEntries(now);
@@ -111,15 +111,116 @@ function checkMemoryRateLimit(
   if (!entry || now >= entry.resetAt) {
     const resetAt = now + windowSeconds * 1000;
     memoryStore.set(key, { count: 1, resetAt });
-    return { success: true, reset: resetAt };
+    return { success: true, reset: resetAt, count: 1 };
   }
 
   if (entry.count >= limit) {
-    return { success: false, reset: entry.resetAt };
+    return { success: false, reset: entry.resetAt, count: entry.count };
   }
 
   entry.count += 1;
-  return { success: true, reset: entry.resetAt };
+  return { success: true, reset: entry.resetAt, count: entry.count };
+}
+
+function isMemoryRateLimitExceeded(
+  key: string,
+  limit: number,
+  now: number = Date.now(),
+): boolean {
+  const entry = memoryStore.get(key);
+  if (!entry || now >= entry.resetAt) {
+    return false;
+  }
+  return entry.count >= limit;
+}
+
+/**
+ * Sayacı TÜKETMEDEN (yalnız okuyarak) belirtilen eşiğin dolup dolmadığını kontrol eder.
+ * Adaptif hız sınırında (örn. NAME_GLOBAL_FAILURE) yalnız başarısızlıklar sayılırken
+ * istek başında eşik kontrolü yapmak için kullanılır.
+ */
+export async function isRateLimitExceeded(
+  name: string,
+  identifier: string,
+  options: RateLimitOptions,
+): Promise<boolean> {
+  const isProd = process.env.NODE_ENV === 'production';
+  const limiter = getLimiter(name, options.limit, options.windowSeconds);
+  const memoryKey = `${name}:${identifier}`;
+
+  if (!limiter) {
+    warnIfUnconfigured();
+    if (!isProd) {
+      return false;
+    }
+    return isMemoryRateLimitExceeded(memoryKey, options.limit);
+  }
+
+  try {
+    const remainingInfo = await limiter.getRemaining(identifier);
+    return remainingInfo.remaining <= 0;
+  } catch (error) {
+    logger.warn(
+      '[rate-limit] Upstash getRemaining başarısız oldu, bellek-içi kontrol kullanılıyor',
+      { error, name },
+    );
+    return isMemoryRateLimitExceeded(memoryKey, options.limit);
+  }
+}
+
+/**
+ * Başarısız deneme sayacını 1 artırır ve eşiğin dolup dolmadığını döndürür.
+ * Başarılı girişlerde çağrılmaz; böylece hesap toptan kilitlenmez.
+ */
+export async function recordFailureAndCheckThreshold(
+  name: string,
+  identifier: string,
+  options: RateLimitOptions,
+): Promise<boolean> {
+  const isProd = process.env.NODE_ENV === 'production';
+  const limiter = getLimiter(name, options.limit, options.windowSeconds);
+  const memoryKey = `${name}:${identifier}`;
+
+  if (!limiter) {
+    warnIfUnconfigured();
+    if (!isProd) {
+      return false;
+    }
+    const memoryResult = checkMemoryRateLimit(
+      memoryKey,
+      options.limit,
+      options.windowSeconds,
+    );
+    return !memoryResult.success || memoryResult.count >= options.limit;
+  }
+
+  try {
+    const result = await limiter.limit(identifier);
+    if ((result as { reason?: string }).reason === 'timeout') {
+      logger.warn(
+        '[rate-limit] Upstash zaman aşımına uğradı (timeout), bellek-içi başarısızlık sayacı kullanılıyor',
+        { name },
+      );
+      const memoryResult = checkMemoryRateLimit(
+        memoryKey,
+        options.limit,
+        options.windowSeconds,
+      );
+      return !memoryResult.success || memoryResult.count >= options.limit;
+    }
+    return !result.success || result.remaining <= 0;
+  } catch (error) {
+    logger.warn(
+      '[rate-limit] Upstash limit çağrısı başarısız oldu, bellek-içi başarısızlık sayacı kullanılıyor',
+      { error, name },
+    );
+    const memoryResult = checkMemoryRateLimit(
+      memoryKey,
+      options.limit,
+      options.windowSeconds,
+    );
+    return !memoryResult.success || memoryResult.count >= options.limit;
+  }
 }
 
 function buildRateLimitResponse(reset: number): NextResponse {

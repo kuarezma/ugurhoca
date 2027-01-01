@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
+import { isSameOriginRequest, recordAuthStageEvent } from '@/lib/auth-server';
 import { AUTH_ACCESS_TOKEN_COOKIE_NAME } from '@/lib/auth-snapshot';
 import { createLogger } from '@/lib/logger';
 import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import {
+  createServerSupabaseClient,
+  createServiceRoleClient,
+} from '@/lib/supabase/server';
 
 const log = createLogger('api:auth:session');
 
@@ -43,21 +47,16 @@ const cookieOptions = (maxAge: number) => ({
   maxAge,
 });
 
-/**
- * SameSite=Lax çapraz siteden gelen fetch POST'una çerez göndermez ama bu rota
- * çerezi okumaz, yazar: saldırgan kendi token'ını kurbanın tarayıcısına
- * yazdırabilirdi (login CSRF). Bu yüzden yalnız aynı kaynaktan gelen tarayıcı
- * isteği kabul edilir; Origin başlığı tarayıcıların POST/DELETE'te her zaman
- * gönderdiği başlıktır.
- */
-const isSameOriginRequest = (request: Request) => {
-  const fetchSite = request.headers.get('sec-fetch-site');
-  if (fetchSite && fetchSite !== 'same-origin') {
-    return false;
+const tryRecordStage = async (stage: string) => {
+  try {
+    const adminClient = createServiceRoleClient();
+    await recordAuthStageEvent(adminClient, {
+      stage,
+      route: '/api/auth/session',
+    });
+  } catch {
+    // Service role yoksa veya teşhis yazılamazsa oturum akışını bozma.
   }
-
-  const origin = request.headers.get('origin');
-  return Boolean(origin) && origin === new URL(request.url).origin;
 };
 
 const forbidden = () =>
@@ -77,6 +76,7 @@ export async function POST(request: Request) {
     RATE_LIMIT,
   );
   if (rateLimited) {
+    await tryRecordStage('rate_limited');
     return rateLimited;
   }
 
@@ -116,6 +116,7 @@ export async function POST(request: Request) {
     log.error('Session token verification failed', undefined, {
       errorName: error instanceof Error ? error.name : typeof error,
     });
+    await tryRecordStage('session_write_failed');
     return NextResponse.json(
       { error: 'Oturum şu anda doğrulanamıyor.' },
       { status: 503, headers: noStore },

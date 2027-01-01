@@ -2,6 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { SitePageNavigation } from '@/components/SitePageNavigation';
+import {
+  DATA_CONTROLLER_EMAIL,
+  DATA_CONTROLLER_NAME,
+  LEGAL_LAST_UPDATED_LABEL,
+  LEGAL_TEXT_VERSION,
+} from '@/lib/legal';
 import { createPageMetadata } from '@/lib/site-metadata';
 
 export const metadata: Metadata = createPageMetadata({
@@ -10,6 +16,49 @@ export const metadata: Metadata = createPageMetadata({
     '6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla bilgilendirme.',
   path: '/kvkk',
 });
+
+const LEGAL_BASES = [
+  { purpose: 'Hesap oluşturma, giriş, eğitim içerikleri, testler, ödev takibi ve destek mesajlaşması', basis: 'KVKK md. 5/2-c', detail: 'Sözleşmenin kurulması ve ifası / Platform hizmetinin sunulması.' },
+  { purpose: 'Yaş/veli bilgilendirme beyanı kayıtları, KVKK başvuruları ve yasal saklama/güvenlik yükümlülükleri', basis: 'KVKK md. 5/2-ç', detail: 'Veri sorumlusunun hukuki yükümlülüğünü yerine getirmesi.' },
+  { purpose: 'Hız sınırlama, kaba kuvvet koruması, hata ayıklama ve platform güvenliği', basis: 'KVKK md. 5/2-f', detail: 'İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati.' },
+  { purpose: 'İsteğe bağlı performans ve hız ölçümü (Vercel Speed Insights)', basis: 'KVKK md. 5/1', detail: 'Açık rıza — yalnızca çerez tercihinde kabul seçilirse etkinleşir. Reklam veya pazarlama amaçlı veri işleme yapılmaz.' },
+] as const;
+
+const PROVIDERS = [
+  ['Supabase', 'veritabanı, kimlik doğrulama ve özel dosya depolama.'],
+  ['Vercel', 'web uygulaması barındırma ve onaylı performans ölçümü.'],
+  ['Upstash', 'Redis tabanlı hız sınırlama ve kötüye kullanım koruması.'],
+  ['Google', 'Google Drive üzerinden paylaşılan herkese açık ders dokümanlarının ve çalışma kâğıtlarının önizlenmesi.'],
+  ['Resend', 'yöneticiye iletilen şifre sıfırlama talebi ve sistem bildirim e-postaları.'],
+  ['LiveKit Cloud', 'canlı ders ses ve görüntü aktarımı.'],
+  ['Sentry', 'kişisel veriden arındırılmış hata izleme.'],
+] as const;
+
+const RETENTION_ROWS = [
+  ['Hesap profili ve KVKK beyan kayıtları (consent_records)', 'Hesap aktif olduğu sürece saklanır; hesap silindiğinde otomatik olarak silinir.'],
+  ['Şifre sıfırlama talepleri (password_reset_requests)', '90 gün'],
+  ['Destek mesajları, destek ekleri (support-attachments) ve etkinlik kayıtları (student_activity_events)', '12 ay (365 gün)'],
+  ['Test sonuçları ve arşivlenmiş ödev kayıtları', 'Akademik yıl + 2 yıl'],
+] as const;
+
+const DATA_CATEGORIES = [
+  ['Kimlik ve hesap:', 'ad soyad, sınıf/seviye (5–12 veya Mezun), avatar seçimi, oyun rumuzu (game_aliases), teknik hesap tanımlayıcısı (@ugurhoca.local) ve tek yönlü şifre özeti.'],
+  ['Öğrenme ve etkinlik kayıtları:', 'çözülen test sonuçları (quiz_results), arşivlenmiş ödev teslim kayıtları, çalışma oturumları ve hedefler, kişisel notlar, haftalık çalışma planı ve platform içi etkinlik kayıtları (student_activity_events).'],
+  ['Destek ve iletişim:', 'öğretmenle birebir destek sohbeti mesajları ve eklenen görsel/ses dosyaları (support-attachments).'],
+  ['Onay/beyan ve şifre talebi kayıtları:', 'kayıt veya ilk girişte verilen yaş/veli bilgilendirme beyanı kaydı (consent_records: beyan türü parental_ack veya adult_ack, metin sürümü ve zaman damgası) ile şifre sıfırlama talepleri (password_reset_requests).'],
+  ['Teknik ve güvenlik kayıtları:', 'oturum çerezleri, hız sınırlama sayaçları için özetlenmiş IP/istek verileri, kişisel veri içermeyen günlük giriş/kayıt aşama sayaçları (auth_event_counts) ve çerez tercihinde kabul edilirse anonim performans ölçümleri.'],
+] as const;
+
+const LEGAL_RIGHTS = [
+  'Kişisel veri işlenip işlenmediğini öğrenme',
+  'İşlenmişse bilgi talep etme ve amacına uygun kullanılıp kullanılmadığını öğrenme',
+  'Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme',
+  'Eksik veya yanlış işlenmiş verilerin düzeltilmesini isteme',
+  'KVKK 7. madde çerçevesinde silme veya yok etme talep etme',
+  'Otomatik analiz sonucuna itiraz etme ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme',
+] as const;
+
+const codeCls = 'rounded bg-surface-2 px-1 py-0.5 text-xs text-primary';
 
 export default function KvkkPage() {
   return (
@@ -26,117 +75,180 @@ export default function KvkkPage() {
               KVKK aydınlatma metni
             </h1>
             <p className="text-sm text-tertiary">
-              Son güncelleme: 10 Kasım 2026
+              Son güncelleme: {LEGAL_LAST_UPDATED_LABEL} · Metin sürümü:{' '}
+              {LEGAL_TEXT_VERSION}
             </p>
           </header>
 
-          <section className="space-y-4 text-sm leading-relaxed text-secondary sm:text-base">
-            <h2 className="font-display text-xl font-bold text-primary">
-              1. Veri sorumlusu
-            </h2>
-            <p>
-              6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca,
-              Uğur Hoca Matematik platformunu işleten Uğur Hoca (“Veri
-              Sorumlusu”), öğrenci kişisel verilerini aşağıdaki esaslar
-              çerçevesinde işler. Veri sorumlusu ile iletişime geçmek için
-              platformdaki destek formunu kullanabilirsiniz.
-            </p>
+          <section className="space-y-6 text-sm leading-relaxed text-secondary sm:text-base">
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-primary">1. Veri sorumlusu</h2>
+              <p>
+                6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca veri sorumlusu, tamamen ücretsiz bir
+                matematik öğrenme ortamı olan Uğur Hoca Matematik platformunu (“Platform”) işleten{' '}
+                <strong className="font-semibold text-primary">{DATA_CONTROLLER_NAME}</strong> (Matematik Öğretmeni)
+                olup kişisel verileriniz aşağıda açıklanan esaslar çerçevesinde işlenir. Veri sorumlusuna Platform içi
+                destek sohbeti üzerinden veya doğrudan{' '}
+                <a href={`mailto:${DATA_CONTROLLER_EMAIL}`} className="font-semibold text-accent-fg underline underline-offset-4 transition-colors hover:text-primary">
+                  {DATA_CONTROLLER_EMAIL}
+                </a>{' '}
+                adresinden ulaşabilirsiniz.
+              </p>
+            </div>
 
-            <h2 className="font-display text-xl font-bold text-primary">
-              2. İşlenen kişisel veri kategorileri
-            </h2>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>Kimlik: ad, soyad, sınıf/seviye, okul bilgisi (beyan)</li>
-              <li>İletişim: e-posta adresi</li>
-              <li>
-                Öğrenci işlem: çözülen testler, ödev teslim kayıtları, puanlar
-              </li>
-              <li>Teknik: oturum kimliği, giriş/çıkış zaman damgaları</li>
-              <li>Destek: destek formu mesajları ve ekleri</li>
-            </ul>
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-primary">
+                2. İşlenen kişisel veri kategorileri
+              </h2>
+              <p>
+                Öğrencilerden gerçek bir <strong>e-posta adresi</strong> veya{' '}
+                <strong>okul bilgisi</strong> toplanmaz ve saklanmaz. Kimlik
+                doğrulama altyapısı için yalnızca ad ve soyaddan türetilen{' '}
+                <code className={codeCls}>@ugurhoca.local</code> biçiminde
+                teknik bir hesap tanımlayıcısı kullanılır.
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                {DATA_CATEGORIES.map(([label, desc]) => (
+                  <li key={label}><strong className="text-primary">{label}</strong> {desc}</li>
+                ))}
+              </ul>
+            </div>
 
-            <h2 className="font-display text-xl font-bold text-primary">
-              3. İşleme amaçları
-            </h2>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>Öğrenci hesabının oluşturulması ve yürütülmesi</li>
-              <li>Eğitim içeriği, ödev ve sınav hizmetlerinin sunulması</li>
-              <li>Bildirim, duyuru ve destek taleplerinin yönetilmesi</li>
-              <li>
-                Yasal yükümlülüklerin yerine getirilmesi ve istatistiksel analiz
-              </li>
-              <li>
-                Hizmet kalitesinin ölçülmesi (ör. performans metrikleri ve hata
-                günlükleri)
-              </li>
-            </ul>
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-primary">
+                3. İşleme amaçları ve KVKK md. 5 hukuki sebepleri
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-border-default bg-surface-1">
+                <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+                  <thead className="border-b border-border-default bg-surface-2 text-primary">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">İşleme amacı</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Hukuki sebep</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Açıklama</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle text-secondary">
+                    {LEGAL_BASES.map((row) => (
+                      <tr key={row.basis}>
+                        <td className="px-4 py-3 font-medium text-primary">{row.purpose}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-semibold text-primary">{row.basis}</td>
+                        <td className="px-4 py-3">{row.detail}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-            <h2 className="font-display text-xl font-bold text-primary">
-              4. Hukuki sebepler
-            </h2>
-            <p>
-              Kişisel verileriniz; KVKK 5/2 (c) sözleşmenin kurulması/ifası, (ç)
-              veri sorumlusunun hukuki yükümlülüğü, (f) meşru menfaat ve 5/1
-              açık rıza kapsamında işlenir. Reklam/pazarlama amaçlı işlemeler
-              için ayrıca açık rıza talep edilir.
-            </p>
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-primary">
+                4. Kişisel verilerin aktarılması ve alıcı grupları
+              </h2>
+              <p>
+                Platformun kesintisiz ve güvenli çalışabilmesi için aşağıdaki
+                teknik altyapı sağlayıcılarından hizmet alınır:
+              </p>
+              <ul className="list-disc space-y-1.5 pl-5">
+                {PROVIDERS.map(([name, desc]) => (
+                  <li key={name}>
+                    <strong className="text-primary">{name}:</strong> {desc}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Yurt dışı altyapı sağlayıcılarına aktarımda yalnızca hizmet
+                sunumu için gerekli asgari veri ve teknik/idari güvenlik
+                önlemleri uygulanır; ticari veya reklam amaçlı paylaşım yoktur.
+              </p>
+            </div>
 
-            <h2 className="font-display text-xl font-bold text-primary">
-              5. Aktarım
-            </h2>
-            <p>
-              Veriler, hizmet sürekliliği için Supabase (veritabanı/depolama),
-              Vercel (uygulama barındırma), Resend (bilgilendirme e-postaları),
-              LiveKit Cloud (canlı ders ses/görüntü aktarımı) ve Sentry (anonim
-              hata/performans izleme) altyapı sağlayıcılarına gerekli teknik ve
-              idari güvenlik önlemleri alınarak aktarılabilir. Bu sağlayıcılar,
-              verileri yalnızca hizmet sunumu amacıyla işlemekle yükümlüdür.
-            </p>
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-primary">
+                5. Saklama süreleri ve imha
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-border-default bg-surface-1">
+                <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+                  <thead className="border-b border-border-default bg-surface-2 text-primary">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">Veri grubu</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Saklama süresi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle text-secondary">
+                    {RETENTION_ROWS.map(([group, period]) => (
+                      <tr key={group}>
+                        <td className="px-4 py-3 text-primary">{group}</td>
+                        <td className="px-4 py-3">{period}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Süresi dolan kayıtlar otomatik temizlik mekanizmasıyla silinir.
+              </p>
+            </div>
 
-            <h2 className="font-display text-xl font-bold text-primary">
-              6. Saklama süreleri
-            </h2>
-            <p>
-              Hesap verileri, kullanıcı hesabı aktif olduğu sürece; ödev ve
-              sınav kayıtları akademik yıl + 2 yıl; destek mesajları 12 ay
-              süreyle saklanır. Bu süreler dolduğunda veriler anonimleştirilir
-              veya silinir.
-            </p>
-
-            <h2 className="font-display text-xl font-bold text-primary">
-              7. KVKK 11. madde kapsamında haklarınız
-            </h2>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>Kişisel veri işlenip işlenmediğini öğrenme</li>
-              <li>
-                İşlenmişse bilgi talep etme, aktarıldığı üçüncü kişileri bilme
-              </li>
-              <li>Eksik/yanlış işlenen verilerin düzeltilmesini isteme</li>
-              <li>KVKK 7. madde çerçevesinde silme veya yok etme talep etme</li>
-              <li>İşleme itiraz etme ve zararın giderilmesini talep etme</li>
-            </ul>
-            <p>
-              Haklarınızı kullanmak için destek formu üzerinden kimliğinizi
-              doğrulayacak şekilde başvurabilirsiniz. Talepleriniz yasal süre
-              içinde sonuçlandırılır.
-            </p>
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-primary">
+                6. KVKK 11. madde kapsamında haklarınız
+              </h2>
+              <ul className="list-disc space-y-1.5 pl-5">
+                {LEGAL_RIGHTS.map((right) => (
+                  <li key={right}>{right}</li>
+                ))}
+              </ul>
+              <p>
+                Haklarınızı kullanmak için Platform içi destek sohbeti üzerinden
+                veya doğrudan{' '}
+                <a
+                  href={`mailto:${DATA_CONTROLLER_EMAIL}`}
+                  className="font-semibold text-accent-fg underline underline-offset-4 transition-colors hover:text-primary"
+                >
+                  {DATA_CONTROLLER_EMAIL}
+                </a>{' '}
+                adresine başvurabilirsiniz. KVKK md. 13 uyarınca başvurularınız
+                en kısa sürede ve{' '}
+                <strong className="text-primary">
+                  en geç 30 (otuz) gün içinde
+                </strong>{' '}
+                ücretsiz olarak yanıtlanır. İlgili belgeler:{' '}
+                <Link
+                  href="/gizlilik"
+                  className="text-accent-fg underline underline-offset-4 transition-colors hover:text-primary"
+                >
+                  Gizlilik politikası
+                </Link>{' '}
+                ve{' '}
+                <Link
+                  href="/cerez"
+                  className="text-accent-fg underline underline-offset-4 transition-colors hover:text-primary"
+                >
+                  Çerez politikası
+                </Link>
+                .
+              </p>
+            </div>
           </section>
 
           <div className="rounded-2xl border border-tone-info-border bg-tone-info-bg p-5 text-sm text-tone-info-fg">
-            KVKK kapsamındaki bilgi alma, düzeltme ve silme başvurularınızı
-            oturum açarak hesap ayarlarınızdan veya doğrudan{' '}
+            Veri sorumlusu{' '}
+            <strong className="font-semibold">{DATA_CONTROLLER_NAME}</strong>{' '}
+            ile KVKK başvurularınız için Platform içi destek sohbeti üzerinden
+            veya{' '}
             <a
-              href="mailto:yasayanugur@gmail.com"
+              href={`mailto:${DATA_CONTROLLER_EMAIL}`}
               className="font-semibold underline underline-offset-4"
             >
-              yasayanugur@gmail.com
+              {DATA_CONTROLLER_EMAIL}
             </a>{' '}
-            e-posta adresi üzerinden iletebilirsiniz.
+            adresinden iletişime geçebilirsiniz. Başvurular en geç 30 (otuz) gün
+            içinde ücretsiz olarak yanıtlanır.
           </div>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent-fg hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-accent-fg transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Ana sayfaya dön

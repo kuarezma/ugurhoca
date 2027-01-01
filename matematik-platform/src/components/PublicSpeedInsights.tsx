@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { readCookieConsent, subscribeToCookieConsent } from './CookieBanner';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 type VitalEvent = {
@@ -69,6 +71,20 @@ export function filterSpeedInsightsEvent<T extends VitalEvent>(
   return { ...event, url: url.href };
 }
 
+// The SDK leaves its collector installed after the React component unmounts.
+function filterConsentedEvent(event: VitalEvent): VitalEvent | null {
+  return readCookieConsent() === 'accepted' ? filterSpeedInsightsEvent(event) : null;
+}
+
 export function PublicSpeedInsights() {
-  return <SpeedInsights beforeSend={filterSpeedInsightsEvent} />;
+  const [consented, setConsented] = useState(false);
+
+  useEffect(() => {
+    const update = () => setConsented(readCookieConsent() === 'accepted');
+    const unsubscribe = subscribeToCookieConsent(update);
+    update();
+    return unsubscribe;
+  }, []);
+
+  return consented ? <SpeedInsights beforeSend={filterConsentedEvent} /> : null;
 }

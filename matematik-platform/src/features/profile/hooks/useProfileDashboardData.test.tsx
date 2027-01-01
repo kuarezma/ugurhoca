@@ -1,11 +1,15 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { supabase } from '@/lib/supabase/client';
+import { requireClientSession } from '@/lib/auth-client';
 import type { InitialProfileDashboardData } from '@/features/profile/types';
 import type { DashboardNotification } from '@/types/dashboard';
 import { useProfileDashboardData } from './useProfileDashboardData';
 
 vi.mock('@/lib/supabase/client', () => ({
   supabase: { from: vi.fn(), channel: vi.fn(), removeChannel: vi.fn() },
+}));
+vi.mock('@/lib/auth-client', () => ({
+  requireClientSession: vi.fn(),
 }));
 
 const notification = (id: string): DashboardNotification => ({
@@ -129,4 +133,24 @@ it('keeps unread notifications on failure and allows a retry', async () => {
     await request;
   });
   expect(result.current.notifications[0].is_read).toBe(true);
+});
+
+it('sets sessionError on load failure and retries when retryLoad is called', async () => {
+  vi.mocked(requireClientSession)
+    .mockRejectedValueOnce(new Error('network'))
+    .mockResolvedValueOnce(null);
+
+  const { result } = renderHook(() => useProfileDashboardData(router));
+
+  await waitFor(() => expect(result.current.loading).toBe(false));
+  expect(result.current.sessionError).toBe(
+    'Oturumunu şu anda doğrulayamadık. Bağlantını kontrol edip tekrar dene.',
+  );
+
+  act(() => {
+    result.current.retryLoad();
+  });
+
+  await waitFor(() => expect(result.current.sessionError).toBeNull());
+  expect(requireClientSession).toHaveBeenCalledTimes(2);
 });

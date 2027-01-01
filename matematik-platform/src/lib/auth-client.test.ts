@@ -341,7 +341,7 @@ describe('auth-client', () => {
 
     await signOutClient();
 
-    expect(mockSignOut).toHaveBeenNthCalledWith(2, { scope: 'local' });
+    expect(mockSignOut).toHaveBeenNthCalledWith(1, { scope: 'local' });
     // Yerel silme de başarısız kalsa (oturum hâlâ okunuyor) eski token geri yazılmaz.
     await expect(writeAccessTokenCookie('token-123')).resolves.toBe(false);
     expect(sessionCallMethods()).toEqual(['POST', 'DELETE']);
@@ -655,6 +655,7 @@ describe('auth-client', () => {
     await signOutClient();
 
     expect(mockSignOut).toHaveBeenCalledTimes(1);
+    expect(mockSignOut).toHaveBeenCalledWith({ scope: 'local' });
     expect(sessionCallMethods()).toEqual(['POST', 'DELETE']);
     expect(getCookieValue(AUTH_SNAPSHOT_COOKIE_NAME)).toBeUndefined();
   });

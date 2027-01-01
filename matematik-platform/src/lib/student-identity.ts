@@ -26,19 +26,39 @@ export function normalizeFullNameForMatch(input: string): string {
   return collapsed.toLocaleLowerCase('tr-TR');
 }
 
-/** @ugurhoca.local için yerel kısım: normalize ad + ASCII slug. */
-function slugForStudentEmailLocalPart(displayName: string): string {
-  const normalized = normalizeFullNameForMatch(displayName);
+/** Türkçe karakterleri ASCII karşılıklarına katlar. */
+export function foldTurkishToAscii(input: string): string {
   let ascii = '';
-  for (const ch of normalized) {
+  for (const ch of input) {
     ascii += TR_CHAR_TO_ASCII[ch] ?? ch;
   }
-  return ascii
+  return ascii;
+}
+
+/** @ugurhoca.local için yerel kısım: normalize ad + ASCII slug (boşluklar '_' olur). */
+function slugForStudentEmailLocalPart(displayName: string): string {
+  const normalized = normalizeFullNameForMatch(displayName);
+  return foldTurkishToAscii(normalized)
     .replace(/\s+/g, '_')
     .replace(/[^a-z0-9_]/g, '')
     .replace(/_+/g, '_')
     .replace(/^_|_$/g, '');
 }
+
+/**
+ * Hız sınırı / teşhis kovaları için kanonik ASCII slug:
+ * noktalama, boşluk ve alt çizgi farklarını indirger.
+ * Örn: "Şükrü!", "Su.kru", "şükrü" → "sukru".
+ */
+export function canonicalRateLimitSlug(displayName: string): string {
+  const normalized = normalizeFullNameForMatch(displayName);
+  return foldTurkishToAscii(normalized)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+export const canonicalNameSlug = canonicalRateLimitSlug;
 
 export function studentLoginEmail(displayName: string): string {
   const slug = slugForStudentEmailLocalPart(displayName);

@@ -263,7 +263,7 @@ describe('route-schemas', () => {
       });
       expect(parsed.success).toBe(false);
       expect(parsed.error?.issues[0]?.message).toBe(
-        'Şifre en az 8 karakter olmalıdır.',
+        'Şifre en az 8 karakter olmalı.',
       );
     });
 
@@ -274,7 +274,7 @@ describe('route-schemas', () => {
       });
       expect(parsed.success).toBe(false);
       expect(parsed.error?.issues[0]?.message).toBe(
-        'Şifre en az bir harf içermelidir.',
+        'Şifre en az bir harf içermeli.',
       );
     });
 
@@ -285,7 +285,7 @@ describe('route-schemas', () => {
       });
       expect(parsed.success).toBe(false);
       expect(parsed.error?.issues[0]?.message).toBe(
-        'Şifre en az bir rakam içermelidir.',
+        'Şifre en az bir rakam içermeli.',
       );
     });
 

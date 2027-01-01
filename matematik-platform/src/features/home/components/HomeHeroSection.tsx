@@ -665,10 +665,10 @@ export function HomeHeroSection({
                       </SafeLink>
                       {pendingCount > 1 && (
                         <SafeLink
-                          href="/odevler"
+                          href="/profil"
                           className={secondaryLinkClass}
                         >
-                          {pendingCount} ödevin tümünü gör
+                          Profilde görüntüle
                         </SafeLink>
                       )}
                     </>

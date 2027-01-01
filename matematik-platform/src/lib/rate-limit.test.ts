@@ -323,4 +323,35 @@ describe('rate-limit module', () => {
     const { isRateLimitConfigured } = await import('./rate-limit');
     expect(isRateLimitConfigured()).toBe(true);
   });
+
+  it('isRateLimitExceeded sayacı tüketmez; recordFailureAndCheckThreshold eşiği dolunca true döner', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', '');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '');
+    vi.stubEnv('NODE_ENV', 'production');
+
+    vi.resetModules();
+    const { isRateLimitExceeded, recordFailureAndCheckThreshold } =
+      await import('./rate-limit');
+
+    const opts = { limit: 3, windowSeconds: 300 };
+    // Defalarca sorgulamak sayacı artırmaz
+    expect(await isRateLimitExceeded('fail-only', 'acct-1', opts)).toBe(false);
+    expect(await isRateLimitExceeded('fail-only', 'acct-1', opts)).toBe(false);
+
+    // 1. ve 2. başarısızlık eşiği henüz doldurmaz
+    expect(
+      await recordFailureAndCheckThreshold('fail-only', 'acct-1', opts),
+    ).toBe(false);
+    expect(await isRateLimitExceeded('fail-only', 'acct-1', opts)).toBe(false);
+    expect(
+      await recordFailureAndCheckThreshold('fail-only', 'acct-1', opts),
+    ).toBe(false);
+    expect(await isRateLimitExceeded('fail-only', 'acct-1', opts)).toBe(false);
+
+    // 3. başarısızlık eşiği doldurur
+    expect(
+      await recordFailureAndCheckThreshold('fail-only', 'acct-1', opts),
+    ).toBe(true);
+    expect(await isRateLimitExceeded('fail-only', 'acct-1', opts)).toBe(true);
+  });
 });

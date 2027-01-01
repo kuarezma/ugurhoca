@@ -59,7 +59,11 @@ export type AdminAnnouncement = Announcement;
 export type AdminDocument = ContentDocument;
 export type AdminSharedDocument = SharedDocumentAssignment;
 export type AdminNotification = Notification;
-export type AdminUser = AppUser;
+export type AdminUser = AppUser & {
+  login_name?: string;
+  is_legacy_code?: boolean;
+  has_duplicate_name?: boolean;
+};
 export type AdminAssignment = Assignment;
 export type AdminQuiz = Quiz;
 export type AdminSubmission = Submission;

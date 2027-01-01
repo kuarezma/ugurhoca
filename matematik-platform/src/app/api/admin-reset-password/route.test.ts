@@ -23,6 +23,9 @@ vi.mock('@/lib/logger', () => ({
 
 const mockGetUser = vi.fn();
 const mockUpdateUserById = vi.fn();
+const mockResetReqIs = vi.fn();
+const mockResetReqEq = vi.fn();
+const mockResetReqUpdate = vi.fn();
 
 vi.mock('@/lib/supabase/server', () => ({
   createServerSupabaseClient: () => ({
@@ -35,6 +38,18 @@ vi.mock('@/lib/supabase/server', () => ({
       admin: {
         updateUserById: mockUpdateUserById,
       },
+    },
+    from: (table: string) => {
+      if (table === 'password_reset_requests') {
+        return {
+          update: mockResetReqUpdate.mockReturnValue({
+            eq: mockResetReqEq.mockReturnValue({
+              is: mockResetReqIs.mockResolvedValue({ error: null }),
+            }),
+          }),
+        };
+      }
+      return {};
     },
   }),
 }));
@@ -100,6 +115,14 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
         password: 'newpassword123',
       },
     );
+    expect(mockResetReqUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ resolved_at: expect.any(String) }),
+    );
+    expect(mockResetReqEq).toHaveBeenCalledWith(
+      'student_id',
+      'a0000000-0000-4000-8000-000000000001',
+    );
+    expect(mockResetReqIs).toHaveBeenCalledWith('resolved_at', null);
   });
 
   it('student_id UUID değilse 400 döner', async () => {
@@ -142,7 +165,7 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
     const res = await POST(req);
     expect(res.status).toBe(400);
     const data = await res.json();
-    expect(data.error).toBe('Şifre en az 8 karakter olmalıdır.');
+    expect(data.error).toBe('Şifre en az 8 karakter olmalı.');
     expect(mockUpdateUserById).not.toHaveBeenCalled();
   });
 
@@ -164,7 +187,7 @@ describe('Admin Reset Password Route (/api/admin-reset-password)', () => {
     const res = await POST(req);
     expect(res.status).toBe(400);
     const data = await res.json();
-    expect(data.error).toBe('Şifre en az bir rakam içermelidir.');
+    expect(data.error).toBe('Şifre en az bir rakam içermeli.');
     expect(mockUpdateUserById).not.toHaveBeenCalled();
   });
 

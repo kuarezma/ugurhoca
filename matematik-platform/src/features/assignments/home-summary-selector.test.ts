@@ -66,7 +66,7 @@ describe('selectHomeAssignmentSummary', () => {
         dueAt: '2026-12-14T18:00:00+03:00',
         isOverdue: false,
         badgeLabel: 'ÖDEV · YARIN TESLİM',
-        href: '/odevler?assignmentId=a1',
+        href: '/profil?assignmentId=a1',
       },
       activePendingCount: 1,
       staleOverdueCount: 0,
@@ -226,7 +226,7 @@ describe('selectHomeAssignmentSummary', () => {
     expect(result.returnedAssignment).toEqual({
       id: 'returned-1',
       title: 'Geri Gönderilen Ödev',
-      href: '/odevler?assignmentId=returned-1',
+      href: '/profil?assignmentId=returned-1',
     });
 
     const onlyReturned = selectHomeAssignmentSummary({

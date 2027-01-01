@@ -12,6 +12,7 @@ vi.mock('@/lib/rate-limit', () => ({
 }));
 
 const mockLogError = vi.hoisted(() => vi.fn());
+const mockRpc = vi.hoisted(() => vi.fn().mockResolvedValue({ error: null }));
 
 vi.mock('@/lib/logger', () => ({
   createLogger: () => ({ info: vi.fn(), warn: vi.fn(), error: mockLogError }),
@@ -19,6 +20,7 @@ vi.mock('@/lib/logger', () => ({
 
 vi.mock('@/lib/supabase/server', () => ({
   createServerSupabaseClient: () => ({ auth: { getUser: mockGetUser } }),
+  createServiceRoleClient: () => ({ rpc: mockRpc }),
 }));
 
 import { DELETE, POST } from './route';

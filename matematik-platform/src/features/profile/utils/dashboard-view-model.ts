@@ -369,7 +369,7 @@ export const buildProfileDashboardViewModel = ({
       accentClass: 'from-brand-accent/20 to-brand-accent/20',
       action: {
         type: 'open-document',
-        url: `/odevler?assignmentId=${returnedAssignment.id}`,
+        url: `/profil?assignmentId=${returnedAssignment.id}`,
       },
       actionLabel: 'Teslimi İncele',
       badge: 'Geri Bildirim',

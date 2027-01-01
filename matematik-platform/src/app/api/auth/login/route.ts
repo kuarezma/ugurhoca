@@ -1,13 +1,25 @@
-import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
+import {
+  canonicalAuthSlug,
+  hmacAuthKey,
+  isSameOriginRequest,
+  recordAuthStageEvent,
+  resolveStudentAuthTarget,
+} from '@/lib/auth-server';
+import { toStoredGrade } from '@/lib/grade';
 import { createLogger } from '@/lib/logger';
-import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
+import {
+  enforceRateLimit,
+  getClientIp,
+  isRateLimitExceeded,
+  recordFailureAndCheckThreshold,
+} from '@/lib/rate-limit';
 import { normalizeFullNameForMatch } from '@/lib/student-identity';
 import {
   createServerSupabaseClient,
   createServiceRoleClient,
 } from '@/lib/supabase/server';
+import { loginSchema } from '@/lib/validation/auth';
 
 const log = createLogger('api:auth:login');
 
@@ -19,42 +31,69 @@ const RATE_LIMIT_MESSAGE =
 const LOGIN_UNAVAILABLE_MESSAGE =
   'Giriş şu anda doğrulanamıyor. Lütfen tekrar deneyin.';
 
+const SUPPORT_CODE_CREDENTIALS = 'AUTH-CRED';
+const SUPPORT_CODE_RATE_LIMIT = 'AUTH-RATE';
+
 // Okul ağında 30 kişilik sınıf aynı NAT IP'sini paylaşabilir; oturum ucu ile uyumlu.
 const IP_RATE_LIMIT = { limit: 60, windowSeconds: 60, failClosed: true };
-// Aynı IP'den aynı hesaba kaba kuvvet denemesini sınırlar.
+// Aynı IP'den aynı hesaba kaba kuvvet denemesini sınırlar (normal / adaptif sıkılaştırma).
 const NAME_IP_RATE_LIMIT = { limit: 10, windowSeconds: 300, failClosed: true };
-// Hedefli kilitlemeyi önlemek için yalnız ad bazında daha yüksek eşik.
-const NAME_GLOBAL_RATE_LIMIT = {
+const NAME_IP_TIGHTENED_RATE_LIMIT = {
+  limit: 3,
+  windowSeconds: 300,
+  failClosed: true,
+};
+// Yalnız BAŞARISIZ denemeleri sayar; eşik dolduğunda hesap kilitlenmez, NAME_IP 10 → 3'e daralır.
+const NAME_GLOBAL_FAILURE_LIMIT = {
   limit: 30,
   windowSeconds: 300,
   failClosed: true,
 };
 
-const loginSchema = z.object({
-  fullName: z.string().trim().min(1).max(160),
-  password: z.string().min(1).max(200),
-});
-
 const noStore = { 'Cache-Control': 'no-store' };
 
-const isSameOriginRequest = (request: Request) => {
-  const fetchSite = request.headers.get('sec-fetch-site');
-  if (fetchSite && fetchSite !== 'same-origin') {
-    return false;
-  }
-
-  const origin = request.headers.get('origin');
-  return Boolean(origin) && origin === new URL(request.url).origin;
-};
-
-const hashIdentifier = (value: string) =>
-  createHash('sha256').update(value).digest('hex');
-
-const errorResponse = (message: string, status: number, code: string) =>
-  NextResponse.json({ error: { message, code } }, { status, headers: noStore });
+const errorResponse = (
+  message: string,
+  status: number,
+  code: string,
+  supportCode?: string,
+) =>
+  NextResponse.json(
+    {
+      error: {
+        message,
+        code,
+        ...(supportCode ? { supportCode } : {}),
+      },
+    },
+    { status, headers: noStore },
+  );
 
 const invalidCredentialsResponse = () =>
-  errorResponse(INVALID_CREDENTIALS_MESSAGE, 401, 'invalid_credentials');
+  errorResponse(
+    INVALID_CREDENTIALS_MESSAGE,
+    401,
+    'invalid_credentials',
+    SUPPORT_CODE_CREDENTIALS,
+  );
+
+const rateLimitedResponse = (retryAfterHeader?: string | null) =>
+  NextResponse.json(
+    {
+      error: {
+        message: RATE_LIMIT_MESSAGE,
+        code: 'rate_limited',
+        supportCode: SUPPORT_CODE_RATE_LIMIT,
+      },
+    },
+    {
+      status: 429,
+      headers: {
+        ...noStore,
+        ...(retryAfterHeader ? { 'Retry-After': retryAfterHeader } : {}),
+      },
+    },
+  );
 
 const isInvalidCredentialsError = (error: {
   code?: string;
@@ -72,6 +111,14 @@ const isRateLimitError = (error: {
   error.status === 429 ||
   error.code === 'over_request_rate_limit' ||
   /rate limit|too many requests/i.test(error.message ?? '');
+
+const tryCreateServiceRoleClient = () => {
+  try {
+    return createServiceRoleClient();
+  } catch {
+    return null;
+  }
+};
 
 /**
  * Ad soyad + şifre girişini tamamen sunucuda yapar:
@@ -92,7 +139,11 @@ export async function POST(request: Request) {
     IP_RATE_LIMIT,
   );
   if (ipLimited) {
-    return ipLimited;
+    await recordAuthStageEvent(tryCreateServiceRoleClient(), {
+      stage: 'rate_limited',
+      route: '/api/auth/login',
+    });
+    return rateLimitedResponse(ipLimited.headers.get('Retry-After'));
   }
 
   const body = (await request.json().catch(() => null)) as unknown;
@@ -103,70 +154,110 @@ export async function POST(request: Request) {
 
   const displayName = parsed.data.fullName.trim();
   const nameNormalized = normalizeFullNameForMatch(displayName);
-  if (!nameNormalized) {
+  const canonicalSlug = canonicalAuthSlug(displayName);
+  if (!nameNormalized || !canonicalSlug) {
     return invalidCredentialsResponse();
   }
 
-  // Redis anahtarında ve hata günlüklerinde öğrenci adı yerine SHA-256 özeti tutulur.
-  const hashedName = hashIdentifier(nameNormalized);
+  // Redis anahtarında ve günlüklerde öğrenci adı/IP yerine sunucu sırlı HMAC-SHA256 tutulur.
+  const nameGlobalKey = hmacAuthKey('login-name', canonicalSlug);
+  const nameIpKey = hmacAuthKey('login-name-ip', `${clientIp}:${canonicalSlug}`);
+
+  // Adaptif hız sınırı: küresel başarısızlık eşiği (30/5dk) dolduysa hesap kilitlenmez;
+  // IP+ad kovası 10 → 3 / 5dk seviyesine daraltılır.
+  const globalFailuresExceeded = await isRateLimitExceeded(
+    'auth-login-name-failure',
+    nameGlobalKey,
+    NAME_GLOBAL_FAILURE_LIMIT,
+  );
+  const effectiveNameIpLimit = globalFailuresExceeded
+    ? NAME_IP_TIGHTENED_RATE_LIMIT
+    : NAME_IP_RATE_LIMIT;
+
   const nameIpLimited = await enforceRateLimit(
     'auth-login-name-ip',
-    hashIdentifier(`${clientIp}:${hashedName}`),
-    NAME_IP_RATE_LIMIT,
+    nameIpKey,
+    effectiveNameIpLimit,
   );
   if (nameIpLimited) {
-    return nameIpLimited;
-  }
-
-  const nameGlobalLimited = await enforceRateLimit(
-    'auth-login-name',
-    hashedName,
-    NAME_GLOBAL_RATE_LIMIT,
-  );
-  if (nameGlobalLimited) {
-    return nameGlobalLimited;
+    await recordAuthStageEvent(tryCreateServiceRoleClient(), {
+      stage: 'rate_limited',
+      route: '/api/auth/login',
+      identifierSlug: canonicalSlug,
+    });
+    return rateLimitedResponse(nameIpLimited.headers.get('Retry-After'));
   }
 
   try {
     const adminSupabase = createServiceRoleClient();
-    const { data, error: rpcError } = await adminSupabase.rpc(
-      'find_login_email',
-      {
-        p_name_normalized: nameNormalized,
-        p_display_name: displayName,
-      },
-    );
+    const resolved = await resolveStudentAuthTarget(adminSupabase, displayName);
 
-    if (rpcError) {
-      log.error('find_login_email RPC failed during login', undefined, {
-        code: rpcError.code,
+    if (resolved.status === 'error') {
+      log.error('resolve_student_auth RPC failed during login', undefined, {
+        code: resolved.error.code,
       });
       return errorResponse(LOGIN_UNAVAILABLE_MESSAGE, 503, 'login_unavailable');
     }
 
-    const matches = (data ?? []) as Array<{ email: string }>;
-    if (matches.length !== 1 || !matches[0]?.email) {
-      if (matches.length > 1) {
-        log.warn('Multiple profile matches during server login', {
-          count: matches.length,
-        });
-      }
+    if (resolved.status === 'no_match') {
+      await recordFailureAndCheckThreshold(
+        'auth-login-name-failure',
+        nameGlobalKey,
+        NAME_GLOBAL_FAILURE_LIMIT,
+      );
+      await recordAuthStageEvent(adminSupabase, {
+        stage: 'login_no_match',
+        route: '/api/auth/login',
+        identifierSlug: canonicalSlug,
+      });
+      return invalidCredentialsResponse();
+    }
+
+    if (resolved.status === 'multi_match') {
+      await recordFailureAndCheckThreshold(
+        'auth-login-name-failure',
+        nameGlobalKey,
+        NAME_GLOBAL_FAILURE_LIMIT,
+      );
+      log.warn('Multiple profile matches during server login', {
+        count: resolved.count,
+      });
+      await recordAuthStageEvent(adminSupabase, {
+        stage: 'login_multi_match',
+        route: '/api/auth/login',
+        identifierSlug: canonicalSlug,
+      });
       return invalidCredentialsResponse();
     }
 
     const authClient = createServerSupabaseClient();
     const { data: signInData, error: signInError } =
       await authClient.auth.signInWithPassword({
-        email: matches[0].email,
+        email: resolved.target.email,
         password: parsed.data.password,
       });
 
     if (signInError) {
       if (isInvalidCredentialsError(signInError)) {
+        await recordFailureAndCheckThreshold(
+          'auth-login-name-failure',
+          nameGlobalKey,
+          NAME_GLOBAL_FAILURE_LIMIT,
+        );
+        await recordAuthStageEvent(adminSupabase, {
+          stage: 'login_bad_password',
+          route: '/api/auth/login',
+          identifierSlug: canonicalSlug,
+        });
         return invalidCredentialsResponse();
       }
       if (isRateLimitError(signInError)) {
-        return errorResponse(RATE_LIMIT_MESSAGE, 429, 'rate_limited');
+        await recordAuthStageEvent(adminSupabase, {
+          stage: 'rate_limited',
+          route: '/api/auth/login',
+          identifierSlug: canonicalSlug,
+        });
+        return rateLimitedResponse();
       }
       log.error('signInWithPassword upstream failure', undefined, {
         status: signInError.status,
@@ -180,6 +271,54 @@ export async function POST(request: Request) {
       !signInData?.session?.refresh_token
     ) {
       return errorResponse(LOGIN_UNAVAILABLE_MESSAGE, 503, 'login_unavailable');
+    }
+
+    // Eksik profil satırını (ör. eski kesintili kayıt) oturum açıldığında idempotent onar.
+    const signedInUser = signInData.user;
+    if (signedInUser?.id && typeof adminSupabase.from === 'function') {
+      try {
+        const { data: existingProfile } = await adminSupabase
+          .from('profiles')
+          .select('id')
+          .eq('id', signedInUser.id)
+          .maybeSingle();
+
+        if (!existingProfile) {
+          const metadata = (signedInUser.user_metadata ?? {}) as {
+            name?: unknown;
+            grade?: unknown;
+          };
+          const profileName =
+            typeof metadata.name === 'string' && metadata.name.trim().length > 0
+              ? metadata.name.trim()
+              : resolved.target.name || displayName;
+          let storedGrade = 5;
+          try {
+            storedGrade = toStoredGrade(metadata.grade);
+          } catch {
+            storedGrade = 5;
+          }
+
+          await adminSupabase.from('profiles').upsert(
+            {
+              id: signedInUser.id,
+              name: profileName,
+              name_normalized: normalizeFullNameForMatch(profileName),
+              email: signedInUser.email ?? resolved.target.email,
+              grade: storedGrade,
+              created_at: new Date().toISOString(),
+            },
+            { onConflict: 'id', ignoreDuplicates: true },
+          );
+        }
+      } catch (repairError) {
+        log.warn('Login profile self-heal failed', {
+          errorName:
+            repairError instanceof Error
+              ? repairError.name
+              : typeof repairError,
+        });
+      }
     }
 
     return NextResponse.json(

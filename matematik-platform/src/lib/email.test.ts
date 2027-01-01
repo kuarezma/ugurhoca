@@ -40,7 +40,7 @@ describe('email notification service', () => {
     expect(email.subject).toBe('Yeni Ödev Atandı: Çarpanlar & Katlar');
     expect(email.html).toContain('Ali &lt;Admin&gt;');
     expect(email.html).toContain('Çarpanlar &amp; Katlar');
-    expect(email.html).toContain('https://www.ugurhoca.com/odevler');
+    expect(email.html).toContain('https://www.ugurhoca.com/profil');
   });
 
   it('builds live lesson reminder email', () => {

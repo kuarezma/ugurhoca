@@ -19,10 +19,21 @@ describe('GET /api/admin/students', () => {
     order: vi.fn().mockReturnThis(),
     range: vi.fn(),
   };
-  const from = vi.fn().mockReturnValue(query);
+  const allNamesQuery = {
+    neq: vi.fn(),
+  };
+  const from = vi.fn().mockReturnValue({
+    select: (cols: string, opts?: unknown) => {
+      if (opts) {
+        return query.select(cols, opts);
+      }
+      return allNamesQuery;
+    },
+  });
 
   beforeEach(() => {
     vi.clearAllMocks();
+    allNamesQuery.neq.mockResolvedValue({ data: [], error: null });
     vi.mocked(requireAdmin).mockResolvedValue({
       serviceRole: { from } as never,
       user: { id: 'admin-id' } as never,
@@ -61,8 +72,22 @@ describe('GET /api/admin/students', () => {
 
   it('arama ve filtreyi sorguda uygular, 40 satırlık sayfa ve gerçek toplamı döndürür', async () => {
     query.range.mockResolvedValueOnce({
-      data: [{ id: 'student-41', name: 'Ayşe', grade: 0 }],
+      data: [
+        {
+          id: 'student-41',
+          name: 'Ayşe Yılmaz K-1234',
+          name_normalized: 'ayşe yılmaz k-1234',
+          grade: 0,
+        },
+      ],
       count: 1201,
+      error: null,
+    });
+    allNamesQuery.neq.mockResolvedValueOnce({
+      data: [
+        { id: 'student-1', name: 'Ayşe Yılmaz', name_normalized: 'ayşe yılmaz' },
+        { id: 'student-41', name: 'Ayşe Yılmaz K-1234', name_normalized: 'ayşe yılmaz k-1234' },
+      ],
       error: null,
     });
     const response = await GET(new Request(
@@ -79,7 +104,17 @@ describe('GET /api/admin/students', () => {
     expect(query.range).toHaveBeenCalledWith(40, 79);
     await expect(response.json()).resolves.toEqual({
       data: {
-        items: [{ id: 'student-41', name: 'Ayşe', grade: 'Mezun' }],
+        items: [
+          {
+            id: 'student-41',
+            name: 'Ayşe Yılmaz K-1234',
+            name_normalized: 'ayşe yılmaz k-1234',
+            grade: 'Mezun',
+            login_name: 'Ayşe Yılmaz K-1234',
+            is_legacy_code: true,
+            has_duplicate_name: true,
+          },
+        ],
         page: 1,
         pageSize: 40,
         total: 1201,

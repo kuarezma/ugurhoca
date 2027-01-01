@@ -110,15 +110,21 @@ export async function POST(request: Request) {
       const broadcastChannel = adminClient.channel(
         getStudentMessagesChannelName(student_id),
       );
-      const sendResult = await broadcastChannel.send({
-        type: 'broadcast',
-        event: ADMIN_MESSAGE_BROADCAST_EVENT,
-        payload: inserted,
-      });
-      if (sendResult !== 'ok') {
-        log.warn('Admin mesajı realtime broadcast tamamlanamadı', {
-          sendResult,
-        });
+      try {
+        const sendResult = await broadcastChannel.httpSend(
+          ADMIN_MESSAGE_BROADCAST_EVENT,
+          inserted,
+        );
+        if (!sendResult?.success) {
+          log.warn('Admin mesajı realtime broadcast tamamlanamadı', {
+            status: sendResult?.status,
+            error: sendResult?.error,
+          });
+        }
+      } finally {
+        if (typeof adminClient.removeChannel === 'function') {
+          await adminClient.removeChannel(broadcastChannel).catch(() => undefined);
+        }
       }
     } catch (broadcastError) {
       log.warn('Admin mesajı realtime broadcast hatası', {

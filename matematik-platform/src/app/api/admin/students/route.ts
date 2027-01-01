@@ -4,10 +4,27 @@ import { getAdminEmailAllowlist } from '@/lib/admin';
 import { toDisplayGrade } from '@/lib/grade';
 import { createLogger } from '@/lib/logger';
 import { enforceRateLimit, getClientIp } from '@/lib/rate-limit';
+import {
+  canonicalRateLimitSlug,
+  normalizeFullNameForMatch,
+} from '@/lib/student-identity';
 import type { AdminUser } from '@/features/admin/types';
 
 const log = createLogger('api:admin:students');
 const PAGE_SIZE = 40;
+const LEGACY_CODE_REGEX = / k-\d{4}$/i;
+
+const getBaseCanonicalSlug = (student: {
+  name?: string | null;
+  name_normalized?: string | null;
+}): string => {
+  const normalized = (
+    student.name_normalized ||
+    normalizeFullNameForMatch(student.name || '')
+  ).trim();
+  const baseName = normalized.replace(LEGACY_CODE_REGEX, '').trim();
+  return canonicalRateLimitSlug(baseName);
+};
 
 export async function GET(request: Request) {
   const auth = await requireAdmin(request);
@@ -32,8 +49,9 @@ export async function GET(request: Request) {
     return apiError('Geçersiz öğrenci listesi filtresi.', 400, 'invalid_student_list_filter');
   }
 
+  const adminAllowlist = getAdminEmailAllowlist();
   let query = auth.serviceRole.from('profiles').select('*', { count: 'exact' });
-  for (const email of getAdminEmailAllowlist()) query = query.neq('email', email);
+  for (const email of adminAllowlist) query = query.neq('email', email);
   if (grade !== 'all') query = query.eq('grade', grade === 'Mezun' ? 0 : Number(grade));
   if (favorite === '1') query = query.eq('is_favorite', true);
   if (search) {
@@ -50,11 +68,53 @@ export async function GET(request: Request) {
     return apiError('Öğrenciler yüklenemedi.', 500, 'student_list_failed');
   }
 
+  const pageItems = (data || []) as AdminUser[];
+
+  // Tüm öğrenci profilleri arasında aynı kanonik temel ada (K-1234 eki hariç) sahip hesapları say.
+  const slugCounts = new Map<string, number>();
+  try {
+    let allNamesQuery = auth.serviceRole
+      .from('profiles')
+      .select('id, name, name_normalized');
+    for (const email of adminAllowlist) {
+      allNamesQuery = allNamesQuery.neq('email', email);
+    }
+    const allNamesResult = await allNamesQuery;
+    const allProfiles = Array.isArray(allNamesResult?.data)
+      ? (allNamesResult.data as Array<{
+          id?: string;
+          name?: string | null;
+          name_normalized?: string | null;
+        }>)
+      : pageItems;
+
+    for (const row of allProfiles) {
+      const slug = getBaseCanonicalSlug(row);
+      if (!slug) continue;
+      slugCounts.set(slug, (slugCounts.get(slug) ?? 0) + 1);
+    }
+  } catch (dupError) {
+    log.warn('Öğrenci çakışma kontrolü yapılamadı', {
+      errorName: dupError instanceof Error ? dupError.name : typeof dupError,
+    });
+    for (const row of pageItems) {
+      const slug = getBaseCanonicalSlug(row);
+      if (!slug) continue;
+      slugCounts.set(slug, (slugCounts.get(slug) ?? 0) + 1);
+    }
+  }
+
   return apiOk({
-    items: ((data || []) as AdminUser[]).map((student) => ({
-      ...student,
-      grade: toDisplayGrade(student.grade),
-    })),
+    items: pageItems.map((student) => {
+      const baseSlug = getBaseCanonicalSlug(student);
+      return {
+        ...student,
+        grade: toDisplayGrade(student.grade),
+        login_name: student.name,
+        is_legacy_code: LEGACY_CODE_REGEX.test(student.name_normalized || ''),
+        has_duplicate_name: baseSlug ? (slugCounts.get(baseSlug) ?? 0) > 1 : false,
+      };
+    }),
     page,
     pageSize: PAGE_SIZE,
     total: count,

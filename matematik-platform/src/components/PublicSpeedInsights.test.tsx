@@ -1,17 +1,22 @@
-import { render } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { computeRoute, injectSpeedInsights } from '@vercel/speed-insights';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   filterSpeedInsightsEvent,
   PublicSpeedInsights,
 } from './PublicSpeedInsights';
 
+import { COOKIE_CONSENT_STORAGE_KEY, dispatchCookieConsentChange } from './CookieBanner';
+
 vi.mock('@vercel/speed-insights/next', () => ({
-  SpeedInsights: vi.fn(() => null),
+  SpeedInsights: vi.fn(() => <div data-testid="speed-insights" />),
 }));
 
+beforeEach(() => vi.clearAllMocks());
+
 afterEach(() => {
+  localStorage.clear();
   document
     .querySelectorAll('script[data-sdkn]')
     .forEach((script) => script.remove());
@@ -100,9 +105,10 @@ describe('PublicSpeedInsights privacy filter', () => {
   });
 
   it('queues the filter in the real SDK injection and retains it across route changes', () => {
+    localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, 'accepted');
     render(<PublicSpeedInsights />);
     const beforeSend = vi.mocked(SpeedInsights).mock.calls[0]?.[0].beforeSend;
-    expect(beforeSend).toBe(filterSpeedInsightsEvent);
+    expect(beforeSend).toBeTypeOf('function');
     const injected = injectSpeedInsights({
       route: '/',
       scriptSrc: '/synthetic-speed-insights-fixture.js',
@@ -112,7 +118,7 @@ describe('PublicSpeedInsights privacy filter', () => {
       document.querySelector<HTMLScriptElement>('script[data-sdkn]');
     expect(script?.dataset.route).toBe('/');
     const filter = window.siq?.find(([action]) => action === 'beforeSend')?.[1];
-    expect(filter).toBe(filterSpeedInsightsEvent);
+    expect(filter).toBe(beforeSend);
 
     // Use the installed SDK's generic injector and route helpers. jsdom does
     // not load the fixture script or send telemetry; its callback queue is real.
@@ -139,5 +145,35 @@ describe('PublicSpeedInsights privacy filter', () => {
       event('/icerikler/synthetic-document', script?.dataset.route),
     );
     expect(detail && detail.url).toBe(origin + '/icerikler/[slug]');
+
+    act(() => {
+      localStorage.removeItem(COOKIE_CONSENT_STORAGE_KEY);
+      dispatchCookieConsentChange(null);
+    });
+    expect(screen.queryByTestId('speed-insights')).not.toBeInTheDocument();
+    expect(filter?.(event('/'))).toBeNull();
   });
+});
+
+it('only mounts after acceptance and synchronizes cross-tab rejection', () => {
+  render(<PublicSpeedInsights />);
+  expect(SpeedInsights).not.toHaveBeenCalled();
+
+  act(() => {
+    localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, 'accepted');
+    dispatchCookieConsentChange('accepted');
+  });
+  expect(screen.getByTestId('speed-insights')).toBeInTheDocument();
+
+  act(() => {
+    localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, 'rejected');
+    const storageEvent = new StorageEvent('storage', {
+      key: COOKIE_CONSENT_STORAGE_KEY,
+      newValue: 'rejected',
+    });
+    // The test setup supplies a plain-object Storage substitute.
+    Object.defineProperty(storageEvent, 'storageArea', { value: localStorage });
+    window.dispatchEvent(storageEvent);
+  });
+  expect(screen.queryByTestId('speed-insights')).not.toBeInTheDocument();
 });

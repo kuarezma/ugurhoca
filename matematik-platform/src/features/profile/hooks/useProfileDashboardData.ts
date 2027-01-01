@@ -69,6 +69,8 @@ export const useProfileDashboardData = (
     initialData?.user ?? null,
   );
   const [loading, setLoading] = useState(!(initialData?.isHydrated ?? false));
+  const [sessionError, setSessionError] = useState<string | null>(null);
+  const [retryVersion, setRetryVersion] = useState(0);
   const [badges, setBadges] = useState<DashboardBadge[]>(
     initialData?.badges ?? [],
   );
@@ -119,6 +121,7 @@ export const useProfileDashboardData = (
 
     const loadData = async () => {
       try {
+        setSessionError(null);
         setLoading(true);
         const session = await requireClientSession({ router });
 
@@ -154,14 +157,27 @@ export const useProfileDashboardData = (
         setWeeklyPlans(collections.weeklyPlans);
         setWeeklyWorksheet(collections.weeklyWorksheet);
       } catch {
-        // Keep previous dashboard state and stop spinner on transient failures.
+        setSessionError(
+          'Oturumunu şu anda doğrulayamadık. Bağlantını kontrol edip tekrar dene.',
+        );
       } finally {
         setLoading(false);
       }
     };
 
     loadData();
-  }, [initialData?.isHydrated, initialData?.user, initialUserKey, router]);
+  }, [
+    initialData?.isHydrated,
+    initialData?.user,
+    initialUserKey,
+    retryVersion,
+    router,
+  ]);
+
+  const retryLoad = useCallback(() => {
+    setSessionError(null);
+    setRetryVersion((prev) => prev + 1);
+  }, []);
 
   useEffect(() => {
     const userId = user?.id;
@@ -280,6 +296,8 @@ export const useProfileDashboardData = (
     notifications,
     progressRows,
     quizResults,
+    retryLoad,
+    sessionError,
     setUser,
     setWeeklyPlans,
     weeklyWorksheet,

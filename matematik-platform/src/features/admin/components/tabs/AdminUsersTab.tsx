@@ -260,6 +260,21 @@ export default function AdminUsersTab({
                 )}
               </div>
               <p className="break-all text-slate-600 dark:text-slate-400 text-sm">{user.email}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-secondary">
+                <p className="min-w-0 break-words">
+                  Giriş adı: <span className="font-semibold text-primary">{user.login_name || user.name || 'Belirtilmemiş'}</span>
+                </p>
+                {user.is_legacy_code && (
+                  <span className="rounded-full border border-tone-info-border bg-tone-info-bg px-2 py-0.5 text-xs font-semibold text-tone-info-fg">
+                    Kodlu giriş adı
+                  </span>
+                )}
+                {user.has_duplicate_name && (
+                  <span className="rounded-full border border-tone-warn-border bg-tone-warn-bg px-2 py-0.5 text-xs font-semibold text-tone-warn-fg">
+                    Aynı adlı başka hesap var
+                  </span>
+                )}
+              </div>
               <p className="text-slate-500 text-xs mt-1 break-words">
                 Sınıf: {gradeText} • Kayıt:{' '}
                 {user.created_at ? formatDate(user.created_at) : 'Bilinmiyor'}

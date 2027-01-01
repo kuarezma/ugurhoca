@@ -1,6 +1,5 @@
 'use client';
 
-import { toStoredGrade } from '@/lib/grade';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -20,13 +19,14 @@ import {
   syncCurrentUserSnapshotCookie,
   writeAccessTokenCookie,
 } from '@/lib/auth-client';
-import {
-  normalizeFullNameForMatch,
-  studentLoginEmail,
-} from '@/lib/student-identity';
+import type { ConsentType } from '@/lib/legal';
 import { toUserMessage } from '@/lib/auth-user-message';
 import { createLogger } from '@/lib/logger';
-import { fullNameSchema, passwordStrength } from '@/lib/validation/auth';
+import {
+  fullNameSchema,
+  newPasswordSchema,
+  passwordStrength,
+} from '@/lib/validation/auth';
 import { Mascot } from '@/components/Mascot';
 import { fireConfetti } from '@/components/ConfettiBurst';
 import { Input, Select } from '@/components/ui/Input';
@@ -39,6 +39,7 @@ type FormState = {
   password: string;
   confirmPassword: string;
   grade: string;
+  consentType: '' | ConsentType;
 };
 
 type FieldErrors = Partial<Record<keyof FormState, string>>;
@@ -60,6 +61,7 @@ export default function RegisterPage() {
     password: '',
     confirmPassword: '',
     grade: '',
+    consentType: '',
   });
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -78,11 +80,20 @@ export default function RegisterPage() {
     const name = fullNameSchema.safeParse(formData.name);
     if (!name.success) errs.name = name.error.issues[0].message;
     if (!formData.grade) errs.grade = 'Sınıf seçimi gerekli.';
-    if (!formData.password) errs.password = 'Şifre gerekli.';
-    else if (formData.password.length < 6)
-      errs.password = 'Şifre en az 6 karakter olmalı.';
-    if (formData.password !== formData.confirmPassword)
+    const passwordCheck = newPasswordSchema.safeParse(formData.password);
+    if (!passwordCheck.success) {
+      errs.password = passwordCheck.error.issues[0].message;
+    }
+    if (formData.password !== formData.confirmPassword) {
       errs.confirmPassword = 'Şifreler eşleşmiyor.';
+    }
+    if (
+      formData.consentType !== 'parental_ack' &&
+      formData.consentType !== 'adult_ack'
+    ) {
+      errs.consentType =
+        'Devam etmek için yaş ve bilgilendirme seçeneğini işaretle.';
+    }
     return errs;
   };
 
@@ -100,80 +111,62 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const displayName = formData.name.trim();
-      const nameNormalized = normalizeFullNameForMatch(displayName);
-      let fakeEmail: string;
-      try {
-        fakeEmail = studentLoginEmail(displayName);
-      } catch {
-        setError('Ad soyadı geçerli değil.');
-        return;
-      }
+      const gradeValue =
+        formData.grade === 'Mezun' ? 0 : Number(formData.grade);
 
-      const gradeValue = toStoredGrade(formData.grade);
-
-      const lookupRes = await fetch('/api/auth/lookup', {
+      const registerRes = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'register',
-          email: fakeEmail,
-          nameNormalized,
+          fullName: displayName,
+          grade: gradeValue,
+          password: formData.password,
+          consentType: formData.consentType,
         }),
       });
-      const lookupJson = (await lookupRes.json().catch(() => ({}))) as {
-        data?: { existsReason?: string | null };
+      const registerJson = (await registerRes.json().catch(() => ({}))) as {
+        ok?: boolean;
+        data?: {
+          registered?: boolean;
+          requiresLogin?: boolean;
+          redirectTo?: string;
+          session?: { access_token?: string; refresh_token?: string };
+        };
         error?: { message?: string } | string;
       };
-      if (!lookupRes.ok) {
+
+      if (!registerRes.ok) {
         const errMsg =
-          typeof lookupJson.error === 'string'
-            ? lookupJson.error
-            : lookupJson.error?.message;
-        setError(errMsg || 'Kayıt kontrolü yapılamadı. Lütfen tekrar deneyin.');
+          typeof registerJson.error === 'string'
+            ? registerJson.error
+            : registerJson.error?.message;
+        setError(errMsg || 'Kayıt oluşturulamadı. Lütfen tekrar deneyin.');
         return;
       }
 
-      const existsReason = lookupJson.data?.existsReason ?? null;
+      const payload = registerJson.data;
+      const accessToken = payload?.session?.access_token;
+      const refreshToken = payload?.session?.refresh_token;
 
-      if (existsReason) {
-        setError(
-          `Bu ad soyad ile sistemde zaten bir hesap kayıtlı. Eğer aynı isimde farklı bir öğrenciysen, adının sonuna sınıfını veya ayırt edici bir kod ekleyerek (${displayName} 8-A gibi) kayıt olabilirsin. Şifreni unuttuysan öğretmeninden sıfırlama talep edebilirsin.`,
-        );
+      if (payload?.requiresLogin || !accessToken || !refreshToken) {
+        router.push(payload?.redirectTo || '/giris?registered=1');
         return;
       }
 
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email: fakeEmail,
-        password: formData.password,
-        options: {
-          data: {
-            name: displayName,
-            grade: gradeValue,
-          },
-        },
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
       });
-
-      if (signUpError) throw signUpError;
-
-      if (data.user) {
-        const { error: profileErr } = await supabase.from('profiles').upsert(
-          {
-            id: data.user.id,
-            name: displayName,
-            name_normalized: nameNormalized,
-            email: fakeEmail,
-            grade: gradeValue,
-            created_at: new Date().toISOString(),
-          },
-          { onConflict: 'id', ignoreDuplicates: true },
-        );
-        if (profileErr) throw profileErr;
+      if (sessionError) {
+        router.push('/giris?registered=1');
+        return;
       }
 
       clearUserProfileCache();
-      if (data.session?.access_token) {
-        writeAccessTokenCookie(data.session.access_token);
-        void syncCurrentUserSnapshotCookie();
+      const cookieSynced = await writeAccessTokenCookie(accessToken);
+      if (!cookieSynced) {
+        router.push('/giris?registered=1');
+        return;
       }
 
       setSuccess(true);
@@ -182,6 +175,7 @@ export default function RegisterPage() {
         spread: 120,
         origin: { y: 0.5 },
       });
+      await syncCurrentUserSnapshotCookie();
       setTimeout(() => {
         router.push('/profil');
       }, 1800);
@@ -293,6 +287,9 @@ export default function RegisterPage() {
               <Input
                 label="Ad ve soyad"
                 autoComplete="name"
+                autoCorrect="off"
+                autoCapitalize="words"
+                spellCheck={false}
                 placeholder="Örn: Ahmet Yılmaz"
                 value={formData.name}
                 onChange={(e) =>
@@ -331,7 +328,8 @@ export default function RegisterPage() {
                   label="Şifre"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
-                  placeholder="En az 6 karakter"
+                  placeholder="En az 8 karakter (harf ve rakam)"
+                  hint="En az 8 karakter, en az 1 harf ve 1 rakam kullan."
                   value={formData.password}
                   onChange={(e) =>
                     setFormData((form) => ({
@@ -389,6 +387,100 @@ export default function RegisterPage() {
                 required
               />
 
+              <div className="space-y-3 rounded-2xl border border-border-default bg-surface-1 p-4">
+                <p className="text-xs leading-relaxed text-secondary">
+                  Kayıt öncesi{' '}
+                  <Link
+                    href="/kvkk"
+                    className="font-semibold text-accent-fg underline underline-offset-4 hover:text-primary"
+                  >
+                    KVKK Aydınlatma Metni
+                  </Link>
+                  ,{' '}
+                  <Link
+                    href="/gizlilik"
+                    className="font-semibold text-accent-fg underline underline-offset-4 hover:text-primary"
+                  >
+                    Gizlilik Politikası
+                  </Link>{' '}
+                  ve{' '}
+                  <Link
+                    href="/cerez"
+                    className="font-semibold text-accent-fg underline underline-offset-4 hover:text-primary"
+                  >
+                    Çerez Politikası
+                  </Link>
+                  &apos;nı inceleyebilirsin.
+                </p>
+
+                <fieldset
+                  aria-invalid={fieldErrors.consentType ? true : undefined}
+                  aria-describedby={
+                    fieldErrors.consentType ? 'consent-type-err' : undefined
+                  }
+                  className="space-y-2"
+                >
+                  <legend className="text-xs font-semibold text-primary">
+                    Yaş ve bilgilendirme beyanı
+                  </legend>
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border-subtle bg-surface-2 p-2.5 text-xs leading-relaxed text-primary transition-colors hover:bg-surface-3">
+                    <input
+                      type="radio"
+                      name="consentType"
+                      value="parental_ack"
+                      checked={formData.consentType === 'parental_ack'}
+                      onChange={() => {
+                        setFormData((form) => ({
+                          ...form,
+                          consentType: 'parental_ack',
+                        }));
+                        setFieldErrors((errs) => ({
+                          ...errs,
+                          consentType: undefined,
+                        }));
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--action-primary-bg)]"
+                    />
+                    <span>
+                      18 yaşından küçüğüm; velim bilgilendirildi ve kayıt olmama
+                      onay verdi
+                    </span>
+                  </label>
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border-subtle bg-surface-2 p-2.5 text-xs leading-relaxed text-primary transition-colors hover:bg-surface-3">
+                    <input
+                      type="radio"
+                      name="consentType"
+                      value="adult_ack"
+                      checked={formData.consentType === 'adult_ack'}
+                      onChange={() => {
+                        setFormData((form) => ({
+                          ...form,
+                          consentType: 'adult_ack',
+                        }));
+                        setFieldErrors((errs) => ({
+                          ...errs,
+                          consentType: undefined,
+                        }));
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--action-primary-bg)]"
+                    />
+                    <span>
+                      18 yaşından büyüğüm; aydınlatma metnini inceledim
+                    </span>
+                  </label>
+                </fieldset>
+
+                {fieldErrors.consentType && (
+                  <p
+                    id="consent-type-err"
+                    role="alert"
+                    className="text-xs font-medium text-tone-danger-fg"
+                  >
+                    {fieldErrors.consentType}
+                  </p>
+                )}
+              </div>
+
               {error && (
                 <div
                   role="alert"
@@ -427,30 +519,6 @@ export default function RegisterPage() {
               Platform öğrencilerin faydalanması için ücretsizdir. Profilin,
               mesajların, ödevlerin ve çalışma verilerin başka öğrencilerle
               paylaşılmaz.
-            </p>
-            <p className="mt-4 text-center text-xs leading-relaxed text-secondary">
-              Devam ederek{' '}
-              <Link
-                href="/gizlilik"
-                className="text-accent-fg underline-offset-4 hover:text-primary hover:underline"
-              >
-                Gizlilik Politikası
-              </Link>
-              ,{' '}
-              <Link
-                href="/kvkk"
-                className="text-accent-fg underline-offset-4 hover:text-primary hover:underline"
-              >
-                KVKK Aydınlatma Metni
-              </Link>{' '}
-              ve{' '}
-              <Link
-                href="/cerez"
-                className="text-accent-fg underline-offset-4 hover:text-primary hover:underline"
-              >
-                Çerez Politikası
-              </Link>{' '}
-              metinlerini kabul etmiş olursun.
             </p>
           </div>
         </motion.div>

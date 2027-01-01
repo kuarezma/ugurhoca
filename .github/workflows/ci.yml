@@ -195,7 +195,7 @@ jobs:
             echo "::error::Next.js sunucusu 60 denemede hazır olmadı."
             exit 1
           fi
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
           # Kontrast kapısı contrast.yml'de ayrı koşar; burada tekrar etme.
           npx playwright test --grep-invert "kontrast kapısı"
       - name: Başarısız E2E raporunu yükle

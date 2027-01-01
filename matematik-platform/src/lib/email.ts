@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/site-metadata';
 
 const log = createLogger('email');
 
-const DEFAULT_FROM_ADDRESS =
+export const DEFAULT_FROM_ADDRESS =
   process.env.RESEND_FROM_EMAIL ||
   'Uğur Hoca Platformu <onboarding@resend.dev>';
 
@@ -114,7 +114,7 @@ export function buildAssignmentNotificationEmail(
     : null;
   const safeDueDate = input.dueDate ? escapeEmailHtml(input.dueDate) : null;
   const targetUrl = escapeEmailHtml(
-    `${(input.platformUrl || SITE_URL).replace(/\/$/, '')}/odevler`,
+    `${(input.platformUrl || SITE_URL).replace(/\/$/, '')}/profil`,
   );
 
   return {

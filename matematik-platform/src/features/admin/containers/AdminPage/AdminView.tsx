@@ -1,6 +1,7 @@
 import { Plus, Upload } from 'lucide-react';
 
 import { AdminActionDialogHost } from '@/features/admin/components/AdminActionDialog';
+import { AdminAuthDiagnosticsPanel } from '@/features/admin/components/AdminAuthDiagnosticsPanel';
 import { AdminDiagnosticsCard } from '@/features/admin/components/AdminDiagnosticsCard';
 import {
   AdminMainModal,
@@ -104,6 +105,8 @@ export function AdminView(props: AdminViewProps) {
               void props.refreshGoogleDriveConnection();
             }}
           />
+
+          <AdminAuthDiagnosticsPanel />
 
           {/* Category Filter Pills & Tab Navigation */}
           <AdminTabs
