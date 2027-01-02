@@ -31,7 +31,8 @@
     "import:lgs:dry": "node scripts/import-lgs-targets.mjs --dry-run",
     "import:yks:dry": "node scripts/import-yks-targets.mjs --dry-run",
     "migrate:worksheets": "node scripts/migrate-worksheet-hierarchy.mjs",
-    "migrate:worksheets:dry": "node scripts/migrate-worksheet-hierarchy.mjs --dry-run"
+    "migrate:worksheets:dry": "node scripts/migrate-worksheet-hierarchy.mjs --dry-run",
+    "build:geometry-offline": "node scripts/build-geometry-offline.mjs --all"
   },
   "dependencies": {
     "@livekit/components-react": "^2.9.26",
@@ -56,11 +57,13 @@
     "lucide-react": "^1.90.0",
     "next": "^16.5.3",
     "pdfjs-dist": "5.4.624",
+    "polygon-clipping": "^0.15.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.2",
     "resend": "^6.44.0",
     "tailwind-merge": "^3.7.3",
+    "three": "^0.180.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -80,6 +83,7 @@
     "autoprefixer": "^10.7.1",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.5.1",
     "eslint-config-prettier": "^10.2.0",

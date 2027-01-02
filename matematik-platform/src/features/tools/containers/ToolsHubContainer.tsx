@@ -12,6 +12,7 @@ import {
   GraduationCap,
   School,
   Shield,
+  Box,
 } from 'lucide-react';
 import { SITE_URL } from '@/lib/site-metadata';
 import { LGS_CALCULATOR_TITLE, LGS_EXAM_SEASON } from '../lgs-content';
@@ -64,6 +65,18 @@ export const PUBLIC_TOOLS = [
     tag: 'Geometri',
     badgeColor:
       'bg-amber-500/15 text-amber-900 dark:text-amber-300 border-amber-500/30',
+  },
+  {
+    id: 'geometri-3d',
+    title: '3B Geometri Laboratuvarı · Küp Açınımı, Görünüm ve Kesitler',
+    description:
+      'Kâğıttan kalkan 3B küp açınımları, eş küplerin farklı yönlerden görünümleri, birim küp tamamlama ve akıllı tahta anlatım modu.',
+    href: '/araclar/3b-geometri-laboratuvari',
+    icon: Box,
+    gradient: 'from-rose-500 to-red-600',
+    tag: '5–8. Sınıf · 3B',
+    badgeColor:
+      'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30',
   },
 ];
 

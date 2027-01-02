@@ -21,6 +21,9 @@ describe('Public /araclar pages', () => {
     expect(
       screen.getByText(/Dik Üçgen Pisagor Bağıntısı & Hipotenüs Hesaplayıcı/i),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(/3B Geometri Laboratuvarı · Küp Açınımı, Görünüm ve Kesitler/i),
+    ).toBeInTheDocument();
   });
 
   it('renders LgsCalculatorPage and updates scores upon input', () => {
