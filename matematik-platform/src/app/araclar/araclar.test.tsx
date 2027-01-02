@@ -22,7 +22,19 @@ describe('Public /araclar pages', () => {
       screen.getByText(/Dik Üçgen Pisagor Bağıntısı & Hipotenüs Hesaplayıcı/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/3B Geometri Laboratuvarı · Küp Açınımı, Görünüm ve Kesitler/i),
+      screen.getByText(/3B Geometri Laboratuvarı · Küp, Prizma, Silindir ve Koni/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Dönüşüm Geometrisi Laboratuvarı/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/3B Eğim ve Doğrusal İlişkiler Laboratuvarı/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Kesir, Alan ve 3B Birim Küp Hacim Masası/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/3B Olasılık ve Veri Deney Simülatörü/i),
     ).toBeInTheDocument();
   });
 

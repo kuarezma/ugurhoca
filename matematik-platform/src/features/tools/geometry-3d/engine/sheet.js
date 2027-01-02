@@ -267,6 +267,53 @@ export function aid(q, k = q.ans, ph) {
       ),
     );
   }
+  if (q.type === 'prism') {
+    r.append(
+      el('h3', `${q.name} — Yüz ve Ölçü Özeti`),
+      tab(
+        ['Özellik', 'Değer'],
+        [
+          { v: ['Cisim', q.name] },
+          { v: ['Ölçüler', `${q.a} × ${q.b} × ${q.h} cm`] },
+          { c: 'ok', v: ['Doğru Açınım', 'ABCD'[q.ans]] },
+        ],
+      ),
+    );
+  }
+  if (q.type === 'round') {
+    r.append(
+      el('h3', q.shape === 'cyl' ? 'Silindir Açınımı (π = 3)' : 'Koni Açınımı (r / a = α / 360)'),
+      tab(
+        ['Formül / Değer', 'Sonuç'],
+        q.shape === 'cyl'
+          ? [
+              { v: ['Yarıçap (r) · Yükseklik (h)', `${q.r} cm · ${q.h} cm`] },
+              { c: 'k', v: ['Taban Çevresi (2·π·r)', `${q.circ} cm`] },
+              { c: 'ok', v: ['Yanal Alan (2·π·r·h)', `${q.circ * q.h} cm²`] },
+            ]
+          : [
+              { v: ['Taban Yarıçapı (r) · Ana Doğru (a)', `${q.r} cm · ${q.a} cm`] },
+              { c: 'k', v: ['Merkez Açı (360°·r/a)', `${q.deg}°`] },
+              { c: 'ok', v: ['Taban Çevresi / Yay Uzunluğu', `${q.arcLen} cm`] },
+            ],
+      ),
+    );
+  }
+  if (q.type === 'paint') {
+    r.append(
+      el('h3', `${q.dims.join('×')} Blokta Boyalı Yüz Dağılımı`),
+      tab(
+        ['Boyalı Yüz', 'Konum', 'Adet'],
+        [
+          { c: q.target === 3 ? 'ok' : '', v: ['3 Yüz', 'Köşeler', q.counts[3]] },
+          { c: q.target === 2 ? 'ok' : '', v: ['2 Yüz', 'Ayrıt ortaları', q.counts[2]] },
+          { c: q.target === 1 ? 'ok' : '', v: ['1 Yüz', 'Yüz ortaları', q.counts[1]] },
+          { c: q.target === 0 ? 'ok' : '', v: ['0 Yüz', 'İç çekirdek', q.counts[0]] },
+          { c: 'k', v: ['Toplam', `${q.dims.join('×')}`, q.total] },
+        ],
+      ),
+    );
+  }
   if (q.type === 'grey') {
     const g = nbr(q.pb, q.opts[q.ans]);
     r.append(

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, Plus } from 'lucide-react';
+import { BookOpen, Box, CheckCircle2, Plus } from 'lucide-react';
 import type {
   AdminAssignment,
   AdminDocument,
@@ -10,7 +10,75 @@ import type {
 } from '@/features/admin/types';
 import type { GradeValue } from '@/types/domain';
 
-type ResourceTab = 'quiz' | 'content';
+type ResourceTab = 'quiz' | 'content' | 'lab';
+
+const INTERACTIVE_LAB_RESOURCES: Array<{
+  id: string;
+  title: string;
+  grade: number[];
+  href: string;
+}> = [
+  {
+    id: 'lab-3d-sinif5',
+    title: '3B Geometri Laboratuvarı · 5. Sınıf (Küp & Prizma Açınımları)',
+    grade: [5],
+    href: '/araclar/3b-geometri-laboratuvari?pack=sinif5',
+  },
+  {
+    id: 'lab-3d-sinif7',
+    title: '3B Geometri Laboratuvarı · 7. Sınıf (Görünümler & Boyalı Küpler)',
+    grade: [7],
+    href: '/araclar/3b-geometri-laboratuvari?pack=sinif7',
+  },
+  {
+    id: 'lab-3d-sinif8',
+    title: '3B Geometri Laboratuvarı · 8. Sınıf & LGS (Silindir, Koni, Prizma)',
+    grade: [8],
+    href: '/araclar/3b-geometri-laboratuvari?pack=sinif8',
+  },
+  {
+    id: 'lab-3d-ileri',
+    title: '3B Geometri Laboratuvarı · İleri Seviye (Düzlem Kesitleri)',
+    grade: [7, 8],
+    href: '/araclar/3b-geometri-laboratuvari?pack=ileri',
+  },
+  {
+    id: 'lab-3d-karma',
+    title: '3B Geometri Laboratuvarı · Karma 13 Kazanım',
+    grade: [5, 6, 7, 8],
+    href: '/araclar/3b-geometri-laboratuvari?pack=karma',
+  },
+  {
+    id: 'lab-donusum',
+    title: 'Dönüşüm Geometrisi Laboratuvarı (Öteleme, Yansıma, Dönme)',
+    grade: [8],
+    href: '/araclar/donusum-geometrisi',
+  },
+  {
+    id: 'lab-egim',
+    title: '3B Eğim ve Doğrusal İlişkiler Laboratuvarı (y = mx + n)',
+    grade: [8],
+    href: '/araclar/egim-ve-dogrusal-iliskiler',
+  },
+  {
+    id: 'lab-kesir-hacim',
+    title: 'Kesir, Alan ve 3B Birim Küp Hacim Masası',
+    grade: [5, 6],
+    href: '/araclar/kesir-alan-hacim-masasi',
+  },
+  {
+    id: 'lab-olasilik',
+    title: '3B Olasılık ve Veri Deney Simülatörü',
+    grade: [7, 8],
+    href: '/araclar/olasilik-ve-veri-simulatoru',
+  },
+  {
+    id: 'game-3d-rush',
+    title: 'Oyun · 3B Uzamsal Hız Yarışı',
+    grade: [5, 6, 7, 8],
+    href: '/oyunlar/3b-uzamsal-hiz',
+  },
+];
 
 export type GradeInput =
   GradeValue | GradeValue[] | string | number | null | undefined;
@@ -119,6 +187,24 @@ export function AdminWeeklyPlanResourcePicker({
         }));
     }
 
+    if (resourceTab === 'lab') {
+      return INTERACTIVE_LAB_RESOURCES.filter(
+        (lab) =>
+          matchesGradeFilter(lab.grade, gradeFilter) &&
+          (!needle || lab.title.toLocaleLowerCase('tr-TR').includes(needle)),
+      ).map((lab) => ({
+        id: lab.id,
+        title: lab.title,
+        gradeLabel: formatGradeLabel(lab.grade),
+        draft: {
+          kind: 'custom' as const,
+          linked_id: null,
+          title: lab.title,
+          href: lab.href,
+        },
+      }));
+    }
+
     return documents
       .filter(
         (doc) =>
@@ -150,6 +236,7 @@ export function AdminWeeklyPlanResourcePicker({
             [
               { id: 'quiz', label: 'Testler', icon: CheckCircle2 },
               { id: 'content', label: 'Belgeler', icon: BookOpen },
+              { id: 'lab', label: '3B & Laboratuvarlar', icon: Box },
             ] as const
           ).map((tab) => (
             <button
@@ -178,7 +265,7 @@ export function AdminWeeklyPlanResourcePicker({
           type="text"
           value={resourceSearch}
           onChange={(event) => setResourceSearch(event.target.value)}
-          placeholder="Test veya belge ara..."
+          placeholder="Test, belge veya 3B laboratuvar ara..."
           className="flex-1 rounded-xl border border-border-default bg-surface-1 px-3 py-2 text-xs text-primary placeholder:text-tertiary"
         />
         <label className="sr-only" htmlFor="weekly-plan-grade-filter">

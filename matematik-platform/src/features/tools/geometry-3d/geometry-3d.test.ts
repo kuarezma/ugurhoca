@@ -6,6 +6,7 @@ import { SOL, HOL } from './engine/solids.js';
 import { BANK } from './engine/bank.js';
 import { make, ORDER, TYPES, topFail } from './engine/gen.js';
 import { MEB_PACKS, pickPaper, makePackList } from './engine/meb-packs.js';
+import { qrMatrix, buildPublicLabUrl } from './engine/qr.js';
 
 const FEATURE_DIR = path.resolve(__dirname);
 const OFFLINE_SCRIPT = path.resolve(__dirname, '../../../../scripts/build-geometry-offline.mjs');
@@ -21,7 +22,7 @@ function walkFiles(dir: string): string[] {
 }
 
 describe('3B Geometri Motoru — Determinizm ve Matematiksel Doğruluk', () => {
-  it('10 soru tipinin tamamında sabit seed ile tek doğru cevap üretir', () => {
+  it('13 soru tipinin tamamında sabit seed ile tek doğru cevap üretir', () => {
     const perType = 12;
     const bankMap = BANK as Record<string, number[]>;
     for (const t of ORDER) {
@@ -147,16 +148,19 @@ describe('3B Geometri Motoru — Determinizm ve Matematiksel Doğruluk', () => {
     }
   });
 
-  it('4 MEB kademesi ve karma seti deterministik 10 soru üretir', () => {
+  it('4 MEB kademesi ve karma seti deterministik sorular üretir (13 soru tipi)', () => {
     expect(MEB_PACKS.map((p) => p.id)).toEqual(['sinif5', 'sinif7', 'sinif8', 'ileri', 'karma']);
     for (const pk of MEB_PACKS) {
+      const expectedCount = Object.values(pk.counts).reduce((sum, n) => sum + n, 0);
       const a = pickPaper(pk.counts, pk.seed);
       const b = pickPaper(pk.counts, pk.seed);
-      expect(a.list.length).toBe(10);
+      expect(a.list.length).toBe(expectedCount);
       expect(a.p).toBe(b.p);
-      expect(makePackList(pk.id).length).toBe(10);
+      expect(makePackList(pk.id).length).toBe(expectedCount);
     }
-    expect(Object.keys(TYPES).length).toBe(10);
+    expect(Object.keys(TYPES).length).toBe(13);
+    const qr = qrMatrix(buildPublicLabUrl('p=0l'));
+    expect(qr.size).toBeGreaterThan(20);
   });
 });
 
@@ -174,7 +178,10 @@ describe('3B Geometri — Sızıntı, CJK, Gizlilik ve Tema Kapısı', () => {
       const rel = path.relative(FEATURE_DIR, file);
       expect(content, `${rel} CJK içermemeli`).not.toMatch(/[\u4e00-\u9fff]/);
       expect(content, `${rel} floflo/flowith içermemeli`).not.toMatch(/floflo|flowith/i);
-      expect(content, `${rel} dış HTTP/HTTPS URL içermemeli`).not.toMatch(/https?:\/\//i);
+      const externalUrls = (content.match(/https?:\/\/[^\s'"`<>)]+/gi) || []).filter(
+        (u) => !u.startsWith('https://ugurhoca.com'),
+      );
+      expect(externalUrls, `${rel} ugurhoca.com dışında HTTP/HTTPS URL içermemeli`).toEqual([]);
       expect(content, `${rel} Okul Müdürü veya PII içermemeli`).not.toMatch(
         /Okul Müdürü|Mustafa ÖZKAN|Ali Rıza HACIOĞLU|özel ders|abonelik|ücretli plan|satın al/i,
       );

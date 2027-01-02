@@ -13,6 +13,9 @@ import {
   School,
   Shield,
   Box,
+  Move,
+  PieChart,
+  Dices,
 } from 'lucide-react';
 import { SITE_URL } from '@/lib/site-metadata';
 import { LGS_CALCULATOR_TITLE, LGS_EXAM_SEASON } from '../lgs-content';
@@ -68,15 +71,63 @@ export const PUBLIC_TOOLS = [
   },
   {
     id: 'geometri-3d',
-    title: '3B Geometri Laboratuvarı · Küp Açınımı, Görünüm ve Kesitler',
+    title: '3B Geometri Laboratuvarı · Küp, Prizma, Silindir ve Koni',
     description:
-      'Kâğıttan kalkan 3B küp açınımları, eş küplerin farklı yönlerden görünümleri, birim küp tamamlama ve akıllı tahta anlatım modu.',
+      'Kâğıttan kalkan 3B küp, prizma, silindir ve koni açınımları, eş küp görünümleri, boyalı bloklar, yerel QR baskı ve sesli tahta anlatımı.',
     href: '/araclar/3b-geometri-laboratuvari',
     icon: Box,
     gradient: 'from-rose-500 to-red-600',
     tag: '5–8. Sınıf · 3B',
     badgeColor:
       'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30',
+  },
+  {
+    id: 'donusum-geometrisi',
+    title: 'Dönüşüm Geometrisi Laboratuvarı · Öteleme, Yansıma ve Dönme',
+    description:
+      'Koordinat düzleminde öteleme, x/y eksenine göre yansıma ve orijin etrafında dönme hareketlerini canlı canlandır, LGS alıştırmaları çöz.',
+    href: '/araclar/donusum-geometrisi',
+    icon: Move,
+    gradient: 'from-sky-500 to-indigo-600',
+    tag: '8. Sınıf & LGS',
+    badgeColor:
+      'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/30',
+  },
+  {
+    id: 'egim-3d',
+    title: '3B Eğim ve Doğrusal İlişkiler Laboratuvarı · y = mx + n',
+    description:
+      'Etkileşimli 3B rampa ve merdiven modeliyle dikey/yatay oranını anlık değiştir, y = mx + n grafiğiyle eşzamanlı incele.',
+    href: '/araclar/egim-ve-dogrusal-iliskiler',
+    icon: TrendingUp,
+    gradient: 'from-amber-500 to-rose-600',
+    tag: '8. Sınıf · 3B',
+    badgeColor:
+      'bg-amber-500/15 text-amber-900 dark:text-amber-300 border-amber-500/30',
+  },
+  {
+    id: 'kesir-hacim',
+    title: 'Kesir, Alan ve 3B Birim Küp Hacim Masası',
+    description:
+      'Kesir şeritleri ve daire dilimleriyle payda eşitlemeyi görselleştir; 3B birim küpleri katmanlarına ayırarak hacim ve yüzey alanını keşfet.',
+    href: '/araclar/kesir-alan-hacim-masasi',
+    icon: PieChart,
+    gradient: 'from-emerald-500 to-cyan-600',
+    tag: '5–6. Sınıf · 3B',
+    badgeColor:
+      'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
+  },
+  {
+    id: 'olasilik-3d',
+    title: '3B Olasılık ve Veri Deney Simülatörü',
+    description:
+      '3B zar atışı ve renkli top torbası ile 1000 deney yap; deneysel olasılığın teorik olasılığa yakınsamasını canlı grafikte izle.',
+    href: '/araclar/olasilik-ve-veri-simulatoru',
+    icon: Dices,
+    gradient: 'from-indigo-500 to-purple-600',
+    tag: '7–8. Sınıf · 3B',
+    badgeColor:
+      'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-500/30',
   },
 ];
 

@@ -417,6 +417,134 @@ function solidBox(k, u) {
   };
 }
 
+export function prismNetDraw(c, o, u) {
+  const { shape: sh, variant } = o;
+  pen(c, LW * 1.05);
+  const rect = (x, y, w, h, fill = '#fff') => {
+    c.fillStyle = fill;
+    c.fillRect(x * u, y * u, w * u, h * u);
+    c.strokeRect(x * u, y * u, w * u, h * u);
+  };
+  const tri = (pts, fill = '#fff') => {
+    c.beginPath();
+    path(c, pts.map(([x, y]) => [x * u, y * u]));
+    c.fillStyle = fill;
+    c.fill();
+    c.stroke();
+  };
+  if (sh === 'rect' || sh === 'sqprism') {
+    const bw = sh === 'sqprism' ? 0.56 : 0.62;
+    const sw = sh === 'sqprism' ? 0.56 : 0.42;
+    const hh = 0.85;
+    const cols = variant === 'missing' ? 3 : 4;
+    let cx = 0;
+    const xs = [];
+    for (let i = 0; i < cols; i++) {
+      const w = i % 2 === 0 ? bw : sw;
+      xs.push([cx, w]);
+      rect(cx, sw, w, hh, '#fff');
+      cx += w;
+    }
+    const bh = variant === 'wrongBase' ? hh : sw;
+    // Üst taban
+    rect(xs[0][0], sw - bh, xs[0][1], bh, '#f4efe6');
+    // Alt taban
+    if (variant === 'sameSide') {
+      rect(xs[2][0], sw - sw, xs[2][1], sw, '#f4efe6');
+    } else if (variant !== 'missing' || cols === 3) {
+      rect(xs[0][0], sw + hh, xs[0][1], sw, '#f4efe6');
+    }
+    return;
+  }
+  if (sh === 'triprism') {
+    const s = 0.66;
+    const th = s * 0.866;
+    const hh = 0.95;
+    const cols = variant === 'extraSide' ? 4 : 3;
+    for (let i = 0; i < cols; i++) rect(i * s, th, s, hh, '#fff');
+    // Üst üçgen
+    tri([[s, th], [2 * s, th], [1.5 * s, 0]], '#f4efe6');
+    // Alt üçgen
+    if (variant === 'sameSide') {
+      tri([[0, th], [s, th], [0.5 * s, 0]], '#f4efe6');
+    } else if (variant !== 'missing') {
+      tri([[s, th + hh], [2 * s, th + hh], [1.5 * s, th + hh + th]], '#f4efe6');
+    }
+    return;
+  }
+  // sqpyr
+  const s = 0.72;
+  const th = 0.78;
+  if (variant === 'wrongBase') {
+    const t0 = [[s, th], [2 * s, th], [1.5 * s, th + s * 0.866]];
+    tri(t0, '#f4efe6');
+    tri([[s, th], [2 * s, th], [1.5 * s, 0]], '#fff');
+    tri([[s, th], [1.5 * s, th + s * 0.866], [0.35 * s, th + 0.7 * s]], '#fff');
+    tri([[2 * s, th], [1.5 * s, th + s * 0.866], [2.65 * s, th + 0.7 * s]], '#fff');
+    return;
+  }
+  rect(th, th, s, s, '#f4efe6');
+  const tris = [
+    [[th, th], [th + s, th], [th + s / 2, 0]],
+    [[th + s, th], [th + s, th + s], [2 * th + s, th + s / 2]],
+    [[th, th + s], [th + s, th + s], [th + s / 2, 2 * th + s]],
+    [[th, th], [th, th + s], [0, th + s / 2]],
+  ];
+  const count = variant === 'missing' ? 3 : 4;
+  for (let i = 0; i < count; i++) tri(tris[i], '#fff');
+  if (variant === 'extraSide') {
+    tri([[th + s, th], [th + s / 2, 0], [2 * th + s, 0.12]], '#fff');
+  }
+}
+
+export function roundNetDraw(c, o, u) {
+  pen(c, LW * 1.1);
+  if (o.shape === 'cyl') {
+    const rw = 1.65 * u;
+    const rh = 0.9 * u;
+    const rad = 0.34 * u;
+    const ox = 0.1 * u;
+    const oy = rad * 2 + 0.08 * u;
+    c.fillStyle = '#fff';
+    c.fillRect(ox, oy, rw, rh);
+    c.strokeRect(ox, oy, rw, rh);
+    const drawCir = (cx, cy) => {
+      c.beginPath();
+      c.arc(cx, cy, rad, 0, Math.PI * 2);
+      c.fillStyle = '#f4efe6';
+      c.fill();
+      c.stroke();
+    };
+    drawCir(ox + rw * 0.3, oy - rad);
+    if (o.pos === 'same') drawCir(ox + rw * 0.74, oy - rad);
+    else drawCir(ox + rw * 0.68, oy + rh + rad);
+    txt(c, `${o.w} cm`, ox + rw / 2, oy + rh / 2 + 0.08 * u, 0.28 * u, { a: 'center', w: 700, c: RED });
+    txt(c, `${o.h}`, ox + rw + 0.1 * u, oy + rh / 2 + 0.08 * u, 0.24 * u, { w: 600 });
+    return;
+  }
+  // Koni açınımı (daire dilimi + taban dairesi)
+  const rad = 0.92 * u;
+  const cx = 1.05 * u;
+  const cy = 0.98 * u;
+  const a0 = ((-90 - o.deg / 2) * Math.PI) / 180;
+  const a1 = ((-90 + o.deg / 2) * Math.PI) / 180;
+  c.beginPath();
+  c.moveTo(cx, cy);
+  c.arc(cx, cy, rad, a0, a1);
+  c.closePath();
+  c.fillStyle = '#fff';
+  c.fill();
+  c.stroke();
+  const tr = 0.26 * u;
+  c.beginPath();
+  c.arc(cx, cy + tr + 0.12 * u, tr, 0, Math.PI * 2);
+  c.fillStyle = '#f4efe6';
+  c.fill();
+  c.stroke();
+  txt(c, `${o.deg}°`, cx, cy - 0.38 * u, 0.28 * u, { a: 'center', w: 700, c: RED });
+  txt(c, `a=${o.a}`, cx + 0.56 * u, cy - 0.04 * u, 0.22 * u, { w: 600 });
+}
+
 export function figs(q, big = 1) {
   const F = [];
   const opt = (k, f) => F.push({ id: 'o' + k, k, label: 'ABCD'[k], ...f });
@@ -545,6 +673,72 @@ export function figs(q, big = 1) {
     );
     q.opts.forEach((o, k) => opt(k, { ...box3(o.c, u), u, ob: OBF, draw: (c) => blocks(c, o.c, u) }));
   }
+  if (T === 'prism') {
+    const u = 0.88 * big;
+    const solidKey = q.kind === 'triprism' ? 'tri' : q.kind === 'sqpyr' ? 'pyr' : 'cube';
+    stem('solid', {
+      ...solidBox(solidKey, u),
+      u,
+      draw: (c) => {
+        solid(c, solidKey, u);
+        txt(c, `${q.a}×${q.b}×${q.h}`, 0, 0.35 * u, 0.24 * big, { a: 'center', w: 700, c: RED });
+      },
+    });
+    q.opts.forEach((o, k) => {
+      const pu = 0.84 * big;
+      const w = (o.shape === 'sqpyr' ? 2.28 : o.shape === 'triprism' ? 2.65 : 2.3) * pu;
+      const h = (o.shape === 'sqpyr' ? 2.28 : o.shape === 'triprism' ? 2.15 : 2.05) * pu;
+      opt(k, { w, h, org: [0, 0], u: pu, draw: (c) => prismNetDraw(c, o, pu) });
+    });
+  }
+  if (T === 'round') {
+    const u = 0.9 * big;
+    stem('solid', {
+      ...solidBox(q.shape, u),
+      u,
+      draw: (c) => {
+        solid(c, q.shape, u);
+        const dim = q.shape === 'cyl' ? `r=${q.r}, h=${q.h}` : `r=${q.r}, a=${q.a}`;
+        txt(c, dim, 0, 0.34 * u, 0.25 * big, { a: 'center', w: 700, c: RED });
+      },
+    });
+    q.opts.forEach((o, k) => {
+      const ru = 0.88 * big;
+      opt(k, { w: 2.1 * ru, h: 2.42 * ru, org: [0, 0], u: ru, draw: (c) => roundNetDraw(c, o, ru) });
+    });
+  }
+  if (T === 'paint') {
+    const allCells = q.cells.map((x) => x.p);
+    const u = 0.44 * big;
+    const b = box3(allCells, u);
+    stem('solid', {
+      w: b.w,
+      h: b.h + 0.36 * big,
+      org: b.org,
+      ob: OBF,
+      u,
+      draw: (c) => {
+        blocks(c, allCells, u, { grey: new Set(q.cells.filter((x) => x.f === q.target).map((x) => G.K(x.p))) });
+        txt(c, `${q.dims.join('×')}`, (b.w - b.org[0]) / 2, 0.32 * big, 0.26 * big, { a: 'center', w: 700, c: RED });
+      },
+    });
+    q.opts.forEach((o, k) => {
+      const s = 1.15 * big;
+      opt(k, {
+        w: s,
+        h: s * 0.85,
+        org: [s / 2, s * 0.48],
+        u: s,
+        draw: (c) => {
+          pen(c, LW);
+          c.fillStyle = '#fff';
+          c.fillRect(-s * 0.45, -s * 0.38, s * 0.9, s * 0.72);
+          c.strokeRect(-s * 0.45, -s * 0.38, s * 0.9, s * 0.72);
+          txt(c, String(o.val), 0, 0.14 * big, 0.46 * big, { a: 'center', w: 700, c: INK });
+        },
+      });
+    });
+  }
   if (T === 'grey') {
     const u = 0.62 * big;
     stem('S', {
@@ -591,7 +785,9 @@ export function layout(q) {
   const put = (f, cx) => {
     f.x = cx - f.w / 2;
     f.y = (ZT + ZB) / 2 - f.h / 2;
-    if (['pack', 'grey', 'fold', 'turn', 'patch', 'view', 'sect', 'hol'].includes(q.type) && f.ob) f.y = ZB - f.h;
+    if (['pack', 'grey', 'fold', 'turn', 'patch', 'view', 'sect', 'hol', 'prism', 'round', 'paint'].includes(q.type) && f.ob) {
+      f.y = ZB - f.h;
+    }
     if (f.y + f.h > ZB) f.y = ZB - f.h;
     f.ox = f.x + f.org[0];
     f.oy = f.y + f.org[1];
@@ -600,6 +796,9 @@ export function layout(q) {
     fold: [[3], [7.8, 10.35, 12.9, 15.45]],
     turn: [[3], [7.8, 10.35, 12.9, 15.45]],
     patch: [[2.7, 6.6], [9.6, 11.6, 13.6, 15.6]],
+    prism: [[2.6], [6.9, 9.8, 12.7, 15.6]],
+    round: [[2.6], [6.9, 9.8, 12.7, 15.6]],
+    paint: [[3.1], [7.9, 10.45, 13.0, 15.55]],
     tet: [[], [2.45, 6.7, 10.95, 15.2]],
     sect: [[2.7], [6.9, 9.8, 12.7, 15.6]],
     hol: [[2.7], [6.9, 9.8, 12.7, 15.6]],

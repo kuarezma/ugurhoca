@@ -252,4 +252,49 @@ describe('AdminWeeklyPlanModal', () => {
     );
     expect(onSave).not.toHaveBeenCalled();
   });
+
+  it('allows adding interactive 3D labs from the 3B & Laboratuvarlar tab', async () => {
+    const onSave = vi.fn().mockResolvedValue(undefined);
+
+    render(
+      <AdminWeeklyPlanModal
+        isOpen={true}
+        onClose={vi.fn()}
+        students={[studentOne]}
+        quizzes={quizzes}
+        assignments={assignments}
+        documents={documents}
+        onSave={onSave}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: '3B & Laboratuvarlar' }),
+    );
+    expect(
+      screen.getByText(
+        '3B Geometri Laboratuvarı · 8. Sınıf & LGS (Silindir, Koni, Prizma)',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Dönüşüm Geometrisi Laboratuvarı (Öteleme, Yansıma, Dönme)'),
+    ).toBeInTheDocument();
+
+    const addButtons = screen.getAllByRole('button', { name: 'Ekle' });
+    fireEvent.click(addButtons[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Planı Kaydet' }));
+
+    await waitFor(() => {
+      expect(onSave).toHaveBeenCalledTimes(1);
+    });
+
+    const savedPayload = onSave.mock.calls[0][0];
+    expect(savedPayload.items).toContainEqual({
+      href: '/araclar/3b-geometri-laboratuvari?pack=sinif8',
+      kind: 'custom',
+      linked_id: null,
+      title:
+        '3B Geometri Laboratuvarı · 8. Sınıf & LGS (Silindir, Koni, Prizma)',
+    });
+  });
 });

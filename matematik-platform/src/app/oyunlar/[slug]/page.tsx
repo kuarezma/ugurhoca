@@ -38,6 +38,8 @@ const SLUG_TO_GAME_ID: Record<string, number> = {
   'garaj-yarisi': 26,
   'togg-yarisi': 26,
   'pac-matik': 27,
+  '3b-uzamsal-hiz': 28,
+  'uzamsal-hiz': 28,
 };
 
 export default async function OyunSlugRedirectPage({ params }: Props) {

@@ -12,6 +12,8 @@ import { METHOD } from '../engine/content.js';
 import { aid, buildSheet, cutPic, net11, pic } from '../engine/sheet.js';
 import { MEB_PACKS, PACK_MAP, DEFAULT_ORG, DEFAULT_TITLE, makePackList } from '../engine/meb-packs.js';
 import * as snd from '../engine/sound.js';
+import { isSpeechSupported, isSpeechEnabled, setSpeechEnabled, speakTr, stopSpeech } from '../engine/speech.js';
+import { buildPublicLabUrl, makeQrFigure } from '../engine/qr.js';
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,7 +36,7 @@ const store = {
 };
 
 const mmss = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
-const FORBIDDEN_ORG_RE = /müdür(?:ü|lüğü)?|özel\s+ders|abonelik|ücretli|premium|satın\s+al/i;
+const FORBIDDEN_ORG_RE = /müdür(?:ü|lüğü)?|mustafa\s+özkan|ali\s+rıza|hacıoğlu|özel\s+ders|abonelik|ücretli|premium|satın\s+al/i;
 const hasPack = (id) => typeof id === 'string' && Object.hasOwn(PACK_MAP, id);
 function sanitizeOrg(raw) {
   const cleaned = String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, 44);
@@ -86,6 +88,13 @@ export function mountGeometryLab(container, opts = {}) {
       <nav>
         <button type="button" data-top="sheet">Özet Kartı</button>
         <button type="button" data-top="make">Test Oluştur</button>
+        ${
+          isSpeechSupported()
+            ? `<button type="button" data-top="tts" aria-pressed="${isSpeechEnabled() ? 'true' : 'false'}">${
+                isSpeechEnabled() ? 'Sesli Anlatım: Açık' : 'Sesli Anlatım'
+              }</button>`
+            : ''
+        }
         <button type="button" data-top="mute" aria-pressed="${snd.isMuted() ? 'true' : 'false'}">${snd.isMuted() ? 'Ses Kapalı' : 'Ses Açık'}</button>
       </nav>
     </header>
@@ -179,8 +188,8 @@ export function mountGeometryLab(container, opts = {}) {
     }
   }
 
-  const link = () =>
-    `${location.href.split(/[?#]/)[0]}#p=${packed()}${S.org ? `&o=${encodeURIComponent(S.org)}` : ''}`;
+  const hashPayload = (qNum) => `p=${packed()}${qNum ? `&q=${qNum}` : ''}`;
+  const link = (qNum) => buildPublicLabUrl(hashPayload(qNum));
 
   async function copy(s, b) {
     let ok = true;
@@ -223,7 +232,7 @@ export function mountGeometryLab(container, opts = {}) {
 
   function printAll() {
     pp.org = S.org;
-    pp.print(spread(), S.page * 10, S.list.length, marks());
+    pp.print(spread(), S.page * 10, S.list.length, marks(), S.list.length ? link() : null);
   }
 
   function bare(h) {
@@ -260,7 +269,15 @@ export function mountGeometryLab(container, opts = {}) {
 
   function mkHome(i, t = 0) {
     const P = popsOf(st, spread()[i], pp.L[i], tilePos(i));
-    const h = { P, N: homeNet(st, spread()[i], pp.L[i], i), t, to: 1, at: 0, hv: 0, spin: /view|pack|grey/.test(spread()[i].type) };
+    const h = {
+      P,
+      N: homeNet(st, spread()[i], pp.L[i], i),
+      t,
+      to: 1,
+      at: 0,
+      hv: 0,
+      spin: /view|pack|grey|prism|round|paint/.test(spread()[i].type),
+    };
     setHome(h, t);
     return h;
   }
@@ -503,6 +520,7 @@ export function mountGeometryLab(container, opts = {}) {
 
   function close() {
     if (S.cur < 0) return;
+    stopSpeech();
     drop();
     root.classList.remove('is-q', 'is-cast');
     $('.g3d-cap').hidden = true;
@@ -729,6 +747,9 @@ export function mountGeometryLab(container, opts = {}) {
       fold: 'Sürgüyü çekerek küpü katlayın, sahneyi sürükleyerek her açıdan inceleyin.',
       turn: 'Sürgüyü çekerek küpü katlayın, sahneyi sürükleyerek desen yönlerini kontrol edin.',
       patch: 'Sürgüyü çekerek eksik yüzle birlikte katlayın, açıyı çevirin.',
+      prism: 'Sürgüyü çekerek prizma veya piramit açınımını 3B katlayın, sahneyi çevirerek tüm yüzleri kontrol edin.',
+      round: 'Bakış düğmeleriyle veya sürükleyerek silindir/koniyi inceleyin; altta formül özeti yer alır.',
+      paint: 'Sürgüyle bloğu patlatıp katmanlara ayırın; boyalı yüz düğmeleriyle 3/2/1/0 yüzlü küpleri kırmızıyla görün.',
       tet: 'Dört dörtyüzlüyü aynı anda katlayıp yüzlerin nasıl buluştuğunu izleyin.',
       view: 'Bakış yönü düğmelerini seçin veya 3B yapıyı parmağınızla/fareyle çevirin.',
       top: 'Bir şık seçerek sütunların önden ve soldan görünüm yüksekliğine ulaşıp ulaşmadığını görün.',
@@ -787,6 +808,7 @@ export function mountGeometryLab(container, opts = {}) {
     usrBack = true;
     after();
     cap();
+    if (!instant) speakTr(`${q.steps[idx].t}. ${q.steps[idx].s}`);
   }
 
   function cap() {
@@ -796,7 +818,11 @@ export function mountGeometryLab(container, opts = {}) {
     if (!on) return;
     const q = cur();
     const s = q.steps[S.step];
-    c.innerHTML = `<div><b>${s ? esc(s.t) : esc(q.stem)}</b>${s ? esc(s.s) : ''}</div><span class="ctl"><button type="button" class="sec" data-a="prev">Önceki</button><button type="button" class="pri" data-a="nxt">${
+    c.innerHTML = `<div><b>${s ? esc(s.t) : esc(q.stem)}</b>${s ? esc(s.s) : ''}</div><span class="ctl">${
+      isSpeechSupported()
+        ? `<button type="button" class="sec" data-a="tts">${isSpeechEnabled() ? 'Sesli: Açık' : 'Sesli Oku'}</button>`
+        : ''
+    }<button type="button" class="sec" data-a="prev">Önceki</button><button type="button" class="pri" data-a="nxt">${
       S.step >= q.steps.length - 1 ? 'Başa Sar' : s ? 'Sonraki' : 'Anlatıma Başla'
     }</button><button type="button" class="sec" data-a="uncast">Tahta Modundan Çık</button></span>`;
   }
@@ -855,6 +881,7 @@ export function mountGeometryLab(container, opts = {}) {
       ui();
       later(() => open(0), 650);
     } else {
+      stopSpeech();
       open(S.cur + 1);
     }
   }
@@ -934,21 +961,23 @@ export function mountGeometryLab(container, opts = {}) {
     const isFile = typeof location !== 'undefined' && location.protocol === 'file:';
     const cnt = Object.fromEntries(ORDER.map((t) => [t, S.list.filter((q) => q.type === t).length]));
     const o = over(
-      `<div class="dlg"><h2>Yeni 3B Geometri Testi Oluştur</h2><input class="in" maxlength="44" placeholder="Başlık / Öğretmen künyesi" value="${esc(
+      `<div class="dlg"><div class="dlg-head"><div class="dlg-head-main"><h2>Yeni 3B Geometri Testi Oluştur</h2><input class="in" maxlength="44" placeholder="Başlık / Öğretmen künyesi" value="${esc(
         S.org,
       )}" aria-label="Test başlığı veya öğretmen künyesi"><div class="dlg-presets">${MEB_PACKS.map(
         (pk) => `<button type="button" data-preset="${pk.id}">${esc(pk.short)}</button>`,
-      ).join('')}</div><div class="cnt">${ORDER.map(
+      ).join('')}</div></div><div class="dlg-qr"><div data-qr-box></div><span>3B Çözüm QR</span></div></div><div class="cnt">${ORDER.map(
         (t) =>
           `<div>${esc(TYPES[t])}<span><button type="button" data-m="${t}" data-d="-1" aria-label="${esc(TYPES[t])} azalt">−</button><output data-out="${t}">${
             cnt[t]
           }</output><button type="button" data-m="${t}" data-d="1" aria-label="${esc(TYPES[t])} artır">+</button></span></div>`,
-      ).join('')}</div><p class="note"><span data-tot></span> Her soru tek doğru cevaplı olarak kodla doğrulanır.${
+      ).join('')}</div><p class="note"><span data-tot></span> Her soru tek doğru cevaplı doğrulanır; QR kodu A4 baskıya otomatik eklenir.${
         isFile ? '' : ' Bağlantıyı paylaştığınızda herkes aynı testi açar.'
       }</p><div class="acts"><button type="button" class="pri" data-o="mk">Testi Oluştur</button><button type="button" class="sec" data-o="pp">Testi Yazdır</button><button type="button" class="sec" data-o="pa">Cevap Anahtarı Yazdır</button>${
         isFile ? '' : '<button type="button" class="sec" data-o="ln">Test Bağlantısını Kopyala</button>'
       }<button type="button" class="sec" data-o="x">Kapat</button></div></div>`,
     );
+    const qrBox = o.querySelector('[data-qr-box]');
+    if (qrBox) qrBox.replaceChildren(makeQrFigure(link(), 112));
     const tot = () => Object.values(cnt).reduce((a, b) => a + b, 0);
     const show = () => {
       const total = tot();
@@ -993,11 +1022,12 @@ export function mountGeometryLab(container, opts = {}) {
   function paperPages() {
     const box = $('.g3d-print');
     box.innerHTML = '';
+    const testQr = link();
     for (let n = 0; n < S.list.length; n += 5) {
       const c = cv(Math.round(PW * 118), Math.round(PH * 118));
       const x = c.getContext('2d');
       x.scale(118, 118);
-      drawPage(x, S.list.slice(n, n + 5), n, S.list.length, S.org, null, '#fff');
+      drawPage(x, S.list.slice(n, n + 5), n, S.list.length, S.org, null, '#fff', n === 0 ? testQr : null);
       box.append(c);
     }
     return box;
@@ -1016,14 +1046,20 @@ export function mountGeometryLab(container, opts = {}) {
           .join('')}</tr>`,
       );
     }
-    box.innerHTML = `<div class="ap"><h2>${S.org ? `${esc(S.org)} · ` : ''}${esc(head.title)} · Cevap Anahtarı ve Çözümler</h2><table>${rows.join(
+    box.innerHTML = `<div class="ap"><div class="ap-head"><div><h2>${S.org ? `${esc(S.org)} · ` : ''}${esc(head.title)} · Cevap Anahtarı ve Çözümler</h2><p style="margin-bottom:3mm">Sağdaki QR kodu okutarak tüm testin 3B çözümlerini telefon veya tahtada açabilirsiniz.</p></div><div class="ap-qr" data-ap-qr></div></div><table>${rows.join(
       '',
-    )}</table><p style="margin-bottom:3mm">Açıklamalardaki kırmızı nokta, küpün üç yüzünün birleştiği ortak köşeyi gösterir.</p>${L.map(
+    )}</table>${L.map(
       (q, i) =>
-        `<section><b>${i + 1}. ${esc(TYPES[q.type])} — Cevap: ${AL[q.ans]}.</b> ${q.steps
+        `<section class="ap-item"><div class="ap-txt"><b>${i + 1}. ${esc(TYPES[q.type])} — Cevap: ${AL[q.ans]}.</b> ${q.steps
           .map((s, k) => `(${k + 1}) ${esc(s.s)}`)
-          .join(' ')}</section>`,
+          .join(' ')}</div><div class="ap-mini-qr" data-q-qr="${i + 1}"></div></section>`,
     ).join('')}</div>`;
+    const headQr = box.querySelector('[data-ap-qr]');
+    if (headQr) headQr.append(makeQrFigure(link(), 78));
+    box.querySelectorAll('[data-q-qr]').forEach((node) => {
+      const qn = Number(node.dataset.qQr);
+      if (qn) node.append(makeQrFigure(link(qn), 48));
+    });
     return box;
   }
 
@@ -1100,10 +1136,26 @@ export function mountGeometryLab(container, opts = {}) {
       pads();
     },
     uncast() {
+      stopSpeech();
       root.classList.remove('is-cast');
       $('.g3d-cap').hidden = true;
       panel();
       pads();
+    },
+    tts() {
+      const nextState = !isSpeechEnabled();
+      setSpeechEnabled(nextState);
+      const topBtn = $('[data-top="tts"]');
+      if (topBtn) {
+        topBtn.setAttribute('aria-pressed', String(nextState));
+        topBtn.textContent = nextState ? 'Sesli Anlatım: Açık' : 'Sesli Anlatım';
+      }
+      cap();
+      if (nextState && S.cur >= 0) {
+        const q = cur();
+        const s = q.steps[S.step];
+        speakTr(s ? `${s.t}. ${s.s}` : q.stem);
+      }
     },
     weak() {
       const t = [...new Set(S.list.filter((_, i) => S.ans[i] && !S.ans[i].ok).map((q) => q.type))];
@@ -1215,6 +1267,13 @@ export function mountGeometryLab(container, opts = {}) {
           }
           open(n % 10);
         }
+        return;
+      }
+      if (d.top === 'tts') {
+        const nextState = !isSpeechEnabled();
+        setSpeechEnabled(nextState);
+        t.setAttribute('aria-pressed', String(nextState));
+        t.textContent = nextState ? 'Sesli Anlatım: Açık' : 'Sesli Anlatım';
         return;
       }
       if (d.top === 'mute') {
@@ -1546,6 +1605,7 @@ export function mountGeometryLab(container, opts = {}) {
       pp?.dispose();
       st?.dispose();
       disposeAtlas();
+      stopSpeech();
       snd.closeAudio();
       container.replaceChildren();
     },

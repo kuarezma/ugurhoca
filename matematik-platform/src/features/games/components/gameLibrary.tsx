@@ -163,6 +163,11 @@ const PacMathMaze = dynamic(
   () => import('./games/PacMathMaze').then((m) => ({ default: m.PacMathMaze })),
   { ssr: false },
 );
+const Spatial3DRush = dynamic(
+  () =>
+    import('./games/Spatial3DRush').then((m) => ({ default: m.Spatial3DRush })),
+  { ssr: false },
+);
 
 export { FloatingParticles, GameCard };
 export type {
@@ -611,5 +616,20 @@ export const games: GameDefinition[] = [
     color: 'from-fuchsia-500 to-amber-500',
     icon: Ghost,
     component: PacMathMaze,
+  },
+  {
+    id: 28,
+    ...getCategoryCover('geometry-coord'),
+    title: '3B Uzamsal Hız Yarışı',
+    description:
+      'Küp ve prizma açınımları, silindir-koni yüzeyleri, eş küp görünümleri ve boyalı bloklarla 90 saniyelik 3B hız yarışı!',
+    grade: '5-8',
+    grades: [5, 6, 7, 8],
+    outcomes: ['Küp & Prizma Açınımları', 'Cisimlerin Görünümleri', 'Silindir & Koni'],
+    rating: 5.0,
+    difficulty: 'Orta',
+    color: 'from-rose-500 to-amber-500',
+    icon: Boxes,
+    component: Spatial3DRush,
   },
 ];

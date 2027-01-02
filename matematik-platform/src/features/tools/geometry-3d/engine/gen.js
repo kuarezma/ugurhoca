@@ -1,6 +1,7 @@
 // Soru üreticisi: seed → soru. Her soru döndürülmeden önce tek doğru şık garantisiyle kod tarafından doğrulanır.
 import * as G from './geo.js';
 import { SOL, HOL } from './solids.js';
+import { prismQuestion, roundQuestion, paintQuestion } from './meb-solids.js';
 
 const { rng, K, add, sub, app } = G;
 export const AL = 'ABCD';
@@ -9,6 +10,9 @@ export const TYPES = {
   fold: 'Küp Açınımı',
   turn: 'Küp Döndürme',
   patch: 'Eksik Yüz',
+  prism: 'Prizma & Piramit',
+  round: 'Silindir & Koni',
+  paint: 'Boyalı Küpler',
   tet: 'Dörtyüzlü Açınımı',
   sect: 'Düzlem Kesiti',
   hol: 'Boşluklu Kesit',
@@ -18,7 +22,22 @@ export const TYPES = {
   grey: 'Gri Blok Takibi',
 };
 
-export const ORDER = ['fold', 'turn', 'patch', 'tet', 'sect', 'hol', 'view', 'top', 'pack', 'grey'];
+// Eski paylaşım bağlantılarıyla (#p=...) %100 geriye dönük uyum için Faz 1 ilk 10 sıra korunur, Faz 2 tipleri sona eklenir.
+export const ORDER = [
+  'fold',
+  'turn',
+  'patch',
+  'tet',
+  'sect',
+  'hol',
+  'view',
+  'top',
+  'pack',
+  'grey',
+  'prism',
+  'round',
+  'paint',
+];
 
 const qt = (s) => `“${s}”`;
 const nm = (s) => qt(G.SYM[s].n);
@@ -806,6 +825,9 @@ const MK = {
   fold: (r) => foldQ(r, 0),
   turn: (r) => foldQ(r, 1),
   patch: patchQ,
+  prism: prismQuestion,
+  round: roundQuestion,
+  paint: paintQuestion,
   tet: tetQ,
   sect: (r, k) => cutQ(r, SOL, Object.keys(SOL), k),
   hol: (r, k) => cutQ(r, HOL, Object.keys(HOL), k),

@@ -1412,6 +1412,268 @@ export class Act {
     this.B.pose({ t: P.t_S, p: P.b_p, q: P.b_q, show: sp });
   }
 
+  // Prizma & Piramit açınımları (gerçek 3B katlama)
+  b_prism() {
+    const q = this.q;
+    const f = this.F['o' + q.ans];
+    let panels;
+    let w;
+    let h;
+    let ang;
+    let cen;
+    if (q.kind === 'sqpyr') {
+      const s = 0.72;
+      const th = 0.78;
+      w = 2 * th + s;
+      h = 2 * th + s;
+      ang = Math.PI - Math.acos(s / 2 / th);
+      cen = [th + s / 2, -0.35, th + s / 2];
+      panels = [
+        { p: [[th, th], [th + s, th], [th + s, th + s], [th, th + s]], par: -1 },
+        { p: [[th, th], [th + s, th], [th + s / 2, 0]], par: 0, e: [[th, th], [th + s, th]] },
+        { p: [[th + s, th], [th + s, th + s], [2 * th + s, th + s / 2]], par: 0, e: [[th + s, th], [th + s, th + s]] },
+        { p: [[th, th + s], [th + s, th + s], [th + s / 2, 2 * th + s]], par: 0, e: [[th, th + s], [th + s, th + s]] },
+        { p: [[th, th], [th, th + s], [0, th + s / 2]], par: 0, e: [[th, th], [th, th + s]] },
+      ];
+    } else if (q.kind === 'triprism') {
+      const s = 0.66;
+      const th = s * 0.866;
+      const hh = 0.95;
+      w = 3 * s;
+      h = hh + 2 * th;
+      ang = (2 * Math.PI) / 3;
+      cen = [1.5 * s, -0.25, th + hh / 2];
+      panels = [
+        { p: [[s, th], [2 * s, th], [2 * s, th + hh], [s, th + hh]], par: -1 },
+        { p: [[0, th], [s, th], [s, th + hh], [0, th + hh]], par: 0, e: [[s, th], [s, th + hh]] },
+        { p: [[2 * s, th], [3 * s, th], [3 * s, th + hh], [2 * s, th + hh]], par: 0, e: [[2 * s, th], [2 * s, th + hh]] },
+        { p: [[s, th], [2 * s, th], [1.5 * s, 0]], par: 0, e: [[s, th], [2 * s, th]], ang: Math.PI / 2 },
+        { p: [[s, th + hh], [2 * s, th + hh], [1.5 * s, th + hh + th]], par: 0, e: [[s, th + hh], [2 * s, th + hh]], ang: Math.PI / 2 },
+      ];
+    } else {
+      const bw = q.kind === 'sqprism' ? 0.56 : 0.62;
+      const sw = q.kind === 'sqprism' ? 0.56 : 0.42;
+      const hh = 0.85;
+      w = 2 * bw + 2 * sw;
+      h = hh + 2 * sw;
+      ang = Math.PI / 2;
+      cen = [bw / 2, -sw / 2, sw + hh / 2];
+      panels = [
+        { p: [[0, sw], [bw, sw], [bw, sw + hh], [0, sw + hh]], par: -1 },
+        { p: [[bw, sw], [bw + sw, sw], [bw + sw, sw + hh], [bw, sw + hh]], par: 0, e: [[bw, sw], [bw, sw + hh]] },
+        { p: [[bw + sw, sw], [2 * bw + sw, sw], [2 * bw + sw, sw + hh], [bw + sw, sw + hh]], par: 1, e: [[bw + sw, sw], [bw + sw, sw + hh]] },
+        { p: [[2 * bw + sw, sw], [w, sw], [w, sw + hh], [2 * bw + sw, sw + hh]], par: 2, e: [[2 * bw + sw, sw], [2 * bw + sw, sw + hh]] },
+        { p: [[0, 0], [bw, 0], [bw, sw], [0, sw]], par: 0, e: [[0, sw], [bw, sw]] },
+        { p: [[0, sw + hh], [bw, sw + hh], [bw, sw + hh + sw], [0, sw + hh + sw]], par: 0, e: [[0, sw + hh], [bw, sw + hh]] },
+      ];
+    }
+    this.pNet = this.own(
+      new Net(this.st, panels, {
+        u: f.u,
+        ox: this.o.x + f.x,
+        oz: this.o.z + f.y,
+        w,
+        h,
+        ang,
+        cen,
+        paint: (x) => {
+          pen(x, 0.036);
+          panels.forEach((pn, idx) => {
+            x.beginPath();
+            path(x, pn.p.map(([px, py]) => [px * f.u, py * f.u]));
+            x.fillStyle = idx === 0 || idx >= panels.length - 2 ? '#f4efe6' : '#fffdf8';
+            x.fill();
+            x.stroke();
+          });
+        },
+      }),
+    );
+    Object.assign(this.base, { p_solid: [0, 0, 0], q_solid: Q0, n_show: 0, n_f: 0, n_c: this.pNet.flatC, n_q: Q0 });
+  }
+
+  s_prism(s) {
+    const q = this.q;
+    const f = this.F.solid;
+    const a = this.F['o' + q.ans];
+    const bad = [0, 1, 2, 3].filter((k) => k !== q.ans);
+    if (s.id === 'faces') {
+      return {
+        seq: [
+          [0, 900, this.cam(f.x + f.w / 2 + 0.3, f.y + f.h / 2, 6.8, 34, 24, 4, 0.9)],
+          [200, 800, { t_solid: 1 }],
+        ],
+      };
+    }
+    if (s.id === 'elim') {
+      return {
+        seq: [[0, 900, this.cam(11.2, 2.9, 12.2, 68, 0, 4.6)]],
+        ink: bad.map((k) => this.X(k, 0.65)),
+      };
+    }
+    const L = this.pNet.flatC;
+    if (s.id === 'fold') {
+      return {
+        seq: [
+          [0, 900, this.cam(a.x + a.w / 2, a.y + a.h / 2, 6.6, 38, 22, 3.8, 0.7)],
+          [250, 40, { n_show: 1 }, 'lin'],
+          [300, 650, { n_c: [L[0], 1.45, L[2]] }],
+          [900, 1100, { n_f: 1 }],
+        ],
+      };
+    }
+    return {
+      seq: [[0, 900, this.cam(a.x + a.w / 2, a.y + a.h / 2, 7.2, 44, -22, 4.0, 0.75)]],
+      ink: [{ ...this.tick(q.ans), at: 500 }],
+    };
+  }
+
+  a_prism(P) {
+    this.pNet.pose({ f: P.n_f, c: P.n_c, q: P.n_q, show: P.n_show > 0.5 });
+  }
+
+  // Silindir & Koni açınımları
+  b_round() {
+    Object.assign(this.base, { p_solid: [0, 0, 0], q_solid: Q0, s_solid: 1 });
+  }
+
+  s_round(s) {
+    const q = this.q;
+    const f = this.F.solid;
+    const a = this.F['o' + q.ans];
+    const bad = [0, 1, 2, 3].filter((k) => k !== q.ans);
+    if (s.id === 'circ') {
+      return {
+        seq: [
+          [0, 900, this.cam(f.x + f.w / 2 + 0.3, f.y + f.h / 2, 6.4, 30, 22, 3.9, 1.0)],
+          [200, 800, { t_solid: 1 }],
+        ],
+      };
+    }
+    if (s.id === 'check') {
+      return {
+        seq: [[0, 900, this.cam(11.2, 2.9, 12.2, 68, 0, 4.6)]],
+        ink: bad.map((k) => this.X(k, 0.65)),
+      };
+    }
+    if (s.id === 'wrap') {
+      return {
+        seq: [
+          [0, 900, this.cam(f.x + f.w / 2 + 0.4, f.y + f.h / 2, 6.0, 28, -28, 3.8, 1.0)],
+          [200, 1200, { q_solid: [0, 0.707, 0, 0.707], s_solid: 1.15 }],
+        ],
+      };
+    }
+    return {
+      seq: [[0, 900, this.cam((f.x + a.x) / 2 + 1.2, 2.9, Math.max(9.5, a.x - f.x + 4.8), 52, 8, 4.6, 0.5)]],
+      ink: [{ k: 'circle', x: this.optMid(q.ans)[0], y: this.optMid(q.ans)[1], r: 0.95, at: 350 }, { ...this.tick(q.ans), at: 750 }],
+    };
+  }
+
+  a_round() {}
+
+  // Boyalı birim küpler (3B patlatma + hedef yüz vurgulama)
+  b_paint() {
+    const q = this.q;
+    const f = this.F.solid;
+    const g = new T.Group();
+    g.visible = false;
+    this.st.s.add(g);
+    this.own({
+      free: () => {
+        this.st.s.remove(g);
+        g.traverse((o) => {
+          o.geometry?.dispose();
+          o.material?.dispose?.();
+        });
+      },
+    });
+    const cx = (q.dims[0] - 1) / 2;
+    const cy = (q.dims[1] - 1) / 2;
+    const cz = (q.dims[2] - 1) / 2;
+    this.pCells = q.cells.map((cell) => {
+      const m = new T.Mesh(blockGeo([[0, 0, 0]]), card({ map: atlas() }));
+      m.castShadow = m.receiveShadow = true;
+      m.basePos = cell.p;
+      m.offset = [cell.p[0] - cx, cell.p[1] - cy, cell.p[2] - cz];
+      m.faces = cell.f;
+      g.add(m);
+      return m;
+    });
+    const c0 = this.m.solid.at([0, 0, 0]);
+    g.position.set(c0.x, c0.y, c0.z);
+    g.scale.setScalar(f.u);
+    this.pGroup = g;
+    this.paintFilter = -1;
+    Object.assign(this.base, { p_exp: 0, p_hl: 0, p_show: 0 });
+  }
+
+  s_paint(s) {
+    const q = this.q;
+    const f = this.F.solid;
+    const mx = f.x + f.w / 2;
+    const my = f.y + f.h / 2;
+    if (s.id === 'total') {
+      return {
+        seq: [
+          [0, 900, this.cam(mx + 0.3, my, 6.8, 34, 24, 4.1, 0.9)],
+          [200, 800, { t_solid: 1 }],
+        ],
+      };
+    }
+    if (s.id === 'split') {
+      return {
+        seq: [
+          [0, 900, this.cam(mx + 0.4, my, 7.6, 32, 32, 4.4, 1.0)],
+          [200, 40, { p_show: 1, v_solid: 0 }, 'lin'],
+          [250, 1000, { p_exp: 0.72 }],
+        ],
+      };
+    }
+    if (s.id === 'focus') {
+      return {
+        seq: [
+          [0, 900, this.cam(mx + 0.4, my, 7.8, 34, -28, 4.4, 1.0)],
+          [200, 600, { p_show: 1, v_solid: 0, p_exp: 0.85, p_hl: 1 }],
+        ],
+      };
+    }
+    return {
+      seq: [[0, 900, this.cam(10.5, 3, 13.5, 62, 0, 4.6, 0.4)]],
+      ink: [{ ...this.tick(q.ans), at: 500 }],
+    };
+  }
+
+  a_paint(P) {
+    const on = P.p_show > 0.5;
+    this.pGroup.visible = on;
+    if (!on) return;
+    const exp = P.p_exp || 0;
+    const hl = P.p_hl > 0.4;
+    const targetF = this.paintFilter >= 0 ? this.paintFilter : this.q.target;
+    for (const m of this.pCells) {
+      m.position.set(
+        m.basePos[0] + m.offset[0] * exp * 0.65,
+        m.basePos[1] + Math.max(0, m.offset[1] + 1) * exp * 0.55,
+        m.basePos[2] + m.offset[2] * exp * 0.65,
+      );
+      if (hl) {
+        if (m.faces === targetF) {
+          m.material.color.set('#e04b38');
+          m.material.opacity = 1;
+          m.material.transparent = false;
+        } else {
+          m.material.color.set('#d5d0c5');
+          m.material.opacity = 0.25;
+          m.material.transparent = true;
+        }
+      } else {
+        m.material.color.set('#fffdf8');
+        m.material.opacity = 1;
+        m.material.transparent = false;
+      }
+    }
+  }
+
   // Kendin Dene (etkileşimli laboratuvar)
   toy() {
     const q = this.q;
@@ -1555,6 +1817,60 @@ export class Act {
       return {
         init: () => this.run([[0, 900, { ...at(0.55), he: 0 }], near(this.asm[0], this.asm[1] - 1, 8, 30, 30, 4.8, 1.1)]),
         sl: [{ n: 'Birleşik', m: 'Ayrık', v: 0.55, f: (x) => this.set({ ...at(x), he: 0 }) }],
+      };
+    }
+    if (t === 'prism') {
+      const a = this.F['o' + q.ans];
+      const L = this.pNet.flatC;
+      const c = [L[0], 1.45, L[2]];
+      return {
+        init: () =>
+          this.run([
+            near(a.x + a.w / 2, a.y + a.h / 2, 6.8, 38, 22, 4, 0.8),
+            [0, 30, { n_show: 1, t_solid: 0 }, 'lin'],
+            [0, 800, { n_c: c, n_q: Q0 }],
+            [800, 1000, { n_f: 1 }],
+            [1900, 800, { n_f: 0.4 }],
+          ]),
+        sl: [{ n: 'Açık', m: 'Katlı', v: 0.4, f: (x) => this.set({ n_show: 1, n_c: c, n_q: Q0, n_f: x }) }],
+      };
+    }
+    if (t === 'round') {
+      const f = this.F.solid;
+      const mx = f.x + f.w / 2;
+      const my = f.y + f.h / 2;
+      const D = { Önden: [0, 14], Üstten: [0, 84], Eğik: [30, 32], Arka: [150, 26] };
+      return {
+        init: () =>
+          this.run([
+            [0, 600, { t_solid: 1, s_solid: 1.15, q_solid: Q0 }],
+            near(mx, my, 6.2, 32, 30, 3.9, 1.0),
+          ]),
+        chips: Object.keys(D).map((n) => ({
+          n,
+          f: () => this.run([[0, 900, this.cam(mx, my, 6.2, D[n][1], D[n][0], 3.9, 1.0)]]),
+        })),
+      };
+    }
+    if (t === 'paint') {
+      const f = this.F.solid;
+      const mx = f.x + f.w / 2;
+      const my = f.y + f.h / 2;
+      const setF = (fv) => () => {
+        this.paintFilter = fv;
+        this.set({ p_show: 1, v_solid: 0, p_hl: 1 });
+      };
+      return {
+        init: () => {
+          this.paintFilter = q.target;
+          this.run([
+            [0, 30, { p_show: 1, v_solid: 0, p_hl: 1 }, 'lin'],
+            [30, 900, { p_exp: 0.72 }],
+            near(mx + 0.4, my, 7.6, 34, 28, 4.4, 1.0),
+          ]);
+        },
+        sl: [{ n: 'Birleşik', m: 'Ayrık', v: 0.72, f: (x) => this.set({ p_show: 1, v_solid: 0, p_hl: 1, p_exp: x }) }],
+        chips: [3, 2, 1, 0].map((fv) => ({ n: `${fv} Yüz (${q.counts[fv]})`, f: setF(fv) })),
       };
     }
     if (t === 'grey') {

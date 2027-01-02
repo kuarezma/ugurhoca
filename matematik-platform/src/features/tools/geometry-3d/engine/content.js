@@ -50,6 +50,56 @@ export const METHOD = {
     ],
     trap: 'Deseni göz kararı döndürmek. Dört şık sadece 90° farkla ayrıldığı için ortak köşe işaretlemeden hata yapmak çok kolaydır.',
   },
+  prism: {
+    see: 'Bir prizma veya piramit ve 4 açınım seçeneği',
+    first: 'Toplam yüz sayısını ve iki tabanın karşı taraflarda olup olmadığını kontrol et',
+    kill: 'Yüz sayısı eksik/fazla olan veya iki tabanı aynı tarafa konmuş açınımları ele',
+    t: 55,
+    how: [
+      'Taban çokgeninin kenar sayısını belirle: n-gen prizmada n yanal dikdörtgen + 2 eş taban (n+2 yüz), n-gen piramitte 1 taban + n üçgen yan yüz (n+1 yüz) bulunur.',
+      'Prizma açınımlarında iki taban yanal dikdörtgen şeridinin karşılıklı iki tarafında yer almalıdır.',
+      'Katlandığında birleşecek kenarların uzunluklarının birbirine eşit olduğunu doğrula.',
+    ],
+    fact: [
+      'Dikdörtgenler prizması ve kare prizma 6 yüzlüdür (4 yanal + 2 taban).',
+      'Üçgen prizma 5 yüzlüdür (3 dikdörtgen + 2 üçgen); kare piramit 5 yüzlüdür (1 kare + 4 üçgen).',
+      'İki taban yanal şeridin aynı tarafında kalırsa katlanınca üst üste biner ve diğer uç açık kalır.',
+    ],
+    trap: 'Yalnız yüz sayısına bakıp iki tabanın aynı tarafta kalmasını gözden kaçırmak.',
+  },
+  round: {
+    see: 'Ölçüleri verilen dik dairesel silindir veya koni ve 4 açınım',
+    first: 'Silindirde 2πr çevresini, konide r/a = α/360 merkez açısını hesapla',
+    kill: 'Yanal uzunluğu 2πr olmayan veya daireleri aynı kenarda olanları ele',
+    t: 60,
+    how: [
+      'Silindirde yanal yüzey dikdörtgendir; uzun kenarı taban çevresine (2·π·r) eşittir ve iki daire karşı kenarlarda yer alır.',
+      'Konide yanal yüzey bir daire dilimidir; yarıçapı ana doğru (a), merkez açısı α = 360°·(r/a) formülüyle bulunur.',
+      'Ölçüsü tutmayan ve taban konumu hatalı şıkları ele.',
+    ],
+    fact: [
+      'LGS sorularında aksi belirtilmedikçe π = 3 alınır: 2·π·r = 6·r.',
+      'Silindirin yanal alanı = 2·π·r·h; koninin yay uzunluğu = 2·π·r.',
+      'Konide taban yarıçapı r daima ana doğru a’dan küçüktür (r < a).',
+    ],
+    trap: 'Silindirde çevre yerine çap (2r) veya yarım çevre (πr) kullanmak; konide r/a yerine a/r oranı almak.',
+  },
+  paint: {
+    see: 'Dışı boyanıp birim küplere ayrılan n×m×k prizma',
+    first: 'Köşe (3 yüz), ayrıt (2 yüz), yüz ortası (1 yüz) ve iç çekirdek (0 yüz) ayrımını yap',
+    kill: 'Toplam küp sayısıyla veya 8 köşe kuralıyla çelişen şıkları ele',
+    t: 65,
+    how: [
+      '3 yüzü boyalı küpler yalnızca köşelerdedir (n,m,k ≥ 2 ise daima 8 adet).',
+      '2 yüzü boyalı küpler köşeler hariç ayrıt ortalarındadır: 4·[(n−2)+(m−2)+(k−2)].',
+      '1 yüzü boyalılar 6 yüzün iç kısmında, 0 yüzü boyalılar ise en içteki (n−2)·(m−2)·(k−2) çekirdeğindedir.',
+    ],
+    fact: [
+      '0 + 1 + 2 + 3 yüzü boyalı küp sayılarının toplamı her zaman n·m·k toplam birim küp sayısına eşittir.',
+      'Herhangi bir ayrıt uzunluğu 2 birim ise hiç boyanmayan (0 yüz) iç küp yoktur.',
+    ],
+    trap: 'Ayrıt üzerindeki 2 yüzü boyalı küpleri sayarken köşe küplerini (3 yüzü boyalı) çıkarmayı unutmak.',
+  },
   tet: {
     see: 'Dört üçgen açınım; hangisi farklı dörtyüzlüye ait?',
     first: 'Bir yüzü taban seç, diğer üç yüzün hangi kenara bağlandığını oku',

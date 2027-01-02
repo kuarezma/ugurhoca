@@ -522,7 +522,7 @@ export class Net {
       o[i] = o[q.par]
         .clone()
         .multiply(new M4().makeTranslation(A[0], 0, A[1]))
-        .multiply(new M4().makeRotationAxis(ax, this.sg[i] * ff * this.ang))
+        .multiply(new M4().makeRotationAxis(ax, this.sg[i] * ff * (q.ang ?? this.ang)))
         .multiply(new M4().makeTranslation(-A[0], 0, -A[1]));
     }
     return o;
@@ -811,6 +811,19 @@ export function popsOf(st, q, L, o) {
     if ((T0 === 'fold' || T0 === 'turn') && f.k !== undefined) m = new Pop(st, cubeGeo(q.opts[f.k]), b);
     if (T0 === 'patch' && f.id === 'pic') m = new Pop(st, cubeGeo(q.pic), b);
     if ((T0 === 'sect' || T0 === 'hol') && f.id === 'solid') m = new Cut(st, q.sol, b);
+    if (T0 === 'prism' && f.id === 'solid') {
+      const sk = q.kind === 'triprism' ? 'tri' : q.kind === 'sqpyr' ? 'pyr' : 'cube';
+      const { g, E } = solidParts(sk);
+      m = new Pop(st, g, { ...b, edges: E, mat: card() });
+    }
+    if (T0 === 'round' && f.id === 'solid') {
+      const { g, E } = solidParts(q.shape);
+      m = new Pop(st, g, { ...b, edges: E, mat: card() });
+    }
+    if (T0 === 'paint' && f.id === 'solid') {
+      const allCells = q.cells.map((x) => x.p);
+      m = new Pop(st, blockGeo(allCells), b);
+    }
     if (T0 === 'view' && f.id === 'solid') m = new Pop(st, bodyGeo(q.c), { ...b, edges: bodyEdges(q.c) });
     if (T0 === 'pack') m = new Pop(st, blockGeo(f.k !== undefined ? q.opts[f.k].c : q.pic[+f.id[1]]), b);
     if (T0 === 'grey') {

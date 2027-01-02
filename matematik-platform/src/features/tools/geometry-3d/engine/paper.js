@@ -2,6 +2,7 @@
 import { T, cv, tex, hold, COL } from './stage.js';
 import { drawQ, layout, txt, W, H, HAND, RED, tw } from './draw.js';
 import { DEFAULT_TITLE } from './meb-packs.js';
+import { drawQrCanvas } from './qr.js';
 
 export const head = { title: DEFAULT_TITLE };
 export const PW = 21;
@@ -14,7 +15,7 @@ export const tilePos = (i) =>
     ? { x: -PW + MX, z: -PH / 2 + 4.05 + i * GAP }
     : { x: MX, z: -PH / 2 + 1.75 + (i - 5) * GAP };
 
-export function drawPage(x, qs, no, tot, org, marks, bg = COL.paper) {
+export function drawPage(x, qs, no, tot, org, marks, bg = COL.paper, qrUrl = null) {
   const i = no % 10 >= 5 ? 1 : 0;
   const pg = (no / 5) | 0;
   const pn = Math.ceil(tot / 5);
@@ -26,6 +27,10 @@ export function drawPage(x, qs, no, tot, org, marks, bg = COL.paper) {
     c(head.title, PW / 2, org ? 2.18 : 1.98, Math.min(0.68, 13.5 / Math.max(10, head.title.length)), { w: 700 });
     if (!no) c(`Toplam ${tot} soru · Önerilen süre ${tot} dakika`, PW / 2, org ? 2.84 : 2.68, 0.32);
     if (!no) txt(x, 'Bir sorunun üzerine tıklayarak 3B katlama ve çözümü açabilirsiniz.', MX, 3.62, 0.34, { w: 600 });
+    if (!no && qrUrl) {
+      drawQrCanvas(x, qrUrl, PW - 3.35, 0.82, 2.05, '#1c1b1a', bg);
+      c('3B Çözüm QR', PW - 2.325, 3.16, 0.24, { w: 700 });
+    }
   }
   if (pn > 1) c(`Sayfa ${pg + 1} / ${pn}`, PW / 2, PH - 0.85, 0.28);
   qs.forEach((q, k) => {
@@ -129,7 +134,7 @@ export class Paper {
     this.strokes = [];
   }
 
-  print(qs, no = 0, tot = qs.length, marks) {
+  print(qs, no = 0, tot = qs.length, marks, qrUrl = null) {
     this.qs = qs;
     this.no = no;
     this.fi = undefined;
@@ -138,7 +143,7 @@ export class Paper {
       const x = p.c.getContext('2d');
       x.setTransform(1, 0, 0, 1, 0, 0);
       x.scale(this.px, this.px);
-      drawPage(x, qs.slice(i * 5, i * 5 + 5), no + i * 5, tot, this.org, marks);
+      drawPage(x, qs.slice(i * 5, i * 5 + 5), no + i * 5, tot, this.org, marks, COL.paper, no === 0 && i === 0 ? qrUrl : null);
       p.t.needsUpdate = true;
     });
     if (this.hm) this.hm.visible = false;

@@ -14,3 +14,6 @@ export * as models from './models.js';
 export { Act, homeNet, camOf } from './acts.js';
 export * as sheet from './sheet.js';
 export * as sound from './sound.js';
+export * as speech from './speech.js';
+export * as qr from './qr.js';
+export * as mebSolids from './meb-solids.js';
